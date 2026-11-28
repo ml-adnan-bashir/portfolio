@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Portfolio analytics · Adnan Bashir</title>
-<style>
-*{box-sizing:border-box}body{background:#101014;color:#f6f2ea;font:16px/1.55 system-ui;margin:0}main{max-width:940px;margin:8vh auto;padding:0 5vw}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2rem,6vw,4rem);margin:.3em 0}a{color:#f4c4ad}button,input{font:inherit;padding:.55em .85em;border-radius:5px;border:1px solid #888}button{cursor:pointer;background:#f4c4ad;color:#191719}label{display:block}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.65em 0;border-bottom:1px solid #49464d}td small{display:block;color:#bcbac1;overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right}#totals{font-size:1.3rem}#status{color:#f4c4ad}footer{margin-top:3rem}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}.metric{border-top:1px solid #555;padding:.75rem 0}.metric strong{display:block;font:2rem Georgia,serif}.bar{display:block;height:.45rem;margin-top:.36rem;background:#f4c4ad;border-radius:4px}.chart{margin-bottom:1rem}.chart div{margin:.6rem 0;overflow-wrap:anywhere}#refresh{margin-right:.5rem}#tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1.4rem}#tables section{border-top:1px solid #5b5555}.chart{padding-left:1.8rem}.chart li{padding:.55rem 0;overflow-wrap:anywhere}.chart li::marker{color:#bcaba4}.chart strong{float:right;margin-left:.5rem;font-variant-numeric:tabular-nums}.chart .bar{clear:both}#tables section:nth-child(2) .bar{background:#a5bdd9}#tables section:nth-child(3) .bar{background:#9fcab7}body{background:radial-gradient(ellipse at 85% 0,#182c35,transparent 50%),#0c1015}main{max-width:1120px}#tables{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#tables section{padding:clamp(16px,2.4vw,30px);border:1px solid #35414b;border-radius:18px;background:linear-gradient(140deg,#1a242e,#121920)}#tables h2{margin:0 0 1.2rem;font-size:1.65rem}.distribution{display:grid;grid-template-columns:minmax(95px,1fr) minmax(110px,1.1fr);gap:16px;align-items:center}.wheel{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative}.wheel:before{content:'';position:absolute;inset:18%;border-radius:50%;background:#172029}.wheel strong{position:relative;font:600 clamp(16px,2vw,28px) system-ui}.legend button{border:0;background:transparent;color:#eff7fc;display:flex;align-items:center;gap:7px;text-align:left;width:100%;padding:5px 2px;font-size:.85rem}.legend button:before{content:'';background:var(--swatch);width:9px;height:9px;border-radius:50%;flex:none}.legend span{overflow-wrap:anywhere}.legend b{margin-left:auto}.legend button:hover,.legend button:focus{color:var(--swatch)}.metric strong{font:500 clamp(3.4rem,7vw,6rem)/1.05 Georgia;color:#80e3ce}.chart li{padding:.4rem 0}.chart .bar{position:relative;height:3px;background:#80e3ce!important}.chart .bar:after{content:'';position:absolute;right:0;top:-3px;width:9px;height:9px;border-radius:50%;background:#80e3ce}#tables section:last-child .bar,#tables section:last-child .bar:after{background:#ff9770!important}@media(max-width:760px){#tables{grid-template-columns:1fr}.wheel{max-width:190px;width:100%}}</style></head><body><main><a href="index.html">Adnan Bashir · Portfolio</a><h1>Portfolio analytics</h1>
+<style>*{box-sizing:border-box}body{margin:0;background:#111416;color:#eee9dc;font:16px/1.5 system-ui}main{max-width:1040px;margin:32px auto;padding:0 20px 56px}a{color:#dec095}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,6vw,62px);margin:12px 0 24px}h2{margin:0 0 18px}button,input{font:inherit;color:inherit;background:#25292b;border:1px solid #626464;border-radius:5px;padding:6px 14px}button{cursor:pointer}#totals,#tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.meter,#tables section{padding:clamp(15px,3vw,32px);border:1px solid #46494a;border-radius:12px;background:linear-gradient(145deg,#282c2e,#191c1e);box-shadow:inset 0 1px #ffffff16,0 5px 14px #0005}.meter{text-align:center}.meter h2{font:600 12px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase}.board{display:inline-flex;gap:3px;padding:8px;background:#111314;border:1px solid #414344;border-radius:6px;box-shadow:inset 0 2px 5px #000,0 1px #ffffff22}.digit{position:relative;display:grid;place-items:center;width:.8em;height:1.24em;font:bold clamp(22px,4.4vw,50px)/1 monospace;color:#ffdda2;background:linear-gradient(#414447,#282a2c 49.8%,#17191a 50%,#303234);border-radius:3px;box-shadow:inset 0 1px #ffffff30;perspective:180px}.digit::after{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid #090a0a}.leaf{position:absolute;inset:0;display:grid;place-items:center;background:inherit;border-radius:inherit;backface-visibility:hidden}.upper{clip-path:inset(0 0 50%);animation:up .2s ease-in both}.lower{clip-path:inset(50% 0 0);animation:down .24s ease-out both}@keyframes up{to{transform:rotateX(-90deg)}}@keyframes down{from{transform:rotateX(90deg)}}@media(prefers-reduced-motion:reduce){.leaf{display:none}}#tables section:first-child{grid-column:1/-1}.distribution{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px}.wheel{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px #242627,0 10px 24px #0007,inset 0 0 0 1px #fff5}.wheel strong{font-size:22px;padding:4px 12px;border-radius:5px;background:#151719e8}.legend button{display:flex;align-items:center;width:100%;gap:8px;padding:8px 0;border:none;background:none;text-align:left}.legend button:before{content:'';background:var(--swatch);width:11px;height:11px;border-radius:50%;flex:none}.legend b{margin-left:auto}.legend span,.extreme{overflow-wrap:anywhere}.extreme{display:flex;justify-content:space-between;gap:10px}.extreme b{color:#ffdda2}@media(max-width:640px){#totals,.distribution{grid-template-columns:1fr}.digit{font-size:clamp(32px,10vw,48px)}.distribution{gap:16px}#tables{grid-template-columns:1fr}}</style></head><body><main><a href="index.html">Adnan Bashir · Portfolio</a><h1>Portfolio analytics</h1>
 <form id="login"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required> <button>View analytics</button></form><p id="status" role="status"></p>
 <section id="report" hidden><div id="totals" class="metrics"></div><p><button id="refresh">Refresh</button> <button id="lock">Lock</button></p><div id="tables"></div></section>
 </main><script>
@@ -49,23 +47,38 @@ function share(title, rows) {
   wheel.style.background='conic-gradient('+stops.join(',')+')';
   layout.append(wheel,legend);panel.append(layout);return panel;
 }
-function ranking(title, rows, ascending = false) {
-  const section = document.createElement('section'), heading = document.createElement('h2');
-  heading.textContent = title;
-  section.append(heading);
-  const ranked = [...rows].sort((a,b) => (ascending ? a.n-b.n : b.n-a.n) || a.target.localeCompare(b.target)).slice(0,5);
-  const scale = Math.max(1,...ranked.map(row=>row.n));
-  const chart = document.createElement('ol');
-  chart.className = 'chart';
-  for (const row of ranked) {
-    const item = document.createElement('li'), value = document.createElement('strong'), bar = document.createElement('span');
-    item.append(shortName(row.target));
-    value.textContent = row.n.toLocaleString();
-    bar.className = 'bar'; bar.style.width = (100*row.n/scale)+'%';
-    item.append(value,bar); chart.append(item);
+function meter(id,title,value) {
+  let box=byId(id);
+  if (!box) {
+    box=document.createElement('div'); box.id=id; box.className='meter';
+    const label=document.createElement('h2'),board=document.createElement('div');
+    label.textContent=title; board.className='board'; board.setAttribute('role','img');
+    box.append(label,board); byId('totals').append(box);
   }
-  section.append(ranked.length ? chart : '—');
-  return section;
+  const board=box.lastElementChild;
+  board.setAttribute('aria-label',title+' '+value.toLocaleString());
+  const digits=String(value).padStart(7,'0');
+  for (const [i,digit] of [...digits].entries()) {
+    const cell=board.children[i] || board.appendChild(document.createElement('span'));
+    if (cell.dataset.value===digit) continue;
+    const old=cell.dataset.value || '–';
+    cell.className='digit'; cell.dataset.value=digit; cell.textContent=digit;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    for (const [face,text,delay] of [['upper',old,0],['lower',digit,200]]) {
+      const leaf=document.createElement('span'); leaf.className='leaf '+face;
+      leaf.textContent=text; leaf.style.animationDelay=(delay+i*30)+'ms';
+      leaf.onanimationend=()=>leaf.remove(); cell.append(leaf);
+    }
+  }
+  while(board.children.length>digits.length) board.lastElementChild.remove();
+}
+function ranking(title,rows,ascending=false) {
+  const panel=document.createElement('section'),heading=document.createElement('h2'),line=document.createElement('div');
+  heading.textContent=title;line.className='extreme';panel.append(heading,line);
+  const row=[...rows].sort((a,b)=>(ascending?a.n-b.n:b.n-a.n)||a.target.localeCompare(b.target))[0];
+  if (!row) { line.textContent='—';return panel; }
+  const count=document.createElement('b');count.textContent=row.n.toLocaleString();line.title=row.target;
+  line.append(shortName(row.target),count);return panel;
 }
 const api = 'https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site/report';
 const key = 'portfolio-report-session';
@@ -84,14 +97,11 @@ async function update(fields) {
     if (!response.ok) throw new Error(response.status === 429 ? 'Too many attempts. Try again in 15 minutes.' : 'Unable to load counts. Please try again.');
     const {rows,session,total,weekly} = await response.json();
     if (session) sessionStorage.setItem(key,session);
-    const pages = rows.filter(r => r.kind === 'page'), links = rows.filter(r => r.kind === 'link');
-    const metrics = [['Visits', total], ['Unique viewers this week', weekly]];
-    byId('totals').replaceChildren(...metrics.map(([name,n]) => {
-      const box = document.createElement('div'), value = document.createElement('strong');
-      box.className = 'metric'; value.textContent = n.toLocaleString(); box.append(value,name); return box;
-    }));
-    byId('tables').replaceChildren(share('Visit share',pages),share('Click share',links),ranking('Most visited',pages),ranking('Least visited',pages,true));
-    byId('status').textContent = 'Updated '+new Date().toLocaleTimeString();
+    const pages = rows.filter(r => r.kind === 'page');
+    meter('visits','Total visits',total);
+    meter('viewers','Unique viewers this week',weekly);
+    byId('tables').replaceChildren(share('Visit share',pages),ranking('Most viewed',pages),ranking('Least viewed',pages,true));
+    byId('status').textContent = '';
     byId('login').hidden = true; byId('report').hidden = false;
   } catch(error) { byId('status').textContent = error.message; }
   finally { button.disabled = byId('refresh').disabled = false; }
