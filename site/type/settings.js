@@ -7,7 +7,7 @@
   document.head.append(sheet);
   const home = /^\/portfolio\/site\/(index\.html)?$/.test(location.pathname);
   const api = 'https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site';
-  const cache = home ? 'portfolio-home-type' : 'portfolio-page-type';
+  const cache = 'portfolio-home-type';
   function apply(data) {
     if (!data || !Number.isInteger(data.scale) || data.scale < 80 || data.scale > 300) return;
     root.dataset.portfolioType = ['handout','sans','original'].includes(data.family) ? data.family : 'handout';
@@ -19,8 +19,13 @@
     try { localStorage.setItem(cache,JSON.stringify(data)); } catch {}
   }
   try { apply(JSON.parse(localStorage.getItem(cache))); } catch {}
-  const ready = fetch(api+'/typography'+(home?'?page=home':''),{cache:'no-store'})
+  const ready = fetch(api+'/typography?page=home',{cache:'no-store'})
     .then(r=>r.json()).then(remember).catch(()=>{});
+  window.addEventListener('storage', event => {
+    if (event.key === cache && event.newValue) {
+      try { apply(JSON.parse(event.newValue)); } catch {}
+    }
+  });
   if (!home) return;
   let editor, tab;
   function open() {
@@ -30,7 +35,7 @@
     document.body.append(editor);
     const ui=editor.attachShadow({mode:'open'});
     ui.innerHTML=`<style>:host{position:fixed;right:12px;bottom:12px;z-index:2147483647}form{box-sizing:border-box;width:min(290px,88vw);padding:15px;background:#141519;color:#f4e9de;border:1px solid #63554e;border-radius:8px;font:15px/1.4 system-ui;box-shadow:0 4px 20px #0006}label{display:grid;gap:4px;margin-bottom:8px}button,select,input{font:inherit;accent-color:#d9b092}button,select,input[type=password]{background:#242529;color:inherit;border:1px solid #73665e;border-radius:4px;padding:4px 8px}[hidden],p:empty{display:none}form{background:#111215;border-color:#383a40;color:#eeeeed;color-scheme:dark}h2{font:600 16px/1.4 system-ui;margin:0 0 12px}input[type=range]{accent-color:#d2b78e}</style>
-      <form aria-label="Appearance"><h2>Appearance</h2><label>Password<input type="password" autocomplete="current-password" required></label><div hidden><label>Homepage font<select><option value="handout">Latin Modern</option><option value="sans">Screen Sans</option><option value="original">Original portfolio font</option></select></label><label>Size <output></output><input type="range" min="80" max="300" step="5"></label></div><button>Sign in</button> <button type="button" data-reset hidden>Reset</button> <button type="button" data-close>Close</button><p role="status"></p></form>`;
+      <form aria-label="Appearance"><h2>Appearance</h2><label>Password<input type="password" autocomplete="current-password" required></label><div hidden><label>Portfolio font<select><option value="handout">Latin Modern</option><option value="sans">Screen Sans</option><option value="original">Original portfolio font</option></select></label><label>Size <output></output><input type="range" min="80" max="300" step="5"></label></div><button>Sign in</button> <button type="button" data-reset hidden>Reset</button> <button type="button" data-close>Close</button><p role="status"></p></form>`;
     const form=ui.querySelector('form'),pw=form.querySelector('[type=password]'),family=form.querySelector('select'),scale=form.querySelector('[type=range]'),button=form.querySelector('button'),status=form.querySelector('p');
     pw.focus();
     let session='',saved;
@@ -61,7 +66,7 @@
           saved={family:root.dataset.portfolioType,scale:Math.round((Number(root.style.zoom)||1)*100)};
           family.value=saved.family;scale.value=saved.scale;preview();
           pw.value='';pw.disabled=true;pw.parentElement.hidden=true;form.querySelector('div').hidden=false;button.textContent='Set as default';reset.hidden=false;status.textContent='';
-        } else {saved=data;remember(data);status.textContent='Default saved for the homepage';}
+        } else {saved=data;remember(data);status.textContent='Default saved for all portfolio pages';}
       } catch(error){status.textContent=error.message;} finally{button.disabled=false;}
     };
   }
