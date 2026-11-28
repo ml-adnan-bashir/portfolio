@@ -73,6 +73,8 @@
     ui.innerHTML='<style>button{font:inherit;font-size:14px;color:var(--muted,#adaeb6);background:transparent;border:1px solid var(--line,#383a40);border-radius:5px;padding:6px 14px;cursor:pointer}button:hover,button:focus-visible{color:inherit;border-color:currentColor}</style><button type="button" aria-expanded="false">Appearance</button>';
     tab=ui.querySelector('button');
     tab.onclick=open;
+    const headerLink=document.getElementById('appearance-link');
+    if(headerLink) headerLink.onclick=e=>{e.preventDefault();open();};
     const openFromLink=()=>{if(location.hash==='#edit-typography') open();};
     window.addEventListener('hashchange',openFromLink);
     openFromLink();
