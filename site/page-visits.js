@@ -21,14 +21,36 @@
       method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'
     });
     // The id is reused if delivery is uncertain so the collector can deduplicate.
-    send().then(response => { if (response.status >= 500) return send(); })
+    return send().then(response => response.status >= 500 ? send() : response)
       .catch(() => send()).catch(() => {});
   }
 
-  function opened() {
-    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      record('page', location, document.title);
+  const status = document.querySelector('#visit-counter .visit-counter-status');
+  let requestId = 0;
+  async function refreshTotal() {
+    if (!status) return;
+    const id = ++requestId;
+    try {
+      const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit'});
+      if (!response.ok) throw new Error();
+      const {total} = await response.json();
+      if (!Number.isSafeInteger(total)) throw new Error();
+      if (id === requestId) status.textContent = 'Page visits · ' + total.toLocaleString();
+    } catch {
+      if (id === requestId) status.textContent = 'Page visits unavailable';
     }
+  }
+  if (status) {
+    status.textContent = 'Page visits · …';
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotal(); });
+    window.addEventListener('pageshow', event => { if (event.persisted) refreshTotal(); });
+  }
+
+  async function opened() {
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      await record('page', location, document.title);
+    }
+    await refreshTotal();
   }
 
   function activated(event) {
@@ -48,53 +70,4 @@
   else opened();
   document.addEventListener('click', activated, true);
   document.addEventListener('auxclick', activated, true);
-})();
-
-(() => {
-  if (document.currentScript?.hasAttribute('data-analytics-only')) return;
-  if (window.top !== window.self || !/^https?:$/.test(location.protocol) || window.__portfolioCountInstalled) return;
-  window.__portfolioCountInstalled = true;
-  const directory = new URL('.', document.currentScript.src);
-  const image = document.querySelector('#visit-counter img[data-counter-src]') || new Image();
-  const status = document.querySelector('#visit-counter .visit-counter-status');
-  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('portfolio-visits-' + directory.pathname) : null;
-  let canRead = false;
-  let ownHit = false;
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      canRead = navigator.serviceWorker.controller?.scriptURL === new URL('visit-badge-worker.js', directory).href;
-    });
-  }
-  image.referrerPolicy = 'no-referrer';
-  image.onload = () => {
-    image.hidden = false;
-    if (status) status.hidden = true;
-    if (ownHit) channel?.postMessage('updated');
-    ownHit = false;
-  };
-  image.onerror = () => {
-    ownHit = false;
-    if (status) { status.hidden = false; status.textContent = 'Page visits unavailable'; }
-  };
-  if (channel) channel.onmessage = () => {
-    if (canRead && !ownHit && image.isConnected) {
-      image.src = new URL('shared-visit-badge?read=' + Math.random(), directory).href;
-    }
-  };
-  async function count() {
-    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
-    if ('serviceWorker' in navigator && !canRead) {
-      try {
-        const worker = new URL('visit-badge-worker.js', directory);
-        await navigator.serviceWorker.register(worker);
-        await Promise.race([navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 1200))]);
-        canRead = navigator.serviceWorker.controller?.scriptURL === worker.href;
-      } catch { /* Preview hosts may disable service workers. */ }
-    }
-    ownHit = canRead;
-    image.src = canRead ? new URL('shared-visit-badge?visit=' + id, directory).href :
-      'https://hits.sh/ml-adnan-bashir.github.io/portfolio.svg?label=Page%20visits&color=f4c4ad&labelColor=090a0d&style=flat&_view=' + id;
-  }
-  if (document.prerendering) document.addEventListener('prerenderingchange', count, {once:true});
-  else count();
 })();
