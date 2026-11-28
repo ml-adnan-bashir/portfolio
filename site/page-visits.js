@@ -1,6 +1,6 @@
 (() => {
   if (window.top !== window.self || location.origin !== 'https://ml-adnan-bashir.github.io' ||
-      window.__portfolioAnalyticsInstalled || !crypto.randomUUID) return;
+      window.__portfolioAnalyticsInstalled) return;
   window.__portfolioAnalyticsInstalled = true;
   const endpoint = 'https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site/collect';
   const portfolioPath = new URL('../', document.currentScript.src).pathname;
@@ -11,6 +11,7 @@
   }
 
   function record(kind, url, label) {
+    if (!crypto.randomUUID) return;
     const body = new URLSearchParams({
       id: crypto.randomUUID(),
       kind,
@@ -74,23 +75,31 @@
     if (!status) return;
     const id = ++requestId;
     try {
-      const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit'});
+      const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000)});
       if (!response.ok) throw new Error();
       const {total} = await response.json();
       if (!Number.isSafeInteger(total)) throw new Error();
-      if (id === requestId) showTotal(total);
+      if (id === requestId) {
+        showTotal(total);
+        try { localStorage.setItem('portfolio-confirmed-visits', String(total)); } catch {}
+      }
     } catch {
-      if (id === requestId) { status.classList.add('counter-error'); status.textContent = 'Page visits unavailable'; }
+      if (id === requestId) { status.classList.add('counter-error'); status.textContent = 'Last confirmed count · reconnecting'; }
     }
   }
   if (status) {
-    status.textContent = 'Page visits · …';
+    try {
+      const cached = Number(localStorage.getItem('portfolio-confirmed-visits'));
+      if (Number.isSafeInteger(cached) && cached >= 1814) showTotal(cached);
+    } catch {}
+    setInterval(() => { if (!document.hidden) refreshTotal(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotal(); });
     window.addEventListener('pageshow', event => { if (event.persisted) refreshTotal(); });
   }
 
   async function opened() {
-    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    void refreshTotal();
+    if (crypto.randomUUID && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
       await record('page', location, document.title);
     }
     await refreshTotal();
