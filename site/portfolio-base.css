@@ -1,0 +1,276 @@
+/* Latin Modern: Computer Modern font design by Donald E. Knuth.
+Embedded fonts retain their original names and outlines; WOFF format conversion only.
+Source: installed TeX Live Latin Modern fonts.
+Project: https://www.gust.org.pl/projects/e-foundry/latin-modern/
+
+This package was debianized by Florent Rougon <f.rougon@free.fr> on
+Tue, 27 Jan 2004 20:12:21 +0100.
+
+The following TeX Live packages were downloaded from 
+    http://www.ctan.org/tex-archive/systems/texlive/tlnet/archive/
+and merged into one orig.tar.gz file:
+    lm.tar.xz
+    lm.doc.tar.xz
+    lm-math.tar.xz
+    lm-math.doc.tar.xz
+
+
+Upstream work
+-------------
+
+The upstream README-Latin-Modern.txt file says:
+
+  Font: The Latin Modern Family of Fonts
+  Designer (Computer Modern Family of Fonts): Donald E. Knuth
+  Author: Bogus\l{}aw Jackowski and Janusz M. Nowacki
+  Version: 2.005
+  Date: 21 III 2021
+  Downloads: http://www.gust.org.pl/projects/e-foundry/latin-modern/
+  License: 
+    % Copyright 2003--2021 by B. Jackowski and J.M. Nowacki
+    % (on behalf of TeX Users Groups).
+    % This work is released under the GUST Font License
+    %   -- see GUST-FONT-LICENSE.txt.
+    % This work has the LPPL maintenance status "maintained".
+    % The Current Maintainer of this work is Bogus\l{}aw Jackowski
+    % This work consists of the files listed in the MANIFEST.txt file.
+
+  [...]
+
+  The current LM package contains the most recent version
+  of the Latin Modern family of fonts in the PostScript Type 1 and
+  OpenType format. The fonts are based on Donald E. Knuth's Computer Modern
+  fonts in the PostScript Type 1 format, released into public domain by the
+  American Mathematical Society (for the history of the outline version of
+  the CM fonts see, e.g., http://www.math.utah.edu/~beebe/fonts/bluesky.html ).
+  The project is supported by TeX users groups: CSTUG, DANTE eV, GUST,
+  GUTenberg, NTG, and TUG.
+
+
+The current README-Latin-Modern-Math.txt says
+License:
+  % Copyright 2012--2014 for the Latin Modern math extensions by B. Jackowski,
+  % P. Strzelczyk and P. Pianowski (on behalf of TeX Users Groups).
+  %
+  % This work can be freely used and distributed under
+  % the GUST Font License (GFL -- see GUST-FONT-LICENSE.txt)
+  % which is actually an instance of the LaTeX Project Public License
+  % (LPPL -- see http://www.latex-project.org/lppl.txt).
+  %
+  % This work has the maintenance status "maintained". The Current Maintainer
+  % of this work is Bogus\l{}aw Jackowski, Piotr Strzelczyk and Piotr Pianowski.
+  %
+  % This work consists of the files listed
+  % in the MANIFEST-Latin-Modern-Math.txt file.
+
+
+See the appendix B for the GUST Font License.
+
+Please read the appendix A below if you want to examine the licensing terms 
+for the Computer Modern fonts in Type 1 format on which the Latin Modern fonts
+are based.
+
+
+Debian packaging
+----------------
+
+Copyright (c) 2004-2007 Florent Rougon
+Copyright (c) 2005-2019 Norbert Preining
+Copyright (c) 2021-2022 Hilmar Preusse
+
+   This program is free software; you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation; version 2 dated June, 1991.
+
+   This program is distributed in the hope that it will be useful, but
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program; see the file COPYING. If not, write to the
+   Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+   Boston, MA  02110-1301 USA.
+
+On Debian systems, the complete text of the GNU General Public License version
+2 can be found in `/usr/share/common-licenses/GPL-2'.
+
+
+Appendix A -- Licensing terms for the Computer Modern fonts in Type 1 format
+              on which the Latin Modern fonts are based.
+-----------------------------------------------------------------------------
+
+Running t1disasm (from the t1utils package) on
+/usr/share/texmf/fonts/type1/bluesky/cm/*.pfb and
+/usr/share/texmf/fonts/type1/bluesky/cmextra/*.pfb yields:
+
+  Copyright (C) 1997 American Mathematical Society.  All Rights Reserved
+
+  [ Florent Rougon's note: well, for
+    /usr/share/texmf/fonts/type1/bluesky/cm/cmb{,sy}10.pfb, you will only get
+    one space between "Society." and "All" (with tetex-extra 2.0.2-5.1). ;-) ]
+
+The precise distribution conditions for these fonts can be found in
+/usr/share/doc/texmf/fonts/bluesky/README from the tetex-doc package. I will
+duplicate here the relevant excerpt for your convenience:
+
+  The PostScript Type 1 implementation of the Computer Modern fonts produced
+  by and previously distributed by Blue Sky Research and Y&Y, Inc. are now
+  freely available for general use. This has been accomplished through the
+  cooperation of a consortium of scientific publishers with Blue Sky Research
+  and Y&Y. Members of this consortium include:
+
+        Elsevier Science
+        IBM Corporation
+        Society for Industrial and Applied Mathematics (SIAM)
+        Springer-Verlag
+        American Mathematical Society (AMS)
+
+  In order to assure the authenticity of these fonts, copyright will be held
+  by the American Mathematical Society. This is not meant to restrict in any
+  way the legitimate use of the fonts, such as (but not limited to) electronic
+  distribution of documents containing these fonts, inclusion of these fonts
+  into other public domain or commercial font collections or computer
+  applications, use of the outline data to create derivative fonts and/or
+  faces, etc. However, the AMS does require that the AMS copyright notice be
+  removed from any derivative versions of the fonts which have been altered in
+  any way. In addition, to ensure the fidelity of TeX documents using Computer
+  Modern fonts, Professor Donald Knuth, creator of the Computer Modern faces,
+  has requested that any alterations which yield different font metrics be
+  given a different name.
+
+
+Appendix B -- GUST Font License
+-------------------------------
+
+What follows is the exact contents of GUST-FONT-LICENSE.txt from the
+upstream distribution of the Latin Modern fonts.
+
+% This is version 1.0, dated 22 June 2009, of the GUST Font License.
+% (GUST is the Polish TeX Users Group, http://www.gust.org.pl)
+%
+% For the most recent version of this license see
+% http://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+% or
+% http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+%
+% This work may be distributed and/or modified under the conditions
+% of the LaTeX Project Public License, either version 1.3c of this
+% license or (at your option) any later version.
+%
+% Please also observe the following clause:
+% 1) it is requested, but not legally required, that derived works be
+%    distributed only after changing the names of the fonts comprising this
+%    work and given in an accompanying "manifest", and that the
+%    files comprising the Work, as listed in the manifest, also be given
+%    new names. Any exceptions to this request are also given in the
+%    manifest.
+%
+%    We recommend the manifest be given in a separate file named
+%    MANIFEST-<fontid>.txt, where <fontid> is some unique identification
+%    of the font family. If a separate "readme" file accompanies the Work,
+%    we recommend a name of the form README-<fontid>.txt.
+%
+% The latest version of the LaTeX Project Public License is in
+% http://www.latex-project.org/lppl.txt and version 1.3c or later
+% is part of all distributions of LaTeX version 2006/05/20 or later.
+ */
+/* Computer Modern design, supplied by its Latin Modern OpenType extension. Embedded WOFF fonts; see THIRD-PARTY-NOTICES.txt. */
+@font-face{font-family:"Computer Modern";font-style:normal;font-weight:400;font-display:swap;src:url("type/portfolio-regular.woff") format("woff")}
+@font-face{font-family:"Computer Modern";font-style:italic;font-weight:400;font-display:swap;src:url("type/portfolio-italic.woff") format("woff")}
+@font-face{font-family:"Computer Modern";font-style:normal;font-weight:600 900;font-display:swap;src:url("type/portfolio-bold.woff") format("woff")}
+@font-face{font-family:"Computer Modern";font-style:italic;font-weight:600 900;font-display:swap;src:url("type/portfolio-bold-italic.woff") format("woff")}
+@font-face{font-family:"Computer Modern Math";font-style:normal;font-weight:400;font-display:swap;src:url("type/portfolio-math.woff") format("woff")}
+
+:root{--bg:#090a0d;--fg:#f4f3ef;--muted:#a6a8b3;--line:#303139;--accent:#fba981}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Computer Modern",serif}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:7px}.skip{position:fixed;top:-100px;background:var(--fg);color:var(--bg);padding:12px;z-index:10}.skip:focus{top:10px}header{height:90px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15;background:#090a0de8;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}.brand{font-size:20px;letter-spacing:-.6px;font-weight:600}nav{display:flex;gap:32px;font-size:14px}nav a{color:#b8bac2}nav a:hover,nav a.active{color:var(--fg)}main{overflow:hidden}.hero{position:relative;min-height:760px;height:calc(100svh - 90px);max-height:1080px;display:flex;flex-direction:column;justify-content:center;padding:70px 8vw 120px}.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8;pointer-events:none}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090a0dd9,transparent 85%);pointer-events:none}.hero-content,.hero-bottom{position:relative;z-index:1}.eyebrow{font:13px/1.5 "Computer Modern",serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}h1{font-size:clamp(64px,8.7vw,142px);font-weight:400;line-height:.99;letter-spacing:-.02em;margin:30px 0}h1 em{font-family:"Computer Modern",serif;font-weight:400;color:#f4c4ad;letter-spacing:-.02em}.intro{max-width:460px;color:#c3c4cb;font-size:19px;line-height:1.65}.hero-bottom{position:absolute;bottom:42px;left:8vw;right:8vw;display:flex;justify-content:space-between;align-items:center}.text-link{display:inline-flex;gap:24px;align-items:center;border-bottom:1px solid #8c8b91;padding-bottom:8px;font-size:15px}.motion{border:1px solid #52515a;background:#090a0d88;color:var(--fg);padding:8px 15px;border-radius:24px;font-size:13px;cursor:pointer}.section{padding:110px 8vw;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin-bottom:64px}h2{font-size:clamp(36px,4.7vw,74px);line-height:1.1;font-weight:400;letter-spacing:-.02em;margin:0}p{margin:0 0 24px}.about-copy{font-size:clamp(22px,2.5vw,36px);line-height:1.45;letter-spacing:-.025em}.about-copy span{color:var(--muted)}.bio-grid{display:grid;grid-template-columns:1fr 2fr;gap:30px}.credentials{display:flex;gap:44px;margin-top:40px;font-size:14px;color:#aaaeba}.credentials strong{display:block;font-size:16px;color:var(--fg);font-weight:400}.research-list{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:75px 1fr auto;align-items:center;gap:24px;padding:34px 0}summary::-webkit-details-marker{display:none}.number{font-size:13px;color:var(--muted)}summary h3{font-size:clamp(28px,3.5vw,48px);line-height:1.2;font-weight:400;letter-spacing:-.02em;margin:0}summary small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);display:block;margin-top:12px}.plus{font-size:28px;font-weight:300;color:var(--accent)}details[open] .plus{transform:rotate(45deg)}.detail{max-width:840px;padding:0 0 35px 99px;color:#c3c4cb}.detail p{max-width:680px}.tags{display:flex;flex-wrap:wrap;gap:9px}.tags span{border:1px solid #44454e;border-radius:20px;padding:5px 12px;font-size:12px}.teaching{background:#efefeb;color:#15161a}.teaching .eyebrow{color:#62646b}.teaching-intro{max-width:650px;font-size:22px;line-height:1.55}.courses{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}.course{border-top:1px solid #a3a4a6;padding-top:24px}.course h3{font-weight:400;font-size:36px;letter-spacing:-1.5px;line-height:1.15;margin:35px 0 22px}.course p{max-width:470px;color:#53565d}.course details{border-color:#b7b8ba}.course summary{display:flex;justify-content:space-between;padding:17px 0;font-size:14px}.course .plus{color:#555}.course .detail{padding:5px 0 22px;color:#53565d;font-size:16px}.course ol{padding-left:24px}.lab{display:grid;grid-template-columns:1.15fr 1fr;gap:8vw;align-items:center}.lab h2{margin:25px 0}.lab p{color:#b2b5c0}.signal{height:320px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}.signal canvas{width:100%;height:100%}.signal-label{position:absolute;bottom:15px;left:0;font-size:12px;color:var(--muted)}footer{padding:48px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;font-size:13px;color:var(--muted)}footer p{margin:0}footer a{text-decoration:underline;text-underline-offset:4px}.footer-name{color:var(--fg);font-size:18px;margin-bottom:10px} @media(max-width:720px){header{height:auto;min-height:82px;padding:18px 6vw;gap:15px;flex-wrap:wrap}nav{gap:19px;font-size:13px}.hero{height:760px;min-height:680px;padding:60px 6vw 130px}h1{font-size:clamp(58px,12.5vw,90px)}.hero-bottom{left:6vw;right:6vw}.section{padding:70px 6vw}.section-head,.bio-grid,.lab{grid-template-columns:1fr;gap:25px}.section-head{margin-bottom:36px}.credentials{flex-direction:column;gap:20px}.courses{grid-template-columns:1fr;gap:45px}summary{grid-template-columns:28px 1fr 20px;gap:12px}.detail{padding-left:40px}.signal{height:240px}footer{flex-direction:column;padding:35px 6vw}.intro{font-size:17px;max-width:340px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Persistent signal stage: content remains above the interactive field. */
+body{isolation:isolate}#field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}header,main,footer{position:relative;z-index:1}header{position:sticky;gap:24px}.hero:after{display:none}.hero-content{width:max-content;max-width:100%;text-shadow:0 2px 36px #090a0d}.hero .intro{background:linear-gradient(90deg,#090a0da6,transparent);border-radius:12px}.section{position:relative;background:linear-gradient(90deg,transparent,#090a0ded 11%,#090a0df5 89%,transparent)}.teaching{background:linear-gradient(90deg,#efefebd4,#efefeb 11%,#efefeb 89%,#efefebd4)}footer{background:#090a0de0}.motion{white-space:nowrap;font-size:13px;padding:8px 13px;min-height:40px}.motion:before{content:'Ⅱ';padding-right:8px;color:var(--accent)}.motion[aria-pressed=false]:before{content:'▷'}.signal-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.interaction-hint{font-size:12px;color:#b8a69c;letter-spacing:.3px}.ripple-button{border:0;color:#e8c6b5;background:transparent;padding:8px 0;cursor:pointer;font-size:14px;display:flex;gap:16px;align-items:center}.ripple-button:disabled{opacity:.45;cursor:default}.ripple-button span{font-size:23px}.bio-note{font-size:18px;color:#b7b9c3;margin-top:32px;max-width:750px}.research-notes{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:28px 0}.research-notes h4{font-size:14px;font-weight:400;color:var(--accent);margin:0 0 10px}.research-notes p{font-size:16px;color:#a8acb8;margin:0}.semester{font-size:14px;color:#555861;margin:0 0 18px}.course ol li{margin-bottom:9px}.course h3{font-size:clamp(30px,3.2vw,44px)}.signal{background:#090a0d55}nav a[aria-current=page]{color:#f4c4ad}.projects-intro{padding:95px 8vw 60px;position:relative}.projects-intro h1{font-size:clamp(60px,8vw,112px);margin:25px 0}.projects-intro p{max-width:650px;font-size:20px;color:#bfc0c8}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.project-card{position:relative;padding:34px;background:#101116;border:1px solid #383943;min-width:0;transition:border-color .2s,transform .2s}.project-card:hover{border-color:#bf8c74;transform:translateY(-4px)}.project-card h3{font-size:32px;line-height:1.15;font-weight:400;letter-spacing:-1px;margin:24px 0 16px}.project-card p{color:#b4b6c2;font-size:17px;max-width:540px}.project-card .text-link{color:#f3c7ad}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#b3a197;font-size:12px;letter-spacing:1px;text-transform:uppercase}.project-feature{font-size:14px!important;color:#969caa!important;line-height:1.7}.project-mark{font-size:22px;color:#e9b398;line-height:1;letter-spacing:-1px}.section-intro{max-width:650px;color:#b6b9c4;font-size:19px;margin-bottom:42px}.projects-footer-link{margin-top:40px}.project-count{color:#f4c4ad}.page-projects main{background:linear-gradient(90deg,transparent,#090a0dd9 12%,#090a0de6 88%,transparent)}.page-projects .section{padding-top:30px;border-top:0}.back-link{font-size:14px;color:#b6b9c4;display:inline-block;margin-bottom:24px}.project-card small{display:block;color:#a9acb5;font-size:13px;margin-top:20px}.featured-projects .section-head{margin-bottom:30px}
+@media(max-width:950px){header{padding:14px 5vw;gap:15px;min-height:85px;height:auto}.brand{font-size:18px}nav{gap:19px}.section-head{grid-template-columns:1fr 2.3fr}.hero-bottom{gap:20px}.interaction-hint{max-width:220px;text-align:right}.project-card{padding:26px}}
+@media(max-width:720px){header{padding:13px 6vw;display:grid;grid-template-columns:1fr auto;row-gap:12px}nav{grid-column:1/-1;grid-row:2;justify-content:space-between;font-size:14px;gap:12px}.motion{grid-column:2;grid-row:1}.hero{height:calc(100svh - 122px);min-height:700px}.hero-bottom{align-items:flex-start;bottom:38px}.interaction-hint{font-size:12px;max-width:165px}.signal-actions{gap:4px}.ripple-button{font-size:13px}.section-head,.research-notes{grid-template-columns:1fr}.research-notes{gap:22px}.project-grid{grid-template-columns:1fr}.projects-intro{padding:65px 6vw 30px}.project-card:hover{transform:none}.page-projects .section{padding-top:20px}.bio-note{font-size:17px}.section{background:linear-gradient(90deg,transparent,#090a0df2 6%,#090a0df2 94%,transparent)}.teaching{background:linear-gradient(90deg,#efefebde,#efefeb 6%,#efefeb 94%,#efefebde)}}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}.project-card:hover{transform:none}}
+/* Leave the side fields visible beside the light teaching panel. */
+.teaching{margin-inline:6vw;padding-inline:2vw;background:#efefeb;z-index:2;isolation:isolate}
+@media(max-width:720px){.teaching{margin-inline:3vw;padding-inline:3vw}}
+
+/* Signals remain visible in the gaps; whole tiles sit above the field. */
+#field{z-index:1}
+main{z-index:auto}
+main>.section>*,main>.projects-intro>*,.hero-content{position:relative;z-index:2}
+.hero-bottom{z-index:2}
+header{z-index:5}
+footer{z-index:3}
+.section>.project-grid{z-index:auto}
+.project-card{z-index:2;isolation:isolate}
+.project-card:hover{transform:none}
+
+/* Framed original pages and a quiet mathematical notebook. */
+.section-nav{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0 45px;font-size:14px}
+.section-nav a{border-bottom:1px solid currentColor;padding-bottom:5px}
+.document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 38px}
+.resources .document-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 30px}
+.section>.document-grid,.section>.equation-grid{z-index:auto}
+.document-card,.equation-card{min-width:0;position:relative;z-index:2;isolation:isolate}
+.document-card{background:var(--bg)}
+.document-card>*,.equation-card>*{position:relative;z-index:2}
+.paper-frame{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,var(--fg));text-decoration:none;transition:border-color .25s;overflow:hidden}
+.frame-caption,.frame-open{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.frame-caption{margin-bottom:18px}.frame-caption span:last-child{white-space:nowrap}
+.paper-mat{display:flex;align-items:center;justify-content:center;height:440px;padding:30px 26px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--signal-b) 18%,var(--bg)),color-mix(in srgb,var(--fg) 5%,var(--bg)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 7%,transparent)}
+.paper-mat img{display:block;max-width:100%;width:auto;height:auto;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 3px 5px #0002,0 16px 30px #0005;transition:transform .3s,box-shadow .3s}
+.frame-open{margin-top:18px;color:var(--accent);letter-spacing:.3px;text-transform:none;font-size:12px}.frame-open>span{font-size:20px}
+.paper-frame:hover,.paper-frame:focus-visible{border-color:var(--accent)}
+.paper-frame:hover img{transform:translateY(-3px);box-shadow:0 4px 7px #0003,0 20px 34px #0006}
+.document-copy{padding:25px 2px 0}.document-copy .eyebrow{font-size:10px;letter-spacing:1.2px;line-height:1.8}
+.document-copy h3{font-size:31px;font-weight:400;letter-spacing:-.8px;line-height:1.2;margin:14px 0}
+.document-copy h3 a:hover{color:var(--accent)}.document-copy p{color:var(--muted);font-size:16px;line-height:1.7;margin-bottom:24px}
+.document-copy .text-link{font-size:13px;color:var(--accent)}
+.resources .paper-mat{height:350px;padding:24px 18px}.resources .paper-frame{padding:15px}.resources .document-copy h3{font-size:26px}
+.equation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.equation-card{border:1px solid var(--line);padding:30px;background:color-mix(in srgb,var(--bg) 96%,var(--fg))}
+.equation-card:first-child{border-color:color-mix(in srgb,var(--accent) 55%,var(--bg))}
+.equation-meta{display:flex;justify-content:space-between;gap:18px;color:var(--accent);font-size:10px;line-height:1.6;letter-spacing:1.2px;text-transform:uppercase}
+.equation-meta>span:last-child{font:italic 20px "Computer Modern",serif;opacity:.6}
+.equation-card h3{font-size:27px;font-weight:400;line-height:1.2;letter-spacing:-.7px;margin:22px 0 0}
+.equation{display:flex;align-items:center;min-height:190px;margin:15px -6px;padding:24px 6px;overflow-x:auto;overflow-y:hidden;color:var(--accent);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.equation>.katex{display:block;margin:auto;min-width:max-content}.equation math{font-family:"Computer Modern Math",math;font-size:clamp(23px,2.3vw,30px)}
+.equation-card:first-child .equation math{font-size:25px}
+.equation-card>p{color:var(--muted);font-size:16px;line-height:1.75;margin:0 0 27px}
+.equation-notes{border-top:1px solid var(--line)}.equation-notes summary{display:flex;justify-content:space-between;gap:20px;padding:20px 0 3px;font-size:13px;color:var(--fg);list-style:none}
+.equation-notes summary::-webkit-details-marker{display:none}.equation-notes[open] summary>span{transform:rotate(45deg)}
+.equation-notes p{font-size:14px;color:var(--muted);line-height:1.8;margin:20px 0}.equation-notes a{font-size:12px;line-height:1.7;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){.resources .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resources .paper-mat{height:370px}.paper-mat{height:380px;padding:24px 18px}}
+@media(max-width:720px){.document-grid,.resources .document-grid,.equation-grid{grid-template-columns:1fr}.document-grid{gap:48px}.paper-mat,.resources .paper-mat{height:380px;padding:25px}.paper-frame{padding:16px}.document-copy h3{font-size:28px}.equation-card{padding:24px}.equation{min-height:150px}.equation math,.equation-card:first-child .equation math{font-size:23px}nav{gap:10px;font-size:12px}.section-nav{gap:20px}}
+@media(prefers-reduced-motion:reduce){.paper-frame,.paper-mat img{transition:none}.paper-frame:hover img{transform:none}}
+
+/* A vertical thread connects the dated chapters of the journey. */
+.timeline-list{--timeline-year-width:110px;--timeline-gutter:70px;--timeline-rail:145px;position:relative;list-style:none;padding:0;margin:64px auto 35px;max-width:1050px}
+.timeline-list:before{content:'';position:absolute;left:var(--timeline-rail);top:30px;bottom:70px;width:1px;background:linear-gradient(var(--signal-a),var(--signal-b),var(--signal-a));opacity:.65}
+.timeline-item{display:grid;grid-template-columns:var(--timeline-year-width) minmax(0,1fr);gap:var(--timeline-gutter);position:relative;padding-bottom:46px;min-width:0}
+.timeline-item:before{content:'';position:absolute;left:calc(var(--timeline-rail) - 5px);top:32px;width:11px;height:11px;border:2px solid var(--accent);border-radius:50%;background:var(--bg);box-shadow:0 0 0 7px var(--bg)}
+.timeline-date{font:italic 44px/1.2 "Computer Modern",serif;color:var(--accent);letter-spacing:-2px;padding-top:17px;text-align:right;overflow-wrap:anywhere}
+.timeline-card{position:relative;z-index:2;isolation:isolate;background:var(--bg);border:1px solid var(--line);padding:28px;min-width:0;transition:border-color .25s}
+.timeline-card:before{content:'';position:absolute;top:36px;left:calc(var(--timeline-gutter) / -2 + 10px);width:calc(var(--timeline-gutter) / 2 - 10px);height:1px;background:var(--line)}
+.timeline-card:hover{border-color:var(--accent)}.timeline-card .eyebrow{color:var(--accent);font-size:12px}.timeline-card h3{font-size:29px;letter-spacing:-.7px;line-height:1.25;font-weight:400;margin:14px 0 18px;overflow-wrap:anywhere}
+.timeline-card p{margin:0}.timeline-organization{font-size:16px;color:var(--fg)}.timeline-location{font-size:13px;color:var(--muted);margin-top:5px!important}.timeline-description{font-size:16px;color:var(--muted);line-height:1.75;margin-top:20px!important;max-width:650px}
+@media(max-width:720px){.timeline-list{margin-top:40px;--timeline-rail:6px!important}.timeline-list:before{top:15px;bottom:60px}.timeline-item{grid-template-columns:minmax(0,1fr);gap:14px;padding-left:34px}.timeline-item:before{top:15px}.timeline-date{text-align:left;padding:0}.timeline-card:before{display:none}}
+@media(prefers-reduced-motion:reduce){.timeline-card{transition:none}}
+
+/* Embedded Computer Modern family applies to headings, controls, and formulas. */
+h1,h1 em,h2,h3,.timeline-date{letter-spacing:-.02em}input,select,textarea{font-family:inherit}math{font-family:"Computer Modern Math",math}
+
+:root{--bg:#090a0d;--fg:#f4f3ef;--muted:#a6a8b3;--line:#38393a;--accent:#f4c4ad;--signal-a:#f3ae89;--signal-b:#8992b8;--signal-grid:#38393a;--signal-marker:#a6a8b3}
+body{background:#090a0d;color:#f4f3ef}header{background:rgba(9,10,13,0.94);border-color:rgba(244,243,239,0.1)}nav a{color:#a6a8b3}nav a:hover,nav a.active,nav a[aria-current=page]{color:#f4c4ad}.hero-content{text-shadow:0 2px 36px #090a0d}.hero .intro{background:linear-gradient(90deg,rgba(9,10,13,0.65),transparent)}h1 em{color:#f4c4ad}.intro,.bio-note,.lab p,.section-intro,.projects-intro p{color:#a6a8b3}.section,.page-projects main{background:linear-gradient(90deg,transparent,rgba(9,10,13,0.93) 11%,rgba(9,10,13,0.96) 89%,transparent)}.motion{color:#f4f3ef;background:rgba(9,10,13,0.6);border-color:#38393a}.interaction-hint,.ripple-button,.research-notes h4,.project-count,.project-mark{color:#f4c4ad}.credentials,.detail,.research-notes p,.back-link{color:#a6a8b3}.credentials strong,.footer-name{color:#f4f3ef}.tags span{border-color:#38393a}.text-link{border-color:#8a8a89}.signal{background:rgba(9,10,13,0.3)}.signal-label,.eyebrow,.number,summary small{color:#a6a8b3}footer{background:rgba(9,10,13,0.88);color:#a6a8b3;border-color:#38393a}.project-card{background:#111215;border-color:#38393a}.project-card:hover{border-color:#f4c4ad}.project-card .text-link,.project-meta{color:#f4c4ad}.project-card p,.project-feature,.project-card small{color:#a6a8b3!important}.teaching{background:#15161A;color:#EFEFEB}.teaching .eyebrow,.semester,.course p,.course .detail,.course .plus{color:#aeaeac}.course,.course details{border-color:#616263}.teaching .teaching-intro,.course h3{color:#EFEFEB}.teaching .semester{color:#aeaeac}.skip{background:#f4f3ef;color:#090a0d}
+@media(max-width:720px){.section,.page-projects main{background:linear-gradient(90deg,transparent,rgba(9,10,13,0.95) 6%,rgba(9,10,13,0.95) 94%,transparent)}.teaching{background:#15161A}}
+:root{--signal-dance:0.8;--signal-speed:1;--signal-coupling:0.15;--signal-spacing:4;--signal-thickness:1.5;--signal-opacity:1.6}
+html{scroll-padding-top:calc(var(--nav-height,90px) + 20px)}.project-card h3,.document-copy h3,.equation-card h3{overflow-wrap:anywhere}body{font-size:0.85rem}h1{font-size:clamp(2.8rem,6.09vw,6.2125rem);overflow-wrap:anywhere}.projects-intro h1{font-size:clamp(2.625rem,5.6vw,4.9rem)}h2{font-size:clamp(1.6875rem,3.525vw,3.4688rem)}summary h3{font-size:clamp(1.75rem,3.5vw,3rem)}.course h3{font-size:clamp(1.875rem,3.2vw,2.75rem)}
+.timeline-date{font-size:2.75rem}.timeline-card h3{font-size:1.8125rem}.timeline-card .timeline-organization{font-size:0.8rem}.timeline-card .timeline-location{font-size:0.8125rem}.timeline-card .timeline-description{font-size:0.8rem}.timeline-list{--timeline-year-width:6.875rem;--timeline-gutter:4.375rem;--timeline-rail:9.0625rem}.timeline-item{padding-bottom:2.875rem}.timeline-card{padding:1.75rem}.project-card h3{font-size:2rem}.document-copy h3{font-size:1.9375rem}.resources .document-copy h3{font-size:1.625rem}.equation-card h3{font-size:1.6875rem}
+.about-copy{font-size:clamp(1.1rem,2vw,1.8rem)}.intro,.section-intro{font-size:0.95rem}.projects-intro p{font-size:1rem}.bio-note{font-size:0.9rem}.teaching-intro{font-size:1.1rem}.project-card p{font-size:0.85rem}.research-notes p,.course .detail,.document-copy p,.equation-card>p{font-size:0.8rem}.equation-notes p{font-size:0.7rem}
+.eyebrow,footer,.project-card small,.motion{font-size:0.8125rem}nav,.credentials,.section-nav,.semester,summary small,.course summary,.research-notes h4,.back-link,.ripple-button{font-size:0.875rem}.credentials strong{font-size:1rem}.text-link{font-size:0.9375rem}.brand{font-size:1.25rem}.footer-name{font-size:1.125rem}.tags span,.project-meta,.interaction-hint,.signal-label,.frame-caption,.frame-open,.document-copy .eyebrow,.equation-meta,.equation-notes a{font-size:0.75rem}.document-copy .text-link,.equation-notes summary{font-size:0.8125rem}.project-feature{font-size:0.875rem!important}
+.equation-card .equation math{font-size:calc(1.875rem * var(--equation-multiplier,1))}.equation-card:first-child .equation math{font-size:calc(1.5625rem * var(--equation-multiplier,1))}.equation{min-height:11.875rem;padding-block:1.5rem}
+header{height:auto;min-height:5.625rem;flex-wrap:wrap}nav{flex-wrap:wrap}.hero{height:auto;max-height:none;min-height:max(calc(100svh - var(--nav-height,5.625rem)),47.5rem);padding:2.8125rem 8vw;gap:3.75rem}.hero-content{margin-block:auto;min-width:0}.hero-bottom{position:relative;inset:auto;flex-shrink:0;gap:1.5rem}
+.section{padding:6.875rem 8vw}.projects-intro{padding:5.9375rem 8vw 3.75rem}.page-projects .section{padding-top:1.875rem}.section-head{margin-bottom:4rem;gap:1.875rem}.section-intro{margin-bottom:2.625rem}.teaching{margin-inline:6vw;padding-inline:2vw}.lab{gap:5.625rem}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.625rem}.papers .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resources .document-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.25rem 1.875rem}.document-grid{gap:4rem 2.375rem}.equation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.625rem}.courses{gap:1.5rem}
+.project-card{padding:2.125rem}.equation-card{padding:1.875rem}.paper-frame{padding:1.25rem}.resources .paper-frame{padding:0.9375rem}.paper-mat{height:27.5rem;padding:1.875rem 1.625rem}.resources .paper-mat{height:21.875rem;padding:1.5rem 1.125rem}.document-copy{padding-top:1.5625rem}
+@media(max-width:1100px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.papers .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.resources .document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.equation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-mat{height:23.75rem}.resources .paper-mat{height:23.125rem}.project-card{padding:1.625rem}}
+@media(max-width:720px){h1{font-size:clamp(2.1rem,8.75vw,3.9375rem)}h2{font-size:clamp(1.5rem,6vw,2.25rem)}.hero{min-height:43.75rem;padding-block:2.1875rem}.hero-bottom{flex-wrap:wrap;gap:1.75rem}.signal-actions{align-items:flex-start}.interaction-hint{text-align:left;max-width:none}.section{padding-block:4.375rem}.section-head{margin-bottom:2.25rem}.project-grid,.papers .document-grid,.resources .document-grid,.equation-grid{grid-template-columns:1fr}.document-grid,.resources .document-grid{gap:3rem}.paper-mat,.resources .paper-mat{height:23.75rem;padding:1.5625rem}.paper-frame{padding:1rem}.equation-card{padding:1.5rem}.equation{min-height:9.375rem}.equation-card .equation math,.equation-card:first-child .equation math{font-size:calc(1.4375rem * var(--equation-multiplier,1))}.projects-intro{padding-top:4.0625rem}.section-head,.research-notes,.lab{gap:1.5625rem}nav{font-size:0.75rem;row-gap:0.625rem}.document-copy h3{font-size:1.75rem}}
+@media(max-width:430px){header{grid-template-columns:minmax(0,1fr) auto;gap:12px}.brand{overflow-wrap:anywhere}.motion{font-size:0.75rem;padding-inline:9px}nav{justify-content:flex-start;column-gap:1rem}}
