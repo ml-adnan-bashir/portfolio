@@ -82,12 +82,10 @@ async function update(fields) {
     const response = await fetch(api,{method:'POST',body:new URLSearchParams(fields),credentials:'omit',cache:'no-store'});
     if (response.status === 401) { lock(); throw new Error(fields.session ? 'Session expired. Sign in again.' : 'Incorrect password.'); }
     if (!response.ok) throw new Error(response.status === 429 ? 'Too many attempts. Try again in 15 minutes.' : 'Unable to load counts. Please try again.');
-    const {rows,session} = await response.json();
+    const {rows,session,total} = await response.json();
     if (session) sessionStorage.setItem(key,session);
     const pages = rows.filter(r => r.kind === 'page'), links = rows.filter(r => r.kind === 'link');
-    const sum = list => list.reduce((n,r) => n+r.n,0);
-    const historical = 1704;
-    const metrics = [['Visits', historical + sum(pages)]];
+    const metrics = [['Visits', total]];
     byId('totals').replaceChildren(...metrics.map(([name,n]) => {
       const box = document.createElement('div'), value = document.createElement('strong');
       box.className = 'metric'; value.textContent = n.toLocaleString(); box.append(value,name); return box;
