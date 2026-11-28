@@ -18,8 +18,8 @@
       label: String(label || '').replace(/\s+/g, ' ').trim().slice(0, 150)
     });
     if (kind === 'page') {
-      // Rotate the anonymous browser ID each Monday at midnight in Pakistan.
-      const week = Math.floor((Date.now() + 5*3600000 + 3*86400000) / (7*86400000));
+      const date = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const week = Math.floor((Date.parse(date + 'T00:00:00Z') / 86400000 + 3) / 7);
       try {
         const key = 'portfolio-weekly-viewer';
         const saved = localStorage.getItem(key) || '';
@@ -40,6 +40,35 @@
   }
 
   const status = document.querySelector('#visit-counter .visit-counter-status');
+  function showTotal(total) {
+    status.classList.remove('counter-error');
+    status.textContent = 'Page visits · ' + total.toLocaleString();
+    const board = document.querySelector('#visit-counter .flap-board');
+    if (!board) return;
+    const digits = String(total).padStart(7, '0');
+    while (board.children.length < digits.length) {
+      const cell = document.createElement('span');
+      cell.className = 'flap-digit';
+      board.append(cell);
+    }
+    Array.from(board.children).forEach((cell, index) => {
+      const digit = digits[index];
+      if (cell.dataset.value === digit) return;
+      const old = cell.dataset.value || '–';
+      cell.dataset.value = digit;
+      cell.textContent = digit;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (const [face, value] of [['old', old], ['new', digit]]) {
+        const leaf = document.createElement('span');
+        leaf.className = 'flap-leaf flap-' + face;
+        leaf.textContent = value;
+        leaf.style.animationDelay = (index * 35 + (face === 'new' ? 190 : 0)) + 'ms';
+        leaf.addEventListener('animationend', () => leaf.remove(), {once:true});
+        cell.append(leaf);
+      }
+    });
+  }
+
   let requestId = 0;
   async function refreshTotal() {
     if (!status) return;
@@ -47,11 +76,11 @@
     try {
       const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit'});
       if (!response.ok) throw new Error();
-      const {total,weekly} = await response.json();
+      const {total} = await response.json();
       if (!Number.isSafeInteger(total)) throw new Error();
-      if (id === requestId) status.textContent = 'Page visits · ' + total.toLocaleString() + (Number.isSafeInteger(weekly) ? ' · Unique viewers this week · ' + weekly.toLocaleString() : '');
+      if (id === requestId) showTotal(total);
     } catch {
-      if (id === requestId) status.textContent = 'Page visits unavailable';
+      if (id === requestId) { status.classList.add('counter-error'); status.textContent = 'Page visits unavailable'; }
     }
   }
   if (status) {
