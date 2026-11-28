@@ -17,6 +17,20 @@
       target: canonical(url),
       label: String(label || '').replace(/\s+/g, ' ').trim().slice(0, 150)
     });
+    if (kind === 'page') {
+      // Rotate the anonymous browser ID each Monday at midnight in Pakistan.
+      const week = Math.floor((Date.now() + 5*3600000 + 3*86400000) / (7*86400000));
+      try {
+        const key = 'portfolio-weekly-viewer';
+        const saved = localStorage.getItem(key) || '';
+        let [period, viewer] = saved.split(':');
+        if (period !== String(week) || !viewer) {
+          viewer = crypto.randomUUID();
+          localStorage.setItem(key, week + ':' + viewer);
+        }
+        body.set('viewer', viewer);
+      } catch { /* Visits still count when browser storage is unavailable. */ }
+    }
     const send = () => fetch(endpoint, {
       method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'
     });
@@ -33,9 +47,9 @@
     try {
       const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit'});
       if (!response.ok) throw new Error();
-      const {total} = await response.json();
+      const {total,weekly} = await response.json();
       if (!Number.isSafeInteger(total)) throw new Error();
-      if (id === requestId) status.textContent = 'Page visits · ' + total.toLocaleString();
+      if (id === requestId) status.textContent = 'Page visits · ' + total.toLocaleString() + (Number.isSafeInteger(weekly) ? ' · Unique viewers this week · ' + weekly.toLocaleString() : '');
     } catch {
       if (id === requestId) status.textContent = 'Page visits unavailable';
     }
