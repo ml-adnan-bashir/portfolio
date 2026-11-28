@@ -30,13 +30,21 @@
     document.body.append(editor);
     const ui=editor.attachShadow({mode:'open'});
     ui.innerHTML=`<style>:host{position:fixed;right:12px;bottom:12px;z-index:2147483647}form{box-sizing:border-box;width:min(290px,88vw);padding:15px;background:#141519;color:#f4e9de;border:1px solid #63554e;border-radius:8px;font:15px/1.4 system-ui;box-shadow:0 4px 20px #0006}label{display:grid;gap:4px;margin-bottom:8px}button,select,input{font:inherit;accent-color:#d9b092}button,select,input[type=password]{background:#242529;color:inherit;border:1px solid #73665e;border-radius:4px;padding:4px 8px}[hidden],p:empty{display:none}form{background:#111215;border-color:#383a40;color:#eeeeed;color-scheme:dark}h2{font:600 16px/1.4 system-ui;margin:0 0 12px}input[type=range]{accent-color:#d2b78e}</style>
-      <form aria-label="Appearance"><h2>Appearance</h2><label>Password<input type="password" autocomplete="current-password" required></label><div hidden><label>Homepage font<select><option value="handout">Latin Modern</option><option value="sans">Screen Sans</option><option value="original">Original portfolio font</option></select></label><label>Size <output></output><input type="range" min="80" max="300" step="5"></label></div><button>Sign in</button> <button type="button">Close</button><p role="status"></p></form>`;
+      <form aria-label="Appearance"><h2>Appearance</h2><label>Password<input type="password" autocomplete="current-password" required></label><div hidden><label>Homepage font<select><option value="handout">Latin Modern</option><option value="sans">Screen Sans</option><option value="original">Original portfolio font</option></select></label><label>Size <output></output><input type="range" min="80" max="300" step="5"></label></div><button>Sign in</button> <button type="button" data-reset hidden>Reset</button> <button type="button" data-close>Close</button><p role="status"></p></form>`;
     const form=ui.querySelector('form'),pw=form.querySelector('[type=password]'),family=form.querySelector('select'),scale=form.querySelector('[type=range]'),button=form.querySelector('button'),status=form.querySelector('p');
     pw.focus();
     let session='',saved;
     function preview(){apply({family:family.value,scale:Number(scale.value)});form.querySelector('output').value=scale.value+'%';}
     family.oninput=scale.oninput=preview;
-    form.querySelector('[type=button]').onclick=()=>{
+    const reset = form.querySelector('[data-reset]');
+    reset.onclick = () => {
+      if (!saved) return;
+      family.value = saved.family;
+      scale.value = saved.scale;
+      preview();
+      status.textContent = 'Restored your saved default';
+    };
+    form.querySelector('[data-close]').onclick=()=>{
       if(saved) apply(saved);
       if(session) fetch(api+'/report',{method:'POST',body:new URLSearchParams({action:'logout',session}),keepalive:true}).catch(()=>{});
       editor.remove();editor=null;tab.setAttribute('aria-expanded','false');tab.focus();if(location.hash==='#edit-typography')history.replaceState(null,'',location.pathname+location.search);
@@ -52,8 +60,8 @@
           session=data.session;await ready;
           saved={family:root.dataset.portfolioType,scale:Math.round((Number(root.style.zoom)||1)*100)};
           family.value=saved.family;scale.value=saved.scale;preview();
-          pw.value='';pw.disabled=true;pw.parentElement.hidden=true;form.querySelector('div').hidden=false;button.textContent='Save';
-        } else {saved=data;remember(data);status.textContent='Homepage typography saved';}
+          pw.value='';pw.disabled=true;pw.parentElement.hidden=true;form.querySelector('div').hidden=false;button.textContent='Set as default';reset.hidden=false;status.textContent='';
+        } else {saved=data;remember(data);status.textContent='Default saved for the homepage';}
       } catch(error){status.textContent=error.message;} finally{button.disabled=false;}
     };
   }
