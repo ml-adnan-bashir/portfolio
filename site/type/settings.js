@@ -5,16 +5,56 @@
   sheet.rel = 'stylesheet';
   sheet.href = new URL('type.css', document.currentScript.src);
   document.head.append(sheet);
-  const cache = 'portfolio-published-font-scale';
-  function apply(scale) {
-    if (!Number.isInteger(scale) || scale < 80 || scale > 300) return;
-    root.style.zoom = String(scale / 100);
-    root.style.setProperty('--portfolio-scale', '1');
-    root.dataset.publishedScale = scale;
-    try { localStorage.setItem(cache, scale); } catch {}
-    document.dispatchEvent(new Event('portfolio-scale-loaded'));
+  const home = /^\/portfolio\/site\/(index\.html)?$/.test(location.pathname);
+  const api = 'https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site';
+  const cache = home ? 'portfolio-home-type' : 'portfolio-page-type';
+  function apply(data) {
+    if (!data || !Number.isInteger(data.scale) || data.scale < 80 || data.scale > 300) return;
+    root.dataset.portfolioType = ['handout','sans','original'].includes(data.family) ? data.family : 'handout';
+    root.style.setProperty('--portfolio-scale','1');
+    root.style.zoom = String(data.scale / 100);
   }
-  try { apply(Number(localStorage.getItem(cache))); } catch {}
-  fetch('https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site/typography',{cache:'no-store',credentials:'omit'})
-    .then(response => response.ok ? response.json() : {}).then(data => apply(data.scale)).catch(() => {});
+  function remember(data) {
+    apply(data);
+    try { localStorage.setItem(cache,JSON.stringify(data)); } catch {}
+  }
+  try { apply(JSON.parse(localStorage.getItem(cache))); } catch {}
+  const ready = fetch(api+'/typography'+(home?'?page=home':''),{cache:'no-store'})
+    .then(r=>r.json()).then(remember).catch(()=>{});
+  if (!home) return;
+  let editor;
+  function open() {
+    if(location.hash !== '#edit-typography' || editor) return;
+    editor=document.createElement('div');
+    document.body.append(editor);
+    const ui=editor.attachShadow({mode:'open'});
+    ui.innerHTML=`<style>:host{position:fixed;right:12px;bottom:12px;z-index:2147483647}form{box-sizing:border-box;width:min(290px,88vw);padding:15px;background:#141519;color:#f4e9de;border:1px solid #63554e;border-radius:8px;font:15px/1.4 system-ui;box-shadow:0 4px 20px #0006}label{display:grid;gap:4px;margin-bottom:8px}button,select,input{font:inherit;accent-color:#d9b092}button,select,input[type=password]{background:#242529;color:inherit;border:1px solid #73665e;border-radius:4px;padding:4px 8px}p:empty{display:none}</style>
+      <form><label>Password<input type="password" autocomplete="current-password" required></label><div hidden><label>Homepage font<select><option value="handout">Latin Modern</option><option value="sans">Screen Sans</option><option value="original">Original portfolio font</option></select></label><label>Size <output></output><input type="range" min="80" max="300" step="5"></label></div><button>Sign in</button> <button type="button">Close</button><p role="status"></p></form>`;
+    const form=ui.querySelector('form'),pw=form.querySelector('[type=password]'),family=form.querySelector('select'),scale=form.querySelector('[type=range]'),button=form.querySelector('button'),status=form.querySelector('p');
+    let session='',saved;
+    function preview(){apply({family:family.value,scale:Number(scale.value)});form.querySelector('output').value=scale.value+'%';}
+    family.oninput=scale.oninput=preview;
+    form.querySelector('[type=button]').onclick=()=>{
+      if(saved) apply(saved);
+      if(session) fetch(api+'/report',{method:'POST',body:new URLSearchParams({action:'logout',session}),keepalive:true}).catch(()=>{});
+      editor.remove();editor=null;history.replaceState(null,'',location.pathname+location.search);
+    };
+    form.onsubmit=async e=>{
+      e.preventDefault();button.disabled=true;
+      try {
+        const fields=session?{action:'homepage-type',session,family:family.value,scale:scale.value}:{action:'homepage-login',password:pw.value};
+        const response=await fetch(api+'/report',{method:'POST',body:new URLSearchParams(fields),cache:'no-store'});
+        if(!response.ok) throw Error(response.status===401?'Sign-in failed or expired. Close and reopen the editor.':'Unable to save or sign in.');
+        const data=await response.json();
+        if(!session){
+          session=data.session;await ready;
+          saved={family:root.dataset.portfolioType,scale:Math.round((Number(root.style.zoom)||1)*100)};
+          family.value=saved.family;scale.value=saved.scale;preview();
+          pw.value='';pw.disabled=true;pw.parentElement.hidden=true;form.querySelector('div').hidden=false;button.textContent='Save';
+        } else {saved=data;remember(data);status.textContent='Homepage typography saved';}
+      } catch(error){status.textContent=error.message;} finally{button.disabled=false;}
+    };
+  }
+  window.addEventListener('hashchange',open);
+  if(document.body) open(); else document.addEventListener('DOMContentLoaded',open,{once:true});
 })();
