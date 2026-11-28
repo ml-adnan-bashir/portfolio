@@ -1,0 +1,16 @@
+@font-face{font-family:'PCC Roman';src:url('lmroman12-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'PCC Roman';src:url('lmroman12-bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'PCC Roman';src:url('lmroman12-italic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'PCC Sans';src:url('lmsans10-bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'PCC Sans';src:url('lmsans10-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'PCC Subtitle';src:url('lmsans17-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'PCC Mono';src:url('lmmono12-regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+html[data-portfolio-type=handout]{--body-face:'PCC Roman',serif;--head-face:'PCC Sans',sans-serif}
+html[data-portfolio-type=sans]{--body-face:system-ui,sans-serif;--head-face:system-ui,sans-serif}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(body,p,li,td,th,blockquote,label){font-family:var(--body-face)!important;font-size:calc(11.96pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(h1){font-family:var(--head-face)!important;font-size:calc(22.91pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(.hero h1,.cover h1){font-family:var(--head-face)!important;font-size:calc(29.89pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(h2,h3,h4,h5,h6){font-family:var(--head-face)!important;font-size:calc(14.35pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(.subtitle){font-family:'PCC Subtitle',sans-serif!important;font-size:calc(17.93pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(code,pre,kbd,samp){font-family:'PCC Mono',monospace!important;font-size:calc(11.96pt * var(--portfolio-scale,1))!important}
+html:is([data-portfolio-type=handout],[data-portfolio-type=sans]) :is(small,figcaption,footer p){font-family:var(--body-face)!important;font-size:calc(10.91pt * var(--portfolio-scale,1))!important}

@@ -1,4 +1,12 @@
 (() => {
+  if (!document.querySelector('script[data-portfolio-type]')) {
+    const controls = document.createElement('script');
+    controls.dataset.portfolioType = '';
+    controls.src = new URL('type/settings.js', document.currentScript.src);
+    document.head.append(controls);
+  }
+})();
+(() => {
   if (window.top !== window.self || location.origin !== 'https://ml-adnan-bashir.github.io' ||
       window.__portfolioAnalyticsInstalled) return;
   window.__portfolioAnalyticsInstalled = true;
