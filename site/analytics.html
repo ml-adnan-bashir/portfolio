@@ -1,10 +1,38 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Portfolio analytics · Adnan Bashir</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#111416;color:#eee9dc;font:16px/1.5 system-ui}main{max-width:1040px;margin:32px auto;padding:0 20px 56px}a{color:#dec095}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,6vw,62px);margin:12px 0 24px}h2{margin:0 0 18px}button,input{font:inherit;color:inherit;background:#25292b;border:1px solid #626464;border-radius:5px;padding:6px 14px}button{cursor:pointer}#totals,#tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.meter,#tables section{padding:clamp(15px,3vw,32px);border:1px solid #46494a;border-radius:12px;background:linear-gradient(145deg,#282c2e,#191c1e);box-shadow:inset 0 1px #ffffff16,0 5px 14px #0005}.meter{text-align:center}.meter h2{font:600 12px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase}.board{display:inline-flex;gap:3px;padding:8px;background:#111314;border:1px solid #414344;border-radius:6px;box-shadow:inset 0 2px 5px #000,0 1px #ffffff22}.digit{position:relative;display:grid;place-items:center;width:.8em;height:1.24em;font:bold clamp(22px,4.4vw,50px)/1 monospace;color:#ffdda2;background:linear-gradient(#414447,#282a2c 49.8%,#17191a 50%,#303234);border-radius:3px;box-shadow:inset 0 1px #ffffff30;perspective:180px}.digit::after{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid #090a0a}.leaf{position:absolute;inset:0;display:grid;place-items:center;background:inherit;border-radius:inherit;backface-visibility:hidden}.upper{clip-path:inset(0 0 50%);animation:up .2s ease-in both}.lower{clip-path:inset(50% 0 0);animation:down .24s ease-out both}@keyframes up{to{transform:rotateX(-90deg)}}@keyframes down{from{transform:rotateX(90deg)}}@media(prefers-reduced-motion:reduce){.leaf{display:none}}#tables section:first-child{grid-column:1/-1}.distribution{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px}.wheel{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px #242627,0 10px 24px #0007,inset 0 0 0 1px #fff5}.wheel strong{font-size:22px;padding:4px 12px;border-radius:5px;background:#151719e8}.legend button{display:flex;align-items:center;width:100%;gap:8px;padding:8px 0;border:none;background:none;text-align:left}.legend button:before{content:'';background:var(--swatch);width:11px;height:11px;border-radius:50%;flex:none}.legend b{margin-left:auto}.legend span,.extreme{overflow-wrap:anywhere}.extreme{display:flex;justify-content:space-between;gap:10px}.extreme b{color:#ffdda2}@media(max-width:640px){#totals,.distribution{grid-template-columns:1fr}.digit{font-size:clamp(32px,10vw,48px)}.distribution{gap:16px}#tables{grid-template-columns:1fr}}</style></head><body><main><a href="index.html">Adnan Bashir · Portfolio</a><h1>Portfolio analytics</h1>
+<style>*{box-sizing:border-box}body{margin:0;background:#111416;color:#eee9dc;font:16px/1.5 system-ui}main{max-width:1040px;margin:32px auto;padding:0 20px 56px}a{color:#dec095}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(34px,6vw,62px);margin:12px 0 24px}h2{margin:0 0 18px}button,input{font:inherit;color:inherit;background:#25292b;border:1px solid #626464;border-radius:5px;padding:6px 14px}button{cursor:pointer}#totals,#tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.meter,#tables section{padding:clamp(15px,3vw,32px);border:1px solid #46494a;border-radius:12px;background:linear-gradient(145deg,#282c2e,#191c1e);box-shadow:inset 0 1px #ffffff16,0 5px 14px #0005}.meter{text-align:center}.meter h2{font:600 12px/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase}.board{display:inline-flex;gap:3px;padding:8px;background:#111314;border:1px solid #414344;border-radius:6px;box-shadow:inset 0 2px 5px #000,0 1px #ffffff22}.digit{position:relative;display:grid;place-items:center;width:.8em;height:1.24em;font:bold clamp(22px,4.4vw,50px)/1 monospace;color:#ffdda2;background:linear-gradient(#414447,#282a2c 49.8%,#17191a 50%,#303234);border-radius:3px;box-shadow:inset 0 1px #ffffff30;perspective:180px}.digit::after{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid #090a0a}.leaf{position:absolute;inset:0;display:grid;place-items:center;background:inherit;border-radius:inherit;backface-visibility:hidden}.upper{clip-path:inset(0 0 50%);animation:up .2s ease-in both}.lower{clip-path:inset(50% 0 0);animation:down .24s ease-out both}@keyframes up{to{transform:rotateX(-90deg)}}@keyframes down{from{transform:rotateX(90deg)}}@media(prefers-reduced-motion:reduce){.leaf{display:none}}#tables section:first-child{grid-column:1/-1}.distribution{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px}.wheel{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px #242627,0 10px 24px #0007,inset 0 0 0 1px #fff5}.wheel strong{font-size:22px;padding:4px 12px;border-radius:5px;background:#151719e8}.legend button{display:flex;align-items:center;width:100%;gap:8px;padding:8px 0;border:none;background:none;text-align:left}.legend button:before{content:'';background:var(--swatch);width:11px;height:11px;border-radius:50%;flex:none}.legend b{margin-left:auto}.legend span,.extreme{overflow-wrap:anywhere}.extreme{display:flex;justify-content:space-between;gap:10px}.extreme b{color:#ffdda2}@media(max-width:640px){#totals,.distribution{grid-template-columns:1fr}.digit{font-size:clamp(32px,10vw,48px)}.distribution{gap:16px}#tables{grid-template-columns:1fr}}#tables{margin-top:18px}.wheel{width:min(100%,var(--pieSize,420px));border:5px ridge #928773;isolation:isolate}.wheel::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--grain),linear-gradient(115deg,#fff3,transparent 38%,#0002 68%,#fff2);box-shadow:inset 0 0 14px #30241966}.wheel strong{position:relative}.meter{container-type:inline-size}.digit{font-size:min(var(--digitSize,48px),14cqw)}body{font-size:var(--textSize,16px)}.meter h2{font-size:.8em}h1{font-size:clamp(2em,6vw,3.6em)}#appearance,footer{margin-top:18px;border-top:1px solid #494944;padding-top:14px}summary{cursor:pointer;width:fit-content}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;padding:16px 0}.controls label{display:grid;gap:4px}.controls input,.controls select{width:100%;min-width:0}.controls select{padding:8px;background:#25292b;color:inherit}.controls input[type=range]{accent-color:#bb9868}footer time{font-size:.85em;color:#c7bdad;margin-left:8px}</style></head><body><main><a href="index.html">Adnan Bashir · Portfolio</a><h1>Portfolio analytics</h1>
 <form id="login"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required> <button>View analytics</button></form><p id="status" role="status"></p>
-<section id="report" hidden><div id="totals" class="metrics"></div><p><button id="refresh">Refresh</button> <button id="lock">Lock</button></p><div id="tables"></div></section>
+<section id="report" hidden><div id="totals" class="metrics"></div><div id="tables"></div><details id="appearance"><summary>Appearance</summary><div class="controls"><label>Pie diameter<input type="range" data-option="pieSize" min="180" max="550" value="420"></label><label>Digit size<input type="range" data-option="digitSize" min="20" max="60" value="48"></label><label>Text size<input type="range" data-option="textSize" min="12" max="24" value="16"></label><label>Metal finish<select data-option="finish"><option value="brushed">Brushed brass</option><option value="lathe">Lathe rings</option><option value="matte">Matte crosshatch</option></select></label><label>Dashboard title<input data-option="heading" value="Portfolio analytics" maxlength="64"></label><label>Visits label<input data-option="visits" value="Total page visits" maxlength="64"></label><label>Visitors label<input data-option="viewers" value="Unique visitors" maxlength="64"></label><label>Chart title<input data-option="pie" value="Visit share" maxlength="64"></label><label>Most viewed label<input data-option="most" value="Most viewed" maxlength="64"></label><label>Least viewed label<input data-option="least" value="Least viewed" maxlength="64"></label></div><small id="save-state" role="status"></small></details><footer><button id="refresh">Refresh</button> <button id="lock">Lock</button> <time id="updated"></time></footer></section>
 </main><script>
 const byId = id => document.getElementById(id);
+const labels=[["heading","Dashboard title","Portfolio analytics","h1"],["visits","Visits label","Total page visits","#visits h2"],["viewers","Visitors label","Unique visitors","#viewers h2"],["pie","Chart title","Visit share","#tables section:first-child h2"],["most","Most viewed label","Most viewed","#tables section:nth-child(2) h2"],["least","Least viewed label","Least viewed","#tables section:nth-child(3) h2"]];
+const controls=[...document.querySelectorAll('[data-option]')];
+const settingsKey='portfolio-analytics-appearance-v1';
+const grains={
+  brushed:'repeating-linear-gradient(102deg,#fff2 0 1px,transparent 1px 3px,#0001 3px 4px)',
+  lathe:'repeating-radial-gradient(circle at center,#fff3 0 1px,transparent 1px 3px,#0002 3px 4px)',
+  matte:'repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,transparent 1px 4px)'
+};
+try {
+  const saved=JSON.parse(localStorage.getItem(settingsKey)||'{}');
+  for(const input of controls) if(typeof saved?.[input.dataset.option]==='string') input.value=saved[input.dataset.option];
+} catch {}
+function applyAppearance(){
+  const values=Object.fromEntries(controls.map(input=>[input.dataset.option,input.value]));
+  for(const key of ['pieSize','textSize','digitSize']) document.documentElement.style.setProperty('--'+key,values[key]+'px');
+  document.documentElement.style.setProperty('--grain',grains[values.finish]||grains.brushed);
+  for(const [key,,fallback,selector] of labels){
+    const el=document.querySelector(selector);
+    if(el) el.textContent=values[key].trim()||fallback;
+  }
+  return values;
+}
+applyAppearance();
+byId('appearance').oninput=()=>{
+  const values=applyAppearance();
+  try {localStorage.setItem(settingsKey,JSON.stringify(values));byId('save-state').textContent='Saved in this browser';}
+  catch {byId('save-state').textContent='Browser storage unavailable';}
+};
 function shortName(target) {
   const url = new URL(target);
   const parts = url.pathname.split('/').filter(Boolean);
@@ -17,7 +45,7 @@ function shortName(target) {
   try { name = decodeURIComponent(name); } catch {}
   return name.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(word => word[0].toUpperCase()+word.slice(1)).join('') || 'Link';
 }
-const palette = ['#80e3ce','#ff9770','#b4a1ff','#ffd475','#86bdff','#758298'];
+const palette = ['#bc9560','#79978c','#bd8064','#8696a5','#c3b488','#756d82'];
 function share(title, rows) {
   const panel = document.createElement('section'), heading = document.createElement('h2');
   heading.textContent = title; panel.append(heading);
@@ -98,9 +126,11 @@ async function update(fields) {
     const {rows,session,total,weekly} = await response.json();
     if (session) sessionStorage.setItem(key,session);
     const pages = rows.filter(r => r.kind === 'page');
-    meter('visits','Total visits',total);
-    meter('viewers','Unique viewers this week',weekly);
+    meter('visits','Total page visits',total);
+    meter('viewers','Unique visitors',weekly);
     byId('tables').replaceChildren(share('Visit share',pages),ranking('Most viewed',pages),ranking('Least viewed',pages,true));
+    applyAppearance();
+    byId('updated').textContent='Refreshed '+new Date().toLocaleTimeString();
     byId('status').textContent = '';
     byId('login').hidden = true; byId('report').hidden = false;
   } catch(error) { byId('status').textContent = error.message; }
