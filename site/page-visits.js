@@ -105,10 +105,35 @@
     window.addEventListener('pageshow', event => { if (event.persisted) refreshTotal(); });
   }
 
+  // Use the same reporting identities for old page links and Ajrak section navigation.
+  const ajrak = document.documentElement.hasAttribute('data-ajrak');
+  function sectionTarget() {
+    const hero = document.querySelector('.intro[data-section]');
+    const section = hero?.dataset.section || 'home';
+    const pages = {home:'index', about:'about', research:'research', papers:'research', teaching:'teaching',
+      'all-projects':'projects', 'research-apps':'research-apps', 'lecture-apps':'lecture-apps', apps:'apps'};
+    const name = pages[section];
+    if (name) return new URL(name + '.html', location.href);
+    // Project overview and actual app opens have different reporting paths.
+    return new URL('overview/' + encodeURIComponent(section) + '.html', location.href);
+  }
+  let previousSection = '';
+  async function recordSectionNavigation() {
+    const next = document.querySelector('.intro[data-section]')?.dataset.section;
+    if (!next || next === previousSection) return;
+    previousSection = next;
+    await record('page', sectionTarget(), document.title);
+    await refreshTotal();
+  }
+  if (ajrak) {
+    previousSection = document.querySelector('.intro[data-section]')?.dataset.section || 'home';
+    window.addEventListener('hashchange', recordSectionNavigation);
+  }
+
   async function opened() {
     void refreshTotal();
     if (crypto.randomUUID && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      await record('page', location, document.title);
+      await record('page', ajrak ? sectionTarget() : location, document.title);
     }
     await refreshTotal();
   }

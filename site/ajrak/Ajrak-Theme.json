@@ -1,0 +1,42 @@
+{
+  "format": "ajrak-portfolio-theme",
+  "version": 1,
+  "palette": {
+    "id": "madder",
+    "name": "Madder & Teal",
+    "colors": {
+      "madder": "#8c2933",
+      "indigo": "#416d63",
+      "cotton": "#fffae8",
+      "soot": "#202826",
+      "canvas": "#faf8f0",
+      "card": "#f5f1e5"
+    }
+  },
+  "typography": {
+    "mode": "mix",
+    "single": "sans",
+    "head": "roman",
+    "body": "system",
+    "app": "sans",
+    "size": 100,
+    "scalehead": "100",
+    "scalebody": "100",
+    "scaleapp": "100",
+    "fontNames": {
+      "single": "Latin Modern Sans",
+      "head": "Latin Modern Roman",
+      "body": "System Sans",
+      "app": "Latin Modern Sans"
+    }
+  },
+  "layout": {
+    "tileWidthPx": 330,
+    "minimumTileHeightPx": 80
+  },
+  "mandala": {
+    "opacity": 1,
+    "rotationPaused": false,
+    "position": "above-tiles"
+  }
+}

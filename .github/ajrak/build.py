@@ -1,0 +1,172 @@
+"""Render the visitor site into the Pages staging directory. Source pages stay editable."""
+import hashlib
+import json
+import re
+import sys
+from collections import defaultdict
+from html import escape, unescape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import quote
+
+HERE = Path(__file__).parent
+TITLES = json.loads((HERE / 'titles.json').read_text())
+ICONS = json.loads((HERE / 'icons.json').read_text())
+GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps'}
+GENERIC = 'M3 5h26v22H3z M3 11h26 M7 8h1 M11 8h1 M10 17l-3 3 3 3m12-6 3 3-3 3'
+
+
+def slug(s):
+    return re.sub('[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def grid(tiles):
+    return '<div class="grid">' + ''.join(tiles) + '</div>'
+
+
+def tile(name, url, subtitle='', icon=GENERIC):
+    art = '<svg class="tile-print" aria-hidden="true" viewBox="0 0 32 120" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="url(#blockprint)"/></svg><svg class="surface-lines" aria-hidden="true" viewBox="0 0 180 110"><use href="#curve-2"/></svg>'
+    glyph = '<svg class="app-icon" aria-hidden="true" viewBox="0 0 32 32"><path d="'+icon+'"/></svg>'
+    small = '<small>'+escape(subtitle)+'</small>' if subtitle else ''
+    return f'<a class="tile" href="{escape(url, quote=True)}">{art}{glyph}<strong>{escape(name)}</strong>{small}</a>'
+
+
+def page(key, category, title, description, body):
+    return f'<section class="page" id="{key}" data-title="{escape(title,quote=True)}"><div class="intro"><div><p class="kicker">{escape(category)}</p><h1 tabindex="-1">{escape(title)}</h1><p class="introtext">{escape(description)}</p></div></div>{body}</section>'
+
+
+class CustomLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = {}
+        self.path = None
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if tag == 'a' and data.get('href','').startswith('apps/custom/'):
+            self.path = data['href']
+            self.links[self.path] = ['',data.get('data-description','')]
+
+    def handle_data(self, data):
+        if self.path:
+            self.links[self.path][0] += data
+
+    def handle_endtag(self, tag):
+        if tag == 'a':
+            self.path = None
+
+
+def catalog(site, custom, settings):
+    entries = []
+    seen_ids = set()
+    for folder, category in {**GROUPS,'projects':'Apps'}.items():
+        root = site / folder
+        paths = sorted(p for p in root.rglob('*') if p.suffix.lower() in ('.htm','.html') and p.is_file())
+        for path in paths:
+            rel = path.relative_to(site).as_posix()
+            with path.open(encoding='utf-8-sig',errors='replace') as f:
+                head = f.read(65536)
+            tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
+            if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
+                continue
+            if folder=='projects' and re.search(r'http-equiv=["\']refresh',head,re.I):
+                continue
+            if 'This activity is coming soon. Your instructor will add' in head:
+                continue
+            meta=settings.get(rel,{})
+            if meta.get('enabled') is False:
+                continue
+            m=re.search(r'<title\b[^>]*>(.*?)</title>',head,re.I|re.S)
+            fallback=path.parent.name if path.stem.lower()=='index' else path.stem.replace('_',' ')
+            name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
+            key='project-'+(slug(name) or 'app')
+            if key in seen_ids:
+                key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
+            seen_ids.add(key)
+            parts=path.relative_to(root).parts
+            course=parts[0] if folder=='lecture-apps' and len(parts)>1 and (root/parts[0] != path.parent or path.stem.lower()!='index' or (root/parts[0]/'course.txt').exists()) else ''
+            desc=custom.get(rel,['',''])[1] or meta.get('description','')
+            entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc))
+    return entries
+
+
+def theme_css(theme):
+    t=theme['typography']; layout=theme['layout']
+    faces={'sans','roman','system','mono','georgia','arial'}
+    props={}
+    for role in ['head','body','app']:
+        face=t[role] if t['mode']=='mix' else t['single']
+        if face not in faces: raise ValueError('Unknown typeface '+face)
+        props['type-'+role]='var(--face-'+face+')'
+        props['scale-'+role]=str(float(t['scale'+role])/100 if t['mode']=='mix' else 1)
+    for k in ['madder','indigo','cotton','soot','canvas','card']:
+        v=theme['palette']['colors'][k]
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}',v):raise ValueError('Invalid palette color')
+        props[k]=v
+    props.update({'tile-width':str(int(layout['tileWidthPx']))+'px','tile-height':str(int(layout['minimumTileHeightPx']))+'px'})
+    opacity=float(theme['mandala']['opacity'])
+    return ':root{'+''.join('--'+k+':'+v+';' for k,v in props.items())+'font-size:'+str(int(t['size']))+'%}.mandala{opacity:'+str(opacity)+'}'
+
+
+def get_section(site,filename,key):
+    raw=(site/filename).read_text()
+    m=re.search(r'<section\b[^>]*\bid="'+key+r'"[^>]*>(.*?)</section>',raw,re.S)
+    if not m:return ''
+    return '<div class="legacy-content">'+m[1]+'</div>'
+
+
+def build(site):
+    shell=(HERE/'shell.tmpl').read_text()
+    theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
+    original=(site/'index.html').read_text()
+    parser=CustomLinks()
+    custom=re.search(r'<template id="custom-app-list">(.*?)</template>',original,re.S)
+    if custom:parser.feed(custom[1])
+    settings={p.get('url'):p for p in json.loads((site/'projects-data.json').read_text())}
+    entries=catalog(site,parser.links,settings)
+    bygroup=defaultdict(list)
+    for e in entries:bygroup[e['group']].append(e)
+    def card(e):
+        return tile(e['title'],'#'+e['key'],e['course'].upper(),ICONS.get(e['title'],GENERIC))
+    fragments={k.upper():grid(card(e) for e in bygroup[v]) for k,v in GROUPS.items()}
+    courses=defaultdict(list)
+    for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
+    def course_id(code): return 'course-'+(slug(code) or hashlib.sha256(code.encode()).hexdigest()[:8])
+    course_names={}
+    for code in courses:
+        file=site/'lecture-apps'/code/'course.txt'
+        course_names[code]=(file.read_text(errors='replace').strip().splitlines() or [code])[0] if file.exists() else (code.upper() or 'Other lecture apps')
+    fragments['LECTURE-APPS']='<div class="course-jump">'+''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() or "Other")}</a>' for c in sorted(courses))+'</div>'+''.join(f'<h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'+grid(card(e) for e in courses[c]) for c in sorted(courses))
+    fragments['ALL-PROJECTS']=''.join('<h2>'+g+'</h2>'+grid(card(e) for e in bygroup[g]) for g in GROUPS.values())
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile(e['group'],'#'+slug(e['group']),'Return to collection')])) for e in entries)
+    fragments['HOME-EXTRA']=grid(card(e) for e in entries if e['path'] in parser.links) if parser.links else ''
+    fragments['RESEARCH-DETAIL']=get_section(site,'research.html','research')+'<h2 id="mathematics">Mathematical notes</h2>'+get_section(site,'research.html','mathematics')
+    fragments['TEACHING']=get_section(site,'teaching.html','teaching').replace('research.html#mathematics','#research/mathematics')
+    for code in courses:
+        fragments['TEACHING']=fragments['TEACHING'].replace('lecture-apps.html#'+code,'#lecture-apps/'+course_id(code))
+    fragments['PAPERS']=get_section(site,'research.html','papers')
+    state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
+    if state:
+        resources=[d for d in json.loads(state[1]).get('documents',[]) if d.get('kind')!='paper' and d.get('enabled',True) and (site/d.get('url','')).is_file()]
+        if resources:fragments['TEACHING']+='<h2>Teaching resources</h2>'+grid(tile(d['title'],quote(d['url']),d.get('description','')) for d in resources)
+    fragments['THEME']=theme_css(theme)
+    fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
+    for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)
+    assert not re.search(r'@@[A-Z-]+@@',shell)
+    (site/'index.html').write_text(shell)
+    # Maintain old external URLs, course jump links and the original builder's source files.
+    routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS}}
+    for filename,route in routes.items():
+        aliases={'papers':'papers','mathematics':'research/mathematics','journey':'about/journey',**{c:'lecture-apps/'+course_id(c) for c in courses}}
+        redirects=json.dumps(aliases,ensure_ascii=True).replace('<','\\u003c')
+        dest='index.html#'+route
+        (site/(filename+'.html')).write_text(f'<!doctype html><meta charset="utf-8"><title>{escape(route)}</title><script>const anchors={redirects};location.replace("index.html"+location.search+"#"+(Object.hasOwn(anchors,location.hash.slice(1))?anchors[location.hash.slice(1)]:{json.dumps(route)}))</script><noscript><meta http-equiv="refresh" content="0;url={dest}"></noscript><a href="{dest}">Open portfolio</a>')
+    # The repository retains the legacy builder. Its editable screens are excluded
+    # from the public artifact; the owner's visual editor is hosted separately.
+    for admin_page in site.glob('index-builder*.html'):
+        admin_page.unlink()
+    print('Published catalog:',len(entries),'apps in',len(courses),'lecture groups')
+
+
+if __name__=='__main__':
+    build(Path(sys.argv[1]).resolve())

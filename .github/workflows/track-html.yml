@@ -82,6 +82,8 @@ jobs:
           mkdir "$RUNNER_TEMP/portfolio-pages"
           git ls-files -z | tar --exclude='.github/*' --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/portfolio-pages"
           rm -rf "$RUNNER_TEMP/portfolio-pages/.github"
+      - name: Render Ajrak portfolio and discover uploaded apps
+        run: python3 .github/ajrak/build.py "$RUNNER_TEMP/portfolio-pages/site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/portfolio-pages

@@ -1,0 +1,228 @@
+
+*{box-sizing:border-box}html{background:#f9f8f2;color:#202925;font:100%/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:flex;flex-direction:column}.border{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2036%22%3E%3Crect%20width%3D%22100%22%20height%3D%2236%22%20fill%3D%22%2390262c%22%2F%3E%3Cpath%20d%3D%22M-25%2018%200%201l25%2017L50%201l25%2017L100%201l25%2017%20M-25%2018%200%2035l25-17%2025%2017%2025-17%2025%2017%2025-17%22%20fill%3D%22none%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%220.00%2C5.00%203.06%2C10.61%209.19%2C8.81%207.39%2C14.94%2013.00%2C18.00%207.39%2C21.06%209.19%2C27.19%203.06%2C25.39%200.00%2C31.00%20-3.06%2C25.39%20-9.19%2C27.19%20-7.39%2C21.06%20-13.00%2C18.00%20-7.39%2C14.94%20-9.19%2C8.81%20-3.06%2C10.61%22%20fill%3D%22%23436b64%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%221.8%22%2F%3E%3Cpolygon%20points%3D%220.00%2C12.00%202.12%2C15.88%206.00%2C18.00%202.12%2C20.12%200.00%2C24.00%20-2.12%2C20.12%20-6.00%2C18.00%20-2.12%2C15.88%22%20fill%3D%22%23fff8e8%22%2F%3E%3Cpolygon%20points%3D%2250.00%2C5.00%2053.06%2C10.61%2059.19%2C8.81%2057.39%2C14.94%2063.00%2C18.00%2057.39%2C21.06%2059.19%2C27.19%2053.06%2C25.39%2050.00%2C31.00%2046.94%2C25.39%2040.81%2C27.19%2042.61%2C21.06%2037.00%2C18.00%2042.61%2C14.94%2040.81%2C8.81%2046.94%2C10.61%22%20fill%3D%22%23436b64%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%221.8%22%2F%3E%3Cpolygon%20points%3D%2250.00%2C12.00%2052.12%2C15.88%2056.00%2C18.00%2052.12%2C20.12%2050.00%2C24.00%2047.88%2C20.12%2044.00%2C18.00%2047.88%2C15.88%22%20fill%3D%22%23fff8e8%22%2F%3E%3Cpolygon%20points%3D%22100.00%2C5.00%20103.06%2C10.61%20109.19%2C8.81%20107.39%2C14.94%20113.00%2C18.00%20107.39%2C21.06%20109.19%2C27.19%20103.06%2C25.39%20100.00%2C31.00%2096.94%2C25.39%2090.81%2C27.19%2092.61%2C21.06%2087.00%2C18.00%2092.61%2C14.94%2090.81%2C8.81%2096.94%2C10.61%22%20fill%3D%22%23436b64%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%221.8%22%2F%3E%3Cpolygon%20points%3D%22100.00%2C12.00%20102.12%2C15.88%20106.00%2C18.00%20102.12%2C20.12%20100.00%2C24.00%2097.88%2C20.12%2094.00%2C18.00%2097.88%2C15.88%22%20fill%3D%22%23fff8e8%22%2F%3E%3Cpath%20d%3D%22m25%2010%208%208-8%208-8-8z%22%20fill%3D%22%23222b29%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2218%22%20r%3D%222.5%22%20fill%3D%22%23fff8e8%22%2F%3E%3Cpath%20d%3D%22m75%2010%208%208-8%208-8-8z%22%20fill%3D%22%23222b29%22%20stroke%3D%22%23fff8e8%22%20stroke-width%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2218%22%20r%3D%222.5%22%20fill%3D%22%23fff8e8%22%2F%3E%3C%2Fsvg%3E");background-size:76px 27px;background-repeat:repeat-x;background-color:#90262c;height:32px;border-block:2px solid #263832;flex:none}.wrap{width:min(1050px,89%);margin-inline:auto}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:22px;border-bottom:1px solid #b9c0b6}a{color:inherit}.brand{font:italic 25px/1.1 Georgia,serif;text-decoration:none}.brand span{color:#90262c}nav{display:flex;gap:clamp(12px,2.4vw,30px);flex-wrap:wrap}nav a{text-decoration:none;padding:5px 0;border-bottom:2px solid transparent;font-size:15px}nav a[aria-current]{border-color:#90262c;color:#7e252b}main{flex:1;position:relative;padding-bottom:42px}.page{display:none}.page.active{display:block}.intro{display:flex;align-items:center;min-height:286px;padding:32px 0;width:70%}.kicker,time{font:600 13px/1.6 system-ui,sans-serif;letter-spacing:.065em;color:#395e55}.kicker{text-transform:uppercase;margin:0 0 12px}h1,h2,.tile strong{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{line-height:1.04;letter-spacing:-.052em;font-size:clamp(44px,6.4vw,84px);margin:0}#home h1{color:#7f2429}.introtext{font-size:clamp(16px,1.5vw,20px);line-height:1.48;max-width:56ch;margin:15px 0 0}.introtext:empty{display:none}.seal{position:absolute;right:1%;top:24px;width:clamp(130px,20vw,224px);display:grid;justify-items:center;gap:4px}.mandala{width:100%;display:block;animation:turn 100s linear infinite}.still .mandala{animation-play-state:paused}.seal button{color:#405a50;font:13px/1.4 system-ui,sans-serif;background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:5px 9px;cursor:pointer}@keyframes turn{to{transform:rotate(360deg)}}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tile{display:flex;min-height:98px;flex-direction:column;justify-content:center;padding:16px 19px;background:#f1efe4;border:1px solid #cbc9bb;text-decoration:none;gap:4px}.tile strong{font-size:clamp(20px,2vw,26px);line-height:1.14}.tile small{color:#47564e;font-size:14px;line-height:1.35}.tile:hover{border-color:#436b64;background:#e9eee5}.tile:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #386860;outline-offset:3px}h1:focus{outline:0}h2{font-size:27px;margin:.8em 0 .4em}article{max-width:760px;margin:0 0 24px}article p{margin:0;max-width:68ch}.timeline{padding:0;list-style:none;max-width:670px}.timeline li{padding:9px 0;border-top:1px solid #cccdbf;display:flex;gap:24px}footer .wrap{padding:15px 0;display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid #b9c0b6}footer a{font-size:14px;text-underline-offset:4px}footer{margin-top:auto}@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column;gap:10px}.intro{min-height:230px}.seal{top:37px}.wrap{width:90%}}@media(max-width:540px){nav{gap:15px}nav a{font-size:14px}.intro{width:100%;display:block;min-height:0;padding:24px 0}.intro h1{padding-right:82px;font-size:43px}.kicker{max-width:calc(100% - 82px);font-size:12px}.introtext{margin-top:22px}.seal{top:13px;right:0;width:70px;gap:0}.seal button{font-size:12px;padding:2px}.tile{padding:13px;min-height:88px}.border{height:22px;background-size:54px 19px}header{padding-block:15px}}@media(max-width:365px){nav{gap:10px}.grid{grid-template-columns:1fr}}
+:root{--madder:#8c2933;--indigo:#416d63;--cotton:#fffae8;--soot:#202826;--canvas:#faf8f0;--card:#f5f1e5}
+:root[data-palette=indigo]{--madder:#253c73;--indigo:#a3422c;--canvas:#f6f7fa;--card:#edf0f6}
+:root[data-palette=miami]{--madder:#60233d;--indigo:#253647;--canvas:#faf6f5;--card:#f3ecee}
+:root[data-palette=olive]{--madder:#3e5046;--indigo:#a47834;--canvas:#f7f7ee;--card:#f0f0e2}
+:root[data-palette=azure]{--madder:#1f5287;--indigo:#273747;--canvas:#f6f9fb;--card:#eaf2f6}
+html{background:var(--canvas)}.svg-defs{width:0;height:0;position:absolute;pointer-events:none}.band{overflow:hidden;background:var(--madder);height:36px;flex:none;border-block:4px double var(--cotton);outline:1px solid var(--madder)}.band svg{display:block}.hem{height:24px;transform:rotate(180deg)}.brand,.colophon,.palette,.chips{display:inline-flex;align-items:center}.brand{gap:5px;white-space:nowrap}.stamp{width:31px;height:31px;margin-right:7px}.brand span,.intro[data-section="home"] h1,nav a[aria-current],.kicker,time{color:var(--madder)}nav a[aria-current]{border-color:var(--madder)}.palette{border:1px solid #aaa89b;border-radius:30px;padding:4px 10px;gap:6px}.chips{gap:2px}.chips i{display:block;width:8px;height:14px;background:var(--madder)}.chips i:nth-child(2){background:var(--indigo)}.chips i:last-child{background:var(--soot)}select{background:transparent;color:var(--soot);font:inherit;font-size:14px;padding:3px;border:0;cursor:pointer}.tile{position:relative;isolation:isolate;overflow:hidden;padding-left:46px;background:var(--card);border-color:color-mix(in srgb,var(--madder) 20%,var(--cotton))}.tile-print{position:absolute;left:0;inset-block:0;height:100%;width:28px;border-right:3px double var(--cotton);pointer-events:none}.tile:hover{background:color-mix(in srgb,var(--indigo) 8%,var(--cotton));border-color:var(--indigo)}.seal button{color:var(--soot)}footer .wrap{align-items:center}footer .colophon{margin-right:auto;text-decoration:none;font:italic 18px Georgia,serif}.colophon .stamp{width:25px;height:25px}.hint{color:#45574f;margin:0 0 18px}.aff-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.aff-card{width:100%;height:100%;display:block;padding:0;border:1px solid #c6c7b9;text-align:left;background:var(--card);color:inherit;font:inherit;position:relative;cursor:zoom-in}.aff-inner{display:flex;align-items:center;gap:20px;padding:18px;min-height:135px;box-sizing:border-box}.aff-logo{width:85px;height:85px;background:white;display:grid;place-items:center;flex:none}.aff-logo img{width:90%;height:90%;object-fit:contain}.aff-words{display:grid;gap:2px}.aff-words strong{font:22px/1.15 Georgia,serif}.aff-words small{font-size:13px;color:#46534b}.aff-card:hover,.aff-card:focus-visible{border-color:var(--madder)}@media(max-width:980px){header{display:grid;grid-template-columns:1fr auto}.palette{justify-self:end}nav{grid-row:2;grid-column:1/-1}.aff-inner{gap:10px}}
+@media(max-width:650px){.aff-list{grid-template-columns:1fr}.tile{padding-left:32px}.tile-print{width:18px}.stamp{width:23px;height:23px;margin-right:2px}.brand{font-size:19px}.band{height:25px}.hem{height:19px}header{column-gap:5px;row-gap:8px}.palette{padding:2px 6px}footer .wrap{gap:15px}.colophon .stamp{display:none}}
+:root[data-palette=metal]{--madder:#525b60;--indigo:#246e68;--cotton:#fffbed;--soot:#192c30;--canvas:#f7f8f4;--card:#edf1eb}
+.preferences{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}.type-settings{position:relative;z-index:8}.type-settings summary{cursor:pointer;font-size:.9rem;list-style:none;border-bottom:1px solid currentColor;padding:.25rem}.type-settings summary::-webkit-details-marker{display:none}.type-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(20rem,90vw);padding:1rem;background:var(--canvas);border:1px solid var(--madder);box-shadow:0 8px 30px #17252325;color:var(--soot)}.type-panel label{display:block;font-size:.92rem;margin-bottom:.5rem}.type-panel select,.type-panel input[type=range]{display:block;width:100%;font-size:1rem}.type-panel select{border:1px solid #9aaba3;margin-top:.2rem;padding:.35rem}.type-panel fieldset{border:0;margin:0 0 .6rem;padding:0}.type-panel legend{margin-bottom:.35rem}.type-panel fieldset label{display:inline-block;margin-right:.6rem}.type-panel output{float:right}.type-panel button{background:none;border:0;border-bottom:1px solid;color:var(--madder);font:inherit;cursor:pointer;padding:0}.type-panel input{accent-color:var(--indigo)}
+main{isolation:isolate}.seal{display:block;pointer-events:none;z-index:-1;inset:0 0 auto;width:100%;height:286px;overflow:hidden;mask-image:linear-gradient(to right,transparent 23%,#0009 59%,black 80%)}.mandala{position:absolute;width:clamp(350px,43vw,500px);right:-1%;top:50%;margin-top:clamp(-250px,-21.5vw,-175px);opacity:.70;animation-duration:160s}.seal button{pointer-events:auto;position:absolute;right:6px;bottom:5px;background:var(--canvas);border-radius:2px}.intro{pointer-events:none}.intro > div{pointer-events:auto}.introtext{max-width:48ch}.aff-card,.aff-logo{background:transparent}.aff-card{cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;transform-origin:center}.aff-list{gap:22px}.aff-list li{position:relative}.aff-list li:has(.aff-card:is(:focus-visible,[aria-pressed=true])){z-index:2}.aff-card:is(:focus-visible,[aria-pressed=true]){transform:translateY(-4px) scale(1.055);box-shadow:0 10px 20px #17322e24;border-color:var(--indigo)}
+@media(hover:hover){.aff-list li:hover{z-index:3}.aff-card:hover{transform:translateY(-4px) scale(1.055);box-shadow:0 10px 20px #17322e24;border-color:var(--indigo)}}
+@media(prefers-reduced-motion:reduce){.aff-card{transition:none}}
+html,body,button,select,input,.kicker,time,.seal button{font-family:var(--type-body,system-ui)}h1,h2,.brand,footer .colophon,.aff-words strong{font-family:var(--type-head,Georgia)}.tile strong,.intro[data-section^=project-] h1{font-family:var(--type-app,system-ui)}.brand{font-size:1.55rem}nav a,.palette select{font-size:.94rem}footer a,.tile small{font-size:.9rem}.aff-words small,.seal button,.kicker,time{font-size:.83rem}.aff-words strong{font-size:1.38rem}footer .colophon{font-size:1.13rem}h1{font-size:clamp(2.7rem,calc(1.4rem + 3.9vw),5.25rem)}h2{font-size:1.7rem}.tile strong{font-size:1.4rem}.introtext{font-size:1.18rem}header{flex-wrap:wrap;position:relative;z-index:5}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr))}.tile{overflow-wrap:anywhere}
+@media(max-width:980px){.preferences{grid-column:2;grid-row:1}.type-panel{max-height:70vh;overflow:auto}}
+@media(max-width:780px){.seal{height:220px}.mandala{width:350px;margin-top:-175px;right:-30px}.intro{width:78%}}
+@media(max-width:600px){header{grid-template-columns:1fr}.preferences{grid-column:1;grid-row:3;justify-content:flex-start}nav{gap:.8rem}.type-panel{right:auto;left:0}.type-settings{position:static}.type-panel{top:100%;width:min(21rem,100%)}.intro{width:100%;min-height:195px}.intro h1{padding-right:0;font-size:2.65rem}.introtext{font-size:1rem;max-width:85%}.seal{height:190px;mask-image:linear-gradient(to right,transparent 20%,#0002 60%,#0008)}.mandala{width:280px;margin-top:-140px;right:-63px}.kicker{max-width:95%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.aff-inner{padding:12px}.aff-logo{width:66px;height:66px}.aff-words{overflow-wrap:anywhere}.aff-card:is(:focus-visible,[aria-pressed=true]){transform:translateY(-2px) scale(1.035)}}
+.rotation-control{position:absolute;right:.4rem;top:248px;z-index:2;font:inherit;font-size:.83rem;color:var(--soot);border:1px solid #9ba8a0;background:var(--canvas);padding:.15rem .55rem;cursor:pointer}.sizes{margin:.4rem 0}.sizes summary{display:inline-block;margin-bottom:.35rem}
+body{font-size:calc(1rem * var(--scale-body,1))}h1{font-size:calc(clamp(2.7rem,1.4rem + 3.9vw,5.25rem) * var(--scale-head,1))}h2{font-size:calc(1.7rem * var(--scale-head,1))}.aff-words strong{font-size:calc(1.38rem * var(--scale-head,1))}.tile strong{font-size:calc(1.4rem * var(--scale-app,1))}.intro[data-section^=project-] h1{font-size:calc(clamp(2.7rem,1.4rem + 3.9vw,5.25rem) * var(--scale-app,1))}.introtext{font-size:calc(1.18rem * var(--scale-body,1))}.tile small,nav a,footer a,.palette select{font-size:calc(.94rem * var(--scale-body,1))}.kicker,time,.aff-words small{font-size:calc(.83rem * var(--scale-body,1))}.brand{font-size:calc(1.55rem * var(--scale-head,1))}footer .colophon{font-size:calc(1.13rem * var(--scale-head,1))}
+@media(max-width:780px){.rotation-control{top:195px}}@media(max-width:600px){.rotation-control{top:5px;font-size:.75rem}.brand{font-size:calc(1.2rem * var(--scale-head,1))}.introtext{font-size:calc(1rem * var(--scale-body,1))}}
+.surface-lines{position:absolute;right:0;top:0;width:82%;height:100%;fill:none;stroke:var(--indigo);stroke-width:1.3;opacity:.28;mask-image:linear-gradient(90deg,transparent,#0008 40%,#000 72%);pointer-events:none}
+.tile>:is(strong,small,.app-icon){position:relative}.app-icon{display:block;flex:none;width:clamp(44px,4.5vw,56px);height:clamp(44px,4.5vw,56px);margin-block:0 .4rem;fill:none;stroke:var(--indigo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aff-list{grid-template-columns:minmax(0,1fr);width:min(100%,53rem);padding-left:24px;row-gap:18px;position:relative}
+.aff-list::before{content:"";position:absolute;top:0;bottom:0;left:6px;width:2px;background:color-mix(in srgb,var(--indigo) 52%,var(--canvas))}
+.aff-list li::before{content:"";position:absolute;left:-24px;top:50%;transform:translateY(-50%);width:10px;height:10px;border:2px solid var(--indigo);background:var(--canvas);border-radius:50%}
+.aff-card{overflow:hidden;transform-origin:left center}.aff-card .surface-lines{width:42%;opacity:.21}.aff-inner{position:relative;gap:clamp(16px,3.4vw,42px);padding:18px clamp(12px,2vw,28px)}.aff-logo{width:clamp(98px,15vw,148px);height:clamp(98px,15vw,148px)}.aff-logo img{width:100%;height:100%}
+@media(max-width:600px){.aff-list{padding-left:18px;width:97%}.aff-list li::before{left:-18px}.aff-logo{width:clamp(76px,23vw,116px);height:clamp(76px,23vw,116px)}.aff-inner{gap:12px;padding:14px 10px}.aff-card .surface-lines{width:35%}}
+.intro{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,44%);align-items:center;gap:clamp(22px,4vw,60px);padding:clamp(24px,3vw,44px) 0 0;margin-bottom:clamp(32px,4vw,60px);min-height:0;pointer-events:auto}
+.seal{display:flex;flex-direction:column;align-items:center;justify-self:center;gap:8px;width:min(100%,450px);height:auto;position:static;z-index:auto;mask-image:none;-webkit-mask-image:none;overflow:visible}
+.mandala{position:static;display:block;margin:0;width:100%;height:auto;aspect-ratio:1;opacity:1;filter:none}
+.rotation-control{position:static;pointer-events:auto;align-self:center}
+.grid{grid-template-columns:repeat(auto-fill,min(100%,var(--tile-width,250px)));justify-content:start}.tile{min-height:var(--tile-height,115px);height:auto}
+.layout-settings input{width:100%;display:block;margin:4px 0 14px}.layout-settings label{display:inline-block;margin:0}.layout-settings output{float:right;font-size:.9rem}.layout-settings .type-panel{width:min(17rem,90vw)}
+.save-theme{background:var(--indigo);color:var(--cotton);border:1px solid var(--soot);padding:.4em .8em;font:inherit;font-size:.94rem;cursor:pointer}.save-theme:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:22px;margin-bottom:32px}.intro .seal{width:min(72vw,330px)}.intro .kicker,.intro .introtext{max-width:100%}.preferences{row-gap:.5rem}.layout-settings .type-panel{width:min(100%,20rem)}}
+.mandala-stage{position:relative;width:100%;aspect-ratio:1}
+.mandala-stage .detail-toggle,.detail-lens,#detail-help{display:none}
+.intro[data-section="home"] .detail-toggle{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;padding:0;cursor:pointer;color:var(--madder);background:var(--canvas);border:1px solid var(--madder);border-radius:50%;pointer-events:auto}
+.intro[data-section="home"] .detail-toggle[aria-pressed=true]{color:var(--cotton);background:var(--madder)}
+.inspect-mandala .mandala{animation-play-state:paused}
+.intro[data-section="home"] .inspect-mandala .mandala-stage{touch-action:none;pointer-events:auto;cursor:crosshair}
+.intro[data-section="home"] .inspect-mandala .detail-lens{position:absolute;display:block;width:36%;height:36%;overflow:hidden;border:3px solid var(--madder);border-radius:50%;background:var(--canvas);box-shadow:0 0 0 2px var(--canvas),0 4px 12px #1a252544;pointer-events:none}
+.intro[data-section="home"] .inspect-mandala #detail-help{display:block;text-align:center;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){
+ .mandala-stage{scale:var(--scroll-scale,1);transform-origin:center}
+ @supports (animation-timeline:view()){
+  .grid .tile{animation:tile-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes tile-arrive{from{scale:.956;translate:0 5px}to{scale:1;translate:0 0}}
+ }
+}
+@font-face{font-family:"LM Roman";src:url(../type/lmroman12-regular.otf) format("opentype");font-display:swap}@font-face{font-family:"LM Sans";src:url(../type/lmsans10-regular.otf) format("opentype");font-display:swap}@font-face{font-family:"LM Mono";src:url(../type/lmmono12-regular.otf) format("opentype");font-display:swap}:root{--face-system:system-ui, sans-serif}:root{--face-roman:"LM Roman", Georgia, serif}:root{--face-sans:"LM Sans", Arial, sans-serif}:root{--face-mono:"LM Mono", monospace}:root{--face-georgia:Georgia, serif}:root{--face-arial:Arial, sans-serif}/* Embedded Latin Modern font license
+This package was debianized by Florent Rougon <f.rougon@free.fr> on
+Tue, 27 Jan 2004 20:12:21 +0100.
+
+The following TeX Live packages were downloaded from 
+    http://www.ctan.org/tex-archive/systems/texlive/tlnet/archive/
+and merged into one orig.tar.gz file:
+    lm.tar.xz
+    lm.doc.tar.xz
+    lm-math.tar.xz
+    lm-math.doc.tar.xz
+
+
+Upstream work
+-------------
+
+The upstream README-Latin-Modern.txt file says:
+
+  Font: The Latin Modern Family of Fonts
+  Designer (Computer Modern Family of Fonts): Donald E. Knuth
+  Author: Bogus\l{}aw Jackowski and Janusz M. Nowacki
+  Version: 2.005
+  Date: 21 III 2021
+  Downloads: http://www.gust.org.pl/projects/e-foundry/latin-modern/
+  License: 
+    % Copyright 2003--2021 by B. Jackowski and J.M. Nowacki
+    % (on behalf of TeX Users Groups).
+    % This work is released under the GUST Font License
+    %   -- see GUST-FONT-LICENSE.txt.
+    % This work has the LPPL maintenance status "maintained".
+    % The Current Maintainer of this work is Bogus\l{}aw Jackowski
+    % This work consists of the files listed in the MANIFEST.txt file.
+
+  [...]
+
+  The current LM package contains the most recent version
+  of the Latin Modern family of fonts in the PostScript Type 1 and
+  OpenType format. The fonts are based on Donald E. Knuth's Computer Modern
+  fonts in the PostScript Type 1 format, released into public domain by the
+  American Mathematical Society (for the history of the outline version of
+  the CM fonts see, e.g., http://www.math.utah.edu/~beebe/fonts/bluesky.html ).
+  The project is supported by TeX users groups: CSTUG, DANTE eV, GUST,
+  GUTenberg, NTG, and TUG.
+
+
+The current README-Latin-Modern-Math.txt says
+License:
+  % Copyright 2012--2014 for the Latin Modern math extensions by B. Jackowski,
+  % P. Strzelczyk and P. Pianowski (on behalf of TeX Users Groups).
+  %
+  % This work can be freely used and distributed under
+  % the GUST Font License (GFL -- see GUST-FONT-LICENSE.txt)
+  % which is actually an instance of the LaTeX Project Public License
+  % (LPPL -- see http://www.latex-project.org/lppl.txt).
+  %
+  % This work has the maintenance status "maintained". The Current Maintainer
+  % of this work is Bogus\l{}aw Jackowski, Piotr Strzelczyk and Piotr Pianowski.
+  %
+  % This work consists of the files listed
+  % in the MANIFEST-Latin-Modern-Math.txt file.
+
+
+See the appendix B for the GUST Font License.
+
+Please read the appendix A below if you want to examine the licensing terms 
+for the Computer Modern fonts in Type 1 format on which the Latin Modern fonts
+are based.
+
+
+Debian packaging
+----------------
+
+Copyright (c) 2004-2007 Florent Rougon
+Copyright (c) 2005-2019 Norbert Preining
+Copyright (c) 2021-2022 Hilmar Preusse
+
+   This program is free software; you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation; version 2 dated June, 1991.
+
+   This program is distributed in the hope that it will be useful, but
+   WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program; see the file COPYING. If not, write to the
+   Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
+   Boston, MA  02110-1301 USA.
+
+On Debian systems, the complete text of the GNU General Public License version
+2 can be found in `/usr/share/common-licenses/GPL-2'.
+
+
+Appendix A -- Licensing terms for the Computer Modern fonts in Type 1 format
+              on which the Latin Modern fonts are based.
+-----------------------------------------------------------------------------
+
+Running t1disasm (from the t1utils package) on
+/usr/share/texmf/fonts/type1/bluesky/cm/*.pfb and
+/usr/share/texmf/fonts/type1/bluesky/cmextra/*.pfb yields:
+
+  Copyright (C) 1997 American Mathematical Society.  All Rights Reserved
+
+  [ Florent Rougon's note: well, for
+    /usr/share/texmf/fonts/type1/bluesky/cm/cmb{,sy}10.pfb, you will only get
+    one space between "Society." and "All" (with tetex-extra 2.0.2-5.1). ;-) ]
+
+The precise distribution conditions for these fonts can be found in
+/usr/share/doc/texmf/fonts/bluesky/README from the tetex-doc package. I will
+duplicate here the relevant excerpt for your convenience:
+
+  The PostScript Type 1 implementation of the Computer Modern fonts produced
+  by and previously distributed by Blue Sky Research and Y&Y, Inc. are now
+  freely available for general use. This has been accomplished through the
+  cooperation of a consortium of scientific publishers with Blue Sky Research
+  and Y&Y. Members of this consortium include:
+
+        Elsevier Science
+        IBM Corporation
+        Society for Industrial and Applied Mathematics (SIAM)
+        Springer-Verlag
+        American Mathematical Society (AMS)
+
+  In order to assure the authenticity of these fonts, copyright will be held
+  by the American Mathematical Society. This is not meant to restrict in any
+  way the legitimate use of the fonts, such as (but not limited to) electronic
+  distribution of documents containing these fonts, inclusion of these fonts
+  into other public domain or commercial font collections or computer
+  applications, use of the outline data to create derivative fonts and/or
+  faces, etc. However, the AMS does require that the AMS copyright notice be
+  removed from any derivative versions of the fonts which have been altered in
+  any way. In addition, to ensure the fidelity of TeX documents using Computer
+  Modern fonts, Professor Donald Knuth, creator of the Computer Modern faces,
+  has requested that any alterations which yield different font metrics be
+  given a different name.
+
+
+Appendix B -- GUST Font License
+-------------------------------
+
+What follows is the exact contents of GUST-FONT-LICENSE.txt from the
+upstream distribution of the Latin Modern fonts.
+
+% This is version 1.0, dated 22 June 2009, of the GUST Font License.
+% (GUST is the Polish TeX Users Group, http://www.gust.org.pl)
+%
+% For the most recent version of this license see
+% http://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt
+% or
+% http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+%
+% This work may be distributed and/or modified under the conditions
+% of the LaTeX Project Public License, either version 1.3c of this
+% license or (at your option) any later version.
+%
+% Please also observe the following clause:
+% 1) it is requested, but not legally required, that derived works be
+%    distributed only after changing the names of the fonts comprising this
+%    work and given in an accompanying "manifest", and that the
+%    files comprising the Work, as listed in the manifest, also be given
+%    new names. Any exceptions to this request are also given in the
+%    manifest.
+%
+%    We recommend the manifest be given in a separate file named
+%    MANIFEST-<fontid>.txt, where <fontid> is some unique identification
+%    of the font family. If a separate "readme" file accompanies the Work,
+%    we recommend a name of the form README-<fontid>.txt.
+%
+% The latest version of the LaTeX Project Public License is in
+% http://www.latex-project.org/lppl.txt and version 1.3c or later
+% is part of all distributions of LaTeX version 2006/05/20 or later.
+
+*/
+.skip-link{position:absolute;left:-10000px}.skip-link:focus{position:relative;left:0}
+#visit-counter{max-width:min(1050px,89%);margin:.25rem auto .35rem;text-align:right;font:normal 11px/1.25 var(--type-body,system-ui);font-variant-numeric:tabular-nums;color:var(--soot)}
+.legacy-content{max-width:58rem;margin-block:2rem}.legacy-content details,.legacy-content article{margin:1rem 0;padding:1rem;border:1px solid var(--indigo);max-width:none}.legacy-content summary{cursor:pointer}.legacy-content summary h3{display:inline}.legacy-content h3 small,.legacy-content .tags span{display:inline-block;margin-left:.6em}.legacy-content .plus,.legacy-content .number{display:none}.equation{overflow-x:auto}.document-card img{max-width:14rem}.legacy-content .credentials strong{display:block}.legacy-content :is(.equation-meta,.tags){display:flex;gap:1rem;flex-wrap:wrap}.legacy-content .eyebrow{font-weight:bold}.course-jump{display:flex;gap:1rem;flex-wrap:wrap}.legacy-content a{text-underline-offset:.2em}

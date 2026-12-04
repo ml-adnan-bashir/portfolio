@@ -1,0 +1,129 @@
+
+const pages=Array.from(document.querySelectorAll('.page'));
+const nav=document.querySelectorAll('nav a');
+// Keep the artwork mounted. Section changes replace only the introduction text.
+const hero=document.createElement('div');
+hero.className='intro';
+const artwork=document.querySelector('.seal');
+artwork.before(hero);
+hero.append(artwork);
+artwork.append(document.querySelector('.rotation-control'));
+const introductions=new Map(pages.map(page=>{
+ const wrapper=page.querySelector('.intro');
+ const copy=wrapper.firstElementChild;
+ wrapper.remove();
+ return [page,copy];
+}));
+function route(){
+ const parts=location.hash.slice(1).split('/');
+ const aliases={journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps'};
+ const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
+ if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
+ const current=pages.find(page=>page.id===id)||pages[0];
+ pages.forEach(page=>page.classList.toggle('active',page===current));
+ const copy=introductions.get(current);
+ if(hero.firstElementChild!==copy){
+  if(hero.firstElementChild===artwork)hero.prepend(copy);
+  else hero.firstElementChild.replaceWith(copy);
+ }
+ hero.dataset.section=current.id;
+ const section=current.id.startsWith('project-')?copy.querySelector('.kicker').textContent.toLowerCase().replaceAll(' ','-'):current.id;
+ nav.forEach(link=>{if(link.hash==='#'+section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+ document.title=current.dataset.title+' · Adnan Bashir';
+ if(location.hash)copy.querySelector('h1').focus({preventScroll:true});
+ const target=parts[1] && document.getElementById(parts[1]);
+ if(target && current.contains(target))target.scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+window.addEventListener('pageshow',event=>{
+ if(location.hash&&!event.persisted)requestAnimationFrame(route);
+});
+const button=document.querySelector('.rotation-control');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function pause(value){
+ document.body.classList.toggle('still',value);button.textContent=value?'Play':'Pause';
+ button.setAttribute('aria-label',value?'Play mandala rotation':'Pause mandala rotation');
+}
+pause(motion.matches || document.body.dataset.paused==='true');
+motion.addEventListener('change',()=>pause(motion.matches));
+button.addEventListener('click',()=>pause(!document.body.classList.contains('still')));
+const affiliationCards=document.querySelectorAll('.aff-card');
+function clearPinned(){affiliationCards.forEach(card=>card.setAttribute('aria-pressed','false'))}
+document.addEventListener('click',event=>{
+ const card=event.target.closest('.aff-card');
+ const pinned=card?.getAttribute('aria-pressed')==='true';
+ clearPinned();
+ if(card&&!pinned)card.setAttribute('aria-pressed','true');
+
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){clearPinned()}
+});
+window.addEventListener('hashchange',clearPinned);
+const stage=document.querySelector('.mandala-stage');
+const seal=stage.closest('.seal');
+const loupe=stage.querySelector('.detail-lens');
+const inspectButton=stage.querySelector('.detail-toggle');
+let lensX=.5,lensY=.5;
+const within=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function placeLens(){
+ if(!seal.classList.contains('inspect-mandala'))return;
+ const size=stage.clientWidth,diameter=loupe.clientWidth+2*loupe.clientLeft;
+ if(!size||!diameter)return;
+ const left=within(lensX*size-diameter/2,0,size-diameter);
+ const top=within(lensY*size-diameter/2,0,size-diameter);
+ loupe.style.left=left+'px';loupe.style.top=top+'px';
+ // Keep the point under the pointer aligned, including at the rim of the artwork.
+ const unit=504/size/3;
+ const vx=(lensX-.5)*504-(lensX*size-left-loupe.clientLeft)*unit;
+ const vy=(lensY-.5)*504-(lensY*size-top-loupe.clientTop)*unit;
+ loupe.setAttribute('viewBox',[vx,vy,loupe.clientWidth*unit,loupe.clientHeight*unit].join(' '));
+}
+function inspect(enabled){
+ seal.classList.toggle('inspect-mandala',enabled);
+ inspectButton.setAttribute('aria-pressed',String(enabled));
+ if(enabled){
+  const matrix=new DOMMatrix(getComputedStyle(stage.querySelector('.mandala')).transform);
+  loupe.querySelector('use').setAttribute('transform','rotate('+Math.atan2(matrix.b,matrix.a)*180/Math.PI+')');
+  lensX=.5;lensY=.5;placeLens();
+ }
+}
+inspectButton.addEventListener('click',()=>inspect(!seal.classList.contains('inspect-mandala')));
+function pointAt(event){
+ if(!seal.classList.contains('inspect-mandala')||event.target.closest('button'))return;
+ const r=stage.getBoundingClientRect();
+ lensX=within((event.clientX-r.left)/r.width,0,1);
+ lensY=within((event.clientY-r.top)/r.height,0,1);
+ placeLens();
+}
+stage.addEventListener('pointerdown',event=>{
+ if(seal.classList.contains('inspect-mandala')&&!event.target.closest('button')){
+  stage.setPointerCapture(event.pointerId);pointAt(event);
+ }
+});
+stage.addEventListener('pointermove',pointAt);
+inspectButton.addEventListener('keydown',event=>{
+ if(!seal.classList.contains('inspect-mandala'))return;
+ const steps={ArrowUp:[0,-.04],ArrowDown:[0,.04],ArrowLeft:[-.04,0],ArrowRight:[.04,0]};
+ const step=steps[event.key];
+ if(step){event.preventDefault();lensX=within(lensX+step[0],0,1);lensY=within(lensY+step[1],0,1);placeLens()}
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&seal.classList.contains('inspect-mandala')){inspect(false);inspectButton.focus()}});
+window.addEventListener('hashchange',()=>inspect(false));
+new ResizeObserver(placeLens).observe(stage);
+// Scale the frame independently of the artwork's continuous rotation.
+let scrollFrame=0;
+function renderScrollZoom(){
+ scrollFrame=0;
+ const progress=within(window.scrollY/Math.max(stage.clientHeight,1),0,1);
+ stage.style.setProperty('--scroll-scale',String(1-.12*progress));
+}
+function queueScrollZoom(){
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(renderScrollZoom);
+}
+window.addEventListener('scroll',queueScrollZoom,{passive:true});
+window.addEventListener('resize',queueScrollZoom);
+window.addEventListener('hashchange',queueScrollZoom);
+renderScrollZoom();
+
+document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus()});
