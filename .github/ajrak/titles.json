@@ -22,5 +22,7 @@
   "apps/zarb/index.html": "Tempo Meter",
   "apps/CS260_Routing_Lab.html": "Routing Algorithms",
   "apps/pcc26_11.html": "Beacon Detection Workshop",
-  "apps/testttt.html": "Convolution Filters"
+  "apps/testttt.html": "Convolution Filters",
+  "../CS344_Neural_Networks_Tutorial.html": "Neural Networks Tutorial",
+  "lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html": "Neural Networks Tutorial"
 }

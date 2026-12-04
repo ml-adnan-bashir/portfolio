@@ -59,34 +59,51 @@ class CustomLinks(HTMLParser):
 def catalog(site, custom, settings):
     entries = []
     seen_ids = set()
-    for folder, category in {**GROUPS,'projects':'Apps'}.items():
+    candidates = []
+    for folder, category in {**GROUPS, 'projects': 'Apps'}.items():
         root = site / folder
-        paths = sorted(p for p in root.rglob('*') if p.suffix.lower() in ('.htm','.html') and p.is_file())
-        for path in paths:
-            rel = path.relative_to(site).as_posix()
-            with path.open(encoding='utf-8-sig',errors='replace') as f:
-                head = f.read(65536)
-            tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
-            if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
+        for path in sorted(root.rglob('*')):
+            if path.suffix.lower() not in ('.htm', '.html') or not path.is_file():
                 continue
-            if folder=='projects' and re.search(r'http-equiv=["\']refresh',head,re.I):
+            parts = path.relative_to(root).parts
+            course = ''
+            if folder == 'lecture-apps' and len(parts) > 1:
+                if len(parts) > 2 or path.stem.lower() != 'index' or (root / parts[0] / 'course.txt').exists():
+                    course = parts[0]
+            candidates.append((folder, category, course, path, path.relative_to(site).as_posix()))
+
+    # GitHub's upload button defaults to the repository root. Keep the original
+    # URL and relative assets when a filename identifies a lecture course.
+    for path in sorted(site.parent.iterdir()):
+        match = re.match(r'^([a-z]{2,5})[ _-]?(\d{3})(?=[ _.\-]|$)', path.stem, re.I)
+        if match and path.is_file() and path.suffix.lower() in ('.htm', '.html'):
+            course = match[1].lower() + '-' + match[2]
+            if (site / 'lecture-apps' / course / path.name).is_file():
                 continue
-            if 'This activity is coming soon. Your instructor will add' in head:
-                continue
-            meta=settings.get(rel,{})
-            if meta.get('enabled') is False:
-                continue
-            m=re.search(r'<title\b[^>]*>(.*?)</title>',head,re.I|re.S)
-            fallback=path.parent.name if path.stem.lower()=='index' else path.stem.replace('_',' ')
-            name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
-            key='project-'+(slug(name) or 'app')
-            if key in seen_ids:
-                key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
-            seen_ids.add(key)
-            parts=path.relative_to(root).parts
-            course=parts[0] if folder=='lecture-apps' and len(parts)>1 and (root/parts[0] != path.parent or path.stem.lower()!='index' or (root/parts[0]/'course.txt').exists()) else ''
-            desc=custom.get(rel,['',''])[1] or meta.get('description','')
-            entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc))
+            candidates.append(('lecture-apps', GROUPS['lecture-apps'], course, path, '../' + path.name))
+
+    for folder, category, course, path, rel in candidates:
+        with path.open(encoding='utf-8-sig',errors='replace') as f:
+            head = f.read(65536)
+        tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
+        if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
+            continue
+        if folder=='projects' and re.search(r'http-equiv=["\']refresh',head,re.I):
+            continue
+        if 'This activity is coming soon. Your instructor will add' in head:
+            continue
+        meta=settings.get(rel,{})
+        if meta.get('enabled') is False:
+            continue
+        m=re.search(r'<title\b[^>]*>(.*?)</title>',head,re.I|re.S)
+        fallback=path.parent.name if path.stem.lower()=='index' else path.stem.replace('_',' ')
+        name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
+        key='project-'+(slug(name) or 'app')
+        if key in seen_ids:
+            key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
+        seen_ids.add(key)
+        desc=custom.get(rel,['',''])[1] or meta.get('description','')
+        entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc))
     return entries
 
 

@@ -102,7 +102,6 @@
     } catch {}
     setInterval(() => { if (!document.hidden) refreshTotal(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotal(); });
-    window.addEventListener('pageshow', event => { if (event.persisted) refreshTotal(); });
   }
 
   // Use the same reporting identities for old page links and Ajrak section navigation.
@@ -117,42 +116,39 @@
     // Project overview and actual app opens have different reporting paths.
     return new URL('overview/' + encodeURIComponent(section) + '.html', location.href);
   }
-  let previousSection = '';
-  async function recordSectionNavigation() {
-    const next = document.querySelector('.intro[data-section]')?.dataset.section;
-    if (!next || next === previousSection) return;
-    previousSection = next;
-    await record('page', sectionTarget(), document.title);
+  async function opened() {
+    await record('page', ajrak ? sectionTarget() : location, document.title);
     await refreshTotal();
-  }
-  if (ajrak) {
-    previousSection = document.querySelector('.intro[data-section]')?.dataset.section || 'home';
-    window.addEventListener('hashchange', recordSectionNavigation);
   }
 
-  async function opened() {
-    void refreshTotal();
-    if (crypto.randomUUID && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      await record('page', ajrak ? sectionTarget() : location, document.title);
-    }
-    await refreshTotal();
-  }
+  // A route or anchor change stays in the current document. History restores
+  // from the browser's page cache also skip the initial script execution.
+  window.addEventListener('hashchange', opened);
+  window.addEventListener('pageshow', event => { if (event.persisted) opened(); });
 
   function activated(event) {
     if (!event.isTrusted || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
     const link = event.target.closest?.('a[href],area[href]');
     if (!link) return;
-    const target = new URL(link.href, location.href);
+    const target = new URL(link.getAttribute('href'), document.baseURI);
     if (!/^https?:$/.test(target.protocol)) return;
     const internal = target.origin === location.origin && target.pathname.startsWith(portfolioPath);
-    // The destination records its own view for ordinary internal navigation.
+    const sameDocument = target.origin === location.origin && target.pathname === location.pathname && target.search === location.search;
+    const currentTab = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+      event.button === 0 && ['', '_self', '_top', '_parent'].includes((link.target || '').toLowerCase());
+    if (!link.hasAttribute('download') && sameDocument && currentTab && target.href.includes('#')) {
+      // Re-selecting the current hash generates neither a load nor a hashchange.
+      if (target.hash === location.hash || event.defaultPrevented) opened();
+      return;
+    }
+    // Internal HTML records its own load, including when opened in a new tab.
     if (internal && !link.hasAttribute('download') && /(?:\/|\.html?)$/i.test(target.pathname)) return;
-    if (target.hash && canonical(target) === canonical(location)) return;
-    record('link', target, link.getAttribute('aria-label') || link.textContent || link.title);
+    Promise.resolve(record('link', target, link.getAttribute('aria-label') || link.textContent || link.title))
+      .then(refreshTotal);
   }
 
   if (document.prerendering) document.addEventListener('prerenderingchange', opened, { once: true });
   else opened();
-  document.addEventListener('click', activated, true);
+  document.addEventListener('click', activated);
   document.addEventListener('auxclick', activated, true);
 })();
