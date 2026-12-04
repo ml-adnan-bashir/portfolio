@@ -50,7 +50,16 @@ body{font-size:calc(1rem * var(--scale-body,1))}h1{font-size:calc(clamp(2.7rem,1
 .intro[data-section="home"] .detail-toggle[aria-pressed=true]{color:var(--cotton);background:var(--madder)}
 .intro[data-section="home"] .inspect-mandala .mandala-stage{touch-action:none;pointer-events:auto;cursor:crosshair}
 .intro[data-section="home"] .inspect-mandala .detail-lens{position:absolute;display:block;width:36%;height:36%;overflow:hidden;border:3px solid var(--madder);border-radius:50%;background:var(--canvas);box-shadow:0 0 0 2px var(--canvas),0 4px 12px #1a252544;pointer-events:none}
-.intro[data-section="home"] .inspect-mandala #detail-help{display:block;text-align:center;font-size:.9rem}
+/* The magnifier instructions remain available through aria-describedby. */
+.school-initials{font:600 1.6rem/1 var(--type-head,serif);letter-spacing:.06em;color:var(--indigo)}
+.mandala,.detail-lens use{opacity:var(--mandala-opacity,1)}
+@media(min-width:601px){
+ .intro{grid-template-columns:minmax(0,1fr) minmax(0,min(63%,calc(44% * var(--mandala-scale,1))))}
+ .seal{width:min(100%,calc(450px * var(--mandala-scale,1)))}
+}
+@media(max-width:600px){
+ .intro .seal{width:min(100%,calc(72vw * var(--mandala-scale,1)),calc(330px * var(--mandala-scale,1)))}
+}
 @media(prefers-reduced-motion:no-preference){
  .mandala-stage{scale:var(--scroll-scale,1);transform-origin:center}
  @supports (animation-timeline:view()){

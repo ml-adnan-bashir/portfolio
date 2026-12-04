@@ -104,8 +104,10 @@ def theme_css(theme):
         if not re.fullmatch(r'#[0-9a-fA-F]{6}',v):raise ValueError('Invalid palette color')
         props[k]=v
     props.update({'tile-width':str(int(layout['tileWidthPx']))+'px','tile-height':str(int(layout['minimumTileHeightPx']))+'px'})
-    opacity=float(theme['mandala']['opacity'])
-    return ':root{'+''.join('--'+k+':'+v+';' for k,v in props.items())+'font-size:'+str(int(t['size']))+'%}.mandala{opacity:'+str(opacity)+'}'
+    mandala=theme['mandala']
+    props['mandala-scale']=str(max(50,min(150,float(mandala.get('sizePercent',100))))/100)
+    props['mandala-opacity']=str(max(0,min(1,float(mandala.get('opacity',1)))))
+    return ':root{'+''.join('--'+k+':'+v+';' for k,v in props.items())+'font-size:'+str(int(t['size']))+'%}'
 
 
 def source_page(site, filename):
