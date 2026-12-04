@@ -7,7 +7,7 @@ hero.className='intro';
 const artwork=document.querySelector('.seal');
 artwork.before(hero);
 hero.append(artwork);
-artwork.append(document.querySelector('.rotation-control'));
+artwork.querySelector('.mandala-stage').after(document.querySelector('.rotation-control'));
 const introductions=new Map(pages.map(page=>{
  const wrapper=page.querySelector('.intro');
  const copy=wrapper.firstElementChild;
@@ -79,12 +79,20 @@ function placeLens(){
  const vy=(lensY-.5)*504-(lensY*size-top-loupe.clientTop)*unit;
  loupe.setAttribute('viewBox',[vx,vy,loupe.clientWidth*unit,loupe.clientHeight*unit].join(' '));
 }
+const rotatingMandala=stage.querySelector('.mandala');
+const magnifiedPrint=loupe.querySelector('use');
+let lensFrame=0;
+function syncLensRotation(){
+ const matrix=new DOMMatrix(getComputedStyle(rotatingMandala).transform);
+ magnifiedPrint.setAttribute('transform',`matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} 0 0)`);
+ lensFrame=requestAnimationFrame(syncLensRotation);
+}
 function inspect(enabled){
+ cancelAnimationFrame(lensFrame);
  seal.classList.toggle('inspect-mandala',enabled);
  inspectButton.setAttribute('aria-pressed',String(enabled));
  if(enabled){
-  const matrix=new DOMMatrix(getComputedStyle(stage.querySelector('.mandala')).transform);
-  loupe.querySelector('use').setAttribute('transform','rotate('+Math.atan2(matrix.b,matrix.a)*180/Math.PI+')');
+  syncLensRotation();
   lensX=.5;lensY=.5;placeLens();
  }
 }
