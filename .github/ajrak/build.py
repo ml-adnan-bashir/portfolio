@@ -108,8 +108,17 @@ def theme_css(theme):
     return ':root{'+''.join('--'+k+':'+v+';' for k,v in props.items())+'font-size:'+str(int(t['size']))+'%}.mandala{opacity:'+str(opacity)+'}'
 
 
+def source_page(site, filename):
+    # If the legacy builder exports updated content, use it on the next build.
+    # The checked-in public pages are otherwise the latest Ajrak snapshots.
+    raw = (site / filename).read_text()
+    if 'id="portfolio-builder-state"' in raw or '<template id="custom-app-list">' in raw:
+        return raw
+    return (HERE / 'content' / (Path(filename).stem + '.tmpl')).read_text()
+
+
 def get_section(site,filename,key):
-    raw=(site/filename).read_text()
+    raw=source_page(site,filename)
     m=re.search(r'<section\b[^>]*\bid="'+key+r'"[^>]*>(.*?)</section>',raw,re.S)
     if not m:return ''
     return '<div class="legacy-content">'+m[1]+'</div>'
@@ -118,7 +127,7 @@ def get_section(site,filename,key):
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
-    original=(site/'index.html').read_text()
+    original=source_page(site,'index.html')
     parser=CustomLinks()
     custom=re.search(r'<template id="custom-app-list">(.*?)</template>',original,re.S)
     if custom:parser.feed(custom[1])
