@@ -156,19 +156,30 @@ def build(site):
     if custom:parser.feed(custom[1])
     settings={p.get('url'):p for p in json.loads((site/'projects-data.json').read_text())}
     entries=catalog(site,parser.links,settings)
-    # Include navigation in the page itself so it is ready on the first paint.
+    # Derive the standalone header from the same template and theme as Home.
+    header = shell.split('</header>', 1)[0] + '</header>'
+    header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
+    header = header.replace('</head>', '<base target="_top"><style>html,body{min-height:0;height:auto;overflow:hidden}</style></head>')
+    header = re.sub(r'<a class="skip-link".*?</a>', '', header)
+    prefix, links = header.split('<header class="wrap">', 1)
+    links = links.replace('href="#', 'href="index.html#')
+    header = prefix + '<header class="wrap">' + links
+    (site / 'portfolio-header.html').write_text(header + '<script src="ajrak/header-size.js"></script></body></html>')
     for entry in entries:
         app = site / entry['path']
         raw = app.read_bytes()
-        if b'id="portfolio-home-band"' in raw or not re.search(br'<body\b', raw, re.I):
+        if not re.search(br'<body\b', raw, re.I):
             continue
-        root_url = '/portfolio/site/'
-        band = ('<div id="portfolio-home-band"><a href="' + root_url +
-                'index.html#home" aria-label="Home · Adnan Bashir (AI × Art × ML)">'
-                'Adnan Bashir (AI × Art × ML)</a></div>').encode()
-        raw = re.sub(br'<html\b', b'<html data-portfolio-band', raw, count=1, flags=re.I)
-        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css"></head>', raw, count=1, flags=re.I)
-        raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + band, raw, count=1, flags=re.I)
+        raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
+        if b'id="portfolio-header-frame"' in raw:
+            continue
+        section = slug(entry['group'])
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html#{section}"></iframe>'.encode()
+        if b'data-portfolio-band' not in raw:
+            raw = re.sub(br'<html\b', b'<html data-portfolio-band', raw, count=1, flags=re.I)
+        raw = re.sub(br'<link[^>]*href="[^"]*home-band\.css[^"]*"[^>]*>', b'', raw)
+        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=full"></head>', raw, count=1, flags=re.I)
+        raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
         app.write_bytes(raw)
     bygroup=defaultdict(list)
     for e in entries:bygroup[e['group']].append(e)

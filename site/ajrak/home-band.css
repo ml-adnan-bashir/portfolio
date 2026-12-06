@@ -1,41 +1,21 @@
 @media screen {
   html[data-portfolio-band] {
-    --portfolio-band-height: 36px;
-    --portfolio-home-row: 32px;
-    border-top: calc(var(--portfolio-band-height) + var(--portfolio-home-row)) solid transparent;
+    --portfolio-header-height: 116px;
+    border-top: var(--portfolio-header-height) solid transparent;
   }
-  #portfolio-home-band {
+  #portfolio-header-frame {
     position: absolute;
     inset: 0 0 auto;
-    display: block;
     z-index: 100;
-    color: inherit;
-    pointer-events: none;
-  }
-  #portfolio-home-band::before {
-    content: "";
     display: block;
     box-sizing: border-box;
-    height: var(--portfolio-band-height);
-    border-block: 4px double #fffae8;
-    outline: 1px solid #8c2933;
-    background: #8c2933 url("home-band.svg") left top / 53.76px 53.76px repeat;
-  }
-  #portfolio-home-band a {
-    display: inline-flex;
-    align-items: center;
-    height: var(--portfolio-home-row);
-    margin-inline-start: clamp(12px, 3vw, 48px);
-    padding: 0;
-    background: transparent;
+    width: 100%;
+    max-width: none;
+    height: var(--portfolio-header-height);
     border: 0;
-    box-shadow: none;
-    color: inherit;
-    font: 14px/1.3 Georgia, serif;
-    text-decoration: none;
-    pointer-events: auto;
+    margin: 0;
+    padding: 0;
+    background: #faf8f0;
   }
-  #portfolio-home-band a:hover, #portfolio-home-band a:focus-visible { text-decoration: underline; }
-  @media (max-width:650px) { html[data-portfolio-band] { --portfolio-band-height: 25px; } }
 }
-@media print { #portfolio-home-band { display: none; } }
+@media print { #portfolio-header-frame { display: none; } }

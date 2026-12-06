@@ -1,20 +1,19 @@
 (() => {
   const site = new URL('.', document.currentScript.src);
   const brand = document.querySelector('header.wrap > a.brand[href="#home"]');
-  if (!brand && window.top === window.self && !document.getElementById('portfolio-home-band')) {
+  if (!brand && window.top === window.self && !document.getElementById('portfolio-header-frame')) {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = new URL('ajrak/home-band.css', site);
+    sheet.href = new URL('ajrak/home-band.css?v=full', site);
     document.head.append(sheet);
-    const band = document.createElement('div');
-    band.id = 'portfolio-home-band';
-    const home = document.createElement('a');
-    home.href = new URL('index.html#home', site);
-    home.textContent = 'Adnan Bashir (AI × Art × ML)';
-    home.setAttribute('aria-label', 'Home · Adnan Bashir (AI × Art × ML)');
-    band.append(home);
+    const frame = document.createElement('iframe');
+    frame.id = 'portfolio-header-frame';
+    frame.title = 'Portfolio navigation';
+    const group = location.pathname.match(/\/(research-apps|lecture-apps|apps)\//);
+    frame.src = new URL('portfolio-header.html#' + (group?.[1] || 'home'), site);
     document.documentElement.dataset.portfolioBand = '';
-    document.body.prepend(band);
+    document.getElementById('portfolio-home-band')?.remove();
+    document.body.prepend(frame);
   }
   const relativePath = location.pathname.slice(site.pathname.length);
   const inCollection = location.pathname.startsWith(site.pathname) &&
