@@ -42,3 +42,67 @@
     background-color: #202925;
   }
 }
+
+@font-face {
+  font-family: "Ajrak Roman";
+  src: url("../type/lmroman12-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@media screen {
+  html[data-ajrak-app] {
+    --ajrak-paper: #faf8f0;
+    --ajrak-ink: #202826;
+    --ajrak-rule: #a49c83;
+    --ajrak-teal: #416d63;
+  }
+  html[data-ajrak-app="dark"], html[data-ajrak-app][data-theme="dark"], html[data-ajrak-app] body[data-theme="dark"] {
+    --ajrak-paper: #1e2b29;
+    --ajrak-ink: #fffae8;
+    --ajrak-rule: #778d80;
+    --ajrak-teal: #91bbae;
+  }
+  html[data-ajrak-app] body {
+    background-color: var(--ajrak-paper);
+    color: var(--ajrak-ink);
+    background-image: radial-gradient(ellipse at top right, #416d631c, transparent 55%),
+                      linear-gradient(120deg, transparent 55%, #8c29330c);
+  }
+  html[data-ajrak-app] :is(h1,h2) {
+    font-family: "Ajrak Roman", Georgia, serif;
+  }
+  html[data-ajrak-app] :is(.card,.panel,.tile,article,fieldset,dialog,[role="dialog"]) {
+    border-color: var(--ajrak-rule);
+    border-radius: 4px;
+    box-shadow: inset 3px 0 #416d638c, 0 2px 8px #20282612;
+  }
+  html[data-ajrak-app] :is(input,select,textarea):not([type="range"]):not([type="checkbox"]):not([type="radio"]) {
+    border-color: var(--ajrak-rule);
+  }
+  html[data-ajrak-app] :is(th,nav,header,.toolbar,.topbar) {
+    border-block-end-color: var(--ajrak-teal);
+  }
+  html[data-ajrak-app] :is(button.primary,.btn-primary,button[type="submit"]) {
+    background-color: #416d63;
+    color: #fffae8;
+    border-color: #314e47;
+  }
+  #portfolio-app-mandala {
+    display: block;
+    pointer-events: none;
+    position: fixed;
+    z-index: 12;
+    width: clamp(90px, 15vmin, 175px);
+    aspect-ratio: 1;
+    inset: auto 1vw 1vh auto;
+    opacity: .20;
+    background: url("app-mandala.svg") center / contain no-repeat;
+    animation: portfolio-app-rotation 110s linear infinite;
+  }
+  @keyframes portfolio-app-rotation { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) {
+    #portfolio-app-mandala { animation: none; }
+  }
+}
+@media print { #portfolio-app-mandala { display: none; } }

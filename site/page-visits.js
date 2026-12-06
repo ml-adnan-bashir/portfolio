@@ -10,7 +10,28 @@
     theme.rel = 'stylesheet';
     theme.href = new URL('ajrak/apps.css', site);
     theme.dataset.ajrakAppTheme = '';
+    const root = document.documentElement;
+    function matchSurface() {
+      for (const surface of [document.body, root]) {
+        const rgba = getComputedStyle(surface).backgroundColor.match(/[\d.]+/g);
+        if (rgba && (rgba.length === 3 || Number(rgba[3]) > 0.5)) {
+          const [r, g, b] = rgba.map(Number);
+          root.dataset.ajrakApp = 0.21*r + 0.72*g + 0.07*b < 125 ? 'dark' : 'light';
+          return;
+        }
+      }
+      const color = getComputedStyle(document.body).color.match(/[\d.]+/g);
+      root.dataset.ajrakApp = color && Number(color[1]) > 165 ? 'dark' : 'light';
+    }
+    matchSurface();
     document.head.append(theme);
+    const mandala = document.createElement('div');
+    mandala.id = 'portfolio-app-mandala';
+    mandala.setAttribute('aria-hidden', 'true');
+    document.body.append(mandala);
+    document.addEventListener('fullscreenchange', () => {
+      (document.fullscreenElement || document.body).append(mandala);
+    });
   }
   if (!document.querySelector('script[data-portfolio-type]')) {
     const controls = document.createElement('script');
