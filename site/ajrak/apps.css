@@ -93,7 +93,7 @@
     pointer-events: none;
     position: fixed;
     z-index: 12;
-    width: clamp(90px, 15vmin, 175px);
+    width: clamp(42px, 7vmin, 76px);
     aspect-ratio: 1;
     inset: auto 1vw 1vh auto;
     opacity: .20;

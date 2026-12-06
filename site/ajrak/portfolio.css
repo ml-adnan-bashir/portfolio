@@ -244,3 +244,11 @@ upstream distribution of the Latin Modern fonts.
 .skip-link{position:absolute;left:-10000px}.skip-link:focus{position:relative;left:0}
 #visit-counter{max-width:min(1050px,89%);margin:.25rem auto .35rem;text-align:right;font:normal 11px/1.25 var(--type-body,system-ui);font-variant-numeric:tabular-nums;color:var(--soot)}
 .legacy-content{max-width:58rem;margin-block:2rem}.legacy-content details,.legacy-content article{margin:1rem 0;padding:1rem;border:1px solid var(--indigo);max-width:none}.legacy-content summary{cursor:pointer}.legacy-content summary h3{display:inline}.legacy-content h3 small,.legacy-content .tags span{display:inline-block;margin-left:.6em}.legacy-content .plus,.legacy-content .number{display:none}.equation{overflow-x:auto}.document-card img{max-width:14rem}.legacy-content .credentials strong{display:block}.legacy-content :is(.equation-meta,.tags){display:flex;gap:1rem;flex-wrap:wrap}.legacy-content .eyebrow{font-weight:bold}.course-jump{display:flex;gap:1rem;flex-wrap:wrap}.legacy-content a{text-underline-offset:.2em}
+
+.document-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
+.document-grid .document-card{min-width:0;padding:1rem}
+.document-card .paper-frame{display:grid;gap:.65rem;text-decoration:none}
+.document-card .frame-caption{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.document-card .paper-mat{display:grid;place-items:center;padding:.75rem;background:#eae6db}
+.document-card .paper-mat img{display:block;width:100%;height:clamp(12rem,28vw,20rem);max-width:100%;object-fit:contain}
+.document-card .frame-open,.document-card .document-copy{display:block;margin-block:.5rem}

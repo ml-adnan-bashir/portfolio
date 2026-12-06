@@ -174,9 +174,24 @@ def build(site):
         fragments['TEACHING']=fragments['TEACHING'].replace('lecture-apps.html#'+code,'#lecture-apps/'+course_id(code))
     fragments['PAPERS']=get_section(site,'research.html','papers')
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
-    if state:
-        resources=[d for d in json.loads(state[1]).get('documents',[]) if d.get('kind')!='paper' and d.get('enabled',True) and (site/d.get('url','')).is_file()]
-        if resources:fragments['TEACHING']+='<h2>Teaching resources</h2>'+grid(tile(d['title'],quote(d['url']),d.get('description','')) for d in resources)
+    documents = json.loads(state[1]).get('documents', []) if state else []
+    by_url = {doc.get('url'): doc for doc in documents}
+    resources = []
+    for pdf in sorted((site / 'pdfs').glob('*.pdf')):
+        url = pdf.relative_to(site).as_posix()
+        doc = by_url.get(url, {})
+        if f'href="{url}"' in fragments['PAPERS'] or doc.get('kind') == 'paper' or not doc.get('enabled', True):
+            continue
+        title = doc.get('title') or pdf.stem.replace('-', ' ').title()
+        title = escape(title.replace('Mcq', 'MCQ').replace('Nat Ics', 'NAT-ICS'))
+        preview = site / 'previews' / (pdf.stem + '.webp')
+        image = ''
+        if preview.is_file():
+            image = f'<span class="paper-mat"><img src="{quote(preview.relative_to(site).as_posix())}" alt="" loading="lazy"></span>'
+        href = quote(url)
+        resources.append(f'<article class="document-card"><a class="paper-frame" href="{href}" target="_blank" rel="noopener">{image}<strong>{title}</strong></a><a href="{href}" download>Download PDF ↓</a></article>')
+    if resources:
+        fragments['TEACHING'] += '<h2>Teaching resources</h2><div class="document-grid">' + ''.join(resources) + '</div>'
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)
