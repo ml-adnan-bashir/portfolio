@@ -245,8 +245,10 @@ upstream distribution of the Latin Modern fonts.
 #visit-counter{max-width:min(1050px,89%);margin:.25rem auto .35rem;text-align:right;font:normal 11px/1.25 var(--type-body,system-ui);font-variant-numeric:tabular-nums;color:var(--soot)}
 .legacy-content{max-width:58rem;margin-block:2rem}.legacy-content details,.legacy-content article{margin:1rem 0;padding:1rem;border:1px solid var(--indigo);max-width:none}.legacy-content summary{cursor:pointer}.legacy-content summary h3{display:inline}.legacy-content h3 small,.legacy-content .tags span{display:inline-block;margin-left:.6em}.legacy-content .plus,.legacy-content .number{display:none}.equation{overflow-x:auto}.document-card img{max-width:14rem}.legacy-content .credentials strong{display:block}.legacy-content :is(.equation-meta,.tags){display:flex;gap:1rem;flex-wrap:wrap}.legacy-content .eyebrow{font-weight:bold}.course-jump{display:flex;gap:1rem;flex-wrap:wrap}.legacy-content a{text-underline-offset:.2em}
 
-.document-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
-.document-grid .document-card{min-width:0;padding:1rem}
+.document-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:stretch}
+.document-grid .document-card{min-width:0;padding:1rem;display:flex;flex-direction:column}
+.document-grid .document-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.document-grid .document-copy > a[download],.document-grid .document-card > a[download]{margin-top:auto;align-self:flex-start}
 .document-card .paper-frame{display:grid;gap:.65rem;text-decoration:none}
 .document-card .frame-caption{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
 .document-card .paper-mat{display:grid;place-items:center;padding:.75rem;background:#eae6db}
