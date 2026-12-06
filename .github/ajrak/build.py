@@ -145,6 +145,9 @@ def get_section(site,filename,key):
 
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
+    paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
+    shell = shell.replace('<strong>Papers</strong>', paper_icon + '<strong>Papers</strong>')
+    shell = shell.replace('Publications and diagrams', 'Research and teaching PDFs').replace('Publications and research diagrams.', 'Research papers, diagrams, and teaching PDFs.')
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
     original=source_page(site,'index.html')
     parser=CustomLinks()
@@ -191,7 +194,9 @@ def build(site):
         href = quote(url)
         resources.append(f'<article class="document-card"><a class="paper-frame" href="{href}" target="_blank" rel="noopener">{image}<strong>{title}</strong></a><a href="{href}" download>Download PDF ↓</a></article>')
     if resources:
-        fragments['TEACHING'] += '<h2>Teaching resources</h2><div class="document-grid">' + ''.join(resources) + '</div>'
+        resource_grid = '<h2>Teaching resources</h2><div class="document-grid">' + ''.join(resources) + '</div>'
+        fragments['PAPERS'] += resource_grid
+        fragments['TEACHING'] += resource_grid
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)
