@@ -1,5 +1,21 @@
 (() => {
   const site = new URL('.', document.currentScript.src);
+  const brand = document.querySelector('header.wrap > a.brand[href="#home"]');
+  if (!brand && window.top === window.self && !document.getElementById('portfolio-home-band')) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = new URL('ajrak/home-band.css', site);
+    document.head.append(sheet);
+    const band = document.createElement('div');
+    band.id = 'portfolio-home-band';
+    const home = document.createElement('a');
+    home.href = new URL('index.html#home', site);
+    home.textContent = 'Adnan Bashir (AI × Art × ML)';
+    home.setAttribute('aria-label', 'Home · Adnan Bashir (AI × Art × ML)');
+    band.append(home);
+    document.documentElement.dataset.portfolioBand = '';
+    document.body.prepend(band);
+  }
   const relativePath = location.pathname.slice(site.pathname.length);
   const inCollection = location.pathname.startsWith(site.pathname) &&
     /^(?:apps|lecture-apps|research-apps|projects)\//.test(relativePath);

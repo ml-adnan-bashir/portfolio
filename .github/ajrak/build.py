@@ -145,6 +145,7 @@ def get_section(site,filename,key):
 
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
+    shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>Adnan Bashir (AI × Art × ML)</small></a>', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Papers</strong>', paper_icon + '<strong>Papers</strong>')
     shell = shell.replace('Publications and diagrams', 'Research and teaching PDFs').replace('Publications and research diagrams.', 'Research papers, diagrams, and teaching PDFs.')

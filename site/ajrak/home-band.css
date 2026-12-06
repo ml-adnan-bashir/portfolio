@@ -1,0 +1,31 @@
+@media screen {
+  html[data-portfolio-band] {
+    --portfolio-band-height: 36px;
+    border-top: var(--portfolio-band-height) solid transparent;
+  }
+  #portfolio-home-band {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2147483646;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--portfolio-band-height);
+    padding-inline: clamp(8px, 3vw, 48px);
+    border-block: 4px double #fffae8;
+    outline: 1px solid #8c2933;
+    background: #8c2933 url("home-band.svg") left top / 53.76px 53.76px repeat;
+    pointer-events: none;
+  }
+  #portfolio-home-band a {
+    pointer-events: auto;
+    padding: 0 8px;
+    background: #faf8f0;
+    color: #202826;
+    font: 14px/1.45 Georgia, serif;
+    text-decoration: none;
+  }
+  #portfolio-home-band a:hover, #portfolio-home-band a:focus-visible { text-decoration: underline; }
+  @media (max-width:650px) { html[data-portfolio-band] { --portfolio-band-height: 25px; } }
+}
+@media print { #portfolio-home-band { display: none; } }
