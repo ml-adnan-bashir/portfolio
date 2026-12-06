@@ -88,7 +88,7 @@ def catalog(site, custom, settings):
         tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
         if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
             continue
-        if folder=='projects' and re.search(r'http-equiv=["\']refresh',head,re.I):
+        if re.search(r'http-equiv=["\']refresh',head,re.I):
             continue
         if 'This activity is coming soon. Your instructor will add' in head:
             continue
@@ -160,7 +160,7 @@ def build(site):
     header = shell.split('</header>', 1)[0] + '</header>'
     header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
     header = header.replace('</head>', '<base target="_top"><style>html,body{min-height:0;height:auto;overflow:hidden}</style></head>')
-    header = re.sub(r'<a class="skip-link".*?</a>', '', header)
+    header = re.sub(r'<a\b[^>]*\bclass="skip-link"[^>]*>.*?</a>', '', header)
     prefix, links = header.split('<header class="wrap">', 1)
     links = links.replace('href="#', 'href="index.html#')
     header = prefix + '<header class="wrap">' + links
@@ -184,7 +184,7 @@ def build(site):
     bygroup=defaultdict(list)
     for e in entries:bygroup[e['group']].append(e)
     def card(e):
-        return tile(e['title'],'#'+e['key'],e['course'].upper(),ICONS.get(e['title'],GENERIC))
+        return tile(e['title'],quote(e['path']),e['course'].upper(),ICONS.get(e['title'],GENERIC))
     fragments={k.upper():grid(card(e) for e in bygroup[v]) for k,v in GROUPS.items()}
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
@@ -226,6 +226,8 @@ def build(site):
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)
+    for entry in entries:
+        shell = shell.replace(f'href="#{entry["key"]}"', f'href="{quote(entry["path"])}"')
     assert not re.search(r'@@[A-Z-]+@@',shell)
     (site/'index.html').write_text(shell)
     # Maintain old external URLs, course jump links and the original builder's source files.

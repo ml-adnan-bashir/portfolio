@@ -254,3 +254,10 @@ upstream distribution of the Latin Modern fonts.
 .document-card .paper-mat{display:grid;place-items:center;padding:.75rem;background:#eae6db}
 .document-card .paper-mat img{display:block;width:100%;height:clamp(12rem,28vw,20rem);max-width:100%;object-fit:contain}
 .document-card .frame-open,.document-card .document-copy{display:block;margin-block:.5rem}
+
+/* Use the same card frame and row spacing in both document collections. */
+.legacy-content:has(> .document-grid){max-width:none}
+.document-grid > article.document-card{margin:0;border:1px solid var(--indigo);min-width:0}
+.document-grid > article.document-card > a[download]{padding-top:.5rem}
+.document-grid .frame-caption{align-items:baseline}
+.document-grid :is(.paper-frame,.document-copy){min-width:0;overflow-wrap:break-word}
