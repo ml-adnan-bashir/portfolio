@@ -14,8 +14,19 @@ const introductions=new Map(pages.map(page=>{
  wrapper.remove();
  return [page,copy];
 }));
+const projectDestinations=new Map();
+for(const page of pages.filter(page=>page.id.startsWith('project-'))){
+ const resource=page.querySelector('a.tile[href]:not([href^="#"])');
+ if(resource)projectDestinations.set(page.id,resource.href);
+}
+for(const link of document.querySelectorAll('a[href^="#project-"]')){
+ const destination=projectDestinations.get(link.hash.slice(1));
+ if(destination)link.href=destination;
+}
 function route(){
  const parts=location.hash.slice(1).split('/');
+ const destination=projectDestinations.get(parts[0]);
+ if(destination){location.replace(destination);return}
  const aliases={journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
  if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
