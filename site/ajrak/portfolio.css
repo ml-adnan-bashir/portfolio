@@ -247,7 +247,7 @@ upstream distribution of the Latin Modern fonts.
 
 .document-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:stretch}
 .document-grid .document-card{min-width:0;padding:1rem;display:flex;flex-direction:column}
-.document-grid .document-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.document-grid .document-card .document-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}
 .document-grid .document-copy > a[download],.document-grid .document-card > a[download]{margin-top:auto;align-self:flex-start}
 .document-card .paper-frame{display:grid;gap:.65rem;text-decoration:none}
 .document-card .frame-caption{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
