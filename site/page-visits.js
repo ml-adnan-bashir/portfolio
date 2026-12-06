@@ -1,4 +1,17 @@
 (() => {
+  const site = new URL('.', document.currentScript.src);
+  const relativePath = location.pathname.slice(site.pathname.length);
+  const inCollection = location.pathname.startsWith(site.pathname) &&
+    /^(?:apps|lecture-apps|research-apps|projects)\//.test(relativePath);
+  const rootLecture = location.pathname.startsWith(new URL('../', site).pathname) &&
+    /^[a-z]{2,5}[ _-]?\d{3}[ _.\-].*\.html?$/i.test(location.pathname.split('/').pop());
+  if ((inCollection || rootLecture) && !document.querySelector('[data-ajrak-app-theme]')) {
+    const theme = document.createElement('link');
+    theme.rel = 'stylesheet';
+    theme.href = new URL('ajrak/apps.css', site);
+    theme.dataset.ajrakAppTheme = '';
+    document.head.append(theme);
+  }
   if (!document.querySelector('script[data-portfolio-type]')) {
     const controls = document.createElement('script');
     controls.dataset.portfolioType = '';
