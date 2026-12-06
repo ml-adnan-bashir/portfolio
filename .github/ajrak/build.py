@@ -156,6 +156,20 @@ def build(site):
     if custom:parser.feed(custom[1])
     settings={p.get('url'):p for p in json.loads((site/'projects-data.json').read_text())}
     entries=catalog(site,parser.links,settings)
+    # Include navigation in the page itself so it is ready on the first paint.
+    for entry in entries:
+        app = site / entry['path']
+        raw = app.read_bytes()
+        if b'id="portfolio-home-band"' in raw or not re.search(br'<body\b', raw, re.I):
+            continue
+        root_url = '/portfolio/site/'
+        band = ('<div id="portfolio-home-band"><a href="' + root_url +
+                'index.html#home" aria-label="Home · Adnan Bashir (AI × Art × ML)">'
+                'Adnan Bashir (AI × Art × ML)</a></div>').encode()
+        raw = re.sub(br'<html\b', b'<html data-portfolio-band', raw, count=1, flags=re.I)
+        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css"></head>', raw, count=1, flags=re.I)
+        raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + band, raw, count=1, flags=re.I)
+        app.write_bytes(raw)
     bygroup=defaultdict(list)
     for e in entries:bygroup[e['group']].append(e)
     def card(e):
