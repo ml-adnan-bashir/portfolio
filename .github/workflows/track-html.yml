@@ -20,6 +20,8 @@ jobs:
           ref: master
       - name: Run repository layout tests
         run: python3 -m unittest discover -s tests -v
+      - name: Test analytics event handling without recording real visits
+        run: node tests/test_analytics.cjs
       - name: Add the shared tracker to published HTML pages
         shell: python
         run: |
@@ -86,6 +88,8 @@ jobs:
           rm -rf "$RUNNER_TEMP/portfolio-pages/.github"
       - name: Render Ajrak portfolio and discover uploaded apps
         run: python3 .github/ajrak/build.py "$RUNNER_TEMP/portfolio-pages/site"
+      - name: Verify tracker coverage across the staged public site
+        run: python3 scripts/check_tracker_coverage.py "$RUNNER_TEMP/portfolio-pages"
       - name: Save the catalog and instrumented HTML in the publishing branch
         run: |
           cp "$RUNNER_TEMP/portfolio-pages/site/index.html" site/index.html
@@ -98,3 +102,6 @@ jobs:
         with:
           path: ${{ runner.temp }}/portfolio-pages
       - uses: actions/deploy-pages@v4
+      - name: Read-only live analytics counter health check
+        continue-on-error: true
+        run: python3 scripts/check_analytics_health.py

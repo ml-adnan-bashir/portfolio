@@ -261,3 +261,6 @@ upstream distribution of the Latin Modern fonts.
 .document-grid > article.document-card > a[download]{padding-top:.5rem}
 .document-grid .frame-caption{align-items:baseline}
 .document-grid :is(.paper-frame,.document-copy){min-width:0;overflow-wrap:break-word}
+
+/* Mathematical notes: KaTeX-generated semantic MathML, responsive equation cards. */
+.legacy-content .equation-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}.legacy-content .equation-card{min-width:0;margin:0}.legacy-content .equation{padding:1.15rem .35rem;overflow-x:auto;overscroll-behavior-inline:contain;text-align:center}.legacy-content .equation math{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math;font-size:clamp(1rem,2.6vw,1.5rem);color:var(--soot);max-width:none}.legacy-content .equation:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}

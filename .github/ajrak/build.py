@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import sys
+import subprocess
 from collections import defaultdict
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -248,7 +249,8 @@ def build(site):
     for entry in entries:
         shell = shell.replace(f'href="#{entry["key"]}"', f'href="{quote(entry["path"])}"')
     assert not re.search(r'@@[A-Z-]+@@',shell)
-    (site/'index.html').write_text(shell)
+    (site/'index.html').write_text(shell, encoding='utf-8')
+    subprocess.run(['node', str(HERE.parent.parent / 'scripts' / 'render_math.cjs'), str(site)], check=True)
     # Maintain old external URLs, course jump links and the original builder's source files.
     routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS}}
     for filename,route in routes.items():

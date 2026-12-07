@@ -91,11 +91,21 @@
       } catch { /* Visits still count when browser storage is unavailable. */ }
     }
     const send = () => fetch(endpoint, {
-      method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'
+      method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+      ...(typeof AbortSignal.timeout === 'function' ? {signal: AbortSignal.timeout(8000)} : {})
     });
     // The id is reused if delivery is uncertain so the collector can deduplicate.
-    return send().then(response => response.status >= 500 ? send() : response)
-      .catch(() => send()).catch(() => {});
+    return (async () => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const response = await send();
+          if (response.ok) return true;
+          if (response.status < 500 && response.status !== 429) break;
+        } catch { /* Retry once with the same event ID. */ }
+      }
+      console.warn('Portfolio visit could not be confirmed.');
+      return false;
+    })();
   }
 
   const status = document.querySelector('#visit-counter .visit-counter-status');
@@ -133,22 +143,27 @@
     if (!status) return;
     const id = ++requestId;
     try {
-      const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000)});
+      const response = await fetch(new URL('/visits', endpoint), {cache:'no-store', credentials:'omit', ...(typeof AbortSignal.timeout === 'function' ? {signal:AbortSignal.timeout(10000)} : {})});
       if (!response.ok) throw new Error();
       const {total} = await response.json();
-      if (!Number.isSafeInteger(total)) throw new Error();
+      if (!Number.isSafeInteger(total) || total < 0) throw new Error('Invalid visit count');
       if (id === requestId) {
         showTotal(total);
         try { localStorage.setItem('portfolio-confirmed-visits', String(total)); } catch {}
       }
     } catch {
-      if (id === requestId) { status.classList.add('counter-error'); status.textContent = 'Last confirmed count · reconnecting'; }
+      if (id === requestId) {
+        status.classList.add('counter-error');
+        const confirmed = status.textContent.match(/[\d,.\s]+$/)?.[0]?.trim();
+        status.textContent = confirmed && /\d/.test(confirmed) ? 'Last confirmed visits · ' + confirmed + ' · reconnecting' : 'Page visits · reconnecting';
+      }
     }
   }
   if (status) {
     try {
-      const cached = Number(localStorage.getItem('portfolio-confirmed-visits'));
-      if (Number.isSafeInteger(cached) && cached >= 1814) showTotal(cached);
+      const saved = localStorage.getItem('portfolio-confirmed-visits');
+      const cached = Number(saved);
+      if (saved !== null && Number.isSafeInteger(cached) && cached >= 0) showTotal(cached);
     } catch {}
     setInterval(() => { if (!document.hidden) refreshTotal(); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotal(); });
@@ -197,6 +212,7 @@
       .then(refreshTotal);
   }
 
+  if (status && !document.prerendering) refreshTotal();
   if (document.prerendering) document.addEventListener('prerenderingchange', opened, { once: true });
   else opened();
   document.addEventListener('click', activated);
