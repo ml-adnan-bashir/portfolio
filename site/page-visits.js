@@ -9,8 +9,8 @@
     const frame = document.createElement('iframe');
     frame.id = 'portfolio-header-frame';
     frame.title = 'Portfolio navigation';
-    const group = location.pathname.match(/\/(research-apps|lecture-apps|apps)\//);
-    frame.src = new URL('portfolio-header.html?v=home-size#' + (group?.[1] || 'home'), site);
+    const group = location.pathname.match(/\/(research-apps|lecture-apps|apps|Almari)\//);
+    frame.src = new URL('portfolio-header.html?v=home-size#' + (group?.[1]?.toLowerCase() || 'home'), site);
     document.documentElement.dataset.portfolioBand = '';
     document.getElementById('portfolio-home-band')?.remove();
     document.body.prepend(frame);
@@ -20,7 +20,8 @@
     /^(?:apps|lecture-apps|research-apps|projects)\//.test(relativePath);
   const rootLecture = location.pathname.startsWith(new URL('../', site).pathname) &&
     /^[a-z]{2,5}[ _-]?\d{3}[ _.\-].*\.html?$/i.test(location.pathname.split('/').pop());
-  if ((inCollection || rootLecture) && !document.querySelector('[data-ajrak-app-theme]')) {
+  const inAlmari = location.pathname.startsWith(new URL('../Almari/', site).pathname);
+  if ((inCollection || rootLecture || inAlmari) && !document.querySelector('[data-ajrak-app-theme]')) {
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
     theme.href = new URL('ajrak/apps.css', site);
@@ -159,7 +160,7 @@
     const hero = document.querySelector('.intro[data-section]');
     const section = hero?.dataset.section || 'home';
     const pages = {home:'index', about:'about', research:'research', papers:'research', teaching:'teaching',
-      'all-projects':'projects', 'research-apps':'research-apps', 'lecture-apps':'lecture-apps', apps:'apps'};
+      'all-projects':'projects', 'research-apps':'research-apps', 'lecture-apps':'lecture-apps', apps:'apps', almari:'almari'};
     const name = pages[section];
     if (name) return new URL(name + '.html', location.href);
     // Project overview and actual app opens have different reporting paths.

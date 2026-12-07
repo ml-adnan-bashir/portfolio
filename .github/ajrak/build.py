@@ -10,9 +10,11 @@ from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
+from portfolio_layout import almari_paths, LEGACY_ROUTES, write_legacy_redirects, validate_release
 TITLES = json.loads((HERE / 'titles.json').read_text())
 ICONS = json.loads((HERE / 'icons.json').read_text())
-GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps'}
+GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps', 'almari': 'Almari'}
 GENERIC = 'M3 5h26v22H3z M3 11h26 M7 8h1 M11 8h1 M10 17l-3 3 3 3m12-6 3 3-3 3'
 
 
@@ -61,6 +63,8 @@ def catalog(site, custom, settings):
     seen_ids = set()
     candidates = []
     for folder, category in {**GROUPS, 'projects': 'Apps'}.items():
+        if folder == 'almari':
+            continue
         root = site / folder
         for path in sorted(root.rglob('*')):
             if path.suffix.lower() not in ('.htm', '.html') or not path.is_file():
@@ -82,28 +86,36 @@ def catalog(site, custom, settings):
                 continue
             candidates.append(('lecture-apps', GROUPS['lecture-apps'], course, path, '../' + path.name))
 
+    for path in almari_paths(site.parent):
+        rel = '../' + path.relative_to(site.parent).as_posix()
+        candidates.append(('almari', GROUPS['almari'], '', path, rel))
+
     for folder, category, course, path, rel in candidates:
         with path.open(encoding='utf-8-sig',errors='replace') as f:
             head = f.read(65536)
         tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
-        if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
+        if folder != 'almari' and not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
             continue
-        if re.search(r'http-equiv=["\']refresh',head,re.I):
+        is_redirect = bool(re.search(r'http-equiv=["\']refresh',head,re.I))
+        if folder != 'almari' and is_redirect:
             continue
-        if 'This activity is coming soon. Your instructor will add' in head:
+        if folder != 'almari' and 'This activity is coming soon. Your instructor will add' in head:
             continue
         meta=settings.get(rel,{})
-        if meta.get('enabled') is False:
+        if folder != 'almari' and meta.get('enabled') is False:
             continue
         m=re.search(r'<title\b[^>]*>(.*?)</title>',head,re.I|re.S)
         fallback=path.parent.name if path.stem.lower()=='index' else path.stem.replace('_',' ')
-        name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
+        alias_title = None
+        if folder == 'almari' and is_redirect and path.parent == site.parent / 'Almari':
+            alias_title = TITLES.get(LEGACY_ROUTES.get(path.name, '').removeprefix('site/'))
+        name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or alias_title or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
         key='project-'+(slug(name) or 'app')
         if key in seen_ids:
             key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
         seen_ids.add(key)
         desc=custom.get(rel,['',''])[1] or meta.get('description','')
-        entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc))
+        entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc,redirect=is_redirect))
     return entries
 
 
@@ -145,6 +157,9 @@ def get_section(site,filename,key):
 
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
+    shell = shell.replace('<a href="#apps">Apps</a>', '<a href="#apps">Apps</a><a href="#almari">Almari</a>', 1)
+    shell = shell.replace('</div>@@HOME-EXTRA@@', '@@ALMARI-TILE@@</div>@@HOME-EXTRA@@', 1)
+    shell = shell.replace('@@APPS@@</section>', '@@APPS@@</section>' + page('almari', 'Portfolio', 'Almari', 'A collection of standalone resources, tools and experiments.', '@@ALMARI@@'), 1)
     shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>Adnan Bashir (AI × Art × ML)</small></a>', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Papers</strong>', paper_icon + '<strong>Papers</strong>')
@@ -167,6 +182,8 @@ def build(site):
     header = prefix + '<header class="wrap">' + links
     (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=home-size"></script></body></html>')
     for entry in entries:
+        if entry['redirect']:
+            continue
         app = site / entry['path']
         raw = app.read_bytes()
         if not re.search(br'<body\b', raw, re.I):
@@ -194,6 +211,7 @@ def build(site):
     for code in courses:
         file=site/'lecture-apps'/code/'course.txt'
         course_names[code]=(file.read_text(errors='replace').strip().splitlines() or [code])[0] if file.exists() else (code.upper() or 'Other lecture apps')
+    fragments['ALMARI-TILE'] = tile('Almari', '#almari', 'Standalone resources and experiments', 'M4 3h24v26H4z M16 3v26 M4 12h24 M12 18h1 M20 18h1')
     fragments['LECTURE-APPS']='<div class="course-jump">'+''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() or "Other")}</a>' for c in sorted(courses))+'</div>'+''.join(f'<h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'+grid(card(e) for e in courses[c]) for c in sorted(courses))
     fragments['ALL-PROJECTS']=''.join('<h2>'+g+'</h2>'+grid(card(e) for e in bygroup[g]) for g in GROUPS.values())
     fragments['PROJECT-PAGES']=''.join(page(e['key'],e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile(e['group'],'#'+slug(e['group']),'Return to collection')])) for e in entries)
@@ -242,6 +260,8 @@ def build(site):
     # from the public artifact; the owner's visual editor is hosted separately.
     for admin_page in site.glob('index-builder*.html'):
         admin_page.unlink()
+    write_legacy_redirects(site.parent)
+    validate_release(site.parent)
     print('Published catalog:',len(entries),'apps in',len(courses),'lecture groups')
 
 

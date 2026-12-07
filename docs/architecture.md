@@ -1,0 +1,44 @@
+# Portfolio maintenance guide
+
+## Source of truth
+
+- `site/apps/`, `site/lecture-apps/` and `site/research-apps/` contain canonical existing applications.
+- `Almari/` contains public standalone resources. Upload a self-contained HTML file or a directory with its relative assets. The catalog recognizes .html and .htm (case-insensitive) recursively, except the reserved `Almari/index.html` and hidden paths.
+- `.github/ajrak/` holds the theme's source templates and build logic. Do not manually edit the generated home page to add catalog entries.
+- `scripts/legacy-routes.json` maps historical root URLs to their canonical applications. Keep these mappings when moving resources; never overwrite an existing URL silently.
+
+## Public links
+
+- Home: `/portfolio/`
+- Collection: `/portfolio/Almari/`
+- Direct upload: `/portfolio/Almari/<filename>.html`
+
+Use the exact file-name casing. Existing root app URLs are generated in the Pages staging tree, not stored in the repository root. The Almari archive links point to the original apps rather than duplicating their source code.
+
+## Release flow
+
+1. Commit an upload to master.
+2. GitHub Actions runs regression tests and adds the existing shared visit tracker to non-redirect HTML.
+3. The Ajrak builder creates the visitor catalog and navigation in a separate staging directory, retains relative resource paths, and recreates historical URLs.
+4. The release validator checks required navigation pages, every Almari tile and historical URL target.
+5. Pages deployment occurs only after the build and validation succeed.
+
+To preview locally, work in a disposable staging copy, not the checked-out source tree. From the repository root:
+
+```sh
+python3 -m unittest discover -s tests -v
+stage=$(mktemp -d)
+git archive HEAD | tar -x -C "$stage"
+python3 .github/ajrak/build.py "$stage/site"
+python3 -m http.server 8000 --directory "$stage"
+```
+
+The workflow also instruments HTML before staging; a local preview omits that separate instrumentation step. Some production analytics and header URLs are tied to the published site origin.
+
+## Publishing safety
+
+Everything uploaded to the public repository can be accessed by visitors, even when not listed in the catalog. Do not upload student marks, credentials, unpublished private data, or confidential records. Client-side password prompts and hidden links are not access control. Keep sensitive tools and server-side secrets outside the public Pages repository.
+
+## Maintenance
+
+Before deleting or relocating a published file, identify existing direct URLs and relative assets. Keep URL changes atomic and update the compatibility map. Review the Actions logs if a release fails. The validation checks collection discovery and known routes; it is not a full browser, accessibility or security audit.

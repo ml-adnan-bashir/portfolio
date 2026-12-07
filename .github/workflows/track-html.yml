@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: master
+      - name: Run repository layout tests
+        run: python3 -m unittest discover -s tests -v
       - name: Add the shared tracker to published HTML pages
         shell: python
         run: |
@@ -80,7 +82,7 @@ jobs:
       - name: Stage the portfolio for publication
         run: |
           mkdir "$RUNNER_TEMP/portfolio-pages"
-          git ls-files -z | tar --exclude='.github/*' --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/portfolio-pages"
+          git ls-files -z -- . ':(top,exclude).github/**' ':(top,exclude)scripts/**' ':(top,exclude)tests/**' ':(top,exclude)docs/**' ':(top,exclude)README.md' ':(top,exclude)SECURITY.md' ':(top,exclude).gitignore' | tar --null -T - -cf - | tar -xf - -C "$RUNNER_TEMP/portfolio-pages"
           rm -rf "$RUNNER_TEMP/portfolio-pages/.github"
       - name: Render Ajrak portfolio and discover uploaded apps
         run: python3 .github/ajrak/build.py "$RUNNER_TEMP/portfolio-pages/site"
