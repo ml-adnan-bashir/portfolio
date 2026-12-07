@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
-from portfolio_layout import almari_paths, LEGACY_ROUTES, write_legacy_redirects, validate_release
+from portfolio_layout import almari_paths, LEGACY_ROUTES, write_legacy_redirects, validate_release, catalog_hidden, visible_almari_paths
 TITLES = json.loads((HERE / 'titles.json').read_text())
 ICONS = json.loads((HERE / 'icons.json').read_text())
 GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps', 'almari': 'Almari'}
@@ -209,11 +209,18 @@ def build(site):
         raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=home-size"></head>', raw, count=1, flags=re.I)
         raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
         app.write_bytes(raw)
+    # Keep every old project route functional, but expose each application only once.
+    root = site.parent
+    def repo_path(e):
+        return (site / e['path']).resolve().relative_to(root.resolve()).as_posix()
+    canonical_paths = {repo_path(e) for e in entries if e['group'] != 'Almari' and not catalog_hidden(repo_path(e))}
+    almari_visible = {p.resolve().relative_to(root.resolve()).as_posix() for p in visible_almari_paths(root, canonical_paths)}
+    visible_entries = [e for e in entries if not catalog_hidden(repo_path(e)) and
+                       (e['group'] != 'Almari' or repo_path(e) in almari_visible)]
     bygroup=defaultdict(list)
-    for e in entries:bygroup[e['group']].append(e)
+    for e in visible_entries:bygroup[e['group']].append(e)
     def card(e):
-        label=e['course'].upper() or ('Almari' if e['group']=='Almari' else '')
-        return tile(e['title'],quote(e['path']),label,ICONS.get(e['title'],GENERIC))
+        return tile(e['title'],quote(e['path']),e['course'].upper(),ICONS.get(e['title'],GENERIC))
     combined=sorted(bygroup['Apps']+bygroup['Almari'],key=lambda e:(e['title'].casefold(),e['path'].casefold(),e['path']))
     fragments={k.upper():grid(card(e) for e in bygroup[v]) for k,v in GROUPS.items()}
     fragments['APPS']=grid(card(e) for e in combined)
@@ -226,8 +233,8 @@ def build(site):
         course_names[code]=(file.read_text(errors='replace').strip().splitlines() or [code])[0] if file.exists() else (code.upper() or 'Other lecture apps')
     fragments['LECTURE-APPS']='<div class="course-jump">'+''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() or "Other")}</a>' for c in sorted(courses))+'</div>'+''.join(f'<h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'+grid(card(e) for e in courses[c]) for c in sorted(courses))
     fragments['ALL-PROJECTS']=''.join('<h2>'+g+'</h2>'+grid(card(e) for e in items) for g,items in [('Research Apps',bygroup['Research Apps']),('Lecture Apps',bygroup['Lecture Apps']),('Apps Almari',combined)])
-    fragments['PROJECT-PAGES']=''.join(page(e['key'],e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
-    fragments['HOME-EXTRA']=grid(card(e) for e in entries if e['path'] in parser.links) if parser.links else ''
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],'Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
+    fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
     fragments['RESEARCH-DETAIL']=get_section(site,'research.html','research')+'<h2 id="mathematics">Mathematical notes</h2>'+get_section(site,'research.html','mathematics')
     fragments['TEACHING']=get_section(site,'teaching.html','teaching').replace('research.html#mathematics','#research/mathematics')
     for code in courses:
@@ -275,7 +282,7 @@ def build(site):
         admin_page.unlink()
     write_legacy_redirects(site.parent)
     validate_release(site.parent)
-    print('Published catalog:',len(entries),'apps in',len(courses),'lecture groups')
+    print('Published catalog:',len(visible_entries),'unique visible apps in',len(courses),'lecture groups; retained',len(entries)-len(visible_entries),'unlisted compatibility routes')
 
 
 if __name__=='__main__':

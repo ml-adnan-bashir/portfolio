@@ -56,6 +56,25 @@ class LayoutTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     layout.validate_release(root)
 
+    def test_skip_duplicate_aliases_and_cloudlens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ["Almari/index.html", "site/apps/example.html", "site/apps/CloudLens.html",
+                         "Almari/unique.html", "Almari/independent.html"]:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("<title>Example</title><body>Content</body>")
+            for name, target in [("alias.html", "../site/apps/example.html"),
+                                 ("CloudLens.html", "../site/apps/CloudLens.html"),
+                                 ("external.html", "https://example.com/app"),
+                                 ("query.html", "../site/apps/example.html?mode=other")]:
+                (root / "Almari" / name).write_text(layout.redirect_html(target))
+            visible = layout.visible_almari_paths(root, {"site/apps/example.html"})
+            self.assertEqual([p.name for p in visible], ["external.html", "independent.html", "query.html", "unique.html"])
+            self.assertTrue(layout.catalog_hidden("site/apps/CloudLens.html"))
+            self.assertEqual(layout.local_redirect_target(root, root/"Almari/alias.html"), "site/apps/example.html")
+            self.assertIsNone(layout.local_redirect_target(root, root/"Almari/query.html"))
+
 
 if __name__ == "__main__":
     unittest.main()

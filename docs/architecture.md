@@ -46,3 +46,5 @@ Before deleting or relocating a published file, identify existing direct URLs an
 ## Unified public collection
 
 Apps and Almari share the public `#apps` view. `#almari` is an alias. Entries are sorted by title, and the homepage search scans public catalog links locally. Private analytics and builder pages are excluded from search.
+
+Historical Almari redirects are not separate public tiles when their target is already listed. Unique uploads remain automatically discoverable. App tiles do not show their source folder. CloudLens (Footage Review) is intentionally unlisted while its direct URLs remain functional.
