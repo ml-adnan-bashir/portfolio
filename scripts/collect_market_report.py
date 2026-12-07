@@ -189,21 +189,108 @@ def investor_flows(html,day):
         return {"date":day,"coverage":"equity-only","sourceId":"investify","sourceName":"Investify (NCCPL republication)","sourceUrl":FLOWS,"fetchedAt":now(),"reports":[{"dataset":k,"rows":rows,"activityTotals":[{"clientType":r["clientType"],"usd":r["usd"]} for r in rows]} for k,rows in groups.items()]}
     return None
 
+
+def request_variants(*urls):
+    last=None
+    for url in urls:
+        try:return request(url)
+        except Exception as e:
+            last=e
+            print("Source failed:",url,str(e),flush=True)
+    raise last
+
+def page_stamp(plain):
+    pattern=r"As of\s+(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day)?\s*,\s*)?([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)"
+    m=re.search(pattern,plain,re.I)
+    if not m:return None
+    stamp=m[1].replace(",","")
+    for fmt in ("%b %d %Y","%B %d %Y"):
+        try:
+            day=datetime.strptime(stamp,fmt).date().isoformat()
+            if day>datetime.now(TIMEZONE).date().isoformat():return None
+            return day,day+" "+m[2].strip()
+        except ValueError:pass
+    return None
+
+def index_snapshot(html):
+    parsed=parse(html)
+    plain=" ".join(" ".join(parsed.text).split())
+    stamp=page_stamp(plain)
+    if not stamp:raise ValueError("PSX index page has no explicit trading timestamp")
+    day,asof=stamp
+    for table in parsed.tables:
+        for cells in table:
+            if len(cells)<6 or cells[0]["text"].strip().upper()!="KSE100":continue
+            close,change=num(value(cells[3])),num(value(cells[4]))
+            if close is None or change is None or close<=0 or close-change<=0:continue
+            stocks=[]
+            for constituents in parsed.tables:
+                for row in constituents:
+                    if len(row)<9 or row[0]["tag"]!="td":continue
+                    symbol=row[0]["text"].strip().upper()
+                    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.-]{0,19}",symbol):continue
+                    prev,price,delta,volume=(num(value(row[i])) for i in (2,3,4,8))
+                    if None in (prev,price,delta,volume) or price<=0 or prev<0 or volume<0 or not volume.is_integer() or abs(price-prev-delta)>.021:continue
+                    stocks.append({"symbol":symbol,"ldcp":prev,"open":None,"high":None,"low":None,"close":price,"change":round(price-prev,6),"volume":int(volume)})
+            return day,close,round(close-change,6),None,asof,list({x["symbol"]:x for x in stocks}.values())
+    raise ValueError("KSE100 row not found in the dated index page")
+
+def company_snapshot(html,symbol,day):
+    plain=" ".join(" ".join(parse(html).text).split())
+    stamp=page_stamp(plain)
+    if not stamp or stamp[0]!=day:return None
+    quote=re.search(r"Rs\.\s*([\d,.]+)\s+([+-]?[\d,.]+)\s*\(\s*[+-]?[\d,.]+%\s*\)",plain,re.I)
+    if not quote:return None
+    tail=plain[quote.end():]
+    ldcp=re.search(r"\bLDCP\s+([\d,.]+)",tail)
+    volume=re.search(r"\bVolume\s+([\d,]+)",tail)
+    if not ldcp or not volume:return None
+    close,change,prev,vol=num(quote[1]),num(quote[2]),num(ldcp[1]),num(volume[1])
+    if None in (close,change,prev,vol) or close<=0 or prev<0 or vol<0 or not vol.is_integer() or abs(close-prev-change)>.021:return None
+    fields={}
+    for field in ("Open","High","Low"):
+        m=re.search(r"\b"+field+r"\s+([\d,.]+)",tail)
+        fields[field.lower()]=num(m[1]) if m else None
+    return {"symbol":symbol,"ldcp":prev,**fields,"close":close,"change":round(close-prev,6),"volume":int(vol),"asOf":stamp[1],"source":DPS+"/company/"+symbol}
+
+def public_snapshot():
+    day,close,previous,opening,asof,stocks=index_snapshot(request_variants(DPS+"/indices",DPS+"/indices/"))
+    by={r["symbol"]:r for r in stocks}
+    # Individual quotes supplement only the requested symbols missing from the dated index table.
+    missing=[symbol for symbol in SYMBOLS if symbol not in by]
+    from concurrent.futures import ThreadPoolExecutor
+    def one(symbol):
+        try:return company_snapshot(request_variants(DPS+"/company/"+symbol,DPS+"/company/"+symbol+"/"),symbol,day)
+        except Exception as e:print("Company quote unavailable:",symbol,str(e),flush=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for item in pool.map(one,missing):
+            if item:by[item["symbol"]]=item
+    return day,close,previous,opening,asof,list(by.values())
+
 def collect():
     today=datetime.now(TIMEZONE).date().isoformat()
-    index=series("KSE100")
-    days=sorted(index,reverse=True)
-    if len(days)<2:raise ValueError("PSX index has no two dated sessions")
-    day=days[0]; close,_,opening=index[day];previous=index[days[1]][0]
+    snapshot=False
     try:
-        stocks=prices(request(DPS+"/historical",{"date":day}))
-        anchors(stocks,day)
-        source=DPS+"/historical"
+        index=series("KSE100")
+        days=sorted(index,reverse=True)
+        if len(days)<2:raise ValueError("PSX index has no two dated sessions")
+        day=days[0]; close,_,opening=index[day];previous=index[days[1]][0]
+        if day!=today:raise ValueError("End-of-day endpoint has not published today's session")
+        try:
+            stocks=prices(request(DPS+"/historical",{"date":day}))
+            anchors(stocks,day)
+            source=DPS+"/historical"
+        except Exception as first:
+            print("Historical table unavailable:",str(first),flush=True)
+            stocks=prices(request(DPS+"/market-watch"),historical=False)
+            anchors(stocks,day)
+            source=DPS+"/market-watch"
+        asof=day+" end of day";index_source=DPS+"/timeseries/eod/KSE100"
     except Exception as first:
-        print("Historical table unavailable:",str(first),flush=True)
-        stocks=prices(request(DPS+"/market-watch"),historical=False)
-        anchors(stocks,day)
-        source=DPS+"/market-watch"
+        print("Dated endpoint unavailable; trying public index and company pages:",str(first),flush=True)
+        day,close,previous,opening,asof,stocks=public_snapshot()
+        source=DPS+"/indices";index_source=source;snapshot=True
+    if not stocks:raise ValueError("No same-date stock quotes could be collected")
     fx=None;flows=None;universe=[];notes=[]
     try:
         fx=fx_rate(request(SBP),day)
@@ -214,10 +301,11 @@ def collect():
         except Exception as e:print("Screener:",str(e),flush=True)
     try:flows=investor_flows(request(FLOWS),day)
     except Exception as e:print("Investor flows:",str(e),flush=True)
+    if snapshot:notes.append("Public PSX snapshot as of "+asof+" PKT; not necessarily the final closing report. Coverage limited to available verified same-date quotes.")
     if not fx:notes.append("SBP has not supplied a verified rate for the report date.")
     if not flows:notes.append("Dated investor flows unavailable; no other date substituted.")
     if not universe:notes.append("No verified same-date capitalization universe.")
-    return {"kind":"share-report-v1","date":day,"fetchedAt":now(),"psxStale":False,"historicalPartial":False,"psx":{"date":day,"fetchedAt":now(),"historicalSource":source,"source":source,"stocks":stocks,"universe":universe,"index":{"date":day,"asOf":day+" end of day","close":close,"previousClose":previous,"open":opening,"change":round(close-previous,6),"source":DPS+"/timeseries/eod/KSE100"}},"fx":fx,"shares":{},"activity":flows,"defaultSymbols":SYMBOLS,"notes":notes}
+    return {"kind":"share-report-v1","date":day,"fetchedAt":now(),"psxStale":False,"historicalPartial":False,"psx":{"date":day,"fetchedAt":now(),"historicalSource":source,"source":source,"stocks":stocks,"universe":universe,"index":{"date":day,"asOf":asof,"close":close,"previousClose":previous,"open":opening,"change":round(close-previous,6),"source":index_source}},"fx":fx,"shares":{},"activity":flows,"defaultSymbols":SYMBOLS,"notes":notes}
 
 def write(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
