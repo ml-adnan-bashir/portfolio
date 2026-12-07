@@ -27,7 +27,7 @@ function route(){
  const parts=location.hash.slice(1).split('/');
  const destination=projectDestinations.get(parts[0]);
  if(destination){location.replace(destination);return}
- const aliases={journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps'};
+ const aliases={journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
  if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
  const current=pages.find(page=>page.id===id)||pages[0];
@@ -146,3 +146,57 @@ window.addEventListener('hashchange',queueScrollZoom);
 renderScrollZoom();
 
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus()});
+
+// Search the rendered public catalog and document links without sending queries to a server.
+(() => {
+ const input=document.getElementById('portfolio-search');
+ if(!input)return;
+ const results=document.getElementById('search-results'),status=document.getElementById('search-status'),clear=document.getElementById('search-clear');
+ const searchable=new Map();
+ const normal=value=>String(value||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+ const add=(title,href,category,keywords='')=>{
+  if(!title||!href)return;
+  let url;
+  try{url=new URL(href,location.href)}catch{return}
+  if(!['http:','https:'].includes(url.protocol)||url.origin!==location.origin||!url.pathname.includes('/portfolio/'))return;
+  if(/(?:analytics|index-builder|portfolio-header|appearance)/i.test(url.pathname))return;
+  const key=url.href,entry={title:title.trim(),href:key,category,hay:normal(title+' '+category+' '+keywords+' '+decodeSafe(url.pathname))};
+  const old=searchable.get(key);
+  if(old)old.hay+=' '+entry.hay;
+  else searchable.set(key,entry);
+ };
+ function decodeSafe(s){try{return decodeURIComponent(s)}catch{return s}}
+ for(const page of pages){
+  if(page.id.startsWith('project-'))continue;
+  const title=page.dataset.title||page.id;
+  if(page.id!=='home')add(title,'#'+page.id,'Section',page.textContent.slice(0,1800));
+  for(const link of page.querySelectorAll('a[href]')){
+   const href=link.getAttribute('href');
+   if(!href||href==='#'||href.startsWith('javascript:'))continue;
+   const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
+   if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;
+   add(label,link.href,title,link.querySelector('small')?.textContent||'');
+  }
+ }
+ for(const [id,title,keywords] of [['research/mathematics','Mathematical notes','SART DRUM equations LaTeX'],['about/journey','Affiliations and academic journey','education biography']])add(title,'#'+id,'Section',keywords);
+ const draw=()=>{
+  const query=normal(input.value),terms=query.split(/\s+/).filter(Boolean);
+  clear.hidden=!query;results.replaceChildren();results.hidden=!query;status.hidden=!query;
+  if(!query)return;
+  const hits=[...searchable.values()].filter(x=>terms.every(t=>x.hay.includes(t))).sort((a,b)=>{
+   const score=x=>normal(x.title)===query?0:normal(x.title).startsWith(query)?1:normal(x.title).includes(query)?2:3;
+   return score(a)-score(b)||a.title.localeCompare(b.title,undefined,{sensitivity:'base'});
+  });
+  status.textContent=hits.length?hits.length+' results':'No matching pages or resources.';
+  for(const hit of hits.slice(0,60)){
+   const link=document.createElement('a');link.className='search-result';link.href=hit.href;
+   const label=document.createElement('strong');label.textContent=hit.title;
+   const category=document.createElement('small');category.textContent=hit.category;
+   link.append(label,category);results.append(link);
+  }
+  if(hits.length>60)status.textContent+=' · Showing first 60';
+ };
+ input.addEventListener('input',draw);
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';draw()}if(e.key==='Enter'){const first=results.querySelector('a');if(first){e.preventDefault();location.href=first.href}}});
+ clear.addEventListener('click',()=>{input.value='';draw();input.focus()});
+})();

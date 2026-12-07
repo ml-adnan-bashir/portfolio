@@ -47,12 +47,12 @@ class LayoutTests(unittest.TestCase):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("")
-            home = '<nav><a href="#almari">Almari</a></nav><section id="home"><a href="#almari">Almari</a></section>'
+            home = '<nav><a href="#apps">Almari</a></nav><section id="home"><a href="#apps">Almari</a></section>'
             site = root / "site/index.html"
             with patch.dict(layout.LEGACY_ROUTES, {}, clear=True):
-                site.write_text(home + '<section id="almari"><a class="tile" href="../Almari/new%20tool.html">New</a></section>')
+                site.write_text(home + '<section id="apps"><a class="tile" href="../Almari/new%20tool.html">New</a></section>')
                 layout.validate_release(root)
-                site.write_text(home + '<section id="almari"></section>')
+                site.write_text(home + '<section id="apps"></section>')
                 with self.assertRaises(ValueError):
                     layout.validate_release(root)
 

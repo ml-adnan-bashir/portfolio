@@ -66,7 +66,7 @@ class Catalog(HTMLParser):
                 self.nav.add(href)
             if self.section == "home":
                 self.home.add(href)
-            if self.section == "almari" and "tile" in data.get("class", "").split():
+            if self.section == "apps" and "tile" in data.get("class", "").split() and href.startswith("../Almari/"):
                 self.almari.append(href)
 
     def handle_endtag(self, tag):
@@ -90,6 +90,6 @@ def validate_release(root):
     expected = {quote("../" + p.relative_to(root).as_posix()) for p in almari_paths(root)}
     if set(parser.almari) != expected or len(parser.almari) != len(expected):
         raise ValueError(f"Almari catalog mismatch: missing={expected - set(parser.almari)}, extra={set(parser.almari) - expected}")
-    if "#almari" not in parser.nav or "#almari" not in parser.home:
-        raise ValueError("Almari must appear in both navigation and Home")
+    if "#apps" not in parser.nav or "#apps" not in parser.home or "#almari" in parser.nav:
+        raise ValueError("Apps Almari must appear as one collection in navigation and Home")
     print(f"Release validation passed: {len(expected)} Almari entries and {len(LEGACY_ROUTES)} legacy URLs.")

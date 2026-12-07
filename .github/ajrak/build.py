@@ -158,9 +158,18 @@ def get_section(site,filename,key):
 
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
-    shell = shell.replace('<a href="#apps">Apps</a>', '<a href="#apps">Apps</a><a href="#almari">Almari</a>', 1)
-    shell = shell.replace('</div>@@HOME-EXTRA@@', '@@ALMARI-TILE@@</div>@@HOME-EXTRA@@', 1)
-    shell = shell.replace('@@APPS@@</section>', '@@APPS@@</section>' + page('almari', 'Portfolio', 'Almari', 'A collection of standalone resources, tools and experiments.', '@@ALMARI@@'), 1)
+    shell = shell.replace('<a href="#apps">Apps</a>', '<a href="#apps">Apps Almari</a>', 1)
+    shell = shell.replace('<strong>Apps</strong>', '<strong>Apps Almari</strong>', 1)
+    shell = shell.replace('data-title="Apps"', 'data-title="Apps Almari"')
+    shell = shell.replace('<h1 tabindex="-1">Apps</h1>', '<h1 tabindex="-1">Apps Almari</h1>')
+    shell = shell.replace('A collection of tools for measurement, review, and analysis.', 'Applications and standalone resources, arranged alphabetically.')
+    search = '<div class="portfolio-search" role="search"><label for="portfolio-search">Search portfolio</label><div class="search-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="portfolio-search" type="search" autocomplete="off" placeholder="Search apps, research, courses, papers…"><button type="button" id="search-clear" hidden>Clear</button></div><p id="search-status" role="status" hidden></p><div id="search-results" hidden></div></div>'
+    shell = shell.replace('<section class="page" id="home" data-title="Home">', '<section class="page" id="home" data-title="Home">', 1)
+    shell = shell.replace('</div>@@HOME-EXTRA@@', '</div>@@HOME-EXTRA@@', 1)
+    # The search is injected after the Home introduction, so it remains part of Home.
+    shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+search, shell, count=1, flags=re.S)
+    if 'id="portfolio-search"' not in shell:
+        shell = shell.replace('@@HOME-EXTRA@@', search+'@@HOME-EXTRA@@', 1)
     shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>Adnan Bashir (AI × Art × ML)</small></a>', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Papers</strong>', paper_icon + '<strong>Papers</strong>')
@@ -171,7 +180,7 @@ def build(site):
     custom=re.search(r'<template id="custom-app-list">(.*?)</template>',original,re.S)
     if custom:parser.feed(custom[1])
     settings={p.get('url'):p for p in json.loads((site/'projects-data.json').read_text())}
-    entries=catalog(site,parser.links,settings)
+    entries=sorted(catalog(site,parser.links,settings), key=lambda e: (e['title'].casefold(), e['path'].casefold(), e['path']))
     # Derive the standalone header from the same template and theme as Home.
     header = shell.split('</header>', 1)[0] + '</header>'
     header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
@@ -190,7 +199,7 @@ def build(site):
         if not re.search(br'<body\b', raw, re.I):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
-        section = slug(entry['group'])
+        section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
         frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=home-size#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
@@ -203,8 +212,11 @@ def build(site):
     bygroup=defaultdict(list)
     for e in entries:bygroup[e['group']].append(e)
     def card(e):
-        return tile(e['title'],quote(e['path']),e['course'].upper(),ICONS.get(e['title'],GENERIC))
+        label=e['course'].upper() or ('Almari' if e['group']=='Almari' else '')
+        return tile(e['title'],quote(e['path']),label,ICONS.get(e['title'],GENERIC))
+    combined=sorted(bygroup['Apps']+bygroup['Almari'],key=lambda e:(e['title'].casefold(),e['path'].casefold(),e['path']))
     fragments={k.upper():grid(card(e) for e in bygroup[v]) for k,v in GROUPS.items()}
+    fragments['APPS']=grid(card(e) for e in combined)
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
     def course_id(code): return 'course-'+(slug(code) or hashlib.sha256(code.encode()).hexdigest()[:8])
@@ -212,10 +224,9 @@ def build(site):
     for code in courses:
         file=site/'lecture-apps'/code/'course.txt'
         course_names[code]=(file.read_text(errors='replace').strip().splitlines() or [code])[0] if file.exists() else (code.upper() or 'Other lecture apps')
-    fragments['ALMARI-TILE'] = tile('Almari', '#almari', 'Standalone resources and experiments', 'M4 3h24v26H4z M16 3v26 M4 12h24 M12 18h1 M20 18h1')
     fragments['LECTURE-APPS']='<div class="course-jump">'+''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() or "Other")}</a>' for c in sorted(courses))+'</div>'+''.join(f'<h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'+grid(card(e) for e in courses[c]) for c in sorted(courses))
-    fragments['ALL-PROJECTS']=''.join('<h2>'+g+'</h2>'+grid(card(e) for e in bygroup[g]) for g in GROUPS.values())
-    fragments['PROJECT-PAGES']=''.join(page(e['key'],e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile(e['group'],'#'+slug(e['group']),'Return to collection')])) for e in entries)
+    fragments['ALL-PROJECTS']=''.join('<h2>'+g+'</h2>'+grid(card(e) for e in items) for g,items in [('Research Apps',bygroup['Research Apps']),('Lecture Apps',bygroup['Lecture Apps']),('Apps Almari',combined)])
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
     fragments['HOME-EXTRA']=grid(card(e) for e in entries if e['path'] in parser.links) if parser.links else ''
     fragments['RESEARCH-DETAIL']=get_section(site,'research.html','research')+'<h2 id="mathematics">Mathematical notes</h2>'+get_section(site,'research.html','mathematics')
     fragments['TEACHING']=get_section(site,'teaching.html','teaching').replace('research.html#mathematics','#research/mathematics')
@@ -252,7 +263,7 @@ def build(site):
     (site/'index.html').write_text(shell, encoding='utf-8')
     subprocess.run(['node', str(HERE.parent.parent / 'scripts' / 'render_math.cjs'), str(site)], check=True)
     # Maintain old external URLs, course jump links and the original builder's source files.
-    routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS}}
+    routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS},'almari':'apps'}
     for filename,route in routes.items():
         aliases={'papers':'papers','mathematics':'research/mathematics','journey':'about/journey',**{c:'lecture-apps/'+course_id(c) for c in courses}}
         redirects=json.dumps(aliases,ensure_ascii=True).replace('<','\\u003c')

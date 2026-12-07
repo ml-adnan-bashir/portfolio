@@ -42,3 +42,7 @@ Everything uploaded to the public repository can be accessed by visitors, even w
 ## Maintenance
 
 Before deleting or relocating a published file, identify existing direct URLs and relative assets. Keep URL changes atomic and update the compatibility map. Review the Actions logs if a release fails. The validation checks collection discovery and known routes; it is not a full browser, accessibility or security audit.
+
+## Unified public collection
+
+Apps and Almari share the public `#apps` view. `#almari` is an alias. Entries are sorted by title, and the homepage search scans public catalog links locally. Private analytics and builder pages are excluded from search.

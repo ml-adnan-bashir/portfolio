@@ -35,3 +35,5 @@ python3 -m unittest discover -s tests -v
 ## Ownership and usage
 
 This is a personal portfolio. Publication of source does not by itself grant a blanket open-source license. Individual projects, third-party assets and dependencies may have their own notices or terms. For security issues, see [SECURITY.md](SECURITY.md).
+
+The visitor site displays Apps and Almari as one alphabetically sorted collection. The separate source folders and historical URLs remain intact. The Home search indexes public catalog and document links locally in the browser.
