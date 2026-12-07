@@ -162,23 +162,24 @@ def build(site):
     header = header.replace('</head>', '<base target="_top"><style>html,body{min-height:0;height:auto;overflow:hidden}</style></head>')
     header = re.sub(r'<a\b[^>]*\bclass="skip-link"[^>]*>.*?</a>', '', header)
     prefix, links = header.split('<header class="wrap">', 1)
-    links = links.replace('href="#', 'href="index.html#')
+    # Only navigation links leave the frame. Keep SVG references local.
+    links = re.sub(r'(<a\b[^>]*\bhref=")#', r'\1index.html#', links)
     header = prefix + '<header class="wrap">' + links
-    (site / 'portfolio-header.html').write_text(header + '<script src="ajrak/header-size.js"></script></body></html>')
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=home-size"></script></body></html>')
     for entry in entries:
         app = site / entry['path']
         raw = app.read_bytes()
         if not re.search(br'<body\b', raw, re.I):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
-        if b'id="portfolio-header-frame"' in raw:
-            continue
         section = slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=home-size#{section}"></iframe>'.encode()
+        # Refresh previously instrumented apps as well as newly uploaded ones.
+        raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
             raw = re.sub(br'<html\b', b'<html data-portfolio-band', raw, count=1, flags=re.I)
         raw = re.sub(br'<link[^>]*href="[^"]*home-band\.css[^"]*"[^>]*>', b'', raw)
-        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=full"></head>', raw, count=1, flags=re.I)
+        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=home-size"></head>', raw, count=1, flags=re.I)
         raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
         app.write_bytes(raw)
     bygroup=defaultdict(list)

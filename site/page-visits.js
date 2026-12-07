@@ -4,13 +4,13 @@
   if (!brand && window.top === window.self && !document.getElementById('portfolio-header-frame')) {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = new URL('ajrak/home-band.css?v=full', site);
+    sheet.href = new URL('ajrak/home-band.css?v=home-size', site);
     document.head.append(sheet);
     const frame = document.createElement('iframe');
     frame.id = 'portfolio-header-frame';
     frame.title = 'Portfolio navigation';
     const group = location.pathname.match(/\/(research-apps|lecture-apps|apps)\//);
-    frame.src = new URL('portfolio-header.html#' + (group?.[1] || 'home'), site);
+    frame.src = new URL('portfolio-header.html?v=home-size#' + (group?.[1] || 'home'), site);
     document.documentElement.dataset.portfolioBand = '';
     document.getElementById('portfolio-home-band')?.remove();
     document.body.prepend(frame);
@@ -48,7 +48,7 @@
       (document.fullscreenElement || document.body).append(mandala);
     });
   }
-  if (!document.querySelector('script[data-portfolio-type]')) {
+  if (!document.documentElement.hasAttribute('data-ajrak') && !document.querySelector('script[data-portfolio-type]')) {
     const controls = document.createElement('script');
     controls.dataset.portfolioType = '';
     controls.src = new URL('type/settings.js', document.currentScript.src);

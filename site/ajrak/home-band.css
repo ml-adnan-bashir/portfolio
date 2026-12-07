@@ -1,21 +1,25 @@
 @media screen {
   html[data-portfolio-band] {
     --portfolio-header-height: 116px;
-    border-top: var(--portfolio-header-height) solid transparent;
+    border-top: var(--portfolio-header-gap, var(--portfolio-header-height)) solid transparent;
   }
   #portfolio-header-frame {
-    position: absolute;
+    /* Escape app bodies that clip overflow; header-size.js follows page scroll. */
+    position: fixed;
     inset: 0 0 auto;
     z-index: 100;
     display: block;
     box-sizing: border-box;
-    width: 100%;
+    /* Cancel app zoom at the frame boundary, including its viewport width. */
+    zoom: var(--portfolio-header-inverse-zoom, 1);
+    width: var(--portfolio-header-width, 100%);
     max-width: none;
     height: var(--portfolio-header-height);
     border: 0;
     margin: 0;
     padding: 0;
     background: #faf8f0;
+    transform: translate(var(--portfolio-header-x, 0px), var(--portfolio-header-y, 0px));
   }
 }
 @media print { #portfolio-header-frame { display: none; } }

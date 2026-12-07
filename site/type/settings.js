@@ -1,5 +1,7 @@
 (() => {
   const root = document.documentElement;
+  // Home and its embedded navigation already use the published Ajrak theme.
+  if (root.hasAttribute('data-ajrak')) return;
   root.dataset.portfolioType = 'handout';
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
