@@ -1,0 +1,70 @@
+"""Exercise the same discovery function the Pages workflow uses."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github' / 'ajrak'))
+from build import catalog
+
+
+class UploadCatalogTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.site = self.root / 'site'
+        self.site.mkdir()
+        (self.root / 'Almari').mkdir()
+
+    def upload(self, path, content='<title>New tool</title><main>Test</main>'):
+        target = self.root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding='utf-8')
+        return target
+
+    def entries(self):
+        return {e['path']: (e['group'], e['course']) for e in catalog(self.site, {}, {})}
+
+    def test_both_layouts_and_nested_courses(self):
+        expected = {}
+        for prefix, url in [('', '../'), ('site/', '')]:
+            for folder, group, code in [
+                ('lecture-apps/cs-260', 'Lecture Apps', 'cs-260'),
+                ('lecture-apps/CY752/week 1', 'Lecture Apps', 'cy-752'),
+                ('research-apps/lab', 'Research Apps', ''),
+                ('apps/custom', 'Apps', ''), ('projects', 'Apps', ''),
+                ('Almari/folder', 'Apps' if prefix else 'Almari', ''),
+            ]:
+                name = folder + ('/index.HTM' if prefix else '/Practice & review.HTML')
+                self.upload(prefix + name)
+                expected[url + name] = (group, code)
+        self.assertEqual(self.entries(), expected)
+
+    def test_cs260_upload_and_removal(self):
+        self.upload('lecture-apps/cs-260/old.html',
+                    '<meta http-equiv="refresh" content="0;url=../../site/lecture-apps/cs-260/old.html">')
+        self.upload('site/lecture-apps/cs-260/old.html')
+        self.upload('lecture-apps/cs-260/.drafts/hidden.html')
+        self.upload('lecture-apps/cs-260/empty.html', '<script src="/site/page-visits.js"></script>')
+        self.upload('templates/example.html')
+        self.upload('site/analytics.html')
+        self.upload('index.html')
+        path = self.upload('lecture-apps/cs-260/CS260_Practice.html',
+                           '<title>CS260 · Computer Networks Tutorial</title>')
+        expected = {'lecture-apps/cs-260/old.html': ('Lecture Apps', 'cs-260')}
+        self.assertEqual(self.entries(), {**expected,
+            '../lecture-apps/cs-260/CS260_Practice.html': ('Lecture Apps', 'cs-260')})
+        path.unlink()
+        self.assertEqual(self.entries(), expected)
+
+    def test_standalone_and_mirrored_uploads(self):
+        self.upload('CS344_Test.html')
+        self.upload('lecture-apps/CS260_Lab.htm')
+        self.upload('utility.html')
+        self.upload('apps/demo.html')
+        self.upload('site/apps/demo.html')
+        self.assertEqual(self.entries(), {
+            '../CS344_Test.html': ('Lecture Apps', 'cs-344'),
+            '../lecture-apps/CS260_Lab.htm': ('Lecture Apps', 'cs-260'),
+            '../utility.html': ('Apps', ''), 'apps/demo.html': ('Apps', '')})

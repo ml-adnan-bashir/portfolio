@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-- `site/apps/`, `site/lecture-apps/` and `site/research-apps/` contain canonical existing applications.
+- `site/apps/`, `site/lecture-apps/` and `site/research-apps/` contain canonical existing applications. New apps are discovered recursively in `apps/`, `projects/`, `lecture-apps/`, `research-apps/` and `Almari/` both at the repository root and under `site/`. The first folder inside `lecture-apps/` identifies the course. The builder keeps links relative to the original uploads and skips compatibility redirects when scanning app folders.
 - `Almari/` contains public standalone resources. Upload a self-contained HTML file or a directory with its relative assets. The catalog recognizes .html and .htm (case-insensitive) recursively, except the reserved `Almari/index.html` and hidden paths.
 - `.github/ajrak/` holds the theme's source templates and build logic. Do not manually edit the generated home page to add catalog entries.
 - `scripts/legacy-routes.json` maps historical root URLs to their canonical applications. Keep these mappings when moving resources; never overwrite an existing URL silently.

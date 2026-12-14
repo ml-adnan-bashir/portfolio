@@ -1,67 +1,30 @@
-UPLOAD GUIDE — portfolio update
+PORTFOLIO UPLOAD GUIDE
 
-1. Extract this ZIP. Upload its contents into the ROOT of your existing GitHub repository, keeping the folders as shown. Do not upload the ZIP itself or an enclosing changed-files folder.
-2. Replace index.html and projects.html. Add the other files and lecture-apps folder. Keep all existing apps, pdfs, previews, builder files, and other assets.
-3. Commit your upload and allow your existing GitHub Pages deployment to finish.
+1. Open a public collection folder on the master branch.
 
-APP UPDATES — only one HTML file needs replacement for a self-contained app.
-Rename your finished app to the exact slot filename below, then replace that file in GitHub. Links already point there; no homepage or configuration edit is needed. Do NOT re-upload the original placeholders after replacing them with real apps.
+   Lecture Apps       lecture-apps/cs-260/    Computer Networks
+                      lecture-apps/cs-344/    Artificial Intelligence
+                      lecture-apps/cy-752/    Cloud Security
+   Research Apps      research-apps/
+   Apps Almari        apps/ or projects/ or Almari/
 
-CS-344 — Artificial Intelligence
-  lecture-apps/cs-344/activity1.html
-  lecture-apps/cs-344/activity2.html
-  lecture-apps/cs-344/activity3.html
+   Each collection also works under site/. Use one location per app.
+   For a new course, create a folder such as lecture-apps/cs-630/.
+   An optional course.txt in that folder gives the course display name.
 
-CS-260 — Computer Networks
-  lecture-apps/cs-260/activity1.html
-  lecture-apps/cs-260/activity2.html
-  lecture-apps/cs-260/activity3.html
+2. Upload a .html or .htm file with a descriptive <title>. Any public
+   subfolder works. For an app with its own images, styles or scripts,
+   upload the directory with its relative paths intact. No numbered
+   activity slot or index edit is required. Keep existing redirects
+   and the collection index Almari/index.html intact.
 
-CY-752 — Cloud Security
-  lecture-apps/cy-752/activity1.html
-  lecture-apps/cy-752/activity2.html
-  lecture-apps/cy-752/activity3.html
+3. Commit to master. GitHub Actions runs "Track portfolio HTML uploads",
+   adds visit tracking and rebuilds the catalog. Once deployment finishes,
+   refresh the portfolio and search by title or filename on Home.
+   To update an app, replace its file at the same path.
 
-Example: rename lecture-app.html or test.html to activity1.html and replace lecture-apps/cs-344/activity1.html for AI activity 1. Keep the filename and folder unchanged for future updates.
+Standalone files at the repository root with names such as CS260_Lab.html
+go to that course. Other standalone uploads go to Apps Almari.
 
-The directory uses permanent Activity 1 / Activity 2 / Activity 3 labels, so it does not need editing when you upload an app. The coming-soon message lives inside the placeholder and disappears when that HTML is replaced.
-
-If an app needs separate images, scripts, styles, or data, upload those dependencies too, using the paths expected by that HTML. Browser-only apps work on GitHub Pages; server-side code needs its own service. Existing cached pages may need a refresh after deployment.
-
-Navigation: Home is a brief introduction. About includes Journey. Research includes Papers and Mathematical Notes. Projects contains the existing project directory. Teaching has the three courses. Lecture Apps has nine linked placeholders. Existing index.html section bookmarks redirect to their new pages.
-
-The original index builder is unchanged. Its old export template does not include this page organization; exporting over these pages with that builder will overwrite this update. Maintain these pages directly unless the builder is updated separately.
-
-FILES INCLUDED
-about.html
-index.html
-lecture-apps/cs-260/activity1.html
-lecture-apps/cs-260/activity2.html
-lecture-apps/cs-260/activity3.html
-lecture-apps/cs-344/activity1.html
-lecture-apps/cs-344/activity2.html
-lecture-apps/cs-344/activity3.html
-lecture-apps/cy-752/activity1.html
-lecture-apps/cy-752/activity2.html
-lecture-apps/cy-752/activity3.html
-lecture-apps.html
-navigation.css
-projects.html
-research.html
-teaching.html
-UPLOAD-GUIDE.txt
-
-
-Lecture apps and visits
-The course hub links to activity1.html through activity8.html inside each course folder. All supplied HTML pages already count hosted visits. If you replace a whole page with independent HTML, include the shared counter script before </body>. From lecture-apps/<course>/ use <script src="../../page-visits.js"></script>. For a root page use <script src="page-visits.js"></script>. The existing homepage badge displays the shared total. An automatic redirect counts at its destination.
-
-NUMBERED PROJECTS
-Replace any of project1.html through project100.html beside projects.html, then publish
-the file normally. The Projects page discovers filled slots on its next hosted page
-load. Existing projects come first and uploaded projects follow in numeric order.
-Slots can be filled in any order. Put the project name in the HTML title and an
-optional summary in a meta description near the top of the file. A plain HTML
-page works without either. To withdraw a project, restore its original placeholder.
-To count direct visits to a newly uploaded project, include the normal portfolio
-counter before </body>: <script src="page-visits.js"></script>.
-To preview discovery locally, open the site through a local HTTP server.
+All files in this public repository are public. Keep student records,
+private materials and credentials outside the repository.

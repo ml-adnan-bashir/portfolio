@@ -9,10 +9,10 @@ An academic and professional portfolio for machine learning, artificial intellig
 | Directory | Purpose |
 | --- | --- |
 | `site/` | Canonical website, applications, shared Ajrak styles, assets and published resources |
-| `apps/` | Compatibility URLs for general applications |
-| `lecture-apps/` | Compatibility URLs for course activities |
-| `research-apps/` | Compatibility URLs for research tools |
-| `projects/` | Historical project URLs |
+| `apps/` | General app uploads and existing compatibility URLs |
+| `lecture-apps/` | Lecture uploads grouped by course and existing compatibility URLs |
+| `research-apps/` | Research tool uploads and existing compatibility URLs |
+| `projects/` | Project uploads and historical project URLs |
 | `Almari/` | Public standalone HTML uploads and archived resource links |
 | `templates/` | Reusable HTML starter templates |
 | `scripts/` | Discovery, URL migration and validation utilities |
@@ -24,7 +24,16 @@ The root HTML files are the main navigation entry points. Existing historical ap
 
 ## Publishing
 
-Upload public HTML files to `Almari/` for automatic listing; place categorized applications in the appropriate canonical directory inside `site/`. The Pages workflow instruments HTML, builds the catalog, verifies the release and deploys it. No manual index update is required. See [the maintenance guide](docs/architecture.md).
+Commit a public `.html` or `.htm` file to `master`. The site adds it to its collection and Home search after the upload workflow deploys. You can use the folders below either at the repository root or inside `site/`. Keep supporting assets alongside the file.
+
+| Example upload | Where it appears |
+| --- | --- |
+| `lecture-apps/cs-260/CS260_Practice.html` | Lecture Apps → Computer Networks |
+| `site/lecture-apps/cs-344/week-13/index.html` | Lecture Apps → Artificial Intelligence |
+| `research-apps/demo/index.html` | Research Apps |
+| `apps/tool.html`, `projects/tool.html`, `Almari/tool.html` | Apps Almari |
+
+Use a descriptive HTML title. A new course folder such as `lecture-apps/cs-630/` can include a `course.txt` file with the display name on its first line. Standalone repository-root uploads with a course prefix such as `CS260_` appear under that course. Other standalone uploads go to Apps Almari. Keep existing navigation files, historical redirects and `Almari/index.html` intact. No manual index edits are needed. See [the maintenance guide](docs/architecture.md).
 
 Run the lightweight regression tests with:
 
