@@ -51,6 +51,9 @@ def make_snippet(pdf: Path, output: Path) -> int | None:
         if not match:
             return None
         count = int(match[1])
+        # The thumbnail filename includes a digest of the original PDF.
+        if output.is_file() and output.stat().st_size:
+            return count
         from PIL import Image
         score, best = 0, None
         for number in range(1, min(count, 3) + 1):

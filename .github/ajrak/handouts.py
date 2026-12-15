@@ -57,15 +57,23 @@ def shelf(site, teaching):
     """Keep existing public teaching URLs intact. Research papers stay in Papers."""
     entries = [(display_name(pdf), pdf, url, folder) for pdf, url, folder in pdf_uploads(site)]
     entries.extend((title, pdf, url, '') for title, pdf, url in teaching)
+    cache = site / 'previews' / 'handouts'
+    cache.mkdir(parents=True, exist_ok=True)
+    used = set()
     cards = []
     for title, pdf, url, folder in sorted(entries, key=lambda e: (e[0].casefold(), e[2])):
         digest = hashlib.sha256()
         with pdf.open('rb') as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b''):
                 digest.update(chunk)
-        preview = site / 'previews' / 'handouts' / (digest.hexdigest()[:20] + '.webp')
+        preview = cache / (digest.hexdigest()[:20] + '.webp')
+        used.add(preview)
         count = make_snippet(pdf, preview)
         thumbnail = preview.relative_to(site).as_posix() if preview.is_file() else None
         cards.append(card(title, url, thumbnail, folder, count, pdf.stat().st_size))
+    # Retire only generated thumbnails whose source PDF is no longer listed.
+    for old in cache.glob('*.webp'):
+        if old not in used and re.fullmatch(r'[0-9a-f]{20}\.webp', old.name) and old.is_file():
+            old.unlink()
     print('Study Shelf:', len(cards), 'PDFs')
     return ''.join(cards), len(cards)

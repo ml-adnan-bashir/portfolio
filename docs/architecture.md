@@ -11,7 +11,7 @@
 
 The builder scans `handouts/` and `site/handouts/` recursively for PDF files, ignoring hidden paths and symbolic links. Existing teaching PDFs under `site/pdfs/` retain their original links. The same cards are available on Home and at `#handouts`. Portfolio search reads those links.
 
-Poppler and Pillow create WebP details in the staged `site/previews/handouts/` folder. The build samples the first three pages and scores contrast, color and whitespace. A PDF that cannot be rendered still gets a link. Install `poppler-utils` and `python3-pil` for local preview generation on Ubuntu.
+Poppler and Pillow create WebP details in the staged `site/previews/handouts/` folder. The build samples the first three pages and scores contrast, color and whitespace. The workflow saves the generated header and thumbnails alongside the index on `master` so both Pages builds serve the same files. The thumbnails are reused by PDF content hash and removed when no longer referenced. A PDF that cannot be rendered still gets a link. Install `poppler-utils` and `python3-pil` for local preview generation on Ubuntu.
 
 ## Public links
 

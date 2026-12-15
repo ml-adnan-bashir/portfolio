@@ -61,6 +61,10 @@ class StudyShelfTests(unittest.TestCase):
             html, _ = shelf(self.site, [])
             file.write_bytes(b'revision')
             revised, _ = shelf(self.site, [])
+            self.assertEqual(len(list((self.site / 'previews/handouts').glob('*.webp'))), 1)
+            file.unlink()
+            self.assertEqual(shelf(self.site, []), ('', 0))
+            self.assertFalse(list((self.site / 'previews/handouts').glob('*.webp')))
         self.assertIn('PDF · 1 page · ', html)
         self.assertNotEqual(re.search(r'<img src="([^"]+)"', html)[1],
                             re.search(r'<img src="([^"]+)"', revised)[1])
