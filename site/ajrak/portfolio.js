@@ -96,7 +96,7 @@ function route(){
  const parent={'research-apps':'apps','lecture-apps':'apps','misc-apps':'apps','all-projects':'apps'};
  const section=parent[current.id]||current.id;
  nav.forEach(link=>{if(link.hash==='#'+section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
- document.title=current.dataset.title+' · Adnan Bashir';
+ document.title=current.id==='about'?'About · ADNAN BASHIR':current.dataset.title+' · ADNAN BASHIR';
  if(location.hash)copy.querySelector('h1').focus({preventScroll:true});
  const target=parts[1] && document.getElementById(parts[1]);
  if(target && current.contains(target)){
@@ -267,7 +267,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
    if(href.startsWith('#')&&pages.some(p=>p.id===href.slice(1)))continue;
    const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
    if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;
-   const keywords=[...link.querySelectorAll('small,.shelf-folder')].map(part=>part.textContent).join(' ');
+   const keywords=[...link.querySelectorAll('small,.shelf-folder,.pdf-subtitle,.pdf-credit')].map(part=>part.textContent).join(' ');
    add(label,link.href,title,keywords);
   }
  }

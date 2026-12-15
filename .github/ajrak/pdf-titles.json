@@ -1,0 +1,59 @@
+{
+  "Bot_Presence_in_Twitter_2019.pdf": {
+    "title": "Presidential Elections in Ecuador",
+    "subtitle": "Bot Presence in Twitter",
+    "year": "2019"
+  },
+  "drum-paper.pdf": {
+    "title": "DRUM",
+    "subtitle": "A Real Time Detector for Regime Shifts in Data Streams via an Unsupervised, Multivariate Framework",
+    "year": "2023"
+  },
+  "Girasol_2021.pdf": {
+    "title": "Girasol",
+    "subtitle": "A Sky Imaging and Global Solar Irradiance Dataset",
+    "year": "2021"
+  },
+  "Infect-Me-Not_2016.pdf": {
+    "title": "Infect-Me-Not",
+    "subtitle": "A User-Centric and Site-Centric Study of Web-Based Malware",
+    "year": "2016"
+  },
+  "Tracking_Elections_2018.pdf": {
+    "title": "Tracking Elections",
+    "subtitle": "Our Experience During the Presidential Elections in Ecuador",
+    "year": "2018"
+  },
+  "analytical-reasoning.pdf": {
+    "title": "NAT-ICS Analytical Reasoning",
+    "subtitle": "One-Day Intensive Preparation Guide",
+    "credit": "Bashir Benchmark"
+  },
+  "mathematics-formulas.pdf": {
+    "title": "NET Mathematics",
+    "subtitle": "Formula and Trick Book",
+    "credit": "Bashir Benchmark"
+  },
+  "physics-formulas.pdf": {
+    "title": "NET Physics",
+    "subtitle": "Formula and Trick Book",
+    "credit": "Bashir Benchmark"
+  },
+  "mcq-strategy.pdf": {
+    "title": "NET MCQ Strategy Book",
+    "credit": "Bashir Benchmark"
+  },
+  "nat-ics-practice.pdf": {
+    "title": "NAT-ICS Practice Test",
+    "credit": "Bashir Benchmark"
+  },
+  "Prompt_Writing_Toolkit.pdf": {
+    "title": "Prompt Writing Toolkit",
+    "credit": "ADNAN BASHIR"
+  },
+  "The_Cloud_Covenant_by_adnan_bashir.pdf": {
+    "title": "The Cloud Covenant",
+    "subtitle": "Ten Principles of Security, Trust and Responsibility",
+    "credit": "ADNAN BASHIR"
+  }
+}

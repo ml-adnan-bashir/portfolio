@@ -329,24 +329,64 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 .shelf-filter input{width:min(100%,26rem);padding:.7rem 1rem;border:1px solid var(--indigo);border-radius:6px;background:var(--card);color:inherit;font:inherit}
 .shelf-filter input:focus-visible{outline:2px solid var(--madder);outline-offset:3px}
 #shelf-count{color:var(--indigo);font-size:.94rem;font-weight:600}
-.shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.1rem}
-.shelf-card{position:relative;min-width:0;border:1px solid color-mix(in srgb,var(--indigo) 38%,var(--card));background:var(--card)}
-.shelf-open{display:flex;flex-direction:column;height:100%;text-decoration:none}
-.shelf-preview{display:grid;place-items:center;overflow:hidden;background:white;aspect-ratio:2;border-bottom:1px solid color-mix(in srgb,var(--indigo) 27%,var(--card))}
-.shelf-preview img{display:block;width:100%;height:100%;object-fit:cover}
-.shelf-fallback{font:2.1rem var(--type-head);color:var(--madder)}
-.shelf-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;flex:1;padding:.9rem 3.65rem .95rem 1rem;overflow-wrap:anywhere}
-.shelf-copy strong{font:normal calc(1.38rem * var(--scale-app,1))/1.18 var(--type-app)}
-.shelf-folder{color:var(--madder);font-size:.78rem;font-weight:600;letter-spacing:.03em}
-.shelf-copy small{color:var(--indigo);font-size:.83rem;margin-top:auto}
-.shelf-save{position:absolute;bottom:.7rem;right:.55rem;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--indigo);color:var(--cotton)}
-.shelf-save svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.shelf-card:hover,.shelf-card:focus-within{border-color:var(--madder)}
-.shelf-save:is(:hover,:focus-visible){background:var(--madder)}
-.shelf-open:is(:hover,:focus-visible) strong{color:var(--madder)}
+/* Use the header's block print, type and palette on each PDF. */
+.shelf-grid,.research-pdfs{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));
+ grid-auto-rows:1fr;gap:clamp(1rem,1.6vw,1.25rem);scroll-margin-top:1.5rem
+}
+.shelf-card,.research-paper{
+ --paper-edge:color-mix(in srgb,var(--indigo) 33%,var(--card));
+ position:relative;display:flex;flex-direction:column;min-width:0;
+ border:1px solid var(--paper-edge);background:var(--card)
+}
+.pdf-trim{display:block;width:100%;height:.72rem;flex:none;border-bottom:1px solid var(--madder)}
+.shelf-open,.paper-open{display:flex;flex-direction:column;flex:1;min-width:0;color:var(--soot);text-decoration:none}
+.shelf-copy{
+ display:flex;flex-direction:column;align-items:flex-start;gap:.42rem;
+ padding:.8rem 1.1rem 1.1rem;flex:1;min-width:0;overflow-wrap:anywhere
+}
+.shelf-folder{
+ display:flex;align-items:center;min-height:1.8rem;max-width:100%;padding-right:2.65rem;
+ color:var(--madder);font-size:.8rem;line-height:1.35;font-weight:650;letter-spacing:.035em
+}
+.paper-open .shelf-folder{letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.shelf-copy strong{
+ font:400 calc(1.66rem * var(--scale-head,1))/1.1 var(--type-head);
+ letter-spacing:-.025em;text-wrap:balance
+}
+.pdf-subtitle{font-size:calc(.92rem * var(--scale-body,1));line-height:1.43;text-wrap:pretty}
+.pdf-credit{
+ margin-top:auto;padding-top:.45rem;display:flex;align-items:center;
+ gap:.52rem;color:var(--indigo);font-weight:650;font-size:.85rem;line-height:1.3
+}
+.pdf-credit::before{content:"";height:1px;width:1.1rem;background:currentColor}
+.shelf-copy small{color:var(--soot);font-size:.79rem;font-variant-numeric:tabular-nums}
+.pdf-preview{
+ display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);
+ margin:0 1rem 1rem;overflow:hidden;aspect-ratio:2;background:white;border:1px solid var(--paper-edge)
+}
+.pdf-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.paper-open .pdf-preview{aspect-ratio:1.12;background:color-mix(in srgb,var(--indigo) 7%,var(--canvas));padding:.68rem}
+.paper-open .pdf-preview img{width:auto;height:auto;max-width:100%;max-height:100%;box-shadow:0 2px 6px #20282630}
+.pdf-fallback{width:min(35%,5rem);height:auto}
+.shelf-save,.paper-download{
+ position:absolute;right:.55rem;top:1rem;display:grid;place-items:center;width:44px;height:44px;
+ color:var(--indigo);border-radius:50%;background:transparent
+}
+.shelf-save svg,.paper-download svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:is(.shelf-card,.research-paper):is(:hover,:focus-within){border-color:var(--madder)}
+:is(.shelf-save,.paper-download):is(:hover,:focus-visible){background:var(--indigo);color:var(--cotton)}
+:is(.shelf-open,.paper-open):is(:hover,:focus-visible) strong{color:var(--madder)}
+:is(.shelf-card,.research-paper) a:focus-visible{outline:2px solid var(--madder);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
- .shelf-preview img{transition:transform .28s ease}
+ .pdf-preview img{transition:transform .28s ease}
  .shelf-open:is(:hover,:focus-visible) img{transform:scale(1.035)}
+ .paper-open:is(:hover,:focus-visible) img{transform:scale(1.045)}
+}
+@media(max-width:650px){
+ .shelf-grid,.research-pdfs{grid-auto-rows:auto}
+ .brand{font-size:clamp(.95rem,4.5vw,1.2rem)}
+ .brand small{white-space:normal;text-wrap:balance}
 }
 
 /* Apps Almari and section navigation */
@@ -390,11 +430,11 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 /* One featured document on Home, with the full collection on Study Shelf. */
 .shelf-showcase{margin-top:2.6rem}
 .shelf-showcase .shelf-open{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr)}
-.shelf-showcase .shelf-preview{border:0;border-right:1px solid color-mix(in srgb,var(--indigo) 35%,var(--card));width:100%}
-.shelf-showcase .shelf-copy{padding:clamp(1rem,3vw,2.25rem);gap:.65rem;justify-content:center;min-width:0}
+.shelf-showcase .pdf-preview{grid-column:1;grid-row:1;align-self:center;margin:0;aspect-ratio:2;width:100%;border:0;border-right:1px solid var(--paper-edge)}
+.shelf-showcase .shelf-copy{grid-column:2;grid-row:1;padding:clamp(1rem,3vw,2.25rem);gap:.65rem;justify-content:center;min-width:0}
 .shelf-showcase .shelf-copy strong{font:400 clamp(1.65rem,3vw,2.55rem)/1.1 var(--type-head)}
 .shelf-showcase .shelf-folder{text-transform:uppercase;letter-spacing:.11em}
-.shelf-showcase .shelf-copy small{margin:0}
+.shelf-showcase .pdf-credit,.shelf-showcase .shelf-copy small{margin:0}
 .shelf-showcase .feature-cta{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--indigo);margin-top:.6rem}
 #shelf-empty{padding:1.5rem 0;margin:0;color:var(--indigo)}
 .shelf-card[hidden]{display:none}
@@ -414,8 +454,8 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 .course-program{font-weight:600;text-align:right;color:var(--indigo);font-size:.91rem}
 @media(max-width:700px){
  .shelf-showcase .shelf-open{display:block}
- .shelf-showcase .shelf-copy{padding:1.1rem 3.9rem 1.1rem 1.1rem;gap:.45rem}
- .shelf-showcase .shelf-preview{border-right:none;border-bottom:1px solid var(--indigo)}
+ .shelf-showcase .shelf-copy{padding:1.1rem;gap:.45rem}
+ .shelf-showcase .pdf-preview{border-right:0;border-top:1px solid var(--paper-edge)}
  .shelf-filter input{min-width:0;width:100%}
  .shelf-categories,.collection-links{gap:.45rem}
  .shelf-categories button,.collection-links a{font-size:.87rem;padding:.4rem .7rem}
@@ -431,29 +471,6 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  font-size:calc(clamp(1rem,1.22vw,1.085rem) * var(--scale-body,1));line-height:1.5
 }
 .research-summary p{margin:0;text-wrap:pretty}
-.research-pdfs{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
- align-items:start;gap:clamp(1rem,2vw,1.6rem);scroll-margin-top:1.5rem
-}
-.research-paper{
- position:relative;min-width:0;padding:clamp(.65rem,1.15vw,1rem);
- border:1px solid color-mix(in srgb,var(--indigo) 38%,var(--card));background:var(--card)
-}
-.research-paper:only-child{justify-self:center;width:min(100%,36rem)}
-.paper-open{
- display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:17/22;background:white;
- box-shadow:0 2px 8px #2028261a;overflow-wrap:anywhere;color:var(--indigo)
-}
-.paper-open img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
-.paper-open span{padding:1.2rem;text-align:center;font:1.4rem var(--type-head)}
-.paper-download{
- position:absolute;right:.5rem;top:.5rem;display:grid;place-items:center;
- width:44px;height:44px;border-radius:50%;background:var(--indigo);color:var(--cotton)
-}
-.paper-download svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.research-paper:is(:hover,:focus-within){border-color:var(--madder)}
-.paper-download:is(:hover,:focus-visible){background:var(--madder)}
-.research-paper a:focus-visible{outline:2px solid var(--madder);outline-offset:3px}
 @media(max-width:900px){
  .intro[data-section="research"]:not([data-section="home"]) > :first-child{padding-right:0}
  .intro[data-section="research"] h1{min-height:calc(var(--corner-size) - 1.4rem);display:flex;align-items:center}

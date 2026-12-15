@@ -2,10 +2,9 @@
 import os
 import re
 import subprocess
-from html import escape
 from pathlib import Path
-from urllib.parse import quote
 
+from pdf_cards import describe, pdf_card
 from pdf_snippets import make_snippet, pdf_digest
 
 CHECKOUT = Path(__file__).resolve().parents[2]
@@ -67,41 +66,17 @@ def pdf_uploads(site, collection='handouts'):
             yield pdf, prefix + pdf.relative_to(base).as_posix(), ' / '.join(parts[:-1])
 
 
-def display_name(pdf):
-    name = re.sub(r'[_\s-]+', ' ', pdf.stem).strip() or pdf.stem
-    # Preserve deliberate casing in course codes and titles.
-    if name.islower():
-        name = name.title()
-    return name.replace('Mcq', 'MCQ').replace('Nat Ics', 'NAT-ICS')
-
-
-def card(title, href, thumbnail, category, folder, pages, size):
-    name = escape(title)
-    url = quote(href)
-    if thumbnail:
-        image = (f'<img src="{quote(thumbnail)}" alt="" loading="lazy" decoding="async" '
-                 'width="800" height="400">')
-    else:
-        image = '<span class="shelf-fallback" aria-hidden="true">PDF</span>'
+def file_info(pages, size):
     info = ['PDF']
     if pages:
         info.append(f'{pages} page' + ('s' if pages != 1 else ''))
     info.append(f'{size / 1048576:.1f} MB' if size >= 1048576 else f'{max(1, round(size / 1024))} KB')
-    group = f'<span class="shelf-folder">{escape(folder)}</span>'
-    return (
-        f'<div class="shelf-card" data-category="{category}">'
-        f'<a class="shelf-open" href="{url}" target="_blank" rel="noopener">'
-        f'<span class="shelf-preview">{image}</span>'
-        f'<span class="shelf-copy">{group}<strong>{name}</strong><small>{" · ".join(info)}</small></span></a>'
-        f'<a class="shelf-save" href="{url}" download aria-label="Download {name}" title="Download PDF">'
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>'
-        '</a></div>'
-    )
+    return ' · '.join(info)
 
 
 def shelf(site, teaching):
     """Return all cards, unique PDF count and at most one featured card."""
-    entries = [(display_name(pdf), pdf, url, *category_for(folder))
+    entries = [(None, pdf, url, *category_for(folder))
                for pdf, url, folder in pdf_uploads(site)]
     entries.extend((title, pdf, url, *category_for('')) for title, pdf, url in teaching)
     featured = latest_showcase(site.parent, [e[1] for e in entries if e[3] == 'showcase'])
@@ -120,8 +95,10 @@ def shelf(site, teaching):
         used.add(preview)
         count = make_snippet(pdf, preview)
         thumbnail = preview.relative_to(site).as_posix() if preview.is_file() else None
-        html = card(title, url, thumbnail, category, folder, count, pdf.stat().st_size)
-        cards[key] = (title.casefold(), url, html)
+        details = describe(pdf, url, title)
+        html = pdf_card(details, url, thumbnail, category=category, folder=folder,
+                        info=file_info(count, pdf.stat().st_size))
+        cards[key] = (details['title'].casefold(), url, html)
         if pdf == featured:
             home = html
     # Retire only generated thumbnails whose source PDF is no longer listed.

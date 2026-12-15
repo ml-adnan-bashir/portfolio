@@ -25,7 +25,22 @@ CHECK = """
     check(tabs.map(a => a.textContent.trim()).join('|') ===
           'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
     tabs.forEach(a => go(a.hash.slice(1)));
+    check(document.querySelector('header .brand').textContent.includes('ADNAN BASHIR'),
+          'Missing portfolio name');
+    const checkCards = selector => {
+      const cards = all(selector);
+      for (const card of cards) {
+        const title = card.querySelector('strong');
+        const preview = card.querySelector('.pdf-preview');
+        check(title?.textContent.trim() && preview?.firstElementChild, 'Incomplete PDF card');
+        check(title.getBoundingClientRect().bottom <= preview.getBoundingClientRect().top + 1,
+              'PDF title overlaps preview');
+        check(card.querySelector('a[download]')?.href === card.querySelector('a').href,
+              'Mismatched download');
+      }
+    };
     go('research');
+    checkCards('#research .research-paper');
     check(all('.intro .research-summary p').length === 3, 'Missing research summary');
     check(all('#research a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');
@@ -50,6 +65,7 @@ CHECK = """
       check(tabs[1].getAttribute('aria-current') === 'page', 'Inactive Apps tab on ' + id);
     }
     go('handouts');
+    checkCards('#handouts .shelf-card');
     const cards = all('#handouts .shelf-card');
     const featured = all('#home .shelf-card');
     const pdf = card => card.querySelector('.shelf-open').href;
@@ -61,9 +77,15 @@ CHECK = """
       const category = cards[0].dataset.category;
       const button = all('#handouts button[data-filter]').find(b => b.dataset.filter === category);
       check(category && button && search, 'Missing shelf controls');
+      const type = value => { search.value = value; search.dispatchEvent(new Event('input', {bubbles:true})) };
+      for (const credit of ['Bashir Benchmark','ADNAN BASHIR']) {
+        type(credit);
+        check(cards.filter(c => c.querySelector('.pdf-credit')?.textContent === credit).every(visible),
+              'Could not find ' + credit);
+      }
+      type('');
       button.click();
       check(cards.every(c => visible(c) === (c.dataset.category === category)), 'Wrong category');
-      const type = value => { search.value = value; search.dispatchEvent(new Event('input', {bubbles:true})) };
       type('noMatchingDocument' + Date.now());
       check(!cards.some(visible), 'Search did not hide unmatched PDFs');
       type(cards[0].querySelector('strong').textContent);

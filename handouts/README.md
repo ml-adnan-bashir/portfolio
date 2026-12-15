@@ -4,6 +4,8 @@
 
 Choose a folder, upload your PDF and commit it to `master`. GitHub Pages updates the collection, search results and previews automatically. Use a descriptive filename such as `CS260_Routing_Cheat_Sheet.pdf`. Course subfolders are supported.
 
+Cards use the embedded PDF title when available and a cleaned filename otherwise. Put `Bashir_Benchmark` in a test-prep filename or subfolder to show the **Bashir Benchmark** credit. Adding `by_Adnan_Bashir` to a filename gives the credit **ADNAN BASHIR**. The original filenames and links stay intact.
+
 | Folder | Upload |
 | --- | --- |
 | [Showcase](showcase/) | [Feature a document on Home](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase) |

@@ -11,7 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
-from handouts import CATEGORIES, display_name, shelf
+from handouts import CATEGORIES, shelf
+from pdf_cards import proper_names
 from research import research_papers
 
 HERE = Path(__file__).parent
@@ -40,6 +41,34 @@ def tile(name, url, subtitle='', icon=GENERIC):
 
 def page(key, category, title, description, body):
     return f'<section class="page" id="{key}" data-title="{escape(title,quote=True)}"><div class="intro"><div><p class="kicker">{escape(category)}</p><h1 tabindex="-1">{escape(title)}</h1><p class="introtext">{escape(description)}</p></div></div>{body}</section>'
+
+
+class AppCredits(HTMLParser):
+    """Change names in displayed copy without rewriting scripts, URLs or embedded data."""
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.edits = []
+
+    def handle_data(self, data):
+        if self.lasttag in ('script', 'style', 'code', 'textarea', 'pre'):
+            return
+        for match in re.finditer(r'\b(?:adnan bashir|bashir benchmark)\b', data, re.I):
+            name = proper_names(match[0])
+            if match[0] != name:
+                line, column = self.getpos()
+                self.edits.append((line - 1, column + match.start(), name.encode('ascii')))
+
+    def format_html(self, raw):
+        if not re.search(br'adnan bashir|bashir benchmark', raw, re.I):
+            return raw
+        # Latin-1 provides one parser character per original byte.
+        self.feed(raw.decode('latin-1'))
+        self.close()
+        lines = raw.split(b'\n')
+        for line, start, name in self.edits:
+            original = lines[line]
+            lines[line] = original[:start] + name + original[start + len(name):]
+        return b'\n'.join(lines)
 
 
 class CustomLinks(HTMLParser):
@@ -161,7 +190,7 @@ def catalog(site, custom, settings):
             key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
         seen_ids.add(key)
         desc=custom.get(rel,['',''])[1] or meta.get('description','')
-        entries.append(dict(key=key,title=name,group=category,course=course,path=rel,description=desc,redirect=is_redirect))
+        entries.append(dict(key=key,title=proper_names(name),group=category,course=course,path=rel,description=desc,redirect=is_redirect))
     return entries
 
 
@@ -299,7 +328,7 @@ def build(site):
     shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+search, shell, count=1, flags=re.S)
     if 'id="portfolio-search"' not in shell:
         shell = shell.replace('@@HOME-EXTRA@@', search+'@@HOME-EXTRA@@', 1)
-    shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>Adnan Bashir (AI × Art × ML)</small></a>', 1)
+    shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>ADNAN BASHIR (AI × Art × ML)</small></a>', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Publications</strong>', paper_icon + '<strong>Publications</strong>')
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
@@ -330,7 +359,7 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=collections-1#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=pdf-cards-1#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
@@ -338,7 +367,7 @@ def build(site):
         raw = re.sub(br'<link[^>]*href="[^"]*home-band\.css[^"]*"[^>]*>', b'', raw)
         raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=home-size"></head>', raw, count=1, flags=re.I)
         raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
-        app.write_bytes(raw)
+        app.write_bytes(AppCredits().format_html(raw))
     # Keep every old project route functional, but expose each application only once.
     root = site.parent
     def repo_path(e):
@@ -380,14 +409,16 @@ def build(site):
     by_url = {doc.get('url'): doc for doc in documents}
     teaching = []
     published = []
-    for pdf in sorted((site / 'pdfs').glob('*.pdf')):
+    for pdf in sorted((site / 'pdfs').glob('*')):
+        if pdf.suffix.lower() != '.pdf':
+            continue
         if pdf.is_symlink() or not pdf.is_file() or pdf.name.startswith('.'):
             continue
         url = pdf.relative_to(site).as_posix()
         doc = by_url.get(url, {})
         if not doc.get('enabled', True):
             continue
-        title = doc.get('title') or display_name(pdf)
+        title = doc.get('title')
         if doc.get('kind') == 'paper':
             # Retain published papers at their original URLs. Archived diagrams
             # stay directly accessible without appearing in either collection.
