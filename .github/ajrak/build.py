@@ -11,6 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+from handouts import display_name, shelf
+
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
 from portfolio_layout import ROOT_PAGES, almari_paths, LEGACY_ROUTES, write_legacy_redirects, validate_release, catalog_hidden, visible_almari_paths
@@ -205,7 +207,7 @@ def build(site):
     shell = shell.replace('data-title="Apps"', 'data-title="Apps Almari"')
     shell = shell.replace('<h1 tabindex="-1">Apps</h1>', '<h1 tabindex="-1">Apps Almari</h1>')
     shell = shell.replace('A collection of tools for measurement, review, and analysis.', 'Applications and standalone resources, arranged alphabetically.')
-    search = '<div class="portfolio-search" role="search"><label for="portfolio-search">Search portfolio</label><div class="search-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="portfolio-search" type="search" autocomplete="off" placeholder="Search apps, research, courses, papers…"><button type="button" id="search-clear" hidden>Clear</button></div><p id="search-status" role="status" hidden></p><div id="search-results" hidden></div></div>'
+    search = '<div class="portfolio-search" role="search"><label for="portfolio-search">Search portfolio</label><div class="search-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="portfolio-search" type="search" autocomplete="off" placeholder="Search apps, research, courses, handouts, papers…"><button type="button" id="search-clear" hidden>Clear</button></div><p id="search-status" role="status" hidden></p><div id="search-results" hidden></div></div>'
     shell = shell.replace('<section class="page" id="home" data-title="Home">', '<section class="page" id="home" data-title="Home">', 1)
     shell = shell.replace('</div>@@HOME-EXTRA@@', '</div>@@HOME-EXTRA@@', 1)
     # The search is injected after the Home introduction, so it remains part of Home.
@@ -292,13 +294,17 @@ def build(site):
     documents = json.loads(state[1]).get('documents', []) if state else []
     by_url = {doc.get('url'): doc for doc in documents}
     resources = []
+    teaching = []
     for pdf in sorted((site / 'pdfs').glob('*.pdf')):
+        if pdf.is_symlink() or not pdf.is_file() or pdf.name.startswith('.'):
+            continue
         url = pdf.relative_to(site).as_posix()
         doc = by_url.get(url, {})
         if f'href="{url}"' in fragments['PAPERS'] or doc.get('kind') == 'paper' or not doc.get('enabled', True):
             continue
-        title = doc.get('title') or pdf.stem.replace('-', ' ').title()
-        title = escape(title.replace('Mcq', 'MCQ').replace('Nat Ics', 'NAT-ICS'))
+        title = doc.get('title') or display_name(pdf)
+        teaching.append((title, pdf, url))
+        title = escape(title)
         preview = site / 'previews' / (pdf.stem + '.webp')
         image = ''
         if preview.is_file():
@@ -309,6 +315,23 @@ def build(site):
         resource_grid = '<h2>Teaching resources</h2><div class="document-grid">' + ''.join(resources) + '</div>'
         fragments['PAPERS'] += resource_grid
         fragments['TEACHING'] += resource_grid
+    cards, count = shelf(site, teaching)
+    fragments['HANDOUT-TILE'] = tile('Study Shelf', '#handouts', 'Cheat sheets, handouts and guides',
+                                   'M3 5h6v22H3z M11 5h6v22h-6z M19 6l5-1 5 21-5 1z M3 10h6 M11 22h6 M21 11l4-1')
+    shelf_grid = f'<div class="shelf-grid">{cards}</div>'
+    fragments['HOME-HANDOUTS'] = (
+        '<div class="shelf-heading"><h2>Study Shelf</h2>'
+        f'<a href="#handouts">Browse all ({count}) <span aria-hidden="true">→</span></a></div>'
+        + shelf_grid
+    ) if count else ''
+    shelf_controls = (
+        '<div class="shelf-filter"><input type="search" id="shelf-search" aria-label="Search Study Shelf" '
+        'placeholder="Search handouts or courses…" autocomplete="off">'
+        f'<span id="shelf-count" role="status">{count} PDF{"s" if count != 1 else ""}</span></div>'
+    )
+    fragments['HANDOUTS'] = page('handouts', 'Teaching', 'Study Shelf',
+                                 'Cheat sheets, handouts, practice tests and reference guides.',
+                                 shelf_controls + shelf_grid if count else '<p>No handouts yet.</p>')
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)

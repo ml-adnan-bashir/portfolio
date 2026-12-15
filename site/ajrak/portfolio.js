@@ -27,7 +27,7 @@ function route(){
  const parts=location.hash.slice(1).split('/');
  const destination=projectDestinations.get(parts[0]);
  if(destination){location.replace(destination);return}
- const aliases={journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
+ const aliases={'study-shelf':'handouts',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
  if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
  const current=pages.find(page=>page.id===id)||pages[0];
@@ -147,6 +147,25 @@ renderScrollZoom();
 
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus()});
 
+// Filter only the full Study Shelf. The Home collection remains complete.
+(() => {
+ const input=document.getElementById('shelf-search');
+ if(!input)return;
+ const count=document.getElementById('shelf-count');
+ const items=Array.from(document.querySelectorAll('#handouts .shelf-card'));
+ const words=value=>value.toLocaleLowerCase().replace(/[_-]/g,' ').trim();
+ const catalog=items.map(card=>[card,words([...card.querySelector('.shelf-copy').children].map(el=>el.textContent).join(' '))]);
+ input.addEventListener('input',()=>{
+  const terms=words(input.value).split(/\s+/);
+  let visible=0;
+  for(const [card,label] of catalog){
+   card.hidden=!terms.every(term=>label.includes(term));
+   if(!card.hidden)visible++;
+  }
+  count.textContent=visible?visible+' PDF'+(visible===1?'':'s'):'No matching PDFs';
+ });
+})();
+
 // Search the rendered public catalog and document links without sending queries to a server.
 (() => {
  const input=document.getElementById('portfolio-search');
@@ -159,7 +178,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   let url;
   try{url=new URL(href,location.href)}catch{return}
   if(!['http:','https:'].includes(url.protocol)||url.origin!==location.origin||!url.pathname.includes('/portfolio/'))return;
-  if(/(?:analytics|index-builder|portfolio-header|appearance)/i.test(url.pathname))return;
+  if(!/\.pdf$/i.test(url.pathname)&&/(?:analytics|index-builder|portfolio-header|appearance)/i.test(url.pathname))return;
   const key=url.href,entry={title:title.trim(),href:key,category,hay:normal(title+' '+category+' '+keywords+' '+decodeSafe(url.pathname))};
   const old=searchable.get(key);
   if(old)old.hay+=' '+entry.hay;
@@ -172,7 +191,9 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   if(page.id!=='home')add(title,'#'+page.id,'Section',page.textContent.slice(0,1800));
   for(const link of page.querySelectorAll('a[href]')){
    const href=link.getAttribute('href');
-   if(!href||href==='#'||href.startsWith('javascript:'))continue;
+   if(!href||href==='#'||href.startsWith('javascript:')||link.hasAttribute('download'))continue;
+   // Home repeats the shelf cards. Index them once, under Study Shelf.
+   if(page.id==='home'&&link.closest('.shelf-grid,.shelf-heading'))continue;
    const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
    if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;
    add(label,link.href,title,link.querySelector('small')?.textContent||'');

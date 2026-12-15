@@ -9,6 +9,7 @@ An academic and professional portfolio for machine learning, artificial intellig
 | Directory | Purpose |
 | --- | --- |
 | `site/` | Canonical website, applications, shared Ajrak styles, assets and published resources |
+| [`handouts/`](handouts/) | Public PDF uploads for Study Shelf and Home |
 | `apps/` | General app uploads and existing compatibility URLs |
 | `lecture-apps/` | Lecture uploads grouped by course and existing compatibility URLs |
 | `research-apps/` | Research tool uploads and existing compatibility URLs |
@@ -23,6 +24,8 @@ An academic and professional portfolio for machine learning, artificial intellig
 The root HTML files are the main navigation entry points. Existing historical app URLs are generated during deployment so previously shared bookmarks and QR codes remain valid.
 
 ## Publishing
+
+[Upload a PDF to Study Shelf](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts) and commit to `master`. The Pages build adds a preview, an open link and a download button to [Study Shelf](https://ml-adnan-bashir.github.io/portfolio/site/index.html#handouts) and Home. Course subfolders are supported.
 
 Commit a public `.html` or `.htm` file to `master`. The site adds it to its collection and Home search after the upload workflow deploys. You can use the folders below either at the repository root or inside `site/`. Keep supporting assets alongside the file.
 

@@ -7,6 +7,12 @@
 - `.github/ajrak/` holds the theme's source templates and build logic. Do not manually edit the generated home page to add catalog entries.
 - `scripts/legacy-routes.json` maps historical root URLs to their canonical applications. Keep these mappings when moving resources; never overwrite an existing URL silently.
 
+## Study Shelf
+
+The builder scans `handouts/` and `site/handouts/` recursively for PDF files, ignoring hidden paths and symbolic links. Existing teaching PDFs under `site/pdfs/` retain their original links. The same cards are available on Home and at `#handouts`. Portfolio search reads those links.
+
+Poppler and Pillow create WebP details in the staged `site/previews/handouts/` folder. The build samples the first three pages and scores contrast, color and whitespace. A PDF that cannot be rendered still gets a link. Install `poppler-utils` and `python3-pil` for local preview generation on Ubuntu.
+
 ## Public links
 
 - Home: `/portfolio/`
