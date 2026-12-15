@@ -291,6 +291,17 @@ main:has(.intro[data-section]:not([data-section="home"]))::before{
 .intro:not([data-section="home"]) .mandala-stage,.app-ornament .corner-art::before{
  position:absolute;inset:auto auto 0 0;width:158.88%;aspect-ratio:1
 }
+/* While the disc travels, crop only at the header and viewport edges. */
+main.mandala-moving{overflow:clip}
+main.mandala-moving .intro .seal{overflow:visible;z-index:4}
+@media(prefers-reduced-motion:no-preference){
+ /* Let the disc clear the incoming cards before they appear beneath it. */
+ .mandala-moving .intro:not([data-section="home"]) ~ .page.active{
+  animation:mandala-reveal 260ms 120ms ease-out backwards
+ }
+ .mandala-moving .detail-toggle{animation:mandala-reveal 180ms 420ms ease-out backwards}
+ @keyframes mandala-reveal{from{opacity:0}to{opacity:1}}
+}
 .intro[data-section="handouts"] .introtext{max-width:52ch}
 @media(max-width:600px){
  .intro[data-section]:not([data-section="home"]) h1{font-size:clamp(1.7rem,7.6vw,2.65rem);letter-spacing:-.04em}
