@@ -28,6 +28,11 @@ CHECK = """
     check(!document.querySelector('#teaching .shelf-card, #teaching a[href*=".pdf" i]') &&
           !/teaching resources/i.test(document.getElementById('teaching').textContent),
           'Teaching contains resources');
+    go('teaching');
+    for (const row of all('#teaching .course-row')) {
+      check(row.offsetWidth === row.closest('.term').querySelector('h3').offsetWidth,
+            'Course width differs from its semester heading');
+    }
     const groups = ['research-apps', 'lecture-apps', 'misc-apps'];
     const links = all('#apps a').map(a => a.hash);
     for (const id of groups) check(links.includes('#' + id), 'No Apps link to ' + id);

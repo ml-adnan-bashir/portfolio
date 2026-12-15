@@ -271,7 +271,8 @@ def add_study_shelf(site, teaching, fragments):
     fragments['HOME-HANDOUTS'] = (
         '<div class="shelf-showcase"><div class="shelf-heading"><h2>Study Shelf</h2>'
         f'<a href="#handouts">Browse all ({count}) <span aria-hidden="true">→</span></a></div>'
-        + featured + '</div>'
+        + featured.replace('</small>', '</small><span class="feature-cta">Open PDF <span aria-hidden="true">↗</span></span>', 1)
+        + '</div>'
     ) if featured else ''
     filters = ['<button type="button" data-filter="all" aria-pressed="true">All</button>']
     for slug_name, label in CATEGORIES.items():
@@ -402,6 +403,11 @@ def build(site):
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)
     for entry in entries:
         shell = shell.replace(f'href="#{entry["key"]}"', f'href="{quote(entry["path"])}"')
+    # Use the same vector arrow across tiles, references and the featured PDF.
+    arrow = ('<svg class="link-arrow" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">'
+             '<path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" '
+             'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    shell = shell.replace('<span aria-hidden="true">↗</span>', arrow)
     assert not re.search(r'@@[A-Z-]+@@',shell)
     (site/'index.html').write_text(shell, encoding='utf-8')
     subprocess.run(['node', str(HERE.parent.parent / 'scripts' / 'render_math.cjs'), str(site)], check=True)
