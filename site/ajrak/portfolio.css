@@ -16,9 +16,9 @@ html,body,button,select,input,.kicker,time,.seal button{font-family:var(--type-b
 @media(max-width:980px){.preferences{grid-column:2;grid-row:1}.type-panel{max-height:70vh;overflow:auto}}
 @media(max-width:780px){.seal{height:220px}.mandala{width:350px;margin-top:-175px;right:-30px}.intro{width:78%}}
 @media(max-width:600px){header{grid-template-columns:1fr}.preferences{grid-column:1;grid-row:3;justify-content:flex-start}nav{gap:.8rem}.type-panel{right:auto;left:0}.type-settings{position:static}.type-panel{top:100%;width:min(21rem,100%)}.intro{width:100%;min-height:195px}.intro h1{padding-right:0;font-size:2.65rem}.introtext{font-size:1rem;max-width:85%}.seal{height:190px;mask-image:linear-gradient(to right,transparent 20%,#0002 60%,#0008)}.mandala{width:280px;margin-top:-140px;right:-63px}.kicker{max-width:95%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}.aff-inner{padding:12px}.aff-logo{width:66px;height:66px}.aff-words{overflow-wrap:anywhere}.aff-card:is(:focus-visible,[aria-pressed=true]){transform:translateY(-2px) scale(1.035)}}
-.rotation-control{font:inherit;font-size:.83rem;color:var(--soot);border:1px solid #9ba8a0;background:var(--canvas);padding:.15rem .55rem;cursor:pointer}.sizes{margin:.4rem 0}.sizes summary{display:inline-block;margin-bottom:.35rem}
+.sizes{margin:.4rem 0}.sizes summary{display:inline-block;margin-bottom:.35rem}
 body{font-size:calc(1rem * var(--scale-body,1))}h1{font-size:calc(clamp(2.7rem,1.4rem + 3.9vw,5.25rem) * var(--scale-head,1))}h2{font-size:calc(1.7rem * var(--scale-head,1))}.aff-words strong{font-size:calc(1.38rem * var(--scale-head,1))}.tile strong{font-size:calc(1.4rem * var(--scale-app,1))}.intro[data-section^=project-] h1{font-size:calc(clamp(2.7rem,1.4rem + 3.9vw,5.25rem) * var(--scale-app,1))}.introtext{font-size:calc(1.18rem * var(--scale-body,1))}.tile small,nav a,footer a,.palette select{font-size:calc(.94rem * var(--scale-body,1))}.kicker,time,.aff-words small{font-size:calc(.83rem * var(--scale-body,1))}.brand{font-size:calc(1.55rem * var(--scale-head,1))}footer .colophon{font-size:calc(1.13rem * var(--scale-head,1))}
-@media(max-width:600px){.rotation-control{font-size:.75rem}.brand{font-size:calc(1.2rem * var(--scale-head,1))}.introtext{font-size:calc(1rem * var(--scale-body,1))}}
+@media(max-width:600px){.brand{font-size:calc(1.2rem * var(--scale-head,1))}.introtext{font-size:calc(1rem * var(--scale-body,1))}}
 .surface-lines{position:absolute;right:0;top:0;width:82%;height:100%;fill:none;stroke:var(--indigo);stroke-width:1.3;opacity:.28;mask-image:linear-gradient(90deg,transparent,#0008 40%,#000 72%);pointer-events:none}
 .tile>:is(strong,small,.app-icon){position:relative}.app-icon{display:block;flex:none;width:clamp(44px,4.5vw,56px);height:clamp(44px,4.5vw,56px);margin-block:0 .4rem;fill:none;stroke:var(--indigo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .aff-list{grid-template-columns:minmax(0,1fr);width:min(100%,53rem);padding-left:24px;row-gap:18px;position:relative}
@@ -29,17 +29,7 @@ body{font-size:calc(1rem * var(--scale-body,1))}h1{font-size:calc(clamp(2.7rem,1
 .intro{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,44%);align-items:center;gap:clamp(22px,4vw,60px);padding:clamp(24px,3vw,44px) 0 0;margin-bottom:clamp(32px,4vw,60px);min-height:0;pointer-events:auto}
 .seal{display:flex;flex-direction:column;align-items:center;justify-self:center;gap:8px;width:min(100%,450px);height:auto;position:static;z-index:auto;mask-image:none;-webkit-mask-image:none;overflow:visible}
 .mandala{position:static;display:block;margin:0;width:100%;height:auto;aspect-ratio:1;opacity:1;filter:none}
-.seal > .rotation-control{
- position:static;
- align-self:center;
- min-inline-size:5.5rem;
- min-block-size:44px;
- padding:.35rem .8rem;
- border:1px solid var(--indigo);
- border-radius:4px;
- color:var(--soot);
- text-decoration:none;
-}
+
 .grid{grid-template-columns:repeat(auto-fill,min(100%,var(--tile-width,250px)));justify-content:start}.tile{min-height:var(--tile-height,115px);height:auto}
 .layout-settings input{width:100%;display:block;margin:4px 0 14px}.layout-settings label{display:inline-block;margin:0}.layout-settings output{float:right;font-size:.9rem}.layout-settings .type-panel{width:min(17rem,90vw)}
 .save-theme{background:var(--indigo);color:var(--cotton);border:1px solid var(--soot);padding:.4em .8em;font:inherit;font-size:.94rem;cursor:pointer}.save-theme:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
@@ -61,7 +51,7 @@ body{font-size:calc(1rem * var(--scale-body,1))}h1{font-size:calc(clamp(2.7rem,1
  .intro .seal{width:min(100%,calc(72vw * var(--mandala-scale,1)),calc(330px * var(--mandala-scale,1)))}
 }
 @media(prefers-reduced-motion:no-preference){
- .mandala-stage{scale:var(--scroll-scale,1);transform-origin:center}
+ .intro[data-section="home"] .mandala-stage{scale:var(--scroll-scale,1);transform-origin:center}
  @supports (animation-timeline:view()){
   .grid .tile{animation:tile-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
   @keyframes tile-arrive{from{scale:.956;translate:0 5px}to{scale:1;translate:0 0}}
@@ -271,18 +261,50 @@ upstream distribution of the Latin Modern fonts.
 /* Keep the shared Ajrak header aligned as the navigation grows. */
 @media(min-width:981px){header nav{column-gap:clamp(.8rem,1.2vw,1rem)}}
 @media(max-width:980px){header nav{row-gap:.18rem}}
-/* Keep the first row of handouts close to the title and search field. */
-.intro[data-section="handouts"]{
- grid-template-columns:minmax(0,1fr) clamp(6rem,20vw,14rem);
- gap:clamp(.8rem,3vw,2rem);padding-top:1.35rem;margin-bottom:1.6rem
+/* The artwork is clickable. The lens control is a separate sibling. */
+.seal .mandala-art{
+ display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:50%;
+ background:none;cursor:pointer;line-height:0;touch-action:manipulation
 }
-.intro[data-section="handouts"] .seal{width:min(100%,calc(14rem * var(--mandala-scale,1)))}
+.mandala-art:focus-visible{outline:3px solid var(--madder);outline-offset:3px}
+.mandala-art .mandala{pointer-events:none}
+.inspect-mandala .mandala-art{cursor:crosshair}
+
+/* The fixed square clips the turning disc at the header rule and right edge.
+   2 / (1 + sin(15deg)) shows 120 degrees of the outer ring. */
+.intro[data-section]:not([data-section="home"]){
+ --corner-size:clamp(6.5rem,calc(22vw * var(--mandala-scale,1)),18.5rem);
+ display:flex;align-items:center;min-height:var(--corner-size);
+ padding:1.4rem 0;margin-bottom:clamp(1.25rem,2vw,2rem)
+}
+.intro:not([data-section="home"]) > :first-child{
+ min-width:0;overflow-wrap:anywhere;
+ padding-right:max(0px,calc(var(--corner-size) + 1.3rem - (100vw - 100%) / 2))
+}
+main:has(.intro[data-section]:not([data-section="home"]))::before{
+ content:"";position:absolute;inset:-1px 0 auto;height:1px;background:#b9c0b6
+}
+.intro:not([data-section="home"]) .seal,.app-ornament .corner-art{
+ position:absolute;inset:0 0 auto auto;display:block;width:var(--corner-size);
+ aspect-ratio:1;overflow:hidden
+}
+.intro:not([data-section="home"]) .mandala-stage,.app-ornament .corner-art::before{
+ position:absolute;inset:auto auto 0 0;width:158.88%;aspect-ratio:1
+}
 .intro[data-section="handouts"] .introtext{max-width:52ch}
 @media(max-width:600px){
- .intro[data-section="handouts"] h1{font-size:clamp(2rem,8vw,2.65rem);overflow-wrap:anywhere}
- .intro[data-section="handouts"] .introtext{margin-top:.7rem}
- .intro[data-section="handouts"] .seal{gap:4px}
+ .intro[data-section]:not([data-section="home"]) h1{font-size:clamp(1.7rem,7.6vw,2.65rem);letter-spacing:-.04em}
+ .intro:not([data-section="home"]) .introtext{margin-top:.7rem}
 }
+/* A small version in the shared app header replaces the floating watermark. */
+.app-ornament{position:relative;height:0;pointer-events:none;--corner-size:clamp(2.6rem,5vw,4.7rem)}
+.app-ornament .corner-art::before{
+ content:"";background:url("app-mandala.svg") center / contain no-repeat;
+ animation:turn 160s linear infinite;opacity:var(--mandala-opacity,1)
+}
+@media(max-width:400px){.app-ornament + header .brand{font-size:clamp(.95rem,5.1vw,1.2rem)}}
+@media(prefers-reduced-motion:reduce){.app-ornament .corner-art::before{animation:none}}
+@media print{.app-ornament,.seal{display:none}}
 @media(min-width:1150px){
  #home>.grid,#home>.shelf-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-width,330px)),1fr));gap:10px}
 }

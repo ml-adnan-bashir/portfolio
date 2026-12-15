@@ -7,7 +7,29 @@ hero.className='intro';
 const artwork=document.querySelector('.seal');
 artwork.before(hero);
 hero.append(artwork);
-artwork.querySelector('.mandala-stage').after(document.querySelector('.rotation-control'));
+// The artwork itself is a native button, separate from the magnifier.
+const mandalaButton=artwork.querySelector('.mandala-art');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const paused={home:false,corner:false};
+function motionGroup(){return hero.dataset.section==='home'?'home':'corner'}
+function showMotion(){
+ const stopped=paused[motionGroup()];
+ document.body.classList.toggle('still',stopped);
+ mandalaButton.setAttribute('aria-label',stopped?'Resume mandala rotation':'Pause mandala rotation');
+}
+function useMotionPreference(){
+ paused.home=paused.corner=motion.matches||document.body.dataset.paused==='true';
+ showMotion();
+}
+useMotionPreference();
+motion.addEventListener('change',useMotionPreference);
+mandalaButton.addEventListener('click',event=>{
+ // A mouse drag or tap while inspecting should only move the lens.
+ if(event.detail && artwork.classList.contains('inspect-mandala'))return;
+ const group=motionGroup();
+ paused[group]=!paused[group];
+ showMotion();
+});
 const introductions=new Map(pages.map(page=>{
  const wrapper=page.querySelector('.intro');
  const copy=wrapper.firstElementChild;
@@ -38,6 +60,7 @@ function route(){
   else hero.firstElementChild.replaceWith(copy);
  }
  hero.dataset.section=current.id;
+ showMotion();
  const section=current.id.startsWith('project-')?copy.querySelector('.kicker').textContent.toLowerCase().replaceAll(' ','-'):current.id;
  nav.forEach(link=>{if(link.hash==='#'+section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
  document.title=current.dataset.title+' · Adnan Bashir';
@@ -49,15 +72,6 @@ window.addEventListener('hashchange',route);route();
 window.addEventListener('pageshow',event=>{
  if(location.hash&&!event.persisted)requestAnimationFrame(route);
 });
-const button=document.querySelector('.rotation-control');
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-function pause(value){
- document.body.classList.toggle('still',value);button.textContent=value?'Play':'Pause';
- button.setAttribute('aria-label',value?'Play mandala rotation':'Pause mandala rotation');
-}
-pause(motion.matches || document.body.dataset.paused==='true');
-motion.addEventListener('change',()=>pause(motion.matches));
-button.addEventListener('click',()=>pause(!document.body.classList.contains('still')));
 const affiliationCards=document.querySelectorAll('.aff-card');
 function clearPinned(){affiliationCards.forEach(card=>card.setAttribute('aria-pressed','false'))}
 document.addEventListener('click',event=>{
@@ -109,14 +123,14 @@ function inspect(enabled){
 }
 inspectButton.addEventListener('click',()=>inspect(!seal.classList.contains('inspect-mandala')));
 function pointAt(event){
- if(!seal.classList.contains('inspect-mandala')||event.target.closest('button'))return;
+ if(!seal.classList.contains('inspect-mandala')||event.target.closest('.detail-toggle'))return;
  const r=stage.getBoundingClientRect();
  lensX=within((event.clientX-r.left)/r.width,0,1);
  lensY=within((event.clientY-r.top)/r.height,0,1);
  placeLens();
 }
 stage.addEventListener('pointerdown',event=>{
- if(seal.classList.contains('inspect-mandala')&&!event.target.closest('button')){
+ if(seal.classList.contains('inspect-mandala')&&!event.target.closest('.detail-toggle')){
   stage.setPointerCapture(event.pointerId);pointAt(event);
  }
 });

@@ -79,21 +79,4 @@
     color: #fffae8;
     border-color: #314e47;
   }
-  #portfolio-app-mandala {
-    display: block;
-    pointer-events: none;
-    position: fixed;
-    z-index: 12;
-    width: clamp(42px, 7vmin, 76px);
-    aspect-ratio: 1;
-    inset: auto 1vw 1vh auto;
-    opacity: .20;
-    background: url("app-mandala.svg") center / contain no-repeat;
-    animation: portfolio-app-rotation 110s linear infinite;
-  }
-  @keyframes portfolio-app-rotation { to { transform: rotate(1turn); } }
-  @media (prefers-reduced-motion: reduce) {
-    #portfolio-app-mandala { animation: none; }
-  }
 }
-@media print { #portfolio-app-mandala { display: none; } }

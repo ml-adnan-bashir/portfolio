@@ -233,7 +233,9 @@ def build(site):
     prefix, links = header.split('<header class="wrap">', 1)
     # Only navigation links leave the frame. Keep SVG references local.
     links = re.sub(r'(<a\b[^>]*\bhref=")#', r'\1index.html#', links)
-    header = prefix + '<header class="wrap">' + links
+    # Keep the ornament in the header frame, clear of each app's own controls.
+    ornament = '<div class="app-ornament" aria-hidden="true"><span class="corner-art"></span></div>'
+    header = prefix + ornament + '<header class="wrap">' + links
     (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=home-size"></script></body></html>')
     for entry in entries:
         if entry['redirect']:
@@ -244,7 +246,7 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=home-size#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=corner-1#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:

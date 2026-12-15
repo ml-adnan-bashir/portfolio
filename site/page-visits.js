@@ -10,7 +10,7 @@
     frame.id = 'portfolio-header-frame';
     frame.title = 'Portfolio navigation';
     const group = location.pathname.match(/\/(research-apps|lecture-apps|apps|Almari)\//);
-    frame.src = new URL('portfolio-header.html?v=home-size#' + (group?.[1]==='Almari'?'apps':group?.[1]||'home'), site);
+    frame.src = new URL('portfolio-header.html?v=corner-1#' + (group?.[1]==='Almari'?'apps':group?.[1]||'home'), site);
     document.documentElement.dataset.portfolioBand = '';
     document.getElementById('portfolio-home-band')?.remove();
     document.body.prepend(frame);
@@ -41,13 +41,6 @@
     }
     matchSurface();
     document.head.append(theme);
-    const mandala = document.createElement('div');
-    mandala.id = 'portfolio-app-mandala';
-    mandala.setAttribute('aria-hidden', 'true');
-    document.body.append(mandala);
-    document.addEventListener('fullscreenchange', () => {
-      (document.fullscreenElement || document.body).append(mandala);
-    });
   }
   if (!document.documentElement.hasAttribute('data-ajrak') && !document.querySelector('script[data-portfolio-type]')) {
     const controls = document.createElement('script');
