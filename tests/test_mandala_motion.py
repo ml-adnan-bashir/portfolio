@@ -1,4 +1,5 @@
 """Check the shared mandala at phone and desktop widths without loading analytics."""
+import os
 import re
 import shutil
 import subprocess
@@ -6,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+SITE = Path(os.environ.get("PORTFOLIO_SITE", Path(__file__).resolve().parents[1] / "site"))
 CHROME = shutil.which("google-chrome") or shutil.which("chromium")
 
 # Sample the actual animation at known times, independent of the machine's speed.

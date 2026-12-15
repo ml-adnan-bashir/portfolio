@@ -1,9 +1,19 @@
 # Study Shelf
 
-[View Study Shelf](https://ml-adnan-bashir.github.io/portfolio/site/index.html#handouts) · [Upload PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts)
+[Open Study Shelf](https://ml-adnan-bashir.github.io/portfolio/site/index.html#handouts) · [Feature a PDF on Home](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase)
 
-Add a PDF here or in a course subfolder, then commit to `master`. Each upload appears on Home, in search and on Study Shelf when GitHub Pages finishes publishing. Replacing or deleting a PDF updates the listing on the next deployment.
+Choose a folder, upload your PDF and commit it to `master`. GitHub Pages updates the collection, search results and previews automatically. Use a descriptive filename such as `CS260_Routing_Cheat_Sheet.pdf`. Course subfolders are supported.
 
-Use a descriptive filename such as `CS260_Routing_Cheat_Sheet.pdf`. The site turns separators into spaces, keeps course codes and creates a thumbnail from the document. You don't need to upload an image or edit HTML.
+| Folder | Upload |
+| --- | --- |
+| [Showcase](showcase/) | [Feature a document on Home](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase) |
+| [Cheat Sheets](cheat-sheets/) | [Quick references and formula sheets](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/cheat-sheets) |
+| [Handouts & Notes](notes/) | [Lecture notes and handouts](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/notes) |
+| [Exam Strategies](strategies/) | [Preparation guides and strategies](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/strategies) |
+| [Practice Papers](practice-papers/) | [Practice tests and sample papers](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/practice-papers) |
+| [Books](books/) | [Books and textbooks](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/books) |
+| [Miscellaneous](miscellaneous/) | [Other PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/miscellaneous) |
 
-This repository is public. Only upload material intended for public distribution.
+Home features one document, the most recently added or updated PDF in `showcase/`. For multiple PDFs in the same commit, the first path in alphabetical order wins. Older featured files remain on Study Shelf. Move a document into another folder to reclassify it. If Showcase has no PDFs, the featured panel disappears.
+
+Identical files are listed once. A copy in Showcase takes priority. PDFs outside the named folders appear in Miscellaneous. Everything in this repository is public. Only upload files intended for public distribution.

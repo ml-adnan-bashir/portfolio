@@ -1,0 +1,88 @@
+"""Check the published portfolio layout and shelf filters without contacting analytics."""
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+SITE = Path(os.environ.get("PORTFOLIO_SITE", Path(__file__).resolve().parents[1] / "site"))
+CHROME = shutil.which("google-chrome") or shutil.which("chromium")
+
+CHECK = """
+(() => {
+  const all = selector => [...document.querySelectorAll(selector)];
+  const check = (condition, reason) => { if (!condition) throw Error(reason) };
+  const go = id => {
+    location.hash = id;
+    route();
+    check(document.querySelector('.page.active')?.id === id, 'Missing page ' + id);
+    check(document.documentElement.scrollWidth <= innerWidth, 'Overflow on ' + id);
+  };
+  try {
+    const tabs = all('header nav a');
+    check(tabs.map(a => a.textContent.trim()).join('|') ===
+          'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
+    tabs.forEach(a => go(a.hash.slice(1)));
+    check(!document.querySelector('#teaching .shelf-card, #teaching a[href*=".pdf" i]') &&
+          !/teaching resources/i.test(document.getElementById('teaching').textContent),
+          'Teaching contains resources');
+    const groups = ['research-apps', 'lecture-apps', 'misc-apps'];
+    const links = all('#apps a').map(a => a.hash);
+    for (const id of groups) check(links.includes('#' + id), 'No Apps link to ' + id);
+    for (const id of [...groups, 'all-projects']) {
+      go(id);
+      check(tabs[1].getAttribute('aria-current') === 'page', 'Inactive Apps tab on ' + id);
+    }
+    go('handouts');
+    const cards = all('#handouts .shelf-card');
+    const featured = all('#home .shelf-card');
+    const pdf = card => card.querySelector('.shelf-open').href;
+    check(featured.length <= 1 && featured.every(f => cards.some(c => pdf(c) === pdf(f))),
+          'Invalid Home showcase');
+    if (cards.length) {
+      const search = document.getElementById('shelf-search');
+      const visible = card => card.getClientRects().length > 0;
+      const category = cards[0].dataset.category;
+      const button = all('#handouts button[data-filter]').find(b => b.dataset.filter === category);
+      check(category && button && search, 'Missing shelf controls');
+      button.click();
+      check(cards.every(c => visible(c) === (c.dataset.category === category)), 'Wrong category');
+      const type = value => { search.value = value; search.dispatchEvent(new Event('input', {bubbles:true})) };
+      type('noMatchingDocument' + Date.now());
+      check(!cards.some(visible), 'Search did not hide unmatched PDFs');
+      type(cards[0].querySelector('strong').textContent);
+      check(visible(cards[0]), 'PDF title search failed');
+      type('');
+      check(cards.every(c => visible(c) === (c.dataset.category === category)), 'Lost category');
+    }
+    document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
+  } catch (error) { document.body.textContent = error.message; }
+})();
+"""
+
+
+@unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
+class PortfolioNavigationTests(unittest.TestCase):
+    def test_pages(self):
+        css = (SITE / "ajrak/portfolio.css").read_text()
+        js = (SITE / "ajrak/portfolio.js").read_text()
+        html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
+        html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
+            content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""")
+        html = re.sub(r'<link rel="stylesheet"[^>]*>', lambda _: f"<style>{css}</style>", html)
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "navigation.html"
+            page.write_text(html + f"<script>{js}</script><script>{CHECK}</script>")
+            for width, layout in [(390, "phone"), (1364, "desktop")]:
+                with self.subTest(layout=layout):
+                    result = subprocess.run([
+                        CHROME, "--headless", "--disable-background-networking",
+                        "--force-prefers-reduced-motion", f"--user-data-dir={tmp}/{layout}",
+                        f"--window-size={width},900", "--dump-dom", page.as_uri()
+                    ], capture_output=True, text=True, timeout=25)
+                    if result.returncode == 127:
+                        self.skipTest("Browser executable missing")
+                    self.assertEqual(result.returncode, 0, result.stderr[-800:])
+                    self.assertIn(f">PASS {layout}</body>", result.stdout[-300:])

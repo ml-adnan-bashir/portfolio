@@ -319,7 +319,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 @media(prefers-reduced-motion:reduce){.app-ornament .corner-art::before{animation:none}}
 @media print{.app-ornament,.seal{display:none}}
 @media(min-width:1150px){
- #home>.grid,#home>.shelf-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-width,330px)),1fr));gap:10px}
+ #home>.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-width,330px)),1fr));gap:10px}
 }
 /* Study Shelf */
 .shelf-heading,.shelf-filter{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:2.1rem 0 1rem}
@@ -347,4 +347,77 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 @media(prefers-reduced-motion:no-preference){
  .shelf-preview img{transition:transform .28s ease}
  .shelf-open:is(:hover,:focus-visible) img{transform:scale(1.035)}
+}
+
+/* Apps Almari and section navigation */
+.app-collections{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.app-collections .tile{padding-block:1.45rem;min-height:14rem;justify-content:flex-start}
+.app-collections .tile strong{font-size:clamp(1.32rem,2.15vw,1.8rem)}
+.app-collections .app-total{display:flex;align-items:center;justify-content:space-between;
+ margin-top:auto;padding-top:1rem;color:var(--madder);font-size:.92rem;font-weight:600}
+.app-total span,.browse-all span{font-size:1.3em}
+.browse-all,.math-jump{display:inline-flex;align-items:center;gap:.6rem;color:var(--indigo);
+ margin-top:1.3rem;text-underline-offset:.22em;font-weight:600}
+.intro .kicker a{text-underline-offset:.25em}
+.collection-links,.shelf-categories{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;
+ margin:0 0 1.6rem}
+.collection-links a,.shelf-categories button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;
+ padding:.48rem .85rem;font:inherit;font-size:.92rem;font-weight:500;line-height:1.3;
+ border:1px solid color-mix(in srgb,var(--indigo) 55%,var(--canvas));
+ border-radius:2rem;background:var(--card);color:var(--soot);text-decoration:none;cursor:pointer
+}
+.collection-links a:hover,.shelf-categories button:hover{border-color:var(--madder);color:var(--madder)}
+.collection-links [aria-current],.shelf-categories [aria-pressed=true],
+.collection-links [aria-current]:hover,.shelf-categories [aria-pressed=true]:hover{
+ border-color:var(--indigo);background:var(--indigo);color:var(--cotton)
+}
+.course-jump{color:var(--madder);font-weight:600;text-underline-offset:.22em}
+#lecture-apps h2,.course-row,#mathematics{scroll-margin-top:1.4rem}
+#lecture-apps .grid,#research-apps .grid,#misc-apps .grid,#all-projects .grid{
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))
+}
+@media(max-width:850px){
+ .app-collections{grid-template-columns:1fr;gap:.8rem}
+ .app-collections .tile{min-height:0;padding-block:1rem;display:grid;align-items:center;
+  grid-template-columns:3.5rem 1fr;column-gap:.9rem}
+ .app-collections .app-icon{grid-row:1 / 4;margin:0}
+ .app-collections .app-total{padding-top:.3rem}
+}
+
+/* One featured document on Home, with the full collection on Study Shelf. */
+.shelf-showcase{margin-top:2.6rem}
+.shelf-showcase .shelf-open{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr)}
+.shelf-showcase .shelf-preview{border:0;border-right:1px solid color-mix(in srgb,var(--indigo) 35%,var(--card));width:100%}
+.shelf-showcase .shelf-copy{padding:clamp(1rem,3vw,2.25rem);gap:.65rem;justify-content:center;min-width:0}
+.shelf-showcase .shelf-copy strong{font:400 clamp(1.65rem,3vw,2.55rem)/1.1 var(--type-head)}
+.shelf-showcase .shelf-folder{text-transform:uppercase;letter-spacing:.11em}
+.shelf-showcase .shelf-copy small{margin:0}
+.shelf-showcase .shelf-copy::after{content:"Open PDF ↗";font-weight:600;color:var(--indigo);margin-top:.6rem}
+#shelf-empty{padding:1.5rem 0;margin:0;color:var(--indigo)}
+.shelf-card[hidden]{display:none}
+
+/* Term headings and course records share one aligned grid. */
+#teaching h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 .5rem}
+#teaching h2:not(:first-child){margin-top:2.3rem}
+.term{margin-top:.75rem}
+.term h3{margin:0;padding:.62rem 1rem;background:var(--indigo);color:var(--cotton);
+ font-size:.94rem;font-weight:600;letter-spacing:.045em}
+.course-row{display:grid;grid-template-columns:6.2rem minmax(0,1fr) minmax(10rem,22%);
+ align-items:baseline;gap:1rem;padding:1.15rem 1rem;overflow-wrap:anywhere;
+ border-bottom:1px solid color-mix(in srgb,var(--indigo) 35%,var(--card))}
+.course-code{font-weight:700;color:var(--madder);letter-spacing:.04em}
+.course-row h4{font:400 1.5rem/1.14 var(--type-head);margin:0}
+.course-row p{margin:.35rem 0 0;max-width:62ch;font-size:.94rem}
+.course-program{font-weight:600;text-align:right;color:var(--indigo);font-size:.91rem}
+@media(max-width:700px){
+ .shelf-showcase .shelf-open{display:block}
+ .shelf-showcase .shelf-copy{padding:1.1rem 3.9rem 1.1rem 1.1rem;gap:.45rem}
+ .shelf-showcase .shelf-preview{border-right:none;border-bottom:1px solid var(--indigo)}
+ .shelf-filter input{min-width:0;width:100%}
+ .shelf-categories,.collection-links{gap:.45rem}
+ .shelf-categories button,.collection-links a{font-size:.87rem;padding:.4rem .7rem}
+ .course-row{grid-template-columns:auto 1fr;padding:1.1rem .35rem;gap:.45rem}
+ .course-row>div{grid-column:1 / -1;grid-row:2}
+ .course-program{grid-column:2;grid-row:1}
 }

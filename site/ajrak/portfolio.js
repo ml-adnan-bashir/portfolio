@@ -72,7 +72,7 @@ function route(){
  const parts=location.hash.slice(1).split('/');
  const destination=projectDestinations.get(parts[0]);
  if(destination){location.replace(destination);return}
- const aliases={'study-shelf':'handouts',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
+ const aliases={'study-shelf':'handouts',publications:'papers','miscellaneous-apps':'misc-apps',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
  if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
  const current=pages.find(page=>page.id===id)||pages[0];
@@ -92,7 +92,8 @@ function route(){
  }
  hero.dataset.section=current.id;
  showMotion();
- const section=current.id.startsWith('project-')?copy.querySelector('.kicker').textContent.toLowerCase().replaceAll(' ','-'):current.id;
+ const parent={'research-apps':'apps','lecture-apps':'apps','misc-apps':'apps','all-projects':'apps',papers:'research'};
+ const section=parent[current.id]||current.id;
  nav.forEach(link=>{if(link.hash==='#'+section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
  document.title=current.dataset.title+' · Adnan Bashir';
  if(location.hash)copy.querySelector('h1').focus({preventScroll:true});
@@ -199,7 +200,7 @@ renderScrollZoom();
 
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus()});
 
-// Filter only the full Study Shelf. The Home collection remains complete.
+// Combine the category filter and the text search on Study Shelf only.
 (() => {
  const input=document.getElementById('shelf-search');
  if(!input)return;
@@ -207,15 +208,26 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
  const items=Array.from(document.querySelectorAll('#handouts .shelf-card'));
  const words=value=>value.toLocaleLowerCase().replace(/[_-]/g,' ').trim();
  const catalog=items.map(card=>[card,words([...card.querySelector('.shelf-copy').children].map(el=>el.textContent).join(' '))]);
- input.addEventListener('input',()=>{
+ const buttons=Array.from(document.querySelectorAll('#handouts [data-filter]'));
+ const empty=document.getElementById('shelf-empty');
+ let category='all';
+ function filterShelf(){
   const terms=words(input.value).split(/\s+/);
   let visible=0;
   for(const [card,label] of catalog){
-   card.hidden=!terms.every(term=>label.includes(term));
+   card.hidden=(category!=='all'&&card.dataset.category!==category)||!terms.every(term=>label.includes(term));
    if(!card.hidden)visible++;
   }
-  count.textContent=visible?visible+' PDF'+(visible===1?'':'s'):'No matching PDFs';
+  count.textContent=visible+' PDF'+(visible===1?'':'s');
+  empty.hidden=visible>0;
+  if(!visible)empty.textContent=words(input.value)?'No matching PDFs. Try a different title or category.':'No PDFs in this category yet.';
+ }
+ for(const button of buttons)button.addEventListener('click',()=>{
+  category=button.dataset.filter;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  filterShelf();
  });
+ input.addEventListener('input',filterShelf);
 })();
 
 // Search the rendered public catalog and document links without sending queries to a server.
@@ -240,16 +252,27 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
  for(const page of pages){
   if(page.id.startsWith('project-'))continue;
   const title=page.dataset.title||page.id;
-  if(page.id!=='home')add(title,'#'+page.id,'Section',page.textContent.slice(0,1800));
+  if(page.id!=='home'){
+   const keywords=['research','about','papers'].includes(page.id)?page.textContent.slice(0,1800):'';
+   add(title,'#'+page.id,'Section',page.id.replaceAll('-',' ')+' '+keywords);
+  }
   for(const link of page.querySelectorAll('a[href]')){
    const href=link.getAttribute('href');
    if(!href||href==='#'||href.startsWith('javascript:')||link.hasAttribute('download'))continue;
-   // Home repeats the shelf cards. Index them once, under Study Shelf.
-   if(page.id==='home'&&link.closest('.shelf-grid,.shelf-heading'))continue;
+   // Only the full shelf owns PDF search entries.
+   if(page.id==='home'&&link.closest('.shelf-showcase'))continue;
+   if(href.startsWith('#')&&pages.some(p=>p.id===href.slice(1)))continue;
    const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
    if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;
-   add(label,link.href,title,link.querySelector('small')?.textContent||'');
+   const keywords=[...link.querySelectorAll('small,.shelf-folder')].map(part=>part.textContent).join(' ');
+   add(label,link.href,title,keywords);
   }
+ }
+ for(const course of document.querySelectorAll('#teaching .course-row')){
+  const code=course.querySelector('.course-code').textContent;
+  const name=course.querySelector('h4').textContent;
+  const term=course.closest('.term').querySelector('h3').textContent;
+  add(code+' · '+name,'#teaching/'+course.id,'Teaching · '+term,course.querySelector('.course-program').textContent);
  }
  for(const [id,title,keywords] of [['research/mathematics','Mathematical notes','SART DRUM equations LaTeX'],['about/journey','Affiliations and academic journey','education biography']])add(title,'#'+id,'Section',keywords);
  const draw=()=>{

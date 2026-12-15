@@ -128,9 +128,9 @@ class Catalog(HTMLParser):
                 self.nav.add(href)
             if self.section == "home":
                 self.home.add(href)
-            if self.section in {"apps", "lecture-apps", "research-apps"} and "tile" in data.get("class", "").split():
+            if self.section in {"apps", "misc-apps", "lecture-apps", "research-apps"} and not href.startswith("#") and "tile" in data.get("class", "").split():
                 self.collection_links.append(href)
-                if self.section == "apps" and href.startswith("../Almari/"):
+                if self.section in {"apps", "misc-apps"} and href.startswith("../Almari/"):
                     self.almari.append(href)
 
     def handle_endtag(self, tag):

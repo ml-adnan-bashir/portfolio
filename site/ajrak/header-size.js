@@ -2,7 +2,9 @@
   const frame = window.frameElement;
   if (!frame) return;
 
-  const active = [...document.querySelectorAll('nav a')].find(link => link.hash === location.hash);
+  const group = ['#research-apps', '#lecture-apps', '#misc-apps', '#almari', '#all-projects'].includes(location.hash)
+    ? '#apps' : location.hash;
+  const active = [...document.querySelectorAll('nav a')].find(link => link.hash === group);
   active?.setAttribute('aria-current', 'location');
 
   const parentRoot = frame.ownerDocument.documentElement;

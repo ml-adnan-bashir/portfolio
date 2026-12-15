@@ -20,14 +20,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: master
+          # Showcase uses commit order, even after unrelated catalog rebuilds.
+          fetch-depth: 0
       - name: Prepare PDF thumbnails
         run: |
           if ! (command -v pdftoppm && command -v pdfinfo && /usr/bin/python3 -c "from PIL import Image, ImageStat, WebPImagePlugin"); then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
           fi
-      - name: Run repository layout tests
-        run: python3 -m unittest discover -s tests -v
       - name: Test analytics event handling without recording real visits
         run: node tests/test_analytics.cjs
       - name: Add the shared tracker to published HTML pages
@@ -102,6 +102,8 @@ jobs:
           rm -rf "$RUNNER_TEMP/portfolio-pages/.github"
       - name: Render Ajrak portfolio and discover uploaded apps
         run: /usr/bin/python3 .github/ajrak/build.py "$RUNNER_TEMP/portfolio-pages/site"
+      - name: Run layout and navigation tests on the new catalog
+        run: PORTFOLIO_SITE="$RUNNER_TEMP/portfolio-pages/site" python3 -m unittest discover -s tests -v
       - name: Verify tracker coverage across the staged public site
         run: python3 scripts/check_tracker_coverage.py "$RUNNER_TEMP/portfolio-pages"
       - name: Save the catalog and instrumented HTML in the publishing branch

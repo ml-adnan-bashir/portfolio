@@ -1,0 +1,20 @@
+[
+  {
+    "semester": "Fall 2026",
+    "courses": [
+      ["CS344", "Artificial Intelligence", "BS Cyber Security", "Search, reasoning and machine learning for intelligent agents."],
+      ["CS260", "Computer Networks", "BS Cyber Security", "How data moves across networks, from applications to routing and reliable delivery."],
+      ["CY752", "Cloud Computing Security", "MS Cyber Security", "Identity, isolation, encryption and monitoring in cloud environments."],
+      ["CS630", "Cloud Computing", "MS Computer Science", "Virtualization, cloud architecture and the design of scalable services."],
+      ["CF212", "Digital Systems Lab", "Undergraduate", "Design and testing of digital logic circuits."]
+    ]
+  },
+  {
+    "semester": "Spring 2026",
+    "courses": [
+      ["CY223", "Network Security", "BS Cyber Security", "Protecting network communications and controlling access to network services."],
+      ["CS270", "Professional Practices", "BS Cyber Security", "Ethics, professional responsibilities and communication in computing."],
+      ["CB612", "Data Analytics", "MSCYPS", "Preparing, exploring and interpreting data to support decisions."]
+    ]
+  }
+]

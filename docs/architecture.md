@@ -9,7 +9,9 @@
 
 ## Study Shelf
 
-The builder scans `handouts/` and `site/handouts/` recursively for PDF files, ignoring hidden paths and symbolic links. Existing teaching PDFs under `site/pdfs/` retain their original links. The same cards are available on Home and at `#handouts`. Portfolio search reads those links.
+The builder scans `handouts/` and `site/handouts/` recursively for PDF files, ignoring hidden paths and symbolic links. The [upload guide](../handouts/README.md) lists the seven categories. Home shows only the latest Showcase upload. The builder reads Git history from the checkout because staging timestamps change on every deployment. The full collection at `#handouts` supports combined category and title filtering. Each PDF is indexed once.
+
+The builder copies the six moved PDFs to their original public URLs in the staging directory using [the alias map](../.github/ajrak/pdf-aliases.json). If a PDF moves again, update that map. Existing files at old paths are preserved. The publications section keeps the research PDFs. Teaching reads the [semester list](../.github/ajrak/courses.json), with the first entry current and the rest archived. Each row contains a course code, title, program and short description.
 
 Poppler and Pillow create WebP details in the staged `site/previews/handouts/` folder. The build samples the first three pages and scores contrast, color and whitespace. The workflow saves the generated header and thumbnails alongside the index on `master` so both Pages builds serve the same files. The thumbnails are reused by PDF content hash and removed when no longer referenced. A PDF that cannot be rendered still gets a link. Install `poppler-utils` and `python3-pil` for local preview generation on Ubuntu.
 
@@ -24,9 +26,9 @@ Use the exact file-name casing. Existing root app URLs are generated in the Page
 ## Release flow
 
 1. Commit an upload to master.
-2. GitHub Actions runs regression tests and adds the existing shared visit tracker to non-redirect HTML.
+2. GitHub Actions adds the existing shared visit tracker to non-redirect HTML.
 3. The Ajrak builder creates the visitor catalog and navigation in a separate staging directory, retains relative resource paths, and recreates historical URLs.
-4. The release validator checks required navigation pages, every Almari tile and historical URL target.
+4. The release validator checks required navigation pages, every Almari tile and historical URL target. Regression tests exercise the newly rendered pages at phone and desktop widths.
 5. Pages deployment occurs only after the build and validation succeed.
 
 To preview locally, work in a disposable staging copy, not the checked-out source tree. From the repository root:
@@ -51,6 +53,6 @@ Before deleting or relocating a published file, identify existing direct URLs an
 
 ## Unified public collection
 
-Apps and Almari share the public `#apps` view. `#almari` is an alias. Entries are sorted by title, and the homepage search scans public catalog links locally. Private analytics and builder pages are excluded from search.
+Apps Almari opens at `#apps`. `#almari` remains an alias. Its collections are `#research-apps`, `#lecture-apps` and `#misc-apps`. The latter includes both general apps and Almari uploads. `#all-projects` lists the complete collection. Home search scans public catalog links locally. Private analytics and builder pages are excluded from search.
 
 Historical Almari redirects are not separate public tiles when their target is already listed. Unique uploads remain automatically discoverable. App tiles do not show their source folder. CloudLens (Footage Review) is intentionally unlisted while its direct URLs remain functional.
