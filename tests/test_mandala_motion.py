@@ -43,11 +43,11 @@ CHECK = """
     go('home');
     check(same(midway,sample(0)), 'Jump reversing direction');
     check(same(home,sample(1)), 'Missed Home');
-    go('research');
+    go('research-apps');
     const corner = sample(1);
     check(corner.right > innerWidth && corner.top < home.top, 'Missed corner');
-    go('teaching');
-    check(same(corner,box()), 'Moved between sections');
+    go('handouts');
+    check(same(corner,box()), 'Corner moved between short and scrolling sections');
     go('home');
     check(same(corner,sample(0)) && same(home,sample(1)), 'Jump returning Home');
     document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');

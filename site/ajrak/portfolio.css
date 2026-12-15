@@ -291,6 +291,8 @@ main:has(.intro[data-section]:not([data-section="home"]))::before{
 .intro:not([data-section="home"]) .mandala-stage,.app-ornament .corner-art::before{
  position:absolute;inset:auto auto 0 0;width:158.88%;aspect-ratio:1
 }
+/* Keep the corner and header aligned across short and scrolling sections. */
+html:has(.mandala-stage){scrollbar-gutter:stable}
 /* While the disc travels, crop only at the header and viewport edges. */
 main.mandala-moving{overflow:clip}
 main.mandala-moving .intro .seal{overflow:visible;z-index:4}
