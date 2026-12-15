@@ -1,5 +1,4 @@
 """Build the categorized Study Shelf and its single Home feature."""
-import hashlib
 import os
 import re
 import subprocess
@@ -7,7 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from pdf_snippets import make_snippet
+from pdf_snippets import make_snippet, pdf_digest
 
 CHECKOUT = Path(__file__).resolve().parents[2]
 CATEGORIES = {
@@ -54,10 +53,10 @@ def latest_showcase(root, files):
     return min(files, key=lambda pdf: (-pdf.stat().st_mtime_ns, pdf.as_posix()))
 
 
-def pdf_uploads(site):
+def pdf_uploads(site, collection='handouts'):
     """Primary upload folder first. Accept the site/ layout used for app uploads too."""
     for base, prefix in ((site.parent, '../'), (site, '')):
-        folder = base / 'handouts'
+        folder = base / collection
         if not folder.is_dir() or folder.is_symlink():
             continue
         for pdf in sorted(folder.rglob('*')):
@@ -114,11 +113,7 @@ def shelf(site, teaching):
     cards = {}
     home = ''
     for title, pdf, url, category, folder in entries:
-        digest = hashlib.sha256()
-        with pdf.open('rb') as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-                digest.update(chunk)
-        key = digest.hexdigest()
+        key = pdf_digest(pdf)
         if key in cards:
             continue
         preview = cache / (key[:20] + '.webp')

@@ -9,6 +9,7 @@ An academic and professional portfolio for machine learning, artificial intellig
 | Directory | Purpose |
 | --- | --- |
 | `site/` | Canonical website, applications, shared Ajrak styles, assets and published resources |
+| [`research/`](research/) | Research papers and diagrams in PDF format |
 | [`handouts/`](handouts/) | Categorized Study Shelf PDFs and the Home feature |
 | `apps/` | General app uploads and existing compatibility URLs |
 | `lecture-apps/` | Lecture uploads grouped by course and existing compatibility URLs |
@@ -24,6 +25,8 @@ An academic and professional portfolio for machine learning, artificial intellig
 The root HTML files are the main navigation entry points. Existing historical app URLs are generated during deployment so previously shared bookmarks and QR codes remain valid.
 
 ## Publishing
+
+[Upload research PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/research) to add papers or diagrams to [Research](https://ml-adnan-bashir.github.io/portfolio/site/index.html#research). Each upload gets a first-page preview and a download link.
 
 Upload PDFs to the [Study Shelf folders](handouts/). Only the latest PDF in [Showcase](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase) appears on Home. Both the full collection and the featured document include a preview, an open link and a download button.
 

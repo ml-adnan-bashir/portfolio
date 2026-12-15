@@ -1,4 +1,5 @@
-"""Select the most legible landscape detail from the first few pages of a PDF."""
+"""Build full first pages for Research and landscape details for Study Shelf."""
+import hashlib
 from io import BytesIO
 from pathlib import Path
 import re
@@ -8,6 +9,29 @@ import subprocess
 def _run(*args):
     return subprocess.run(args, check=True, timeout=10, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL).stdout
+
+
+def pdf_digest(pdf):
+    digest = hashlib.sha256()
+    with pdf.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def make_cover(pdf, output):
+    """Keep the entire first page, including landscape diagrams."""
+    if output.is_file() and output.stat().st_size:
+        return True
+    try:
+        from PIL import Image
+        data = _run('pdftoppm', '-singlefile', '-f', '1', '-scale-to', '1440', str(pdf.resolve()))
+        with Image.open(BytesIO(data)) as page:
+            page.save(output, 'WEBP', quality=92)
+        return True
+    except (ImportError, OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f'Research preview unavailable for {pdf.name!r}: {error}')
+        return False
 
 
 def _detail(page):

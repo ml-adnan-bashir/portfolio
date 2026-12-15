@@ -423,3 +423,39 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .course-row>div{grid-column:1 / -1;grid-row:2}
  .course-program{grid-column:2;grid-row:1}
 }
+
+/* Research keeps the summary clear of the corner ornament. */
+.intro[data-section="research"] > :first-child{width:100%}
+.research-summary{
+ display:grid;gap:.35rem;margin-top:1.15rem;
+ font-size:calc(clamp(1rem,1.22vw,1.085rem) * var(--scale-body,1));line-height:1.5
+}
+.research-summary p{margin:0;text-wrap:pretty}
+.research-pdfs{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
+ align-items:start;gap:clamp(1rem,2vw,1.6rem);scroll-margin-top:1.5rem
+}
+.research-paper{
+ position:relative;min-width:0;padding:clamp(.65rem,1.15vw,1rem);
+ border:1px solid color-mix(in srgb,var(--indigo) 38%,var(--card));background:var(--card)
+}
+.research-paper:only-child{justify-self:center;width:min(100%,36rem)}
+.paper-open{
+ display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:17/22;background:white;
+ box-shadow:0 2px 8px #2028261a;overflow-wrap:anywhere;color:var(--indigo)
+}
+.paper-open img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.paper-open span{padding:1.2rem;text-align:center;font:1.4rem var(--type-head)}
+.paper-download{
+ position:absolute;right:.5rem;top:.5rem;display:grid;place-items:center;
+ width:44px;height:44px;border-radius:50%;background:var(--indigo);color:var(--cotton)
+}
+.paper-download svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.research-paper:is(:hover,:focus-within){border-color:var(--madder)}
+.paper-download:is(:hover,:focus-visible){background:var(--madder)}
+.research-paper a:focus-visible{outline:2px solid var(--madder);outline-offset:3px}
+@media(max-width:900px){
+ .intro[data-section="research"]:not([data-section="home"]) > :first-child{padding-right:0}
+ .intro[data-section="research"] h1{min-height:calc(var(--corner-size) - 1.4rem);display:flex;align-items:center}
+ .research-summary{gap:.7rem;margin-top:.8rem}
+}

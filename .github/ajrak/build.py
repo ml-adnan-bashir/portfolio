@@ -5,7 +5,6 @@ import hashlib
 import json
 import re
 import sys
-import subprocess
 from collections import defaultdict
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -13,6 +12,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from handouts import CATEGORIES, display_name, shelf
+from research import research_papers
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
@@ -192,13 +192,6 @@ def source_page(site, filename):
     if 'id="portfolio-builder-state"' in raw or '<template id="custom-app-list">' in raw:
         return raw
     return (HERE / 'content' / (Path(filename).stem + '.tmpl')).read_text()
-
-
-def get_section(site,filename,key):
-    raw=source_page(site,filename)
-    m=re.search(r'<section\b[^>]*\bid="'+key+r'"[^>]*>(.*?)</section>',raw,re.S)
-    if not m:return ''
-    return '<div class="legacy-content">'+m[1]+'</div>'
 
 
 def teaching_history():
@@ -381,22 +374,28 @@ def build(site):
     ], card)
     fragments['PROJECT-PAGES']=''.join(page(e['key'],'Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
     fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
-    fragments['RESEARCH-DETAIL']=get_section(site,'research.html','research')+'<h2 id="mathematics">Mathematical notes</h2>'+get_section(site,'research.html','mathematics')
     fragments['TEACHING'] = teaching_history()
-    fragments['PAPERS']=get_section(site,'research.html','papers')
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
     documents = json.loads(state[1]).get('documents', []) if state else []
     by_url = {doc.get('url'): doc for doc in documents}
     teaching = []
+    published = []
     for pdf in sorted((site / 'pdfs').glob('*.pdf')):
         if pdf.is_symlink() or not pdf.is_file() or pdf.name.startswith('.'):
             continue
         url = pdf.relative_to(site).as_posix()
         doc = by_url.get(url, {})
-        if f'href="{url}"' in fragments['PAPERS'] or doc.get('kind') == 'paper' or not doc.get('enabled', True):
+        if not doc.get('enabled', True):
             continue
         title = doc.get('title') or display_name(pdf)
+        if doc.get('kind') == 'paper':
+            # Retain published papers at their original URLs. Archived diagrams
+            # stay directly accessible without appearing in either collection.
+            if doc.get('category') == 'Published paper':
+                published.append((title, pdf, url, doc.get('preview')))
+            continue
         teaching.append((title, pdf, url))
+    fragments['PAPERS'] = research_papers(site, published)
     add_study_shelf(site, teaching, fragments)
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
@@ -410,11 +409,10 @@ def build(site):
     shell = shell.replace('<span aria-hidden="true">↗</span>', arrow)
     assert not re.search(r'@@[A-Z-]+@@',shell)
     (site/'index.html').write_text(shell, encoding='utf-8')
-    subprocess.run(['node', str(HERE.parent.parent / 'scripts' / 'render_math.cjs'), str(site)], check=True)
     # Maintain old external URLs, course jump links and the original builder's source files.
     routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS},'almari':'apps'}
     for filename,route in routes.items():
-        aliases={'papers':'papers','mathematics':'research/mathematics','journey':'about/journey',**{c:'lecture-apps/'+course_id(c) for c in courses}}
+        aliases={'papers':'research/papers','mathematics':'research','journey':'about/journey',**{c:'lecture-apps/'+course_id(c) for c in courses}}
         redirects=json.dumps(aliases,ensure_ascii=True).replace('<','\\u003c')
         dest='index.html#'+route
         (site/(filename+'.html')).write_text(f'<!doctype html><meta charset="utf-8"><title>{escape(route)}</title><script>const anchors={redirects};location.replace("index.html"+location.search+"#"+(Object.hasOwn(anchors,location.hash.slice(1))?anchors[location.hash.slice(1)]:{json.dumps(route)}))</script><noscript><meta http-equiv="refresh" content="0;url={dest}"></noscript><a href="{dest}">Open portfolio</a>')

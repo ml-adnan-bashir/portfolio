@@ -25,6 +25,15 @@ CHECK = """
     check(tabs.map(a => a.textContent.trim()).join('|') ===
           'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
     tabs.forEach(a => go(a.hash.slice(1)));
+    go('research');
+    check(all('.intro .research-summary p').length === 3, 'Missing research summary');
+    check(all('#research a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
+          'Non-PDF link in Research');
+    for (const path of ['papers','publications','research/papers','research/mathematics']) {
+      location.hash = path;
+      route();
+      check(document.querySelector('.page.active')?.id === 'research', 'Lost link ' + path);
+    }
     check(!document.querySelector('#teaching .shelf-card, #teaching a[href*=".pdf" i]') &&
           !/teaching resources/i.test(document.getElementById('teaching').textContent),
           'Teaching contains resources');

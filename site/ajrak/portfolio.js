@@ -72,9 +72,10 @@ function route(){
  const parts=location.hash.slice(1).split('/');
  const destination=projectDestinations.get(parts[0]);
  if(destination){location.replace(destination);return}
- const aliases={'study-shelf':'handouts',publications:'papers','miscellaneous-apps':'misc-apps',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
+ const aliases={'study-shelf':'handouts',papers:'research',publications:'research','miscellaneous-apps':'misc-apps',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
- if(['journey','mathematics'].includes(parts[0]))parts[1]=parts[0];
+ if(parts[0]==='journey')parts[1]='journey';
+ if(['papers','publications'].includes(parts[0]))parts[1]='papers';
  const current=pages.find(page=>page.id===id)||pages[0];
  const was=hero.dataset.section;
  const changingPosition=was && (was==='home')!==(current.id==='home');
@@ -92,7 +93,7 @@ function route(){
  }
  hero.dataset.section=current.id;
  showMotion();
- const parent={'research-apps':'apps','lecture-apps':'apps','misc-apps':'apps','all-projects':'apps',papers:'research'};
+ const parent={'research-apps':'apps','lecture-apps':'apps','misc-apps':'apps','all-projects':'apps'};
  const section=parent[current.id]||current.id;
  nav.forEach(link=>{if(link.hash==='#'+section)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
  document.title=current.dataset.title+' · Adnan Bashir';
@@ -253,7 +254,9 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   if(page.id.startsWith('project-'))continue;
   const title=page.dataset.title||page.id;
   if(page.id!=='home'){
-   const keywords=['research','about','papers'].includes(page.id)?page.textContent.slice(0,1800):'';
+   const keywords=page.id==='research'
+     ? introductions.get(page).textContent+' time series change-point detection state identification'
+     : page.id==='about'?page.textContent.slice(0,1800):'';
    add(title,'#'+page.id,'Section',page.id.replaceAll('-',' ')+' '+keywords);
   }
   for(const link of page.querySelectorAll('a[href]')){
@@ -274,7 +277,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   const term=course.closest('.term').querySelector('h3').textContent;
   add(code+' · '+name,'#teaching/'+course.id,'Teaching · '+term,course.querySelector('.course-program').textContent);
  }
- for(const [id,title,keywords] of [['research/mathematics','Mathematical notes','SART DRUM equations LaTeX'],['about/journey','Affiliations and academic journey','education biography']])add(title,'#'+id,'Section',keywords);
+ add('Affiliations and academic journey','#about/journey','Section','education biography');
  const draw=()=>{
   const query=normal(input.value),terms=query.split(/\s+/).filter(Boolean);
   clear.hidden=!query;results.replaceChildren();results.hidden=!query;status.hidden=!query;
