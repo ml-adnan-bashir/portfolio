@@ -78,6 +78,11 @@ window.addEventListener('load', () => {
     check(start?.offsetWidth, 'Missing roadmap start link');
     check(find('.intro h1 .cc-crescent')?.naturalWidth > 0, 'Missing crescent mark');
     layout();
+    const tagline = find('.intro .craft-tagline');
+    check(tagline?.textContent === 'Forge your own path. Learn, build, and secure.', 'Incorrect tagline');
+    const crescent = find('.craft-secure .craft-c');
+    check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
+          'Missing double crescent in secure');
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
@@ -94,12 +99,17 @@ window.addEventListener('load', () => {
       check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
       check(section(n)?.querySelector('a.cc-open[href="#module/' + n + '"]')?.offsetWidth,
             'Missing module link ' + n);
-      checkLaps(section(n), n);
       scrollToModule(n);
+      checkLaps(section(n), n);
     }
     for (const n of [19,18,12,6,2,1]) scrollToModule(n);
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event('scroll'));
+    overview();
+    space(1).click();
+    position(1);
+    check(getComputedStyle(section(1)).visibility === 'visible', 'First step did not open its module');
+    find('.cc-expand').click();
     overview();
     const query = find('#cc-find');
     check(query, 'Missing module and lap search');

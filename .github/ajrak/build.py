@@ -335,7 +335,7 @@ def featured_course(url):
         '<rect width="100%" height="100%" fill="url(#blockprint)"/></svg>'
         '<span class="course-caption"><span class="kicker">Featured</span>'
         f'<strong>{WORDMARK}</strong>'
-        '<span>A digital campus for cybersecurity. Explore 20 modules and 160 laps.</span></span>'
+        '<span class="craft-tagline">Forge your own path. <span class="craft-actions"><b class="craft-learn">Learn</b>, <b class="craft-build">build</b>, and <b class="craft-secure">se<span class="craft-c">c</span>ure</b>.</span></span></span>'
         '<span class="feature-go">Explore CyberCraft <span aria-hidden="true">↗</span></span></a>'
     )
 

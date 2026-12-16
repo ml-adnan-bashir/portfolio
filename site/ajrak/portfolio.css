@@ -526,6 +526,11 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 .course-feature .feature-trim{position:absolute;inset:0 auto 0 0;border-right:3px double var(--cotton)}
 .course-caption{display:grid;gap:.2rem;line-height:1.42}
 .course-caption .kicker{margin:0;max-width:none;font-size:.77rem;line-height:1.25;letter-spacing:.115em}
+.course-caption .craft-learn{color:var(--madder)}
+.course-caption .craft-build{color:var(--soot)}
+.course-caption .craft-secure{color:var(--indigo);white-space:nowrap}
+.course-caption .craft-c{display:inline-block;width:.61em;height:.62em;vertical-align:-.045em;line-height:.62em;overflow:hidden;color:transparent;background:url("cybercraft-symbol.svg?v=double") center/contain no-repeat}
+@media(forced-colors:active),print{.course-caption .craft-c{display:inline;color:inherit;background:none}}
 .course-caption strong{color:var(--soot);font:400 clamp(1.85rem,2.7vw,2.35rem)/1.1 var(--type-head,Georgia)}
 .feature-go{
  display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap;margin-left:auto;
