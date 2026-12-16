@@ -1,28 +1,152 @@
 {
-  "research-apps/olinear.html": "Forecasting Lab",
-  "research-apps/segstream/index.html": "Signal Segmentation",
-  "lecture-apps/cs-344/activity1.html": "Search Quiz",
-  "lecture-apps/cs-344/CS344_Quiz.html": "Sequence Models Quiz",
-  "lecture-apps/cs-260/activity1.html": "Packet Walkthrough",
-  "lecture-apps/cs-260/activity2.html": "Routing Policies",
-  "lecture-apps/cs-260/CS260_Network_Plane_Explorer_Visualizer.html": "Network Plane Explorer",
-  "lecture-apps/cy-752/activity1.html": "Cloud Security Cases",
-  "lecture-apps/cy-752/activity2.html": "Cloud Security Quiz",
-  "apps/CloudLens.html": "Footage Review",
-  "apps/CrowdLens.html": "Crowd Evidence Review",
-  "apps/cantt-events/index.html": "Event Operations",
-  "apps/custom/NCCPL-Report-App-mu2t1eal-iyyf.html": "NCCPL Reports",
-  "apps/custom/phonecast.html": "Gas Cylinder Orders",
-  "apps/erm/index.html": "Business Operations",
-  "apps/net-simulator/index.html": "Entrance Exam Simulator",
-  "apps/project1.html": "Workshop Materials",
-  "apps/raftar/index.html": "Speed Test",
-  "apps/tilt-scale/index.html": "Phone Scale",
-  "apps/urdu-cloud/index.html": "Urdu Word Cloud",
-  "apps/zarb/index.html": "Tempo Meter",
-  "apps/CS260_Routing_Lab.html": "Routing Algorithms",
-  "apps/pcc26_11.html": "Beacon Detection Workshop",
-  "apps/testttt.html": "Convolution Filters",
-  "../CS344_Neural_Networks_Tutorial.html": "Neural Networks Tutorial",
-  "lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html": "Neural Networks Tutorial"
+  "apps/CS260_Routing_Lab.html": {
+    "id": "routing-algorithms",
+    "title": "IP Routing Algorithms Lab",
+    "topics": "Dijkstra and Bellman–Ford",
+    "course": "cs-260",
+    "heading": "Routing Lab"
+  },
+  "lecture-apps/cs-260/CS260_Network_Plane_Explorer_Visualizer.html": {
+    "id": "network-plane-explorer",
+    "title": "IP Data and Control Planes",
+    "topics": "OSPF, RIP, BGP and SDN",
+    "heading": "Network Plane Explorer"
+  },
+  "../lecture-apps/cs-260/CS260_Practice.html": {
+    "id": "cs260-computer-networks-tutorial",
+    "title": "IP Routing and Data Link Practice",
+    "topics": "DNS, Ethernet, CRC and media access"
+  },
+  "lecture-apps/cs-260/activity1.html": {
+    "id": "packet-walkthrough",
+    "title": "TCP/IP Encapsulation Lab",
+    "topics": "DNS, HTTP and the five Internet layers"
+  },
+  "lecture-apps/cs-260/activity2.html": {
+    "id": "routing-policies",
+    "title": "IPv4 Subnet Routing and Packet Filtering",
+    "topics": "ICMP, UDP and rule priority",
+    "heading": "Routing & policy lab"
+  },
+  "lecture-apps/cs-260/CS344_Robot_Lab.html": {
+    "id": "cs344-how-a-robot-learns-to-turn",
+    "title": "Robot Steering with CNNs, RNNs and LSTMs",
+    "topics": "Model training and prediction",
+    "course": "cs-344"
+  },
+  "lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html": {
+    "id": "neural-networks-tutorial",
+    "title": "Neural Networks and k-NN Tutorial",
+    "topics": "MLPs, CNNs, RNNs, LSTMs and autoencoders"
+  },
+  "lecture-apps/cs-344/activity1.html": {
+    "id": "search-quiz",
+    "title": "A* Search and Heuristics Quiz",
+    "topics": "Uniform-cost and greedy best-first search",
+    "heading": "Every choice has a cost."
+  },
+  "lecture-apps/cs-344/CS344_Quiz.html": {
+    "id": "sequence-models-quiz",
+    "title": "RNNs, Attention and Transformers Quiz",
+    "topics": "Token embeddings and image captioning",
+    "heading": "The origin of spiders"
+  },
+  "apps/testttt.html": {
+    "id": "convolution-filters",
+    "title": "Image Convolution Filters",
+    "topics": "Lecture template",
+    "course": "cs-344",
+    "heading": "Convolution Filters"
+  },
+  "lecture-apps/cy-752/activity1.html": {
+    "id": "cloud-security-cases",
+    "title": "Cloud Security Controls Lab",
+    "topics": "Shared responsibility, IAM and encryption",
+    "heading": "Make one cloud security decision at a time."
+  },
+  "lecture-apps/cy-752/activity2.html": {
+    "id": "cloud-security-quiz",
+    "title": "Cloud Threat Modeling and Incident Response Quiz",
+    "topics": "STRIDE, logging and recovery",
+    "heading": "Big cloud ideas.Little fast paws."
+  },
+  "research-apps/olinear.html": {
+    "id": "forecasting-lab",
+    "title": "OLinear Time-Series Forecasting",
+    "topics": "Orthogonal transforms and normalized mixing"
+  },
+  "research-apps/segstream/index.html": {
+    "id": "signal-segmentation",
+    "title": "Time-Series Change-Point Detection",
+    "topics": "28 boundary metrics and feature selection"
+  },
+  "apps/pcc26_11.html": {
+    "id": "beacon-detection-workshop",
+    "title": "Random Forests for C2 Beacon Detection",
+    "topics": "Pakistan Cybersecurity Challenge 2026",
+    "heading": "The Flagged & the Curious: Hunting Command-and-Control Beacons in the Random Forest"
+  },
+  "apps/erm/index.html": {
+    "id": "business-operations",
+    "title": "Enterprise Resource Management",
+    "topics": "HR, payroll, finance and approvals"
+  },
+  "apps/CrowdLens.html": {
+    "id": "crowd-evidence-review",
+    "title": "YOLOv8s Person Detection in Video",
+    "topics": "Review of precomputed detections"
+  },
+  "apps/CloudLens.html": {
+    "id": "footage-review",
+    "title": "Manual Video Annotation",
+    "topics": "Footage and evidence review"
+  },
+  "apps/net-simulator/index.html": {
+    "id": "entrance-exam-simulator",
+    "title": "NUST Entry Test (NET) Simulator",
+    "topics": "Bashir Benchmark · Math, physics and English",
+    "heading": "NET Entrance Test Simulator"
+  },
+  "apps/cantt-events/index.html": {
+    "id": "event-operations",
+    "title": "Event Hall Booking and Fleet Tracking",
+    "topics": "Reservations, vehicle status and reports"
+  },
+  "apps/custom/phonecast.html": {
+    "id": "gas-cylinder-orders",
+    "title": "11 kg LPG Cylinder Pricing and Orders",
+    "topics": "Minhaj Fon Gas · Order enquiries"
+  },
+  "apps/custom/NCCPL-Report-App-mu2t1eal-iyyf.html": {
+    "id": "nccpl-reports",
+    "title": "PSX Daily Market Report",
+    "topics": "NCCPL · KSE-100, share prices and market cap",
+    "heading": "NCCPL Reports"
+  },
+  "apps/tilt-scale/index.html": {
+    "id": "phone-scale",
+    "title": "Phone Tilt and Mass Measurement",
+    "topics": "Gyroscope and beam balance calibration"
+  },
+  "apps/raftar/index.html": {
+    "id": "speed-test",
+    "title": "Internet Speed and Latency Test",
+    "topics": "Download and upload throughput"
+  },
+  "apps/zarb/index.html": {
+    "id": "tempo-meter",
+    "title": "Tap Tempo and BPM Calculator",
+    "topics": "Average tempo and range"
+  },
+  "apps/urdu-cloud/index.html": {
+    "id": "urdu-word-cloud",
+    "title": "Urdu Word Cloud Generator",
+    "topics": "Urdu fonts and color palettes"
+  },
+  "apps/project1.html": {
+    "id": "workshop-materials",
+    "title": "Encrypted Workshop Materials",
+    "topics": "AES-GCM password protection",
+    "heading": "Workshop room"
+  }
 }

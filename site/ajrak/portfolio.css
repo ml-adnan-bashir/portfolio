@@ -419,6 +419,15 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 #lecture-apps .grid,#research-apps .grid,#misc-apps .grid,#all-projects .grid{
  grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))
 }
+:is(#lecture-apps,#research-apps,#misc-apps,#all-projects) .tile{
+ justify-content:flex-start;gap:.55rem;padding-block:1.25rem
+}
+:is(#lecture-apps,#research-apps,#misc-apps,#all-projects) .tile strong{
+ font-size:calc(1.24rem * var(--scale-app,1));line-height:1.22;text-wrap:balance
+}
+:is(#lecture-apps,#research-apps,#misc-apps,#all-projects) .tile small{
+ margin-top:auto;line-height:1.45;text-wrap:pretty
+}
 @media(max-width:850px){
  .app-collections{grid-template-columns:1fr;gap:.8rem}
  .app-collections .tile{min-height:0;padding-block:1rem;display:grid;align-items:center;

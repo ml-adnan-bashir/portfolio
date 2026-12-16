@@ -32,11 +32,12 @@ def grid(tiles):
     return '<div class="grid">' + ''.join(tiles) + '</div>'
 
 
-def tile(name, url, subtitle='', icon=GENERIC):
+def tile(name, url, subtitle='', icon=GENERIC, keywords=''):
     art = '<svg class="tile-print" aria-hidden="true" viewBox="0 0 32 120" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="url(#blockprint)"/></svg><svg class="surface-lines" aria-hidden="true" viewBox="0 0 180 110"><use href="#curve-2"/></svg>'
     glyph = '<svg class="app-icon" aria-hidden="true" viewBox="0 0 32 32"><path d="'+icon+'"/></svg>'
     small = '<small>'+escape(subtitle)+'</small>' if subtitle else ''
-    return f'<a class="tile" href="{escape(url, quote=True)}">{art}{glyph}<strong>{escape(name)}</strong>{small}</a>'
+    extra = f' data-keywords="{escape(keywords, quote=True)}"' if keywords else ''
+    return f'<a class="tile" href="{escape(url, quote=True)}"{extra}>{art}{glyph}<strong>{escape(name)}</strong>{small}</a>'
 
 
 def page(key, category, title, description, body):
@@ -144,6 +145,19 @@ def app_uploads(site):
         yield folder, GROUPS[folder], course, path, '../' + path.name
 
 
+def upload_title(head, path):
+    """Use the uploader's subject heading if the document title is generic."""
+    for tag in ('title', 'h1'):
+        match = re.search(fr'<{tag}\b[^>]*>(.*?)</{tag}>', head, re.I | re.S)
+        if not match:
+            continue
+        name = ' '.join(unescape(re.sub('<[^>]+>', ' ', match[1])).split())
+        if name and not re.fullmatch(r'(?:untitled|index|document|app|lab|activity|quiz|tutorial)(?:\s+\d+)?', name, re.I):
+            return name
+    label = path.parent.name if path.stem.lower() == 'index' else path.stem
+    return re.sub('[_-]+', ' ', label).strip()
+
+
 def catalog(site, custom, settings):
     entries = []
     seen_ids = set()
@@ -179,19 +193,53 @@ def catalog(site, custom, settings):
         if folder != 'almari' and meta.get('enabled') is False:
             continue
         listed[logical] = path
-        m=re.search(r'<title\b[^>]*>(.*?)</title>',head,re.I|re.S)
-        fallback=path.parent.name if path.stem.lower()=='index' else path.stem.replace('_',' ')
-        alias_title = None
+        details = TITLES.get(rel, {})
         if folder == 'almari' and is_redirect and path.parent == site.parent / 'Almari':
-            alias_title = TITLES.get(LEGACY_ROUTES.get(path.name, '').removeprefix('site/'))
-        name=custom.get(rel,[''])[0].strip() or TITLES.get(rel) or alias_title or meta.get('name') or ((unescape(m[1]).strip() if m else '') or fallback)
-        key='project-'+(slug(name) or 'app')
+            details = TITLES.get(LEGACY_ROUTES.get(path.name, '').removeprefix('site/'), {})
+        if not is_redirect and details.get('course'):
+            course = details['course']
+            category = GROUPS['lecture-apps']
+        name = (details.get('title') or custom.get(rel, [''])[0].strip()
+                or meta.get('name') or upload_title(head, path))
+        # Keep incoming bookmarks and the icon independent of the display title.
+        app_id = details.get('id') or slug(name) or 'app'
+        key = 'project-' + app_id
         if key in seen_ids:
             key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
         seen_ids.add(key)
-        desc=custom.get(rel,['',''])[1] or meta.get('description','')
-        entries.append(dict(key=key,title=proper_names(name),group=category,course=course,path=rel,description=desc,redirect=is_redirect))
+        topics = details.get('topics', '')
+        desc = topics or custom.get(rel, ['', ''])[1] or meta.get('description', '')
+        entries.append(dict(key=key, app_id=app_id, title=proper_names(name), topics=topics,
+                            group=category, course=course, path=rel, description=desc, redirect=is_redirect))
     return entries
+
+
+def app_titles(entries):
+    """The same titles serve the staged Pages build and the source-branch header."""
+    titles = {}
+    for entry in entries:
+        rel = entry['path']
+        if entry['redirect'] or rel not in TITLES:
+            continue
+        course = entry['course'].upper()
+        title = ' · '.join(filter(None, [course, entry['title']]))
+        titles[rel] = {'title': title}
+        if heading := TITLES[rel].get('heading'):
+            titles[rel].update(heading=heading, replacement=entry['title'])
+    return titles
+
+
+def set_app_title(raw, name):
+    """Change only the document title, preserving SVG tooltips and script templates."""
+    # HTML permits omitted head/body tags (e.g. the CS260 practice page).
+    end = re.search(br'</head\s*>|<(?:body|header|main|svg|section|div)\b', raw, re.I)
+    if not end:
+        return raw
+    head = raw[:end.start()]
+    title = b'<title>' + escape(name).encode() + b'</title>'
+    head, count = re.subn(br'<title\b[^>]*>.*?</title\s*>', lambda _: title, head,
+                          count=1, flags=re.I | re.S)
+    return head + (b'' if count else title) + raw[end.start():]
 
 
 def theme_css(theme):
@@ -254,7 +302,7 @@ def app_collections(fragments, groups, card):
         'misc-apps': 'M4 4h10v10H4z M18 4h10v10H18z M4 18h10v10H4z M18 18h10v10H18z',
     }
     descriptions = {
-        'research-apps': 'Forecasting and signal segmentation',
+        'research-apps': 'Time-series forecasting and change-point detection',
         'lecture-apps': 'Classroom tools, tutorials and quizzes',
         'misc-apps': 'Utilities, workshops and experiments',
     }
@@ -349,17 +397,23 @@ def build(site):
     # Keep the ornament in the header frame, clear of each app's own controls.
     ornament = '<div class="app-ornament" aria-hidden="true"><span class="corner-art"></span></div>'
     header = prefix + ornament + '<header class="wrap">' + links
-    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=collections-1"></script></body></html>')
+    titles = app_titles(entries)
+    data = json.dumps(titles, separators=(',', ':')).replace('<', r'\u003c')
+    header += f'<script type="application/json" id="app-titles">{data}</script>'
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=app-titles-1"></script></body></html>')
     for entry in entries:
         if entry['redirect']:
             continue
         app = site / entry['path']
         raw = app.read_bytes()
+        if entry['path'] in titles:
+            raw = set_app_title(raw, titles[entry['path']]['title'])
         if not re.search(br'<body\b', raw, re.I):
+            app.write_bytes(AppCredits().format_html(raw))
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=pdf-cards-1#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=app-titles-1#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
@@ -379,7 +433,10 @@ def build(site):
     bygroup=defaultdict(list)
     for e in visible_entries:bygroup[e['group']].append(e)
     def card(e):
-        return tile(e['title'],quote(e['path']),e['course'].upper(),ICONS.get(e['title'],GENERIC))
+        course = e['course'].upper()
+        subtitle = ' · '.join(filter(None, [course, e['topics']]))
+        aliases = ' '.join([e['app_id'].replace('-', ' '), course.replace('-', '')]).strip()
+        return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases)
     combined=sorted(bygroup['Apps']+bygroup['Almari'],key=lambda e:(e['title'].casefold(),e['path'].casefold(),e['path']))
     fragments = {}
     courses=defaultdict(list)
@@ -401,7 +458,7 @@ def build(site):
         ('lecture-apps', 'Lecture Apps', bygroup['Lecture Apps']),
         ('misc-apps', 'Miscellaneous Apps', combined)
     ], card)
-    fragments['PROJECT-PAGES']=''.join(page(e['key'],'Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['title'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],'Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
     fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
     fragments['TEACHING'] = teaching_history()
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)

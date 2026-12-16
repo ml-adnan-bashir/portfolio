@@ -25,6 +25,9 @@ CHECK = """
     check(tabs.map(a => a.textContent.trim()).join('|') ===
           'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
     tabs.forEach(a => go(a.hash.slice(1)));
+    check(all('footer a').map(a => a.hash).join('|') === '#home',
+          'Unexpected shared footer links');
+    check(document.getElementById('visit-counter'), 'Lost visit counter');
     check(document.querySelector('header .brand').textContent.includes('ADNAN BASHIR'),
           'Missing portfolio name');
     const checkCards = selector => {
@@ -63,6 +66,12 @@ CHECK = """
     for (const id of [...groups, 'all-projects']) {
       go(id);
       check(tabs[1].getAttribute('aria-current') === 'page', 'Inactive Apps tab on ' + id);
+      for (const label of all('#' + id + ' .tile :is(strong,small)')) {
+        const tile = label.closest('.tile').getBoundingClientRect();
+        const rect = label.getBoundingClientRect();
+        check(rect.right <= tile.right + 1 && rect.bottom <= tile.bottom + 1,
+              'Clipped app title on ' + label.textContent);
+      }
     }
     go('handouts');
     checkCards('#handouts .shelf-card');

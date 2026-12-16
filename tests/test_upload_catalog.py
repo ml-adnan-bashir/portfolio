@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github' / 'ajrak'))
-from build import catalog
+from build import app_titles, catalog, set_app_title
 
 
 class UploadCatalogTests(unittest.TestCase):
@@ -68,3 +68,28 @@ class UploadCatalogTests(unittest.TestCase):
             '../CS344_Test.html': ('Lecture Apps', 'cs-344'),
             '../lecture-apps/CS260_Lab.htm': ('Lecture Apps', 'cs-260'),
             '../utility.html': ('Apps', ''), 'apps/demo.html': ('Apps', '')})
+
+    def test_technical_titles_keep_old_urls_and_correct_courses(self):
+        routing = 'apps/CS260_Routing_Lab.html'
+        robot = 'lecture-apps/cs-260/CS344_Robot_Lab.html'
+        for path in [routing, robot]:
+            self.upload('site/' + path)
+        apps = {e['path']: e for e in catalog(self.site, {}, {})}
+        self.assertEqual(apps[routing]['key'], 'project-routing-algorithms')
+        self.assertEqual(apps[routing]['group'], 'Lecture Apps')
+        self.assertIn('Bellman–Ford', apps[routing]['topics'])
+        self.assertEqual(apps[robot]['course'], 'cs-344')
+        titles = app_titles(apps.values())
+        self.assertEqual(titles[routing]['title'], 'CS-260 · IP Routing Algorithms Lab')
+        self.assertIn('CNNs', titles[robot]['title'])
+
+    def test_upload_with_generic_title(self):
+        self.upload('site/lecture-apps/cs-260/activity99.html',
+                    '<title>Activity 99</title><h1>IP <em>Subnetting</em> &amp; CIDR</h1>')
+        self.assertEqual(catalog(self.site, {}, {})[0]['title'], 'IP Subnetting & CIDR')
+
+    def test_tab_title_preserves_svg_and_lesson_content(self):
+        content = b'<main><svg><title>Diagram</title></svg></main>'
+        html = b'<html><title>Lab</title>' + content
+        self.assertEqual(set_app_title(html, 'TCP & IP'),
+                         b'<html><title>TCP &amp; IP</title>' + content)
