@@ -323,7 +323,8 @@ def latest(apps):
 
 
 CYBERCRAFT = 'lecture-apps/cybercraft/index.html'
-WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft-logo.svg?v=double" alt="CyberCraft" width="6410" height="1210">'
+WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft-logo.svg?v=ethno" alt="CyberCraft" width="527" height="36">'
+CRAFT_SYMBOL = '<img class="craft-symbol" src="ajrak/cybercraft-symbol.svg?v=ethno" alt="" width="274" height="99">'
 
 
 def featured_course(url):
@@ -334,8 +335,8 @@ def featured_course(url):
         '<svg class="feature-trim" aria-hidden="true" width="28" height="100%">'
         '<rect width="100%" height="100%" fill="url(#blockprint)"/></svg>'
         '<span class="course-caption"><span class="kicker">Featured</span>'
-        f'<strong>{WORDMARK}</strong>'
-        '<span class="craft-tagline">Forge your own path. <span class="craft-actions"><b class="craft-learn">Learn</b>, <b class="craft-build">build</b>, and <b class="craft-secure">se<span class="craft-c">c</span>ure</b>.</span></span></span>'
+        f'<strong>{CRAFT_SYMBOL}{WORDMARK}</strong>'
+        '<span class="craft-tagline">Forge your own path. <span class="craft-actions"><b class="craft-learn">Learn</b>, <b class="craft-build">build</b>, and <b class="craft-secure">secure</b>.</span></span></span>'
         '<span class="feature-go">Explore CyberCraft <span aria-hidden="true">↗</span></span></a>'
     )
 
@@ -482,7 +483,7 @@ def build(site):
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
         if entry is course:
             section = 'cybercraft'
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=collections-4#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=ethno#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:

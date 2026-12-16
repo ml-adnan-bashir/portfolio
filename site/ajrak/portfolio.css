@@ -529,8 +529,6 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 .course-caption .craft-learn{color:var(--madder)}
 .course-caption .craft-build{color:var(--soot)}
 .course-caption .craft-secure{color:var(--indigo);white-space:nowrap}
-.course-caption .craft-c{display:inline-block;width:.61em;height:.62em;vertical-align:-.045em;line-height:.62em;overflow:hidden;color:transparent;background:url("cybercraft-symbol.svg?v=double") center/contain no-repeat}
-@media(forced-colors:active),print{.course-caption .craft-c{display:inline;color:inherit;background:none}}
 .course-caption strong{color:var(--soot);font:400 clamp(1.85rem,2.7vw,2.35rem)/1.1 var(--type-head,Georgia)}
 .feature-go{
  display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap;margin-left:auto;
@@ -572,21 +570,22 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .upload-sort{min-height:2.75rem}
 }
 
-/* The CyberCraft outlines come from the course's own two Latin Modern faces. */
+/* The navigation uses the name only. The feature adds the CC monogram. */
+.craft-symbol{display:block;width:52%;height:auto;margin:0 auto 3.3%}
+
 .craft-wordmark{display:block;width:100%;height:auto}
 header nav{align-items:center;flex-wrap:nowrap}
 .nav-pages{display:flex;align-items:center;flex-wrap:wrap;gap:.18rem clamp(.8rem,1.2vw,1rem)}
 header .cybercraft-tab{
  display:flex;align-items:center;justify-content:center;flex:none;
  width:clamp(9.5rem,13vw,11.2rem);min-height:42px;
- padding:.5rem .75rem;border:1px solid #c9ad76;border-radius:.5rem;
- background:#f7efdc;box-shadow:inset 0 -2px #d5bb8770;
+ padding:0;border:0;background:none;box-shadow:none;
 }
-header .cybercraft-tab:is(:hover,:focus-visible,[aria-current]){
- background:#fff7e4;border-color:#912838;box-shadow:inset 0 -3px #912838;
-}
-header .cybercraft-tab:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
-.course-caption strong .craft-wordmark{width:min(100%,6.2em);margin-block:.12em}
+header .cybercraft-tab:hover img{filter:brightness(.83)}
+header .cybercraft-tab:focus-visible{outline:none}
+header .cybercraft-tab:focus-visible img{box-shadow:0 3px 0 var(--indigo)}
+@media(forced-colors:active){header .cybercraft-tab:focus-visible{outline:auto}}
+.course-caption strong{display:block;width:min(100%,7.5em);margin-block:.12em}
 @media(max-width:1040px){
  header.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem 1rem}
  header.wrap nav{display:contents}
@@ -602,7 +601,7 @@ header .cybercraft-tab:focus-visible{outline:2px solid var(--indigo);outline-off
 @media(max-width:565px){
  header.wrap{column-gap:.5rem}
  header .brand{font-size:min(8.25vw,2.35rem)}
- header .cybercraft-tab{width:clamp(6.4rem,34vw,9.25rem);padding:.4rem .4rem;min-height:38px}
+ header .cybercraft-tab{width:clamp(7rem,38vw,10rem);min-height:38px}
  .nav-pages{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}
  .nav-pages a{padding-block:.4rem;font-size:clamp(.81rem,3.65vw,.94rem);white-space:nowrap}
 }
