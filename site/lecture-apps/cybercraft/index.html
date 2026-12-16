@@ -298,6 +298,9 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 .craft-learn{color:#992f40}
 .craft-build{color:#a14a24}
 .craft-secure{color:#11605a;white-space:nowrap}
+/* Use just the first C of the pair inside the word secure. */
+.craft-c{display:inline-block;width:.76em;height:.58em;line-height:.58em;overflow:hidden;color:transparent;background:url("../../ajrak/cybercraft-symbol.svg?v=ethno") left center/auto 100% no-repeat}
+@media(forced-colors:active),print{.craft-c{display:inline;color:inherit;background:none}}
 @media(max-width:760px){.intro .craft-tagline{font-size:clamp(17px,4.8vw,23px)}}
 /* Brand mark on the introduction and readers */
 /* Reserve the final wordmark and line breaks before the first frame. */
@@ -307,6 +310,7 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 .topline .brand img{width:clamp(150px,38vw,218px);height:auto}
 .cc-banner h1 img{width:5.65em;height:auto;vertical-align:.09em}
 .cc-banner h1 a{display:inline-block;line-height:1}
+.cc-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cc-word{display:inline-block}
 @media(max-width:720px){
  .intro{width:100%}
@@ -1485,18 +1489,38 @@ const displayId=m=>m.id.split('.').map(Number).join('.');
 const courseURL=i=>'#module/'+(i+1);
 const materialURL=(m,t,n=1)=>'#'+displayId(m)+'/'+t+(t==='cheat'?'':'/'+n);
 const courseName=i=>data[i*8].course;
-const nameArt='<img src="../../ajrak/cybercraft-logo.svg?v=ethno" width="527" height="36" alt="CyberCraft">';
+const nameArt='<span class="cc-name-text">CyberCraft</span><img src="../../ajrak/cybercraft-logo.svg?v=ethno" width="527" height="36" alt="">';
 const brand='<a href="#home" class="brand">'+nameArt+'</a>';
 function heading(back='',right=''){
  return trim+'<header class="topline">'+brand+'<nav>'+back+right+'</nav></header>'
 }
 // Retain the original CC + name layout from the supplied PDF.
 const homeMark=`<svg class="cc-wordmark" viewBox="0 0 527 152" aria-hidden="true" focusable="false">
- <image class="cc-pair" x="128" width="274" height="99" href="../../ajrak/cybercraft-symbol.svg?v=ethno"/>
- <image class="cc-name" y="116" width="527" height="36" href="../../ajrak/cybercraft-logo.svg?v=ethno"/>
+ <g class="cc-pair"><g transform="translate(128 0)">
+  <path fill="#008cbb" transform="translate(-6.0935 98.9567)" d="M 115.0625 0 L 134.5156 -25.6406 L 65.5625 -25.6406 C 47.2969 -25.6406 36.5313 -34.7656 36.5313 -50.2344 C 36.5313 -65.125 46.5625 -72.9219 65.5625 -72.9219 L 115.0625 -72.9219 L 134.5156 -98.5625 L 65.5625 -98.5625 C 30.7969 -98.5625 6.1875 -78.5313 6.1875 -50.2344 C 6.1875 -21.5156 31.5313 0 65.5625 0 Z"/>
+  <path fill="#940b00" transform="translate(139.3247 98.9567)" d="M 115.0625 0 L 134.5156 -25.6406 L 65.5625 -25.6406 C 47.2969 -25.6406 36.5313 -34.7656 36.5313 -50.2344 C 36.5313 -65.125 46.5625 -72.9219 65.5625 -72.9219 L 115.0625 -72.9219 L 134.5156 -98.5625 L 65.5625 -98.5625 C 30.7969 -98.5625 6.1875 -78.5313 6.1875 -50.2344 C 6.1875 -21.5156 31.5313 0 65.5625 0 Z"/>
+ </g></g>
+ <g fill="#008cbb" transform="translate(0 151.6057)">
+  <g transform="translate(-1.6766 0)"><path class="cc-initial" d="M 40.6563 0 L 47.5156 -9.0625 L 23.1563 -9.0625 C 16.7031 -9.0625 12.9063 -12.2813 12.9063 -17.75 C 12.9063 -23 16.4531 -25.7656 23.1563 -25.7656 L 40.6563 -25.7656 L 47.5156 -34.8125 L 23.1563 -34.8125 C 10.875 -34.8125 2.1875 -27.7344 2.1875 -17.75 C 2.1875 -7.5938 11.1406 0 23.1563 0 Z"/></g>
+  <g class="cc-rest">
+   <g transform="translate(48.2869 0)"><path d="M 32.4219 0 L 32.4219 -11.5469 L 53.0938 -34.8125 L 39.9219 -34.8125 L 27.2188 -20.5 L 14.2031 -34.8125 L 0.4219 -34.8125 L 21.6563 -11.5469 L 21.6563 0 Z"/></g>
+   <g transform="translate(98.0943 0)"><path d="M 33.8281 0 C 43.3594 0 48.0469 -3.2813 48.0469 -10 C 48.0469 -13.3281 46.4844 -16.1406 43.8281 -17.75 C 46.0156 -19.3594 47.3125 -22.0156 47.3125 -25.25 C 47.3125 -31.2813 42.3125 -34.8125 33.625 -34.8125 L 10.6719 -34.8125 L 3.2813 -25.7656 L 34.25 -25.7656 C 36.125 -25.7656 37.1094 -24.9844 37.1094 -23.5781 C 37.1094 -22.0625 36.125 -21.2813 34.1875 -21.2813 L 3.2813 -21.2813 L 3.2813 0 Z M 34.1875 -13.6406 C 36.2188 -13.6406 37.2656 -12.8594 37.2656 -11.2969 C 37.2656 -9.8438 36.2813 -9.0625 34.25 -9.0625 L 14.0469 -9.0625 L 14.0469 -13.6406 Z"/></g>
+   <g transform="translate(150.1396 0)"><path d="M 14.0469 -25.7656 L 36.6406 -25.7656 L 43.6094 -34.8125 L 3.2813 -34.8125 L 3.2813 0 L 36.7969 0 L 43.6719 -9.0625 L 14.0469 -9.0625 L 14.0469 -13.5781 L 35.3438 -13.5781 L 41.5781 -21.2813 L 14.0469 -21.2813 Z"/></g>
+   <g transform="translate(196.1477 0)"><path d="M 50.4844 -22.125 C 50.4844 -30.0781 43.875 -34.8125 32.9531 -34.8125 L 10.3594 -34.8125 L 3.1719 -25.7656 L 33.9844 -25.7656 C 37.8906 -25.7656 39.7188 -24.5156 39.7188 -21.7031 C 39.7188 -19.0938 38 -17.9531 34.0313 -17.9531 L 3.1719 -17.9531 L 3.1719 0 L 13.8906 0 L 13.8906 -9.2656 L 29.6719 -9.2656 L 38.4063 0 L 52.625 0 L 42.1094 -10.7188 C 47.4219 -12.75 50.4844 -16.7031 50.4844 -22.125 Z"/></g>
+  </g>
+ </g>
+ <g fill="#940b00" transform="translate(0 151.6057)">
+  <g transform="translate(273.1747 0)"><path class="cc-initial" d="M 40.6563 0 L 47.5156 -9.0625 L 23.1563 -9.0625 C 16.7031 -9.0625 12.9063 -12.2813 12.9063 -17.75 C 12.9063 -23 16.4531 -25.7656 23.1563 -25.7656 L 40.6563 -25.7656 L 47.5156 -34.8125 L 23.1563 -34.8125 C 10.875 -34.8125 2.1875 -27.7344 2.1875 -17.75 C 2.1875 -7.5938 11.1406 0 23.1563 0 Z"/></g>
+  <g class="cc-rest">
+   <g transform="translate(323.1382 0)"><path d="M 50.4844 -22.125 C 50.4844 -30.0781 43.875 -34.8125 32.9531 -34.8125 L 10.3594 -34.8125 L 3.1719 -25.7656 L 33.9844 -25.7656 C 37.8906 -25.7656 39.7188 -24.5156 39.7188 -21.7031 C 39.7188 -19.0938 38 -17.9531 34.0313 -17.9531 L 3.1719 -17.9531 L 3.1719 0 L 13.8906 0 L 13.8906 -9.2656 L 29.6719 -9.2656 L 38.4063 0 L 52.625 0 L 42.1094 -10.7188 C 47.4219 -12.75 50.4844 -16.7031 50.4844 -22.125 Z"/></g>
+   <g transform="translate(378.3063 0)"><path d="M 58.5 0 L 36.6875 -31.4844 C 35.1875 -33.6719 33.0469 -35.3906 29.8281 -35.3906 C 26.4844 -35.3906 24.4063 -33.5625 22.9063 -31.4844 L 0.5781 0 L 13.1719 0 L 29.6719 -23.2656 L 39.5 -9.0625 L 24.5156 -9.0625 L 18.0625 0 Z"/></g>
+   <g transform="translate(439.1993 0)"><path d="M 14.0469 -25.7656 L 35.3906 -25.7656 L 42.3125 -34.8125 L 3.2813 -34.8125 L 3.2813 0 L 14.0469 0 L 14.0469 -12.4844 L 33.625 -12.4844 L 40.3438 -21.0781 L 14.0469 -21.0781 Z"/></g>
+   <g transform="translate(480.3671 0)"><path d="M 28.2031 0 L 28.2031 -25.7656 L 39.1875 -25.7656 L 46.2656 -34.8125 L 7.3438 -34.8125 L 0.2656 -25.7656 L 17.4844 -25.7656 L 17.4844 0 Z"/></g>
+  </g>
+ </g>
 </svg>`;
 function homeTagline(){
- const words=['Forge','your','own','path.','<b class="craft-learn">Learn</b>,','<b class="craft-build">build</b>,','and','<b class="craft-secure">secure</b>.'];
+ const words=['Forge','your','own','path.','<b class="craft-learn">Learn</b>,','<b class="craft-build">build</b>,','and','<b class="craft-secure">se<span class="craft-c">c</span>ure</b>.'];
  const row=items=>items.map(text=>`<span class="cc-word">${text}</span>`).join(' ');
  return `<p class="craft-tagline">${row(words.slice(0,4))} <span class="craft-actions">${row(words.slice(4))}</span></p>`
 }
@@ -1512,21 +1536,18 @@ function animateIntro(){
  const start=intro.querySelector('.start');
  // Each C travels from the monogram to its matching initial in the name.
  const pair=intro.querySelector('.cc-pair');
- const copies=[0,1].map(i=>{
-  const copy=pair.cloneNode();
-  copy.setAttribute('x','0');
-  copy.style.clipPath=i?'inset(0 0 0 50%) fill-box':'inset(0 50% 0 0) fill-box';
-  pair.after(copy);
-  const x=i?224:0.5;
-  animations.push(copy.animate([
-    {transform:'translate(128px,0)',opacity:1},
-    {transform:'translate('+x+'px,116.7px) scale(.353)',opacity:1,offset:.88},
-    {transform:'translate('+x+'px,116.7px) scale(.353)',opacity:0}
-  ],{duration:900,delay:310,fill:'both',easing:'cubic-bezier(.45,0,.2,1)'}));
-  return copy
+ const initials=all('.cc-initial',intro);
+ const large=all('path',pair);
+ initials.forEach((initial,i)=>{
+  const from=large[i].getBBox(),to=initial.getBBox();
+  const scale=from.width/to.width;
+  const offset=initial.getCTM().inverse().multiply(large[i].getCTM());
+  animations.push(initial.animate([
+   {transform:`translate(${offset.e}px,${offset.f}px) scale(${scale})`},
+   {transform:'none'}
+  ],{duration:790,delay:310,fill:'backwards',easing:'cubic-bezier(.45,0,.2,1)'}));
  });
  function finish(){
-  copies.forEach(el=>el.remove());
   animations.forEach(a=>a.cancel());
   media.removeEventListener?.('change',finish);
   start.removeEventListener('focus',finish);
@@ -1536,7 +1557,9 @@ function animateIntro(){
  media.addEventListener?.('change',finish);
  start.addEventListener('focus',finish);
  reveal(pair,690,490,0);
- reveal(intro.querySelector('.cc-name'),1000,390,0);
+ all('.cc-rest',intro).forEach((group,i)=>{
+  all('path',group).forEach((letter,j)=>reveal(letter,1020+80*i+50*j,340,6))
+ });
  reveal(intro.querySelector('.eyebrow'),1010,400,8);
  const beats=[1490,1610,1730,1850,2090,2270,2420,2560];
  all('.cc-word',intro).forEach((word,i)=>reveal(word,beats[i],340,8));

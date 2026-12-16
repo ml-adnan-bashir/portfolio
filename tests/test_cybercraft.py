@@ -22,6 +22,8 @@ window.addEventListener('load', () => {
     // depend on an animation completing before it becomes readable.
     const mark = find('.intro h1[aria-label="CyberCraft"] svg.cc-wordmark');
     check(mark, 'Missing accessible CyberCraft wordmark');
+    const pair = [...mark.querySelectorAll('.cc-pair path')];
+    check(pair.length === 2, 'Expected the CC monogram');
     const initials = mark.querySelectorAll('path.cc-initial');
     const rest = mark.querySelectorAll('.cc-rest');
     check(initials.length === 2 && rest.length === 2, 'Expected two initials and two word endings');
@@ -31,6 +33,8 @@ window.addEventListener('load', () => {
       return box.left + box.width / 2;
     });
     check(centers.every((x, i) => !i || x > centers[i-1]), 'Wordmark did not resolve to C-yber-C-raft');
+    check(pair.every(el => el.getBoundingClientRect().bottom < initials[0].getBoundingClientRect().top),
+          'CC must sit above the name');
     const tagline = find('.intro .craft-tagline');
     check(tagline?.textContent === 'Forge your own path. Learn, build, and secure.', 'Incorrect tagline');
     const words = [...tagline.querySelectorAll('.cc-word')];
@@ -40,8 +44,8 @@ window.addEventListener('load', () => {
     check(new Set(colors).size === 3, 'Expected distinct tagline colors');
     const crescent = find('.craft-secure .craft-c');
     check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
-          'Missing double crescent in secure');
-    for (const el of [...letters, ...words, find('.introGo .start')]) {
+          'Missing brand initial in secure');
+    for (const el of [...pair, ...letters, ...words, find('.introGo .start')]) {
       const rect = el.getBoundingClientRect();
       check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= innerWidth + 1,
             'Clipped introduction element: ' + el.getAttribute('class'));
@@ -219,11 +223,23 @@ class CyberCraftTests(unittest.TestCase):
     def test_board_assets(self):
         symbol = ElementTree.parse(SITE / "ajrak/cybercraft-symbol.svg")
         self.assertEqual(symbol.findtext("{http://www.w3.org/2000/svg}title"),
-                         "CyberCraft double crescent")
+                         "CyberCraft CC")
+        paths = ".//{http://www.w3.org/2000/svg}path"
+        self.assertEqual(len(symbol.findall(paths)), 2)
+        name = ElementTree.parse(SITE / "ajrak/cybercraft-logo.svg")
+        self.assertEqual(len(name.findall(paths)), 10)
         root = SITE / "lecture-apps/cybercraft"
         html = (root / "index.html").read_text()
         for photo in ("asphalt.webp", "formula.webp", "islamabad.webp", "sectors.webp"):
             self.assertNotIn(photo, html, f"Obsolete racing photo still referenced: {photo}")
+
+    def test_name_only_in_shared_navigation(self):
+        for filename in ("index.html", "portfolio-header.html"):
+            with self.subTest(filename=filename):
+                html = (SITE / filename).read_text()
+                tab = re.search(r'<a class="cybercraft-tab"[^>]*>(.*?)</a>', html, re.S)
+                self.assertIsNotNone(tab)
+                self.assertRegex(tab.group(1).strip(), r'^<img class="craft-wordmark" src="ajrak/cybercraft-logo\.svg[^"]*" alt="CyberCraft"[^>]*>$')
 
     @unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
     def test_roadmap_and_reader(self):
@@ -239,6 +255,8 @@ class CyberCraftTests(unittest.TestCase):
             symbol = Path("ajrak/cybercraft-symbol.svg")
             (Path(tmp) / symbol).parent.mkdir()
             shutil.copyfile(SITE / symbol, Path(tmp) / symbol)
+            name = Path("ajrak/cybercraft-logo.svg")
+            shutil.copyfile(SITE / name, Path(tmp) / name)
             page.write_text(html.replace("</body>", f"<script>{CHECK}</script></body>"))
             for width, layout in [(390, "phone"), (1364, "desktop")]:
                 with self.subTest(layout=layout):
