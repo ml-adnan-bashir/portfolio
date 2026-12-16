@@ -205,6 +205,29 @@ window.addEventListener('load', () => {
       check(title && !/\b(?:lap\s+0\d|0\d+\.\d+|\d+\.0\d+)\b/i.test(title),
             'Missing or padded lap title at ' + hash);
     }
+    for (const [mode, other, destinations] of [
+      ['slides', 'handout', [1,1,2,3,4,5,6,8,8,9]],
+      ['handout', 'slides', [1,3,4,5,6,7,7,8,10,2]],
+    ]) {
+      destinations.forEach((dest, i) => {
+        const hash = '#1.1/' + mode + '/' + (i+1);
+        go(hash);
+        const page = find('#page .lesson');
+        const visibleTitle = [...page.querySelectorAll('h1 svg')].find(svg => svg.getBoundingClientRect().width > 1);
+        check(visibleTitle && page.querySelector('h1[aria-label]') && page.querySelector('.lessonName path'),
+              'Missing lecture heading or wordmark at ' + hash);
+        const link = '#1.1/' + other + '/' + dest;
+        check(page.querySelector('.pairLink').hash === link && find('.tabs a[href="' + link + '"]'),
+              'Mismatched companion page at ' + hash);
+        if (mode === 'handout' && !i) check(page.querySelector('.guideQR img').src.startsWith('data:image/png;base64,'),
+                                          'Missing slide QR code');
+        if (mode === 'slides' && !i) check(page.querySelectorAll('.lessonMap li').length === 4,
+                                         'Missing opening diagram');
+        const rect = page.getBoundingClientRect(), footer = page.querySelector('.pageFoot').getBoundingClientRect();
+        check(footer.bottom <= rect.bottom + 1 && visibleTitle.getBoundingClientRect().right <= rect.right + 1,
+              'Clipped page contents at ' + hash);
+      });
+    }
     for (const module of [12,20,1]) {
       go('#module/' + module);
       go(find('a[href="#roadmap"]').hash);
