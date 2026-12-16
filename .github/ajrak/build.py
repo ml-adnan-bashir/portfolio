@@ -376,7 +376,6 @@ def build(site):
     shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+search, shell, count=1, flags=re.S)
     if 'id="portfolio-search"' not in shell:
         shell = shell.replace('@@HOME-EXTRA@@', search+'@@HOME-EXTRA@@', 1)
-    shell = shell.replace('</svg>AI <span>×</span> Art <span>×</span> ML</a>', '</svg><small>ADNAN BASHIR (AI × Art × ML)</small></a>', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Publications</strong>', paper_icon + '<strong>Publications</strong>')
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
@@ -413,7 +412,7 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=app-titles-2#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=signature-1#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:

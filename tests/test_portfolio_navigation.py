@@ -28,8 +28,12 @@ CHECK = """
     check(all('footer a').map(a => a.hash).join('|') === '#home',
           'Unexpected shared footer links');
     check(document.getElementById('visit-counter'), 'Lost visit counter');
-    check(document.querySelector('header .brand').textContent.includes('ADNAN BASHIR'),
-          'Missing portfolio name');
+    const signature = document.querySelector('header .brand');
+    check(signature.textContent.trim() === 'Adnan Bashir' && !signature.children.length,
+          'The header needs the name alone');
+    check(getComputedStyle(signature).fontFamily.includes('Alex Brush'), 'Signature font lost');
+    check(signature.hash === '#home' && signature.scrollWidth <= signature.clientWidth + 1,
+          'Signature link or width changed');
     const checkCards = selector => {
       const cards = all(selector);
       for (const card of cards) {
