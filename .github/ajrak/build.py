@@ -400,7 +400,7 @@ def build(site):
     titles = app_titles(entries)
     data = json.dumps(titles, separators=(',', ':')).replace('<', r'\u003c')
     header += f'<script type="application/json" id="app-titles">{data}</script>'
-    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=app-titles-1"></script></body></html>')
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=app-titles-2"></script></body></html>')
     for entry in entries:
         if entry['redirect']:
             continue
@@ -413,7 +413,7 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=app-titles-1#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=app-titles-2#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:

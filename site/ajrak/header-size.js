@@ -15,35 +15,50 @@
   const appDocument = frame.ownerDocument;
   const pathname = parentWindow.location.pathname.replace(/\/$/, '/index.html');
   const path = Object.keys(titles).find(key => new URL(key, location.href).pathname === pathname);
-  if (path) {
+  function formatApp() {
+    // Some uploads are served directly from the branch. Format the byline
+    // there too, without touching links, code samples or embedded datasets.
+    const properNames = text => text.replace(/\badnan bashir\b/gi, 'ADNAN BASHIR')
+                                    .replace(/\bbashir benchmark\b/gi, 'Bashir Benchmark');
+    const text = appDocument.createTreeWalker(appDocument.body, NodeFilter.SHOW_TEXT);
+    for (let node = text.nextNode(); node; node = text.nextNode()) {
+      if (node.parentElement.closest('script,style,pre,code,textarea,[contenteditable]')) continue;
+      const label = properNames(node.data);
+      if (label !== node.data) node.data = label;
+    }
+    for (const attr of ['aria-label', 'alt']) {
+      for (const el of appDocument.querySelectorAll('[' + attr + ']')) {
+        const old = el.getAttribute(attr);
+        const label = properNames(old);
+        if (old !== label) el.setAttribute(attr, label);
+      }
+    }
+    if (!path) return;
     const app = titles[path];
-    const applyTitle = () => {
-      // OLinear updates the tab on every chapter change. Keep the chapter.
-      const chapter = appDocument.title.match(/^(.+) · OLinear Paper Lab$/);
-      const title = chapter ? chapter[1] + ' · ' + app.title : app.title;
-      if (appDocument.title !== title) appDocument.title = title;
-      if (path === 'research-apps/olinear.html') {
-        const tab = appDocument.head.querySelector('title');
-        new MutationObserver(() => {
-          const current = appDocument.title;
-          const next = current.replace(/ · OLinear Paper Lab$/, ' · ' + app.title);
-          if (current !== next) appDocument.title = next;
-        }).observe(tab, {childList: true, characterData: true, subtree: true});
+    // OLinear updates the tab on every chapter change. Keep the chapter.
+    const chapter = appDocument.title.match(/^(.+) · OLinear Paper Lab$/);
+    const title = chapter ? chapter[1] + ' · ' + app.title : app.title;
+    if (appDocument.title !== title) appDocument.title = title;
+    if (path === 'research-apps/olinear.html') {
+      const tab = appDocument.head.querySelector('title');
+      new MutationObserver(() => {
+        const current = appDocument.title;
+        const next = current.replace(/ · OLinear Paper Lab$/, ' · ' + app.title);
+        if (current !== next) appDocument.title = next;
+      }).observe(tab, {childList: true, characterData: true, subtree: true});
+    }
+    if (!app.heading) return;
+    // Leave lesson prompts, results and other headings controlled by the app alone.
+    for (const h1 of appDocument.querySelectorAll('h1')) {
+      if (h1.textContent.trim().replace(/\s+/g, ' ') === app.heading) {
+        h1.textContent = app.replacement;
+        break;
       }
-      if (!app.heading) return;
-      // Only rename the matching cover heading. Leave lesson prompts, results
-      // and any other headings controlled by the app alone.
-      for (const h1 of appDocument.querySelectorAll('h1')) {
-        if (h1.textContent.trim().replace(/\s+/g, ' ') === app.heading) {
-          h1.textContent = app.replacement;
-          break;
-        }
-      }
-    };
-    if (appDocument.readyState === 'loading') {
-      appDocument.addEventListener('DOMContentLoaded', applyTitle, {once: true});
-    } else applyTitle();
+    }
   }
+  if (appDocument.readyState === 'loading') {
+    appDocument.addEventListener('DOMContentLoaded', formatApp, {once: true});
+  } else formatApp();
   const header = document.querySelector('header');
   const ancestors = [];
   for (let node = frame.parentElement; node; node = node.parentElement) ancestors.push(node);

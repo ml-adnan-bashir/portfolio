@@ -287,7 +287,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
    const score=x=>normal(x.title)===query?0:normal(x.title).startsWith(query)?1:normal(x.title).includes(query)?2:3;
    return score(a)-score(b)||a.title.localeCompare(b.title,undefined,{sensitivity:'base'});
   });
-  status.textContent=hits.length?hits.length+' results':'No matching pages or resources.';
+  status.textContent=hits.length?hits.length+(hits.length===1?' result':' results'):'No matching pages or resources.';
   for(const hit of hits.slice(0,60)){
    const link=document.createElement('a');link.className='search-result';link.href=hit.href;
    const label=document.createElement('strong');label.textContent=hit.title;
