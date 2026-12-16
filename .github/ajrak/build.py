@@ -208,6 +208,9 @@ def catalog(site, custom, settings):
                 or meta.get('name') or upload_title(head, path))
         # Keep incoming bookmarks and the icon independent of the display title.
         app_id = details.get('id') or slug(name) or 'app'
+        if logical == CYBERCRAFT:
+            app_id = 'cybercraft-cybersecurity-courses'
+            name = 'CyberCraft'
         key = 'project-' + app_id
         if key in seen_ids:
             key+='-'+hashlib.sha256(rel.encode()).hexdigest()[:12]
@@ -330,15 +333,10 @@ def featured_course(url):
         f'<a class="course-feature" href="{url}">'
         '<svg class="feature-trim" aria-hidden="true" width="28" height="100%">'
         '<rect width="100%" height="100%" fill="url(#blockprint)"/></svg>'
-        '<svg class="course-emblem" aria-hidden="true" viewBox="0 0 88 88">'
-        '<path d="M44 6 74 18v22c0 18-11 31-30 42C25 71 14 58 14 40V18Z"/>'
-        '<path d="M44 15 66 24v15c0 14-7 24-22 34-15-10-22-20-22-34V24Z" opacity=".45"/>'
-        '<path d="M41 28 28 41l13 13m6-26 13 13-13 13M44 32v18"/>'
-        '<circle cx="44" cy="60" r="2"/></svg>'
         '<span class="course-caption"><span class="kicker">Featured</span>'
         f'<strong>{WORDMARK}</strong>'
-        '<span>160 interactive modules in networks, software, AI and cybersecurity.</span></span>'
-        '<span class="feature-go">Explore courses <span aria-hidden="true">↗</span></span></a>'
+        '<span>A digital campus for cybersecurity. Explore 20 modules and 160 laps.</span></span>'
+        '<span class="feature-go">Explore CyberCraft <span aria-hidden="true">↗</span></span></a>'
     )
 
 

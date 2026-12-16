@@ -516,7 +516,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .research-summary{gap:.7rem;margin-top:.8rem}
 }
 
-/* Featured course directly below the homepage introduction */
+/* Featured digital campus directly below the homepage introduction */
 #home .course-feature{
  display:flex;align-items:center;position:relative;isolation:isolate;gap:clamp(1rem,2vw,1.6rem);
  padding:1.1rem clamp(1rem,2.3vw,1.9rem) 1.1rem clamp(3rem,4vw,3.75rem);
@@ -524,10 +524,6 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  border:1px solid color-mix(in srgb,var(--madder) 28%,var(--cotton));
 }
 .course-feature .feature-trim{position:absolute;inset:0 auto 0 0;border-right:3px double var(--cotton)}
-.course-emblem{
- width:clamp(4rem,6vw,5.3rem);flex:none;fill:none;stroke:var(--indigo);
- stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round
-}
 .course-caption{display:grid;gap:.2rem;line-height:1.42}
 .course-caption .kicker{margin:0;max-width:none;font-size:.77rem;line-height:1.25;letter-spacing:.115em}
 .course-caption strong{color:var(--soot);font:400 clamp(1.85rem,2.7vw,2.35rem)/1.1 var(--type-head,Georgia)}
@@ -544,9 +540,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
   display:grid;grid-template-columns:1fr auto;gap:.6rem;padding:1rem 1rem 1rem 2.1rem
  }
  .course-feature .feature-trim{width:17px}
- .course-feature .course-emblem{grid-column:2;grid-row:1;width:3.2rem;align-self:start}
  .course-feature .course-caption{grid-area:1/1/2/3;font-size:.94rem;gap:.32rem}
- .course-caption strong{padding-right:3.1rem}
  .course-feature .feature-go{grid-column:1/-1;margin:0;justify-self:start;font-size:.89rem;padding:.45rem .85rem}
 }
 

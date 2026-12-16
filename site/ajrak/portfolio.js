@@ -355,7 +355,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
    const href=link.getAttribute('href');
    if(!href||href==='#'||href.startsWith('javascript:')||link.hasAttribute('download'))continue;
    if(page.id==='home'&&link.matches('.course-feature')){
-    add('CyberCraft',link.href,'Featured course',link.textContent+' cyber craft');
+    add('CyberCraft',link.href,'Digital campus',link.textContent+' cyber craft networks software AI');
     continue;
    }
    // The showcased PDF is indexed once in Reading Room.
