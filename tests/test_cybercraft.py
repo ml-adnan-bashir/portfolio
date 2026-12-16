@@ -24,9 +24,13 @@ window.addEventListener('load', () => {
   try {
     const start = find('a.start[href="#roadmap"]');
     check(start?.offsetWidth, 'Missing roadmap start link');
+    check(find('.intro h1 .cc-crescent')?.naturalWidth > 0, 'Missing crescent mark');
     layout();
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
+    check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
+    check(document.querySelectorAll('#cc-paddock .cc-shot').length === 5, 'Expected five racing views');
+    check(find('#cc-route')?.getTotalLength() > 0, 'Missing circuit');
     const stops = document.querySelectorAll('article.cc-stop');
     check(stops.length === 20, 'Expected 20 modules, found ' + stops.length);
     stops.forEach((stop, i) => {
@@ -54,6 +58,7 @@ window.addEventListener('load', () => {
       query.dispatchEvent(new Event('input', {bubbles:true}));
       const shown = document.querySelectorAll('article.cc-stop:not([hidden])');
       check(shown.length === count, 'Wrong number of results for "' + value + '"');
+      check(find('#cc-paddock').hidden === !count, 'Circuit did not follow search visibility');
       if (count === 1) check(shown[0].querySelector('a[href="#module/20"]'), 'Wrong module for 20.8');
       layout();
     }
@@ -78,6 +83,16 @@ window.addEventListener('load', () => {
       check(title && !/\b(?:lap\s+0\d|0\d+\.\d+|\d+\.0\d+)\b/i.test(title),
             'Missing or padded lap title at ' + hash);
     }
+    for (const module of [12,20,1]) {
+      go('#module/' + module);
+      go('#roadmap');
+      const section = find('.cc-stop.is-current');
+      check(section?.dataset.module === String(module), 'Lost position for module ' + module);
+      check(find('#cc-jump').value === String(module), 'Unmatched navigator value');
+      const sector = Math.floor((module-1)/4);
+      check(find('.cc-shot.on-air')?.classList.contains('shot-' + sector), 'Wrong scene for module ' + module);
+      check(find('#cc-car').getAttribute('transform')?.startsWith('translate('), 'Missing position marker');
+    }
     document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
   } catch (error) { document.body.textContent = error.message; }
 });
@@ -91,10 +106,16 @@ class CyberCraftTests(unittest.TestCase):
         html = re.sub(r'<script[^>]*src="[^"]*page-visits\.js"[^>]*></script>', '', html)
         html = re.sub(r'<iframe id="portfolio-header-frame"[^>]*></iframe>', '', html)
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
-            content="default-src 'none'; font-src data:; img-src data:;
+            content="default-src 'none'; font-src data:; img-src data: file:;
                      style-src 'unsafe-inline'; script-src 'unsafe-inline'">""", 1)
         with tempfile.TemporaryDirectory() as tmp:
-            page = Path(tmp) / "cybercraft.html"
+            page = Path(tmp) / "lecture-apps/cybercraft/index.html"
+            page.parent.mkdir(parents=True)
+            for rel in ["ajrak/cybercraft-symbol.svg", "lecture-apps/cybercraft/circuit/islamabad.webp",
+                        "lecture-apps/cybercraft/circuit/sectors.webp"]:
+                dest = Path(tmp) / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(SITE / rel, dest)
             page.write_text(html.replace("</body>", f"<script>{CHECK}</script></body>"))
             for width, layout in [(390, "phone"), (1364, "desktop")]:
                 with self.subTest(layout=layout):

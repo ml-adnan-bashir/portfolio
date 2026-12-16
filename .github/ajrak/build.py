@@ -323,7 +323,7 @@ def latest(apps):
 
 
 CYBERCRAFT = 'lecture-apps/cybercraft/index.html'
-WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft.svg" alt="CyberCraft" width="5081" height="917">'
+WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft-logo.svg" alt="CyberCraft" width="6410" height="1210">'
 
 
 def featured_course(url):
