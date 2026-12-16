@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 SITE = Path(os.environ.get("PORTFOLIO_SITE", Path(__file__).resolve().parents[1] / "site"))
 CHROME = shutil.which("google-chrome") or shutil.which("chromium")
@@ -29,11 +30,17 @@ window.addEventListener('load', () => {
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
-    check(document.querySelectorAll('#cc-paddock .cc-shot').length === 5, 'Expected five racing views');
-    check(find('#cc-route')?.getTotalLength() > 0, 'Missing circuit');
     const stops = document.querySelectorAll('article.cc-stop');
     check(stops.length === 20, 'Expected 20 modules, found ' + stops.length);
+    const artwork = new Set();
     stops.forEach((stop, i) => {
+      const tracks = stop.querySelectorAll('svg.cc-track');
+      check(tracks.length === 1 && tracks[0].querySelector('path.cc-roadpath')?.getTotalLength() > 0,
+            'Missing road in module ' + (i+1));
+      const illustrations = stop.querySelectorAll('svg.cc-module-art');
+      check(illustrations.length === 1 && illustrations[0].childElementCount > 0,
+            'Missing illustration in module ' + (i+1));
+      artwork.add(illustrations[0].innerHTML);
       const lessons = stop.querySelectorAll('a.cc-lesson');
       check(stop.querySelector('a[href="#module/' + (i+1) + '"]'), 'Missing module link ' + (i+1));
       check(lessons.length === 8, 'Expected 8 links in module ' + (i+1));
@@ -44,6 +51,7 @@ window.addEventListener('load', () => {
         check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
       });
     });
+    check(artwork.size === stops.length, 'Repeated module illustration');
     const jump = find('select#cc-jump');
     check(jump?.options.length === 20 &&
           [...jump.options].every((option, i) => Number(option.value) === i+1),
@@ -58,7 +66,7 @@ window.addEventListener('load', () => {
       query.dispatchEvent(new Event('input', {bubbles:true}));
       const shown = document.querySelectorAll('article.cc-stop:not([hidden])');
       check(shown.length === count, 'Wrong number of results for "' + value + '"');
-      check(find('#cc-paddock').hidden === !count, 'Circuit did not follow search visibility');
+      check(find('#cc-car').hidden === !count, 'Car did not follow search visibility');
       if (count === 1) check(shown[0].querySelector('a[href="#module/20"]'), 'Wrong module for 20.8');
       layout();
     }
@@ -89,9 +97,14 @@ window.addEventListener('load', () => {
       const section = find('.cc-stop.is-current');
       check(section?.dataset.module === String(module), 'Lost position for module ' + module);
       check(find('#cc-jump').value === String(module), 'Unmatched navigator value');
-      const sector = Math.floor((module-1)/4);
-      check(find('.cc-shot.on-air')?.classList.contains('shot-' + sector), 'Wrong scene for module ' + module);
-      check(find('#cc-car').getAttribute('transform')?.startsWith('translate('), 'Missing position marker');
+      const car = find('#cc-car');
+      const track = section.querySelector('svg.cc-track').getBoundingClientRect();
+      const box = car.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      check(car.style.transform.includes('translate3d(') && box.width > 0 && box.height > 0,
+            'Missing car at module ' + module);
+      check(x >= track.left && x <= track.right && y >= track.top && y <= track.bottom,
+            'Car outside the current track at module ' + module);
     }
     document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
   } catch (error) { document.body.textContent = error.message; }
@@ -99,8 +112,16 @@ window.addEventListener('load', () => {
 """
 
 
-@unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
 class CyberCraftTests(unittest.TestCase):
+    def test_illustrated_assets(self):
+        symbol = ElementTree.parse(SITE / "ajrak/cybercraft-symbol.svg")
+        self.assertEqual(symbol.findtext("{http://www.w3.org/2000/svg}title"),
+                         "CyberCraft double crescent")
+        html = (SITE / "lecture-apps/cybercraft/index.html").read_text()
+        for photo in ("islamabad.webp", "sectors.webp"):
+            self.assertFalse(photo in html, f"Obsolete racing photo still referenced: {photo}")
+
+    @unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
     def test_roadmap_and_reader(self):
         html = (SITE / "lecture-apps/cybercraft/index.html").read_text()
         html = re.sub(r'<script[^>]*src="[^"]*page-visits\.js"[^>]*></script>', '', html)
@@ -111,11 +132,9 @@ class CyberCraftTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / "lecture-apps/cybercraft/index.html"
             page.parent.mkdir(parents=True)
-            for rel in ["ajrak/cybercraft-symbol.svg", "lecture-apps/cybercraft/circuit/islamabad.webp",
-                        "lecture-apps/cybercraft/circuit/sectors.webp"]:
-                dest = Path(tmp) / rel
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(SITE / rel, dest)
+            symbol = Path("ajrak/cybercraft-symbol.svg")
+            (Path(tmp) / symbol).parent.mkdir()
+            shutil.copyfile(SITE / symbol, Path(tmp) / symbol)
             page.write_text(html.replace("</body>", f"<script>{CHECK}</script></body>"))
             for width, layout in [(390, "phone"), (1364, "desktop")]:
                 with self.subTest(layout=layout):
