@@ -14,6 +14,7 @@ from urllib.parse import quote
 from handouts import CATEGORIES, shelf
 from pdf_cards import proper_names
 from research import research_papers
+from upload_order import upload_ranks
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
@@ -32,11 +33,15 @@ def grid(tiles):
     return '<div class="grid">' + ''.join(tiles) + '</div>'
 
 
-def tile(name, url, subtitle='', icon=GENERIC, keywords=''):
+def tile(name, url, subtitle='', icon=GENERIC, keywords='', *, rank=None, oldest=None):
     art = '<svg class="tile-print" aria-hidden="true" viewBox="0 0 32 120" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="url(#blockprint)"/></svg><svg class="surface-lines" aria-hidden="true" viewBox="0 0 180 110"><use href="#curve-2"/></svg>'
     glyph = '<svg class="app-icon" aria-hidden="true" viewBox="0 0 32 32"><path d="'+icon+'"/></svg>'
     small = '<small>'+escape(subtitle)+'</small>' if subtitle else ''
     extra = f' data-keywords="{escape(keywords, quote=True)}"' if keywords else ''
+    if rank is not None:
+        extra += f' data-upload-rank="{int(rank)}"'
+    if oldest is not None:
+        extra += f' data-oldest="{int(oldest)}"'
     return f'<a class="tile" href="{escape(url, quote=True)}"{extra}>{art}{glyph}<strong>{escape(name)}</strong>{small}</a>'
 
 
@@ -294,8 +299,48 @@ def teaching_history():
     return ''.join(result)
 
 
+def sort_control():
+    return ('<label class="sort-control">Sort by '
+            '<select class="upload-sort" autocomplete="off">'
+            '<option value="newest">Newest first</option>'
+            '<option value="oldest">Oldest first</option>'
+            '<option value="az">Title A–Z</option>'
+            '<option value="za">Title Z–A</option></select></label>')
+
+
+def app_key(entry):
+    return (-entry['rank'], entry['title'].casefold(), entry['path'])
+
+
+def latest(apps):
+    return max((e['rank'] for e in apps), default=0)
+
+
+def featured_course(entries):
+    """Only feature a visible course, so moves or removals never leave a dead link."""
+    course = next((e for e in entries if e['path'].removeprefix('../') ==
+                   'lecture-apps/cybercraft/index.html'), None)
+    if not course:
+        return ''
+    url = quote(course['path'])
+    return (
+        f'<a class="course-feature" href="{url}">'
+        '<svg class="feature-trim" aria-hidden="true" width="28" height="100%">'
+        '<rect width="100%" height="100%" fill="url(#blockprint)"/></svg>'
+        '<svg class="course-emblem" aria-hidden="true" viewBox="0 0 88 88">'
+        '<path d="M44 6 74 18v22c0 18-11 31-30 42C25 71 14 58 14 40V18Z"/>'
+        '<path d="M44 15 66 24v15c0 14-7 24-22 34-15-10-22-20-22-34V24Z" opacity=".45"/>'
+        '<path d="M41 28 28 41l13 13m6-26 13 13-13 13M44 32v18"/>'
+        '<circle cx="44" cy="60" r="2"/></svg>'
+        '<span class="course-caption"><span class="kicker">Featured</span>'
+        '<strong>CyberCraft</strong>'
+        '<span>160 interactive modules in networks, software, AI and cybersecurity.</span></span>'
+        '<span class="feature-go">Explore courses <span aria-hidden="true">↗</span></span></a>'
+    )
+
+
 def app_collections(fragments, groups, card):
-    """One Apps Almari entry point, with stable URLs for each collection."""
+    """One App Store entry point, with stable URLs for each collection."""
     artwork = {
         'research-apps': 'M11 3h10m-8 0v9L5 25q-1 3 3 3h16q4 0 2-3l-8-13V3 M10 20h12',
         'lecture-apps': 'M3 5h26v17H3z M16 22v6m-5 0h10 M8 16l5-5 4 3 7-6',
@@ -308,38 +353,39 @@ def app_collections(fragments, groups, card):
     }
     tiles = []
     links = [(key, title) for key, title, _ in groups] + [('all-projects', 'All projects')]
-    for key, title, apps in groups:
-        entry = tile(title, '#' + key, descriptions[key], artwork[key])
+    for key, title, apps in sorted(groups, key=lambda g: (-latest(g[2]), g[1])):
+        entry = tile(title, '#' + key, descriptions[key], artwork[key], rank=latest(apps),
+                     oldest=min((e['rank'] for e in apps), default=0))
         number = f'{len(apps)} app' + ('s' if len(apps) != 1 else '')
         tiles.append(entry.replace('</a>', f'<span class="app-total">{number}<span aria-hidden="true">↗</span></span></a>'))
         if key != 'lecture-apps':
             fragments[key.upper()] = grid(card(e) for e in apps)
     all_count = sum(len(apps) for _, _, apps in groups)
     fragments['APP-HUB'] = page(
-        'apps', 'Portfolio', 'Apps Almari', '',
-        '<div class="grid app-collections">' + ''.join(tiles) + '</div>'
+        'apps', 'Portfolio', 'App Store', '',
+        sort_control() + '<div class="grid app-collections">' + ''.join(tiles) + '</div>'
         f'<a class="browse-all" href="#all-projects">Browse all {all_count} apps <span aria-hidden="true">→</span></a>'
     )
-    fragments['ALL-PROJECTS'] = ''.join(
-        f'<h2>{title}</h2>' + grid(card(e) for e in apps) for _, title, apps in groups
-    )
+    all_apps = sorted((app for _, _, apps in groups for app in apps), key=app_key)
+    fragments['ALL-PROJECTS'] = grid(card(e) for e in all_apps)
     for current, _ in links:
         tabs = ''.join(
             f'<a href="#{key}"' + (' aria-current="page"' if current == key else '') + f'>{title}</a>'
             for key, title in links
         )
         fragments[current.upper()] = (
-            f'<div class="collection-links" role="group" aria-label="App collections">{tabs}</div>'
+            f'<div class="collection-tools"><div class="collection-links" role="group" aria-label="App collections">{tabs}</div>'
+            + sort_control() + '</div>'
             + fragments[current.upper()]
         )
 
 
 def add_study_shelf(site, teaching, fragments):
     cards, count, featured = shelf(site, teaching)
-    fragments['HANDOUT-TILE'] = tile('Study Shelf', '#handouts', 'Cheat sheets, notes and books',
+    fragments['HANDOUT-TILE'] = tile('Reading Room', '#handouts', 'Cheat sheets, notes and books',
                                    'M3 5h6v22H3z M11 5h6v22h-6z M19 6l5-1 5 21-5 1z M3 10h6 M11 22h6 M21 11l4-1')
     fragments['HOME-HANDOUTS'] = (
-        '<div class="shelf-showcase"><div class="shelf-heading"><h2>Study Shelf</h2>'
+        '<div class="shelf-showcase"><div class="shelf-heading"><h2>Reading Room</h2>'
         f'<a href="#handouts">Browse all ({count}) <span aria-hidden="true">→</span></a></div>'
         + featured.replace('</small>', '</small><span class="feature-cta">Open PDF <span aria-hidden="true">↗</span></span>', 1)
         + '</div>'
@@ -348,13 +394,14 @@ def add_study_shelf(site, teaching, fragments):
     for slug_name, label in CATEGORIES.items():
         filters.append(f'<button type="button" data-filter="{slug_name}" aria-pressed="false">{escape(label)}</button>')
     controls = (
-        '<div class="shelf-filter"><input type="search" id="shelf-search" aria-label="Search Study Shelf" '
+        '<div class="shelf-filter"><input type="search" id="shelf-search" aria-label="Search Reading Room" '
         'placeholder="Search by title, category or course" autocomplete="off">'
-        f'<span id="shelf-count" role="status">{count} PDF{"s" if count != 1 else ""}</span></div>'
+        f'<span id="shelf-count" role="status">{count} PDF{"s" if count != 1 else ""}</span>'
+        + sort_control() + '</div>'
         '<div class="shelf-categories" role="group" aria-label="PDF categories">' + ''.join(filters) + '</div>'
     )
     fragments['HANDOUTS'] = page(
-        'handouts', 'Portfolio', 'Study Shelf', 'Cheat sheets, course notes, exam guides and books.',
+        'handouts', 'Portfolio', 'Reading Room', 'Cheat sheets, course notes, exam guides and books.',
         controls + f'<div class="shelf-grid">{cards}</div>'
         '<p id="shelf-empty" hidden></p>' if count else '<p>No PDFs yet.</p>'
     )
@@ -373,9 +420,9 @@ def build(site):
     shell=(HERE/'shell.tmpl').read_text()
     search = '<div class="portfolio-search" role="search"><label for="portfolio-search">Search portfolio</label><div class="search-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="portfolio-search" type="search" autocomplete="off" placeholder="Search apps, research, courses, handouts, papers…"><button type="button" id="search-clear" hidden>Clear</button></div><p id="search-status" role="status" hidden></p><div id="search-results" hidden></div></div>'
     # The search is injected after the Home introduction, so it remains part of Home.
-    shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+search, shell, count=1, flags=re.S)
+    shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+'@@FEATURE-COURSE@@'+search, shell, count=1, flags=re.S)
     if 'id="portfolio-search"' not in shell:
-        shell = shell.replace('@@HOME-EXTRA@@', search+'@@HOME-EXTRA@@', 1)
+        shell = shell.replace('@@HOME-EXTRA@@', '@@FEATURE-COURSE@@'+search+'@@HOME-EXTRA@@', 1)
     paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
     shell = shell.replace('<strong>Publications</strong>', paper_icon + '<strong>Publications</strong>')
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
@@ -385,6 +432,19 @@ def build(site):
     if custom:parser.feed(custom[1])
     settings={p.get('url'):p for p in json.loads((site/'projects-data.json').read_text())}
     entries=sorted(catalog(site,parser.links,settings), key=lambda e: (e['title'].casefold(), e['path'].casefold(), e['path']))
+    # Keep every old project route functional, but expose each application only once.
+    root = site.parent
+    def repo_path(e):
+        return (site / e['path']).resolve().relative_to(root.resolve()).as_posix()
+    canonical_paths = {repo_path(e) for e in entries if e['group'] != 'Almari' and not catalog_hidden(repo_path(e))}
+    almari_visible = {p.resolve().relative_to(root.resolve()).as_posix() for p in visible_almari_paths(root, canonical_paths)}
+    visible_entries = [e for e in entries if not catalog_hidden(repo_path(e)) and
+                       (e['group'] != 'Almari' or repo_path(e) in almari_visible)]
+    ranks = upload_ranks(root, (site / e['path'] for e in visible_entries))
+    for entry in visible_entries:
+        entry['rank'] = ranks[site / entry['path']]
+    visible_entries.sort(key=app_key)
+
     # Derive the standalone header from the same template and theme as Home.
     header = shell.split('</header>', 1)[0] + '</header>'
     header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
@@ -399,7 +459,7 @@ def build(site):
     titles = app_titles(entries)
     data = json.dumps(titles, separators=(',', ':')).replace('<', r'\u003c')
     header += f'<script type="application/json" id="app-titles">{data}</script>'
-    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=app-titles-2"></script></body></html>')
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/tabs.js?v=1"></script><script data-portfolio-type src="ajrak/header-size.js?v=app-titles-2"></script></body></html>')
     for entry in entries:
         if entry['redirect']:
             continue
@@ -412,7 +472,7 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=signature-1#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=collections-3#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
@@ -421,23 +481,16 @@ def build(site):
         raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=home-size"></head>', raw, count=1, flags=re.I)
         raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
         app.write_bytes(AppCredits().format_html(raw))
-    # Keep every old project route functional, but expose each application only once.
-    root = site.parent
-    def repo_path(e):
-        return (site / e['path']).resolve().relative_to(root.resolve()).as_posix()
-    canonical_paths = {repo_path(e) for e in entries if e['group'] != 'Almari' and not catalog_hidden(repo_path(e))}
-    almari_visible = {p.resolve().relative_to(root.resolve()).as_posix() for p in visible_almari_paths(root, canonical_paths)}
-    visible_entries = [e for e in entries if not catalog_hidden(repo_path(e)) and
-                       (e['group'] != 'Almari' or repo_path(e) in almari_visible)]
     bygroup=defaultdict(list)
     for e in visible_entries:bygroup[e['group']].append(e)
     def card(e):
-        course = e['course'].upper()
+        course = e['course'].upper() if COURSE.fullmatch(e['course']) else ''
         subtitle = ' · '.join(filter(None, [course, e['topics']]))
         aliases = ' '.join([e['app_id'].replace('-', ' '), course.replace('-', '')]).strip()
-        return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases)
-    combined=sorted(bygroup['Apps']+bygroup['Almari'],key=lambda e:(e['title'].casefold(),e['path'].casefold(),e['path']))
-    fragments = {}
+        return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases,
+                    rank=e['rank'])
+    combined = sorted(bygroup['Apps'] + bygroup['Almari'], key=app_key)
+    fragments = {'FEATURE-COURSE': featured_course(visible_entries)}
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
     def course_id(code): return 'course-'+(slug(code) or hashlib.sha256(code.encode()).hexdigest()[:8])
@@ -451,13 +504,19 @@ def build(site):
                 if lines:
                     course_names[code] = lines[0]
                     break
-    fragments['LECTURE-APPS']='<div class="course-jump">'+''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() or "Other")}</a>' for c in sorted(courses))+'</div>'+''.join(f'<h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'+grid(card(e) for e in courses[c]) for c in sorted(courses))
+    ordered = sorted(courses, key=lambda c: (-latest(courses[c]), course_names[c].casefold()))
+    jumps = ''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() if COURSE.fullmatch(c) else course_names[c])}</a>'
+                    for c in ordered)
+    blocks = ''.join(f'<div class="course-group"><h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'
+                     + grid(card(e) for e in courses[c]) + '</div>' for c in ordered)
+    fragments['LECTURE-APPS'] = (f'<div class="course-jump">{jumps}</div>'
+                                 f'<div class="course-groups">{blocks}</div>')
     app_collections(fragments, [
         ('research-apps', 'Research Apps', bygroup['Research Apps']),
         ('lecture-apps', 'Lecture Apps', bygroup['Lecture Apps']),
         ('misc-apps', 'Miscellaneous Apps', combined)
     ], card)
-    fragments['PROJECT-PAGES']=''.join(page(e['key'],'Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('Apps Almari' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],'App Store' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('App Store' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
     fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
     fragments['TEACHING'] = teaching_history()
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
@@ -482,7 +541,11 @@ def build(site):
                 published.append((title, pdf, url, doc.get('preview')))
             continue
         teaching.append((title, pdf, url))
-    fragments['PAPERS'] = research_papers(site, published)
+    papers = research_papers(site, published)
+    fragments['PAPERS'] = papers
+    if papers:
+        shell = shell.replace('<div id="papers" class="research-pdfs">',
+                              sort_control() + '<div id="papers" class="research-pdfs">', 1)
     add_study_shelf(site, teaching, fragments)
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()

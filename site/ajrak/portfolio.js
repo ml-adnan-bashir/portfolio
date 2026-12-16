@@ -106,7 +106,7 @@ function route(){
  const parts=location.hash.slice(1).split('/');
  const destination=projectDestinations.get(parts[0]);
  if(destination){location.replace(destination);return}
- const aliases={'study-shelf':'handouts',papers:'research',publications:'research','miscellaneous-apps':'misc-apps',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
+ const aliases={'reading-room':'handouts','app-store':'apps','study-shelf':'handouts',papers:'research',publications:'research','miscellaneous-apps':'misc-apps',journey:'about',mathematics:'research',projects:'all-projects',exploration:'apps',almari:'apps','apps-almari':'apps'};
  const id=Object.hasOwn(aliases,parts[0])?aliases[parts[0]]:parts[0]||'home';
  if(parts[0]==='journey')parts[1]='journey';
  if(['papers','publications'].includes(parts[0]))parts[1]='papers';
@@ -152,6 +152,51 @@ function route(){
   if(from)moveMandala(from);
   if(nameFrom)moveSignature(nameFrom);
  }
+}
+// Reorder the real cards so keyboard navigation follows the visible order.
+// Upload ranks come from Git, independent of publication years and rebuilds.
+for(const select of document.querySelectorAll('.upload-sort')){
+ const page=select.closest('.page');
+ const key='adnan-portfolio.sort.'+page.id;
+ const byTitle=new Intl.Collator('en',{sensitivity:'base',numeric:true});
+ const label=node=>node.querySelector('strong,h2').textContent.trim();
+ function sortCards(){
+  const mode=select.value;
+  const ascending=mode==='oldest';
+  const rank=node=>Number((ascending&&node.dataset.oldest)||node.dataset.uploadRank);
+  const compare=(a,b)=>{
+   const title=byTitle.compare(label(a),label(b));
+   if(mode==='az'||mode==='za')return mode==='az'?title:-title;
+   const x=rank(a),y=rank(b);
+   if(!x||!y)return (y-x)||title;
+   return (ascending?x-y:y-x)||title;
+  };
+  for(const grid of page.querySelectorAll('.grid,.shelf-grid,.research-pdfs')){
+   const cards=[...grid.children].filter(card=>card.hasAttribute('data-upload-rank'));
+   if(!cards.length)continue;
+   cards.sort(compare);
+   grid.append(...cards);
+   const group=grid.closest('.course-group');
+   if(group)group.dataset.uploadRank=rank(cards[0]);
+  }
+  const groups=page.querySelector('.course-groups');
+  if(groups){
+   const jumps=page.querySelector('.course-jump');
+   const links=new Map([...jumps.children].map(a=>[a.hash.split('/').pop(),a]));
+   const courses=[...groups.children].sort(compare);
+   groups.append(...courses);
+   jumps.append(...courses.map(group=>links.get(group.querySelector('h2').id)));
+  }
+ }
+ try{
+  const saved=localStorage.getItem(key);
+  if([...select.options].some(o=>o.value===saved))select.value=saved;
+ }catch{}
+ sortCards();
+ select.addEventListener('change',()=>{
+  sortCards();
+  try{localStorage.setItem(key,select.value)}catch{}
+ });
 }
 window.addEventListener('hashchange',route);route();
 window.addEventListener('pageshow',event=>{
@@ -245,7 +290,7 @@ renderScrollZoom();
 
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.querySelector('main').focus()});
 
-// Combine the category filter and the text search on Study Shelf only.
+// Combine the category filter and the text search on Reading Room only.
 (() => {
  const input=document.getElementById('shelf-search');
  if(!input)return;
@@ -307,8 +352,8 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   for(const link of page.querySelectorAll('a[href]')){
    const href=link.getAttribute('href');
    if(!href||href==='#'||href.startsWith('javascript:')||link.hasAttribute('download'))continue;
-   // Only the full shelf owns PDF search entries.
-   if(page.id==='home'&&link.closest('.shelf-showcase'))continue;
+   // Featured content already has a complete search entry in its collection.
+   if(page.id==='home'&&link.closest('.shelf-showcase,.course-feature'))continue;
    if(href.startsWith('#')&&pages.some(p=>p.id===href.slice(1)))continue;
    const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
    if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;

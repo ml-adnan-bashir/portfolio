@@ -7,7 +7,7 @@
 - `.github/ajrak/` holds the theme's source templates and build logic. Do not manually edit the generated home page to add catalog entries.
 - `scripts/legacy-routes.json` maps historical root URLs to their canonical applications. Keep these mappings when moving resources; never overwrite an existing URL silently.
 
-## Study Shelf
+## Reading Room
 
 The builder scans `handouts/` and `site/handouts/` recursively for PDF files, ignoring hidden paths and symbolic links. The [upload guide](../handouts/README.md) lists the seven categories. Home shows only the latest Showcase upload. The builder reads Git history from the checkout because staging timestamps change on every deployment. The full collection at `#handouts` supports combined category and title filtering. Each PDF is indexed once.
 
@@ -53,6 +53,6 @@ Before deleting or relocating a published file, identify existing direct URLs an
 
 ## Unified public collection
 
-Apps Almari opens at `#apps`. `#almari` remains an alias. Its collections are `#research-apps`, `#lecture-apps` and `#misc-apps`. The latter includes both general apps and Almari uploads. `#all-projects` lists the complete collection. Home search scans public catalog links locally. Private analytics and builder pages are excluded from search.
+App Store opens at `#apps`. `#almari` remains an alias. Its collections are `#research-apps`, `#lecture-apps` and `#misc-apps`. The latter includes both general apps and Almari uploads. `#all-projects` lists the complete collection. Home search scans public catalog links locally. Private analytics and builder pages are excluded from search.
 
 Historical Almari redirects are not separate public tiles when their target is already listed. Unique uploads remain automatically discoverable. App tiles do not show their source folder. CloudLens (Footage Review) is intentionally unlisted while its direct URLs remain functional.

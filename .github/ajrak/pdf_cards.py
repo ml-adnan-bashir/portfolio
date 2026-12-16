@@ -85,12 +85,13 @@ def describe(pdf, url, title=None):
     return {'title': name, 'credit': credit, 'year': year}
 
 
-def pdf_card(details, url, thumbnail, *, category='', folder='', info=''):
+def pdf_card(details, url, thumbnail, *, category='', folder='', info='', rank=0):
     """Put the title before the thumbnail, keeping open and download as sibling links."""
     shelf = bool(category)
     wrapper, link, save = (('shelf-card', 'shelf-open', 'shelf-save') if shelf else
                            ('research-paper', 'paper-open', 'paper-download'))
     attrs = f' data-category="{escape(category)}"' if shelf else ''
+    attrs += f' data-upload-rank="{int(rank)}"'
     href = quote(url)
     title = escape(details['title'])
     subtitle = escape(details.get('subtitle', ''))

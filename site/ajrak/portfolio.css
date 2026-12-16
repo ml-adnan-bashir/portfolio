@@ -353,7 +353,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 @media(min-width:1150px){
  #home>.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-width,330px)),1fr));gap:10px}
 }
-/* Study Shelf */
+/* Reading Room */
 .shelf-heading,.shelf-filter{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:2.1rem 0 1rem}
 .shelf-heading h2{margin:0}
 .shelf-heading a{color:var(--indigo);font-weight:600;text-underline-offset:.25em}
@@ -419,7 +419,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .shelf-grid,.research-pdfs{grid-auto-rows:auto}
 }
 
-/* Apps Almari and section navigation */
+/* App Store and section navigation */
 .app-collections{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .app-collections .tile{padding-block:1.45rem;min-height:14rem;justify-content:flex-start}
 .app-collections .tile strong{font-size:clamp(1.32rem,2.15vw,1.8rem)}
@@ -466,7 +466,7 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .app-collections .app-total{padding-top:.3rem}
 }
 
-/* One featured document on Home, with the full collection on Study Shelf. */
+/* One featured document on Home, with the full collection on Reading Room. */
 .shelf-showcase{margin-top:2.6rem}
 .shelf-showcase .shelf-open{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr)}
 .shelf-showcase .pdf-preview{grid-column:1;grid-row:1;align-self:center;margin:0;aspect-ratio:2;width:100%;border:0;border-right:1px solid var(--paper-edge)}
@@ -514,4 +514,94 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
  .intro[data-section="research"]:not([data-section="home"]) > :first-child{padding-right:0}
  .intro[data-section="research"] h1{min-height:calc(var(--corner-size) - 1.4rem);display:flex;align-items:center}
  .research-summary{gap:.7rem;margin-top:.8rem}
+}
+
+/* Personal navigation order */
+header nav .arrange-tabs{
+ display:inline-grid;place-items:center;align-self:center;cursor:pointer;
+ padding:0;width:2.1rem;height:2.1rem;border:0;background:none;color:var(--indigo)
+}
+.arrange-tabs svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header nav .arrange-tabs:hover{color:var(--madder)}
+.tab-editor{
+ width:min(24rem,94vw);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;
+ padding:clamp(1rem,4vw,1.5rem);background:var(--canvas);color:var(--soot);
+ border:1px solid var(--indigo);border-top:.3rem solid var(--madder);border-radius:.4rem
+}
+.tab-editor::backdrop{background:rgb(16 24 22 / .48)}
+.tab-editor h2{margin:0}
+.tab-editor p{margin:.35rem 0 1rem;font-size:.94rem}
+.tab-editor ol{list-style:none;margin:0;padding:0}
+.tab-editor li,.tab-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.tab-editor li{padding:.23rem 0;border-top:1px solid color-mix(in srgb,var(--indigo) 25%,transparent)}
+.tab-editor li span,.tab-editor .tab-reset{margin-right:auto}
+.tab-editor button{
+ font:inherit;background:var(--card);color:var(--indigo);border:1px solid currentColor;
+ border-radius:.32rem;cursor:pointer;min-height:2.6rem;padding:.25rem .7rem
+}
+.tab-editor li button{font-size:1.25rem;line-height:1;min-width:2.65rem}
+.tab-editor button:disabled{opacity:.34;cursor:default}
+.tab-editor button:enabled:hover{color:var(--madder)}
+.tab-editor .tab-save{background:var(--indigo);border-color:var(--indigo);color:var(--canvas)}
+.tab-editor .tab-save:hover:enabled{background:var(--madder);border-color:var(--madder);color:var(--canvas)}
+.tab-editor .tab-reset{font-size:.89rem;padding-inline:0;background:none;border:none;text-decoration:underline;text-underline-offset:.2em}
+.tab-actions{margin-top:1rem}
+.tab-feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media print{.arrange-tabs,.tab-editor{display:none!important}}
+
+/* Featured course directly below the homepage introduction */
+#home .course-feature{
+ display:flex;align-items:center;position:relative;isolation:isolate;gap:clamp(1rem,2vw,1.6rem);
+ padding:1.1rem clamp(1rem,2.3vw,1.9rem) 1.1rem clamp(3rem,4vw,3.75rem);
+ color:var(--soot);text-decoration:none;background:var(--card);
+ border:1px solid color-mix(in srgb,var(--madder) 28%,var(--cotton));
+}
+.course-feature .feature-trim{position:absolute;inset:0 auto 0 0;border-right:3px double var(--cotton)}
+.course-emblem{
+ width:clamp(4rem,6vw,5.3rem);flex:none;fill:none;stroke:var(--indigo);
+ stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round
+}
+.course-caption{display:grid;gap:.2rem;line-height:1.42}
+.course-caption .kicker{margin:0;max-width:none;font-size:.77rem;line-height:1.25;letter-spacing:.115em}
+.course-caption strong{color:var(--soot);font:400 clamp(1.85rem,2.7vw,2.35rem)/1.1 var(--type-head,Georgia)}
+.feature-go{
+ display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap;margin-left:auto;
+ padding:.6rem 1rem;background:var(--indigo);color:var(--cotton);border-radius:2rem;
+ font-size:.94rem;font-weight:600
+}
+.feature-go svg{flex:none;width:1.15rem;height:1.15rem}
+#home .course-feature:is(:hover,:focus-visible){border-color:var(--indigo)}
+.course-feature:is(:hover,:focus-visible) .feature-go{background:var(--madder)}
+@media(max-width:740px){
+ #home .course-feature{
+  display:grid;grid-template-columns:1fr auto;gap:.6rem;padding:1rem 1rem 1rem 2.1rem
+ }
+ .course-feature .feature-trim{width:17px}
+ .course-feature .course-emblem{grid-column:2;grid-row:1;width:3.2rem;align-self:start}
+ .course-feature .course-caption{grid-area:1/1/2/3;font-size:.94rem;gap:.32rem}
+ .course-caption strong{padding-right:3.1rem}
+ .course-feature .feature-go{grid-column:1/-1;margin:0;justify-self:start;font-size:.89rem;padding:.45rem .85rem}
+}
+
+/* Collection order controls share the theme of the folder filters. */
+.collection-tools,.sort-control{display:flex;align-items:center;flex-wrap:wrap}
+.collection-tools{justify-content:space-between;gap:.75rem 1rem;margin-bottom:1.25rem}
+.collection-tools .collection-links{margin:0}
+.sort-control{gap:.65rem;font-size:.91rem;width:fit-content;color:var(--soot)}
+.page>.sort-control{margin:0 0 1.05rem auto}
+.shelf-filter #shelf-count{margin-right:auto}
+.upload-sort{
+ border:1px solid color-mix(in srgb,var(--indigo) 60%,var(--cotton));border-radius:.4rem;
+ color:var(--soot);background:var(--card);font:inherit;padding:.54rem .6rem;cursor:pointer;
+ min-height:2.55rem
+}
+.upload-sort:is(:hover,:focus-visible){border-color:var(--madder)}
+.upload-sort:focus-visible{outline:2px solid var(--madder);outline-offset:2px}
+.course-jump{display:flex;gap:.7rem 1.1rem;flex-wrap:wrap}
+.course-groups h2{margin-top:1.55rem}
+@media(max-width:600px){
+ .page>.sort-control{margin-left:0}
+ .shelf-filter{gap:.75rem}
+ .sort-control{font-size:.9rem}
+ .upload-sort{min-height:2.75rem}
 }

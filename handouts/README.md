@@ -1,6 +1,6 @@
-# Study Shelf
+# Reading Room
 
-[Open Study Shelf](https://ml-adnan-bashir.github.io/portfolio/site/index.html#handouts) · [Feature a PDF on Home](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase)
+[Open Reading Room](https://ml-adnan-bashir.github.io/portfolio/site/index.html#handouts) · [Feature a PDF on Home](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase)
 
 Choose a folder, upload your PDF and commit it to `master`. GitHub Pages updates the collection, search results and previews automatically. Use a descriptive filename such as `CS260_Routing_Cheat_Sheet.pdf`. Course subfolders are supported.
 
@@ -16,6 +16,6 @@ Cards use the embedded PDF title when available and a cleaned filename otherwise
 | [Books](books/) | [Books and textbooks](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/books) |
 | [Miscellaneous](miscellaneous/) | [Other PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/miscellaneous) |
 
-Home features one document, the most recently added or updated PDF in `showcase/`. For multiple PDFs in the same commit, the first path in alphabetical order wins. Older featured files remain on Study Shelf. Move a document into another folder to reclassify it. If Showcase has no PDFs, the featured panel disappears.
+Home features one document, the most recently added or updated PDF in `showcase/`. For multiple PDFs in the same commit, the first path in alphabetical order wins. Older featured files remain on Reading Room. Move a document into another folder to reclassify it. If Showcase has no PDFs, the featured panel disappears.
 
 Identical files are listed once. A copy in Showcase takes priority. PDFs outside the named folders appear in Miscellaneous. Everything in this repository is public. Only upload files intended for public distribution.

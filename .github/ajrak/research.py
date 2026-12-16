@@ -2,6 +2,7 @@
 import re
 
 from handouts import pdf_uploads
+from upload_order import upload_ranks
 from pdf_cards import describe, pdf_card
 from pdf_snippets import make_cover, pdf_digest
 
@@ -14,6 +15,7 @@ def research_papers(site, published):
     entries = list(published)
     entries.extend((None, pdf, url, None)
                    for pdf, url, _ in pdf_uploads(site, 'research'))
+    ranks = upload_ranks(site.parent, (e[1] for e in entries))
     links = {}
     used = set()
     for title, pdf, url, cover in entries:
@@ -25,8 +27,9 @@ def research_papers(site, published):
             used.add(preview)
             cover = preview.relative_to(site).as_posix() if make_cover(pdf, preview) else None
         details = describe(pdf, url, title)
-        links[key] = (details['title'].casefold(), url, pdf_card(details, url, cover))
+        links[key] = (-ranks[pdf], details['title'].casefold(), url,
+                      pdf_card(details, url, cover, rank=ranks[pdf]))
     for old in cache.glob('research-*.webp'):
         if old not in used and re.fullmatch(r'research-[0-9a-f]{20}\.webp', old.name) and old.is_file():
             old.unlink()
-    return ''.join(link for _, _, link in sorted(links.values()))
+    return ''.join(link for _, _, _, link in sorted(links.values()))

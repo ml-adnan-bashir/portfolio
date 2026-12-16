@@ -23,7 +23,22 @@ CHECK = """
   try {
     const tabs = all('header nav a');
     check(tabs.map(a => a.textContent.trim()).join('|') ===
-          'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
+          'Home|App Store|Reading Room|Research|Teaching|About', 'Wrong tabs');
+    const arrange = document.querySelector('header .arrange-tabs');
+    arrange.click();
+    const editor = document.querySelector('.tab-editor[open]');
+    check(editor && editor.querySelectorAll('li').length === tabs.length, 'Missing tab editor');
+    editor.querySelector('[aria-label="Move App Store up"]').click();
+    check(editor.querySelector('li span').textContent === 'App Store', 'Tab did not move');
+    editor.querySelector('.tab-save').click();
+    check(document.querySelector('header nav a') === tabs[1], 'Wrong navigation order');
+    if (editor.open) editor.close();
+    arrange.click();
+    const reset = document.querySelector('.tab-editor[open]');
+    reset.querySelector('.tab-reset').click();
+    reset.querySelector('.tab-save').click();
+    if (reset.open) reset.close();
+    check(document.querySelector('header nav a') === tabs[0], 'Could not reset tabs');
     const brand = document.querySelector('header .brand');
     const signature = brand.querySelector('.signature');
     const size = element => parseFloat(getComputedStyle(element).fontSize);
@@ -45,6 +60,32 @@ CHECK = """
     }
     go('home');
     check(brand.contains(signature) && !brand.inert, 'Signature did not return');
+    const craft = document.querySelector('#lecture-apps a[href$="cybercraft/index.html"]');
+    const feature = document.querySelector('#home .course-feature');
+    if (craft) check(feature?.href === craft.href, 'CyberCraft feature target');
+    const collate = new Intl.Collator('en', {sensitivity:'base', numeric:true});
+    const sorts = all('.upload-sort');
+    for (const sort of sorts) {
+      const page = sort.closest('.page');
+      check(sort.value === 'newest', 'Unexpected default sort for ' + page.id);
+      for (const mode of ['newest', 'oldest', 'az', 'za', 'newest']) {
+        sort.value = mode;
+        sort.dispatchEvent(new Event('change'));
+        for (const grid of page.querySelectorAll('.grid,.shelf-grid,.research-pdfs')) {
+          const cards = [...grid.children];
+          const title = c => c.querySelector('strong').textContent;
+          const rank = c => Number(mode === 'oldest' && c.dataset.oldest || c.dataset.uploadRank);
+          cards.slice(1).forEach((card, i) => {
+            const prev = cards[i];
+            if (mode === 'newest' || mode === 'oldest') {
+              if (rank(card)) check(mode === 'newest' ? rank(prev) >= rank(card) : rank(prev) <= rank(card),
+                                    'Incorrect upload order on ' + page.id);
+            } else check(collate.compare(title(prev),title(card)) * (mode === 'az' ? 1 : -1) <= 0,
+                         'Incorrect alphabetical order on ' + page.id);
+          });
+        }
+      }
+    }
     check(all('footer a').map(a => a.hash).join('|') === '#home',
           'Unexpected shared footer links');
     check(document.getElementById('visit-counter'), 'Lost visit counter');
@@ -112,6 +153,9 @@ CHECK = """
       }
       type('');
       button.click();
+      const order = document.querySelector('#handouts .upload-sort');
+      order.value = 'za';
+      order.dispatchEvent(new Event('change'));
       check(cards.every(c => visible(c) === (c.dataset.category === category)), 'Wrong category');
       type('noMatchingDocument' + Date.now());
       check(!cards.some(visible), 'Search did not hide unmatched PDFs');
@@ -130,7 +174,7 @@ CHECK = """
 class PortfolioNavigationTests(unittest.TestCase):
     def test_pages(self):
         css = (SITE / "ajrak/portfolio.css").read_text()
-        js = (SITE / "ajrak/portfolio.js").read_text()
+        js = (SITE / "ajrak/tabs.js").read_text() + "\n" + (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
             content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""")
