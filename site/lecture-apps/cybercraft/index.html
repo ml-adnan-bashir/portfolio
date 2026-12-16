@@ -431,14 +431,12 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 .cc-end-label{top:14.5%;color:#125649}
 .cc-start-label:before,.cc-end-label:after{position:absolute;content:"";width:26%;height:1px;background:currentColor;opacity:.6}
 .cc-start-label:before{right:76%}.cc-end-label:after{left:79%}
-.cc-turn{top:50%;gap:2cqw}
+.cc-turn{top:50%}
 .cc-score{top:50%;color:var(--ink);gap:1.2cqw}
 #cc-phase{color:#49685e}
 .cc-score div{display:flex;align-items:baseline;gap:.75cqw;line-height:1}
 #cc-place{font:700 9.2cqw/.98 var(--cm);letter-spacing:-.06em}
 .cc-score small{font-size:3.1cqw;color:var(--teal)}
-#cc-sum{font-size:2.85cqw;font-weight:700;line-height:1.2;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
-#cc-sum:empty{display:none}
 .cc-dice{width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2.6cqw;perspective:100cqw;filter:drop-shadow(0 .8cqw .48cqw #6c462141)}
 .cc-die{display:block;flex:none;width:1em;height:1em;position:relative;font-size:9.3cqw;transform-style:preserve-3d}
 .cc-dice[data-count="1"] .cc-die{font-size:13.5cqw}
@@ -521,7 +519,6 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
  .cc-board-search{width:100%}
  #cc-hits{width:100%}
  .cc-endpoint,#cc-phase{font-size:2.6cqw;letter-spacing:.08em}
- #cc-sum{font-size:3.25cqw}
  .cc-board:not(.cc-wide) .cc-space{font-size:4.15cqw}
  #cc-board-detail{padding:0 4px}
  .cc-stop,.cc-stop:first-child{min-height:0;padding:26px 0 35px;gap:11px}
@@ -1591,7 +1588,6 @@ function boardPage(){
      <span class="cc-endpoint cc-start-label" aria-hidden="true">Start</span><span class="cc-endpoint cc-end-label" aria-hidden="true">Finish</span>
      <div class="cc-turn" aria-hidden="true">
       <div class="cc-dice"></div>
-      <div id="cc-sum"></div>
      </div>
      <div class="cc-score" aria-hidden="true">
       <span id="cc-phase">Module</span><div><b id="cc-place"></b> <small>/ 20</small></div>
@@ -1662,7 +1658,6 @@ function bindBoard(){
   while(tray.childElementCount>values.length)tray.lastElementChild.remove();
   while(tray.childElementCount<values.length)tray.insertAdjacentHTML('beforeend',dieHTML());
   tray.dataset.count=values.length;
-  by('cc-sum').textContent=values.length>1?values.join(' + '):'';
   values.forEach((value,i)=>{
    const die=tray.children[i],side=i%2?1:-1;
    const [x,y]=dieAngles[value-1];
@@ -1675,7 +1670,6 @@ function bindBoard(){
    if(animate)die.animate([{transform:start},{transform:pose(x-8+360,y-7*side+360*side,8*side)}],
     {duration:385+36*i,easing:'cubic-bezier(.18,.58,.25,1)'})
   });
-  return values
  }
  function activate(n,motion=true){
   if(n===active)return;
@@ -1688,8 +1682,8 @@ function bindBoard(){
   }
   spaces[n-1].setAttribute('aria-current','step');sections[n-1].classList.add('is-current');
   by('cc-place').textContent=n;
-  const values=turnDice(n,animate);
-  announce.textContent='Module '+n+' of 20. '+courseName(n-1)+'. Dice '+values.join(' plus ')+'.';
+  turnDice(n,animate);
+  announce.textContent='Module '+n+' of 20. '+courseName(n-1)+'.';
   saveGame(game)
  }
  const play=dock.parentElement,expand=dock.querySelector('.cc-expand');

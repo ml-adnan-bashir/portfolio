@@ -52,6 +52,9 @@ window.addEventListener('load', () => {
     check(selected.length === 1 && selected[0] === space(n), 'Expected board space ' + n);
     const current = document.querySelectorAll('#cc-board-detail section.is-current');
     check(current.length === 1 && current[0] === section(n), 'Expected active module ' + n);
+    check(find('#cc-board .cc-turn').textContent.trim() === '', 'Unexpected text beneath the dice');
+    check(find('#cc-announcement').textContent === 'Module ' + n + ' of 20. ' +
+          section(n).querySelector('h2').textContent.trim() + '.', 'Unexpected module announcement');
     const dice = [...document.querySelectorAll('.cc-die')].filter(d => d.offsetWidth)
                     .map(d => Number(d.dataset.value));
     check(dice.length === Math.ceil(n / 6) &&
