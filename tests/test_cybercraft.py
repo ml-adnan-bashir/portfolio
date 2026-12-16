@@ -1,4 +1,4 @@
-"""Exercise the scrolling CyberCraft board and readers at phone and desktop widths."""
+"""Exercise the CyberCraft introduction, scrolling board and readers on phones and desktops."""
 import os
 import re
 import shutil
@@ -17,6 +17,42 @@ window.addEventListener('load', () => {
   const check = (ok, message) => { if (!ok) throw Error(message); };
   const layout = () => check(document.documentElement.scrollWidth <= innerWidth + 1,
                               'Horizontal overflow at ' + (location.hash || 'home'));
+  const checkIntro = () => {
+    // Chrome runs with reduced motion. No part of the introduction should
+    // depend on an animation completing before it becomes readable.
+    const mark = find('.intro h1[aria-label="CyberCraft"] svg.cc-wordmark');
+    check(mark, 'Missing accessible CyberCraft wordmark');
+    const initials = mark.querySelectorAll('path.cc-initial');
+    const rest = mark.querySelectorAll('.cc-rest');
+    check(initials.length === 2 && rest.length === 2, 'Expected two initials and two word endings');
+    const letters = [initials[0], rest[0], initials[1], rest[1]];
+    const centers = letters.map(el => {
+      const box = el.getBoundingClientRect();
+      return box.left + box.width / 2;
+    });
+    check(centers.every((x, i) => !i || x > centers[i-1]), 'Wordmark did not resolve to C-yber-C-raft');
+    const tagline = find('.intro .craft-tagline');
+    check(tagline?.textContent === 'Forge your own path. Learn, build, and secure.', 'Incorrect tagline');
+    const words = [...tagline.querySelectorAll('.cc-word')];
+    check(words.map(el => el.textContent.replace(/[.,]/g, '').trim()).join(' ') ===
+          'Forge your own path Learn build and secure' && words.length === 8, 'Expected one reveal per tagline word');
+    const colors = ['learn', 'build', 'secure'].map(word => getComputedStyle(find('.craft-' + word)).color);
+    check(new Set(colors).size === 3, 'Expected distinct tagline colors');
+    const crescent = find('.craft-secure .craft-c');
+    check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
+          'Missing double crescent in secure');
+    for (const el of [...letters, ...words, find('.introGo .start')]) {
+      const rect = el.getBoundingClientRect();
+      check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= innerWidth + 1,
+            'Clipped introduction element: ' + el.getAttribute('class'));
+      for (let ancestor = el; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        check(style.opacity > 0 && style.visibility === 'visible',
+              'Hidden introduction element: ' + el.getAttribute('class'));
+      }
+    }
+    layout();
+  };
   const go = hash => {
     history.replaceState(null, '', hash);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -31,6 +67,18 @@ window.addEventListener('load', () => {
             'Missing or padded number ' + id);
       check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
     });
+  };
+  const topicLabels = (container, n) => {
+    const list = container?.querySelector(':scope > p + ul.cc-topics');
+    check(list?.offsetWidth, 'Missing topic list after the introduction for module ' + n);
+    const items = [...list.querySelectorAll(':scope > li')];
+    const labels = items.map(li => li.textContent.trim());
+    check(labels.length >= 5 && labels.every(Boolean) && new Set(labels).size === labels.length,
+          'Expected at least five distinct topic labels for module ' + n);
+    check(items.every(li => li.offsetWidth && getComputedStyle(li).visibility === 'visible'),
+          'Hidden topic in module ' + n);
+    if (n === 5) check(labels.includes('Python'), 'Missing Python topic in module 5');
+    return labels;
   };
   const space = n => find('#cc-board button[data-space="' + n + '"]');
   const section = n => find('#cc-board-detail section.cc-stop[data-module="' + n + '"]');
@@ -79,13 +127,7 @@ window.addEventListener('load', () => {
   try {
     const start = find('a.start[href="#roadmap"]');
     check(start?.offsetWidth, 'Missing roadmap start link');
-    check(find('.intro h1 .cc-crescent')?.naturalWidth > 0, 'Missing crescent mark');
-    layout();
-    const tagline = find('.intro .craft-tagline');
-    check(tagline?.textContent === 'Forge your own path. Learn, build, and secure.', 'Incorrect tagline');
-    const crescent = find('.craft-secure .craft-c');
-    check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
-          'Missing double crescent in secure');
+    checkIntro();
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
@@ -98,12 +140,14 @@ window.addEventListener('load', () => {
           'Expected all 20 modules on the page');
     position(1);
     overview();
+    const roadmapTopics = new Map();
     for (let n = 1; n <= 20; n++) {
       check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
       check(section(n)?.querySelector('a.cc-open[href="#module/' + n + '"]')?.offsetWidth,
             'Missing module link ' + n);
       scrollToModule(n);
       checkLaps(section(n), n);
+      roadmapTopics.set(n, topicLabels(section(n), n));
     }
     for (const n of [19,18,12,6,2,1]) scrollToModule(n);
     window.scrollTo(0, 0);
@@ -116,6 +160,9 @@ window.addEventListener('load', () => {
     overview();
     const query = find('#cc-find');
     check(query, 'Missing module and lap search');
+    query.value = 'duplicate detection';
+    query.dispatchEvent(new Event('input', {bubbles:true}));
+    check(find('#cc-hits [data-jump="5"]')?.offsetWidth, 'Search did not find a programming topic');
     query.value = '20.8';
     query.dispatchEvent(new Event('input', {bubbles:true}));
     check(find('#cc-hits a[href^="#20.8/"]')?.offsetWidth, 'Missing search result for 20.8');
@@ -128,6 +175,11 @@ window.addEventListener('load', () => {
     check(find('.reading b')?.innerText.trim() === '7.2', 'Wrong board lap');
     go(find('.reader a[href="#roadmap"]').hash);
     position(7);
+    for (const [n, labels] of roadmapTopics) {
+      go('#module/' + n);
+      const topics = topicLabels(find('.courseHead'), n);
+      check(JSON.stringify(topics) === JSON.stringify(labels), 'Inconsistent topic list for module ' + n);
+    }
     for (const hash of ['#module/1', '#course/01']) {
       go(hash);
       const entries = document.querySelectorAll('section.module');
