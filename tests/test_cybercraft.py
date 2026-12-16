@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 
 SITE = Path(os.environ.get("PORTFOLIO_SITE", Path(__file__).resolve().parents[1] / "site"))
 CHROME = shutil.which("google-chrome") or shutil.which("chromium")
+RACE_ASSETS = ("asphalt.webp", "formula.webp")
 
 CHECK = r"""
 window.addEventListener('load', () => {
@@ -32,15 +33,15 @@ window.addEventListener('load', () => {
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
     const stops = document.querySelectorAll('article.cc-stop');
     check(stops.length === 20, 'Expected 20 modules, found ' + stops.length);
-    const artwork = new Set();
+    const images = document.querySelectorAll('.cc-stops img');
+    check(images.length === 1 && images[0].id === 'cc-car' &&
+          images[0].src.includes('formula.webp'), 'Expected exactly one Formula car');
+    check(!find('.cc-module-art,.cc-landscape,.cc-tower,.cc-flag,.cc-lesson svg,.cc-track svg'),
+          'Unexpected decorative artwork on the roadmap');
     stops.forEach((stop, i) => {
-      const tracks = stop.querySelectorAll('svg.cc-track');
-      check(tracks.length === 1 && tracks[0].querySelector('path.cc-roadpath')?.getTotalLength() > 0,
+      const tracks = stop.querySelectorAll('div.cc-track');
+      check(tracks.length === 1 && tracks[0].offsetWidth > 0 && tracks[0].offsetHeight > 0,
             'Missing road in module ' + (i+1));
-      const illustrations = stop.querySelectorAll('svg.cc-module-art');
-      check(illustrations.length === 1 && illustrations[0].childElementCount > 0,
-            'Missing illustration in module ' + (i+1));
-      artwork.add(illustrations[0].innerHTML);
       const lessons = stop.querySelectorAll('a.cc-lesson');
       check(stop.querySelector('a[href="#module/' + (i+1) + '"]'), 'Missing module link ' + (i+1));
       check(lessons.length === 8, 'Expected 8 links in module ' + (i+1));
@@ -51,7 +52,6 @@ window.addEventListener('load', () => {
         check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
       });
     });
-    check(artwork.size === stops.length, 'Repeated module illustration');
     const jump = find('select#cc-jump');
     check(jump?.options.length === 20 &&
           [...jump.options].every((option, i) => Number(option.value) === i+1),
@@ -98,7 +98,7 @@ window.addEventListener('load', () => {
       check(section?.dataset.module === String(module), 'Lost position for module ' + module);
       check(find('#cc-jump').value === String(module), 'Unmatched navigator value');
       const car = find('#cc-car');
-      const track = section.querySelector('svg.cc-track').getBoundingClientRect();
+      const track = section.querySelector('div.cc-track').getBoundingClientRect();
       const box = car.getBoundingClientRect();
       const x = box.left + box.width / 2, y = box.top + box.height / 2;
       check(car.style.transform.includes('translate3d(') && box.width > 0 && box.height > 0,
@@ -113,11 +113,17 @@ window.addEventListener('load', () => {
 
 
 class CyberCraftTests(unittest.TestCase):
-    def test_illustrated_assets(self):
+    def test_aerial_assets(self):
         symbol = ElementTree.parse(SITE / "ajrak/cybercraft-symbol.svg")
         self.assertEqual(symbol.findtext("{http://www.w3.org/2000/svg}title"),
                          "CyberCraft double crescent")
-        html = (SITE / "lecture-apps/cybercraft/index.html").read_text()
+        root = SITE / "lecture-apps/cybercraft"
+        html = (root / "index.html").read_text()
+        for name in RACE_ASSETS:
+            self.assertTrue(name in html, f"Missing reference to {name}")
+            with (root / name).open("rb") as asset:
+                header = asset.read(12)
+            self.assertEqual(header[:4] + header[8:], b"RIFFWEBP", name)
         for photo in ("islamabad.webp", "sectors.webp"):
             self.assertFalse(photo in html, f"Obsolete racing photo still referenced: {photo}")
 
@@ -135,6 +141,8 @@ class CyberCraftTests(unittest.TestCase):
             symbol = Path("ajrak/cybercraft-symbol.svg")
             (Path(tmp) / symbol).parent.mkdir()
             shutil.copyfile(SITE / symbol, Path(tmp) / symbol)
+            for name in RACE_ASSETS:
+                shutil.copyfile(SITE / "lecture-apps/cybercraft" / name, page.parent / name)
             page.write_text(html.replace("</body>", f"<script>{CHECK}</script></body>"))
             for width, layout in [(390, "phone"), (1364, "desktop")]:
                 with self.subTest(layout=layout):

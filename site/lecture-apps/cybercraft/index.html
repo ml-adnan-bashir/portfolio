@@ -288,108 +288,58 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 /* CyberCraft Roadmap */
 .topline .brand em{color:var(--red)}
 .topline{flex-wrap:wrap}
-.cc-road-open{scroll-padding-top:78px;scroll-snap-type:y proximity}
+.cc-road-open{scroll-padding-top:70px;scroll-snap-type:y proximity}
 .cc-road-open #app{scroll-snap-align:start}
 .cc-circuit{
  width:min(92%,1280px);margin:auto;
 }
 .cc-banner{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:23px 0 18px}
-.cc-banner h1{font:700 clamp(34px,4vw,62px)/1.12 var(--cm);letter-spacing:-.049em;animation:emerge .6s both}
+.cc-banner h1{font:700 clamp(34px,4vw,62px)/1.12 var(--cm);letter-spacing:-.049em;}
 .cc-banner h1 em{color:var(--red)}
 .cc-banner h1 span{letter-spacing:-.04em}
 .cc-total{font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:15px}
-.cc-flag{width:36px;height:24px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) center/12px 12px;transform:skew(-14deg)}
 .cc-panel{
  display:grid;grid-template-columns:minmax(170px,1fr) minmax(210px,310px) auto;
  gap:1rem;align-items:center;position:sticky;top:0;z-index:6;
  color:var(--paper);background:var(--ink);padding:11px 16px 13px;
  box-shadow:0 4px 12px #143b3511;
 }
-.cc-panel:after,#cc-line{content:"";position:absolute;inset:auto 0 0;height:4px;background:#42665c}
-#cc-line{z-index:1;transform-origin:left;transform:scaleX(0);background:#e8b969}
 .cc-choose{grid-area:1/1;display:flex;align-items:center;position:relative;gap:10px;min-width:0;height:42px}
 .cc-choose select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px;color:var(--ink)}
-.cc-choose strong{font-size:16px;white-space:nowrap}
+.cc-choose strong{font-size:16px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#87a698}
 .cc-choose small{color:#e5c891;font-weight:400;font-size:15px}
 #cc-current{font-variant-numeric:tabular-nums}
 #cc-selection{color:#e4eee1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-left:1px solid #5b8074;padding-left:13px}
-.cc-chevron{width:8px;height:8px;border:solid #e5c891;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-right:5px;flex:none}
 .cc-controls{display:flex;gap:7px;align-items:center}
-.cc-panel button{display:grid;place-items:center;height:40px;width:40px;border-radius:50%;border:1px solid #7b9a8c;color:var(--paper);transition:background .2s}
+.cc-panel button{display:grid;place-items:center;height:40px;padding:0 14px;border-radius:4px;border:1px solid #7b9a8c;color:var(--paper);transition:background .2s}
 .cc-panel button:not(:disabled):hover{background:var(--paper);color:var(--ink)}
 .cc-panel :is(button:focus-visible,.cc-choose:focus-within,.cc-filter:focus-within){outline:2px solid #ffcf89;outline-offset:2px}
-.cc-controls button:first-child svg{transform:rotate(-90deg)}
-.cc-controls button:last-child svg{transform:rotate(90deg)}
 .cc-filter{display:flex;align-items:center;min-width:0;gap:9px;padding:0 11px;height:40px;border-radius:4px;background:#fffdf2;color:var(--teal)}
 .cc-filter input{width:100%;min-width:0;border:0;background:transparent;outline:0;font-size:16px;color:var(--ink)}
 .cc-filter input::placeholder{color:#4b665f}
 #noMatch{padding:64px 0;text-align:center}
-/* Double crescent identity and continuous circuit */
+/* Brand mark on the introduction and readers */
 .cc-crescent{display:inline-block;width:1.05em;height:1.06em;margin-right:.13em;vertical-align:-.18em}
 .intro h1{font-size:clamp(48px,7.05vw,128px);white-space:nowrap}
 .intro h1 .cc-crescent{animation:cc-rise .8s cubic-bezier(.22,.7,.28,1) both}
 @keyframes cc-rise{from{transform:rotate(-24deg);opacity:.08}to{transform:rotate(0);opacity:1}}
 .topline .brand .cc-crescent{width:1.22em;height:1.22em;margin-right:.18em;vertical-align:-.27em}
-.cc-banner h1 .cc-crescent{margin-right:.16em}
-.cc-circuit{--road-width:36%;--tarmac:54px;--kerb:9px;--kerb-length:13px}
+/* Overhead track and car */
+.cc-circuit{--road-width:39%}
 .cc-stops{position:relative;isolation:isolate;overflow:clip}
 .cc-stop{display:grid;grid-template-columns:var(--road-width) minmax(0,1fr);scroll-snap-align:start;scroll-snap-stop:always;min-height:clamp(535px,min(70svh,50vw),700px);position:relative}
-.cc-world{position:relative;overflow:hidden;pointer-events:none;background:#ddebcf}
-.cc-landscape,.cc-track{position:absolute;display:block;inset:0;width:100%;height:100%;overflow:hidden}
-.cc-stop:nth-of-type(even) .cc-landscape{transform:scaleX(-1)}
-.cc-world:after{content:"";position:absolute;inset:0;box-shadow:inset 12px 0 22px -21px #173a35,inset -10px 0 22px -21px #173a35}
-.cc-verge{stroke:#647e60;stroke-width:calc(var(--tarmac) + 4 * var(--kerb));opacity:.58}
-.cc-guard{stroke:#faf6e0;stroke-width:calc(var(--tarmac) + 3.65 * var(--kerb))}
-.cc-gravel{stroke:#dbc693;stroke-width:calc(var(--tarmac) + 3.05 * var(--kerb))}
-.cc-kerb,.cc-stripes{stroke:#bc3740;stroke-width:calc(var(--tarmac) + 1.95 * var(--kerb))}
-.cc-stripes{stroke:#fffbed;stroke-dasharray:var(--kerb-length) var(--kerb-length)}
-.cc-border{stroke:#233c37;stroke-width:calc(var(--tarmac) + 6px)}
-.cc-pin{stroke:#fbf6d7;stroke-width:calc(var(--tarmac) + 2px)}
-.cc-course{stroke:#34474a;stroke-width:var(--tarmac)}
-.cc-wear{stroke:#2a3b40;stroke-width:calc(var(--tarmac) * .73)}
-.cc-tarmac{stroke:#374a4c;stroke-width:calc(var(--tarmac) * .46)}
-.cc-dashes{stroke:#e8edda;stroke-width:2;stroke-dasharray:12 11;opacity:.76}
-.cc-trace{stroke:#ffca63;stroke-width:3;stroke-linecap:round}
-.cc-module-disc{
- position:absolute;top:50%;left:29%;width:40%;aspect-ratio:1;border-radius:50%;
- transform:translate(-50%,-50%);background:#fffbed;
- display:grid;place-items:center;border:2px solid #296356;
- box-shadow:0 5px 0 #648d76,1px 10px 0 #1a403529,0 0 0 6px #f1fae577;
-}
-.cc-stop:nth-of-type(even) .cc-module-disc{left:71%}
-.cc-module-disc:before,.cc-module-disc:after{content:"";position:absolute;border-radius:50%}
-.cc-module-disc:before{inset:5%;border:1px dashed #a3b9a0}
-.cc-module-disc:after{inset:-6%;border:3px solid transparent;border-left-color:#156254;border-right-color:#a73547;animation:turn 16s linear infinite;animation-play-state:paused}
-.is-current .cc-module-disc:after{animation-play-state:running}
-.cc-module-art{display:block;width:79%;height:auto;overflow:visible}
-.cc-arrived .cc-module-art{animation:cc-unfold .6s cubic-bezier(.18,.95,.32,1.21) both}
-.is-current .cc-blink{animation:cc-light 1.75s ease-in-out infinite alternate}
-@keyframes cc-unfold{from{opacity:.1;transform:translateY(7px) scale(.66)}to{opacity:1;transform:none}}
-@keyframes cc-light{from{opacity:.28}to{opacity:1}}
-.cc-gridline{display:none;position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--tarmac) + 2px);height:14px;background:repeating-conic-gradient(#fffdf4 0 25%,#192d2c 0 50%) 0 0/14px 14px;border-block:1px solid #f8f4df}
-.cc-first .cc-launch{display:block;top:14px}
-.cc-last .cc-flagfall{display:block;bottom:12px}
-.cc-tower{display:none}
-.cc-first .cc-tower{display:flex;gap:4px;position:absolute;top:12px;left:67%;border-radius:4px;background:#163739;padding:6px 7px;box-shadow:0 3px 0 #062c2a,3px 6px 0 #07372d30;transform:rotate(-4deg)}
-.cc-tower i{display:block;width:clamp(7px,.77vw,11px);aspect-ratio:1;border-radius:50%;background:#78e493;box-shadow:0 0 5px #6cff917f;animation:cc-start .98s ease-out both}
-.cc-tower i:nth-child(2){animation-delay:.11s}
-.cc-tower i:nth-child(3){animation-delay:.22s}
-.cc-tower i:nth-child(4){animation-delay:.33s}
-.cc-tower i:nth-child(5){animation-delay:.44s}
-@keyframes cc-start{from{background:#b53c36;box-shadow:none}60%{background:#ffc762}to{background:#78e493}}
-#cc-car{position:absolute;z-index:3;left:0;top:0;width:calc(var(--tarmac) * .74);aspect-ratio:1/2;pointer-events:none;will-change:transform;filter:drop-shadow(2px 4px 2px #071d21c4)}
-#cc-car svg{display:block;width:100%;overflow:visible}
-.cc-engine{animation:cc-engine .38s ease-in-out infinite alternate;transform-origin:20px 4px}
-@keyframes cc-engine{from{opacity:.46;transform:scaleY(.67)}to{opacity:1;transform:scaleY(1.06)}}
+
+.cc-track{pointer-events:none}
+.cc-surface{position:absolute;inset:0 auto 0 0;width:var(--road-width);overflow:hidden;pointer-events:none;background:#4d5e27}
+.cc-surface>div{position:absolute;width:100%;background:url("asphalt.webp") center / 100% 100% no-repeat}
+.cc-surface>div:nth-child(even){transform:scaleY(-1)}
+#cc-car{position:absolute;left:0;top:0;z-index:2;height:auto;aspect-ratio:156/420;pointer-events:none;will-change:transform;filter:drop-shadow(1px 2px 1.5px #090d14aa)}
 .cc-brief{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(30px,4.3svh,55px) 3px clamp(30px,4.3svh,55px) clamp(24px,4vw,60px);min-width:0;position:relative}
 .cc-brief:after{content:"";position:absolute;bottom:0;left:6%;right:0;height:1px;background:var(--line)}
-.cc-lesson .ico:not(.arrow){width:1.25em;height:1.25em;color:#377365;transition:transform .22s}
-.cc-lesson:is(:hover,:focus-visible) .ico:not(.arrow){color:var(--red);transform:translateY(-2px)}
 .cc-lap-label{margin-top:4px;display:flex;align-items:center;gap:13px;font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:bold;color:var(--teal)}
 .cc-lap-label:after{content:"";height:1px;flex:1;background:var(--line)}
 .cc-meta{display:flex;align-items:center;gap:13px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
 .cc-meta b{font-variant-numeric:tabular-nums;color:var(--red);display:flex;align-items:center;gap:11px;white-space:nowrap}
-.cc-meta b:before{content:'';display:inline-block;width:24px;height:13px;transform:skew(-24deg);background:repeating-linear-gradient(to right,currentColor 0 5px, transparent 5px 8px)}
 .cc-meta span{border-left:1px solid #98afa0;padding-left:13px}
 .cc-brief h2{font-size:clamp(32px,3.1vw,50px);letter-spacing:-.04em;line-height:1.05;overflow-wrap:anywhere}
 .cc-brief p{font-size:clamp(16px,1.28vw,19px);line-height:1.5;max-width:65ch;color:var(--muted);text-wrap:pretty}
@@ -398,53 +348,37 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 .cc-lesson:nth-child(-n+2){border-top:0}
 .cc-lesson b{font-variant-numeric:tabular-nums;min-width:2.25em;color:var(--red);font-size:.92em}
 .cc-lesson span{overflow-wrap:anywhere;flex:1}
-.cc-lesson .arrow{width:15px;color:var(--teal);opacity:.62;transform:rotate(-35deg)}
 .cc-lesson:is(:hover,:focus-visible,.is-match){background:#efe8d5;color:#6d1929}
-.cc-lesson:is(:hover,:focus-visible) .arrow{transform:translateX(2px);color:var(--red);opacity:1}
 .cc-open{align-self:start;background:var(--red);color:var(--paper);font-weight:700;display:inline-flex;align-items:center;gap:25px;padding:12px 20px;border-radius:4px;transition:background .25s}
 .cc-open:hover{background:var(--ink);color:var(--paper)}
-.cc-open:hover .arrow{transform:translateX(4px)}
 .cc-finish{display:flex;gap:18px;align-items:center;justify-content:center;padding:38px 0;font-weight:700}
 .cc-finish button{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:4px}
-@keyframes cc-arrive{from{opacity:.2;transform:translateY(19px)}to{opacity:1;transform:none}}
-@keyframes cc-enter{from{opacity:.22;transform:translateX(17px)}to{opacity:1;transform:none}}
-.cc-arrived .cc-brief>:is(.cc-meta,h2,p,.cc-open){animation:cc-arrive .58s cubic-bezier(.2,.65,.3,1) both}
-.cc-arrived .cc-brief h2{animation-delay:.045s}
-.cc-arrived .cc-brief p{animation-delay:.1s}
-.cc-arrived .cc-lesson{animation:cc-enter .46s calc(.11s + var(--lap)*.055s) ease-out both}
-.cc-arrived .cc-open{animation-delay:.48s}
 @media(max-width:1100px){
- .cc-circuit{--road-width:33%;--tarmac:44px;--kerb:6px;--kerb-length:10px;width:94%}
+ .cc-circuit{--road-width:36%;width:94%}
  .cc-brief{padding-left:3vw;gap:11px}
  .cc-brief h2{font-size:clamp(30px,3.7vw,42px)}
  .cc-meta{font-size:12px;letter-spacing:.06em}
  .cc-lesson{padding:11px 0;gap:6px}
- .cc-lesson .arrow{display:none}
  .cc-total{font-size:12px}
 }
 @media(max-width:950px){
  #cc-selection{display:none}
- .cc-circuit{--tarmac:38px;--kerb:4.8px;--kerb-length:9px}
  .cc-panel{gap:12px;padding:10px 12px 12px}
  .cc-meta{font-size:11px}
  .cc-brief p,.cc-lesson{font-size:15px}
- .cc-lesson .ico:not(.arrow){display:none}
- .cc-module-disc:after{border-width:2px}
- .cc-first .cc-tower{gap:3px;left:68%;padding:5px}
 }
 @media(max-width:760px){
- .cc-circuit{width:95%;--road-width:28%;--tarmac:32px;--kerb:4px;--kerb-length:8px}
+ .cc-circuit{width:95%;--road-width:31%}
  .cc-banner{display:block;padding:14px 0}
  .cc-banner h1{font-size:clamp(24px,7.75vw,44px)}
  .cc-total{font-size:11px;margin-top:9px;gap:9px}
- .cc-flag{width:24px;height:16px;background-size:8px 8px}
  .cc-road-open{scroll-padding-top:104px;scroll-snap-type:none}
  .cc-panel{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:5px 10px 11px}
  .cc-choose{height:38px;gap:6px}
  .cc-choose strong{font-size:15px}
  .cc-filter{grid-area:2/1/3/-1;height:36px}
- .cc-controls{grid-area:1/2}
- .cc-controls button{width:36px;height:36px}
+ .cc-controls{grid-area:1/2;gap:5px}
+ .cc-controls button{padding:0 10px;font-size:14px;height:36px}
  .cc-brief{padding:24px 3px 24px 3vw;gap:11px}
  .cc-brief h2{font-size:clamp(26px,6.9vw,36px);line-height:1.08}
  .cc-meta{font-size:11px;gap:7px;flex-wrap:wrap}
@@ -453,33 +387,20 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
  .cc-grid{grid-template-columns:1fr;margin:0}
  .cc-grid .cc-lesson:nth-child(2){border-top:1px solid var(--line)}
  .cc-lesson{font-size:15px;min-height:44px;gap:6px;padding:9px 0}
- .cc-lesson .ico:not(.arrow){display:inline-block;width:17px;height:17px}
- .cc-lesson .arrow{display:block;width:12px}
  .cc-open{font-size:15px;padding:11px 14px}
  .cc-finish{font-size:14px;gap:11px}
  .intro h1{font-size:clamp(36px,13.65vw,82px)}
- .cc-tower,.cc-first .cc-tower{display:none}
- .cc-gridline{height:10px;background-size:10px 10px}
- .cc-dashes{stroke-width:1.3;stroke-dasharray:7 7}.cc-trace{stroke-width:2}
- .cc-landscape{height:45%;top:28%;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
- .cc-world{background:radial-gradient(#86b09a88 1px,transparent 1px) 0 0/8px 8px,#deebd4}
 }
 @media(max-width:580px){
- .cc-circuit{--road-width:21%;--tarmac:26px;--kerb:3.5px;--kerb-length:7px}
- .cc-world{position:static;background:none}
- .cc-stop:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--road-width);background:radial-gradient(#86b09a88 1px,transparent 1px) 0 0/8px 8px,#deebd4}
- .cc-world:after,.cc-landscape{display:none}
- .cc-track{width:var(--road-width)}
- .cc-world .cc-module-disc,.cc-stop:nth-of-type(even) .cc-module-disc{left:auto;right:5px;top:20px;transform:none;width:clamp(48px,15vw,72px);border-width:1px;box-shadow:0 3px #83a68e}
- .cc-meta{min-height:clamp(48px,15vw,72px);padding-right:calc(15vw + 17px);display:flex;align-content:center;gap:4px}
+ .cc-circuit{--road-width:28%}
  .cc-meta b{gap:7px}
  .cc-open{gap:14px}
- .cc-lesson .arrow{display:none}
  .cc-lesson b{min-width:2em}
 }
 @media(max-width:380px){
- .cc-circuit{--road-width:18%;--tarmac:23px;--kerb:3px}
- .cc-lesson .ico:not(.arrow){display:none}
+ .cc-circuit{--road-width:26%}
+ .cc-controls button{padding:0 6px;font-size:13px}
+ .cc-choose strong,.cc-choose small{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
  .cc-road-open{scroll-snap-type:none}
@@ -1446,440 +1367,45 @@ function home(){
  '<footer class="introFoot">'+credit+'<span class="barline"></span><span>Islamabad</span></footer>'+trim+'</div>'
 }
 function lower(){return '<footer class="subfoot">'+credit+'<a href="#roadmap">CyberCraft Roadmap '+arrow+'</a></footer>'+trim}
-// The painted track and the car share the same cubic curves. Their vertical
-// coordinates are linear, so scroll position gives the exact Bézier parameter.
-const racer=`<div id="cc-car" aria-hidden="true"><svg viewBox="0 0 40 80">
- <defs><linearGradient id="cc-paint"><stop stop-color="#a21122"/><stop offset=".45" stop-color="#ff4f38"/><stop offset=".75" stop-color="#e3202e"/><stop offset="1" stop-color="#ab1024"/></linearGradient></defs>
- <g class="cc-engine" stroke="#ffe5a0" stroke-linecap="round" stroke-width="1.9"><path d="M17 3V-6M20 1V-12M23 3V-6"/></g>
- <path d="M6 14L34 16M6 20L34 18M6 58L34 60M6 65L34 55" stroke="#111f25" stroke-width="3"/>
- <g fill="#0e181b" stroke="#647170" stroke-width=".8">
- <rect x="1" y="7" width="9" height="18" rx="2"/><rect x="30" y="7" width="9" height="18" rx="2"/>
- <rect x="1.5" y="52" width="8" height="17" rx="2"/><rect x="30.5" y="52" width="8" height="17" rx="2"/></g>
- <path fill="url(#cc-paint)" stroke="#ffafa0" stroke-width=".9" d="M14 8H26L25 21L32 30L31 44L25 47L22 75H18L15 47L9 44L8 30L15 21Z"/>
- <path d="M10 31L13 43H10ZM30 31L27 43H30Z" fill="#fff9e0"/>
- <path d="M20 10V28M20 47V72" stroke="#fff6d9" stroke-width="2.5"/>
- <rect x="14.5" y="28" width="11" height="18" rx="5.5" fill="#193030" stroke="#f3b794"/>
- <circle cx="20" cy="36" r="4.2" fill="#ffda72"/><path stroke="#132524" stroke-width="2" d="M16.3 37h7.4"/>
- <path d="M5 1H35V8H5ZM3 72L17 69L20 73L23 69L37 72V79L20 76L3 79Z" fill="#e51e2b" stroke="#ffd7bc" stroke-width="1.2"/>
- <path d="M8 4H32M5 76L16 74M24 74L35 76" stroke="#fff8dc" stroke-width="1.8"/>
-</svg></div>`;
-// Technical miniatures for modules 1–10. Each group uses a 128 × 116 drawing area.
-const moduleArtA = (() => {
-  const ink='#153e3b', mint='#9ed7c9', paper='#fff9e9', teal='#22776c',
-    berry='#a22c45', sun='#f2b64d', ice='#d5f1e8', coral='#d95762';
-  const path=(d,fill='none',stroke=ink,w=2.5)=>
-    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
-  const disk=(x,y,r,fill,stroke=ink,w=2.5)=>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
-  const oval=(x,y,rx,ry,fill)=>
-    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
-  const led=(x,y,col=sun,r=2)=>`<g class="cc-blink">${disk(x,y,r,col,'none')}</g>`;
-  const group=(s,transform='')=>`<g transform="${transform}">${s}</g>`;
-  const draw=(...parts)=>`<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${parts.join('')}</g>`;
-  const shade=(x=64,y=98,rx=39)=>`<g opacity=".14" stroke="none">${oval(x,y,rx,7,teal)}</g>`;
-  const check=(x,y)=>group(disk(0,0,15,teal)+path('M-7 0L-2 5 8-6','none',paper,4),`translate(${x} ${y})`);
-  const terminal=(flip)=>group(
-    shade(28,98,19)+path('M14 62L39 69V91L14 84Z',paper)+
-    path('M14 62L20 59 45 66 39 69Z',mint)+path('M39 69L45 66V88L39 91Z',teal)+
-    path('M18 67L35 72V84L18 79Z',teal,'none')+led(22,73,paper,1.8)+
-    path('M26 88V93L20 95 32 99 39 96 32 94V89Z',mint),
-    flip?'translate(128 0) scale(-1 1)':'');
-  const server=y=>group(
-    path('M37 20L63 10 91 20 64 31Z',ice)+
-    path('M37 20L64 31V44L37 33Z',mint)+path('M64 31L91 20V33L64 44Z',teal)+
-    path('M43 28L56 33','none',ink,2)+led(84,29,sun)+disk(77,32,1.6,paper,'none'),
-    `translate(0 ${y})`);
-  const lock=(x,y,s)=>group(
-    path('M-13-4V-15A13 13 0 0 1 13-15V-4H6V-15A6 6 0 0 0-6-15V-4Z',paper)+
-    path('M-18-7L-13-10H21V18L16 22H-18Z',berry)+
-    path('M-18-7H16V22H-18Z',sun)+path('M16-7L21-10')+
-    disk(-1,4,3.6,ink,'none')+path('M-1 6V13','none',ink,4),
-    `translate(${x} ${y}) scale(${s})`);
-  const cog=()=>{
-    const pts=Array.from({length:32},(_,n)=>{
-      const a=(n-.5)*Math.PI/16,r=n%4<2?22:17;
-      return [Math.round(10*r*Math.cos(a))/10,Math.round(10*r*Math.sin(a))/10].join(' ');
-    });
-    return group(path('M'+pts.join('L')+'Z',sun)+disk(0,0,9,teal)+disk(0,0,5,paper,'none'),'translate(91 80)');
-  };
-  return [
-    // Packet routes, network interfaces and two workstations.
-    draw(path('M64 56V87M64 76L28 87M64 76L100 87','none',teal,3),
-      disk(64,77,4,sun),server(28),server(14),server(0),
-      path('M55 18L65 22 73 19','none',teal,2),terminal(false),terminal(true),
-      led(52,80,berry,2.9),led(76,80,berry,2.9)),
-    // A processor package with a raised die and contact pins.
-    draw(shade(65,97,38),
-      path('M17 43L64 19 111 43V68L64 93 17 68Z',teal),
-      path('M17 43L64 68V93L17 68Z',mint),
-      ...[0,1,2,3,4].flatMap(n=>[0,1].map(f=>group(
-        path('M0 0L5 2.6V11L-3 15V22L-8 19.4V11L0 7Z',sun,ink,2),
-        (f?'translate(128 0) scale(-1 1) ':'')+`translate(${24+n*8} ${62+n*4.2})`)) ),
-      path('M17 43L64 19 111 43 64 68Z',ice),
-      path('M34 40L64 24 94 40V46L64 61 34 46Z',teal),
-      path('M34 40L64 24 94 40 64 55Z',ink),
-      path('M46 40L64 31 82 40 64 49Z',berry,paper,1.8),
-      path('M56 40L64 36 72 40 64 44Z',sun,'none'),
-      disk(28,43,2.4,teal,'none'),led(101,43,berry,2.6)),
-    // Inspected traffic at the firewall.
-    draw(shade(65,91,46),
-      path('M17 29L30 21 108 34 95 42 17 29Z',sun),
-      path('M17 29L95 42V95L17 82Z',coral),path('M95 42L108 34V87L95 95Z',berry),
-      path('M17 46L95 59 108 51M17 64L95 77 108 69M42 33V50M70 38V55M29 48V66M56 53V71M82 57V75M42 68V86M70 73V91','none',ink,2.2),
-      path('M80 36Q97 48 111 46V68Q111 90 80 104Q49 90 49 68V46Q66 48 80 36Z',paper),
-      path('M80 44Q94 53 104 53V68Q104 84 80 96Q56 84 56 68V53Q68 53 80 44Z',teal),
-      path('M80 46Q68 54 58 55V68Q58 82 80 93Z',mint,'none'),
-      path('M67 68L76 77 94 58','none',ink,7),path('M67 68L76 77 94 58','none',sun,3.6)),
-    // Locked operating-system files.
-    draw(shade(65,96,44),
-      path('M16 30L43 23 56 31 98 21 102 79 20 98Z',teal),
-      path('M27 31L64 18 78 24 87 68 37 86Z',paper),
-      path('M40 39L76 26 88 33 95 71 49 85Z',ice),
-      path('M20 98L13 51 41 44 53 50 103 37 107 78Z',mint),
-      path('M21 94L16 57 101 44','none',paper,2),
-      path('M25 69L46 64M26 77L54 70','none',teal,3),
-      lock(86,77,1.12)),
-    // Automation console and drive gear.
-    draw(shade(62,96,46),
-      path('M15 24L24 18 105 28V82L95 89 15 79Z',teal),
-      path('M15 24L95 34 105 28 24 18Z',mint),path('M15 24L95 34V89L15 79Z',paper),
-      path('M20 38L90 47V82L20 74Z',ink),
-      disk(24,32,2,berry,'none'),disk(31,33,2,sun,'none'),led(38,34,teal),
-      path('M29 48L39 57 29 64M46 66L60 68','none',mint,3.7),
-      path('M52 52L78 55M58 59L71 61','none',sun,2),cog()),
-    // A signed envelope and public key.
-    draw(shade(64,99,37),
-      path('M19 29L99 14 108 62 28 77Z',mint),
-      path('M19 29L64 49 99 14Z',paper),
-      path('M28 77L53 45M108 62L74 41'),
-      path('M19 29L15 34 24 82 104 67 108 62 28 77Z',teal),
-      group(path('M10-7H65V6H58V15H48V6H40V12H30V6H10Z',sun),
-        'translate(44 79) rotate(-17)'),
-      disk(38,81,20,sun),disk(35,82,8,paper),
-      path('M31 68Q42 62 51 73M61 71L97 60','none',paper,2.8)),
-    // A clipped identity pass.
-    draw(shade(64,100,33),
-      path('M25 24L35 21 101 30V94L92 99 25 90Z',teal),
-      path('M25 24L92 33V99L25 90Z',paper),
-      path('M25 24L92 33V47L25 38Z',berry),
-      path('M53 14L69 16V36L53 34Z',mint),
-      path('M57 13V10H65V14'),disk(61,27,2.7,ink,'none'),
-      disk(45,57,8,sun),path('M31 78Q32 66 45 67Q57 69 59 82Z',teal),
-      path('M65 55L83 57M65 63L79 65M65 71L75 72','none',teal,3),
-      check(91,84)),
-    // Storage tiers under access control.
-    draw(shade(60,96,42),
-      ...[2,1,0].map(n=>group(
-        path('M19 28V48A35 12 0 0 0 89 48V28Z',n===1?ice:mint)+
-        path('M67 33V58Q86 56 88 48V28Z',teal,'none')+
-        oval(54,28,35,12,paper)+path('M29 46L41 49','none',teal,3)+led(50,50,berry,2.2),
-        `translate(0 ${n*17})`)),
-      oval(54,28,23,6,ice),lock(89,80,.98)),
-    // Version-controlled release package.
-    draw(shade(63,97,40),
-      path('M23 36L64 17 105 36 64 57Z',paper),
-      path('M23 36L64 57V101L23 80Z',mint),
-      path('M64 57L105 36V80L64 101Z',teal),
-      path('M39 28L50 23 91 43V60L81 65V48Z',sun),
-      path('M35 54V76M35 65L52 59V56','none',ink,3),
-      disk(35,54,3.6,paper),disk(52,57,3.6,paper),disk(35,76,3.6,berry),
-      check(97,81)),
-    // Browser origin and two-way web requests.
-    draw(shade(63,94,42),disk(51,51,36,mint),
-      oval(51,51,17,36,ice),
-      path('M15 51H87M51 15V87M21 32Q51 44 81 32M21 70Q51 58 81 70','none',teal,2),
-      path('M43 47L51 41 111 48V91L103 97 43 90Z',teal),
-      path('M43 47L103 54V97L43 90Z',paper),
-      path('M43 47L103 54V66L43 59Z',berry),
-      disk(50,54,1.8,paper,'none'),disk(56,55,1.8,paper,'none'),led(62,55),
-      path('M56 70L91 74 85 67M91 85L56 81 62 88','none',teal,3.5))
-  ];
-})();
-
-// Infield miniatures, modules 11–20. Each drawing uses the same 128 × 116 grid.
-const moduleArtB=(()=>{
- const ink='#153e3b',mint='#9ed7c9',ivory='#fff9e9',shade='#22776c',red='#a22c45',gold='#f2b64d';
- const p=(d,fill='none',attrs='')=>'<path d="'+d+'" fill="'+fill+'" '+attrs+'/>';
- const c=(x,y,r,fill=ivory,attrs='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+attrs+'/>';
- const r=(x,y,w,h,rx,fill=ivory)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
- const group=(content,attr)=>'<g '+attr+'>'+content+'</g>';
- const move=(x,y,body)=>group(body,'transform="translate('+x+' '+y+')"');
- const many=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
- const led=(x,y,fill=gold,radius=2.8)=>c(x,y,radius,fill,'class="cc-blink" stroke-width="1.4"');
- const rays=(d,colour)=>p(d,'none','stroke="'+colour+'" stroke-width="3.2"');
- const slab=(x,y,w,dx,dy,h,top,front)=>move(x,y,
-  p('M0 0l'+dx+' '+(-dy)+'h'+w+'l'+(-dx)+' '+dy+'Z',top)+
-  p('M'+w+' 0l'+dx+' '+(-dy)+'v'+h+'l'+(-dx)+' '+dy+'Z',shade)+r(0,0,w,h,1.8,front)
- );
- const cloud=()=>{
-  const rack=y=>slab(17,y,71,21,11,16,mint,ivory)+r(23,y+5,34,6,2,shade)+led(72,y+8)+led(81,y+8,mint);
-  const billow='M36 53C16 53 13 27 31 24C34 5 61 3 71 17C83 10 96 19 96 29C113 32 111 53 95 53Z';
-  return rack(86)+rack(66)+p('M63 60V49M41 57V47M85 57V47','none','stroke-dasharray="3 4"')+
-   move(3,4,p(billow,shade))+p(billow,ivory)+p('M29 41q1 6 8 6h53q10 0 12-7q-2 13-12 13H37q-10 0-8-12',mint,'stroke="none"')+
-   p('M54 31V26a8 8 0 0 1 16 0v5',mint)+r(48,30,28,21,4,gold)+p('M62 39v5')+c(62,38,2,ink);
- };
- const brain=()=>{
-  const side='M63 21C58 9 40 11 37 22C25 22 19 31 22 41C8 49 14 66 25 67C25 79 40 83 47 77C54 83 63 78 63 69Z';
-  const half=(left)=>p(side,left?ivory:mint)+p('M37 22q-1 8 9 10M22 41q8-2 12 5M25 67q-2-6 5-10M47 77q-6-5-2-11')+
-   p('M62 38H52L41 49v8M62 62h-7l-5-5M52 38V27')+c(41,52,4,gold)+c(52,27,3.5,red)+led(54,62,ivory,3);
-  return many(6,i=>p('M'+(23+13*i)+' 93v11l-4 3','none','stroke-width="3.6"'))+
-   slab(16,81,80,16,10,15,mint,shade)+r(25,85,31,6,2,ink)+led(77,88)+led(86,88,mint)+
-   move(0,-4,half(true)+group(half(false),'transform="translate(126 0) scale(-1 1)"'));
- };
- const checklist=()=>group(
-  r(28,16,67,86,6,shade)+r(23,12,67,86,6,mint)+r(30,19,53,72,3,ivory)+
-  p('M43 24V13h7a7 7 0 0 1 14 0h7v11Z',gold)+c(57,13,1,ink)+
-  many(3,i=>move(36,33+i*18,p('M0 5l4 4L12 0','none','stroke="'+shade+'" stroke-width="3.5"')+p('M19 2H39M19 8H31'))),
-  'transform="rotate(-7 56 57)"')+
-  p('M94 78l20 17q5 5 0 10q-4 4-9 0L86 84Z',shade)+p('M97 82l-7 7')+
-  c(80,67,22,gold)+c(80,67,16,ivory)+p('M80 58v10','none','stroke="'+red+'" stroke-width="4"')+led(80,75,red,2)+
-  p('M68 64q2-7 8-8','none','stroke="'+mint+'"');
- const monitor=()=>slab(33,95,47,10,6,6,mint,ivory)+p('M50 76h19l5 19H45Z',mint)+p('M67 78l3 14h-5l-2-14Z',shade)+
-  r(16,20,96,61,6,shade)+r(11,23,96,61,6,ivory)+r(17,29,84,42,3,ink)+
-  group(p('M18 43h82M18 56h82M37 30v39M56 30v39M75 30v39'),'stroke="'+shade+'" stroke-width="1.35"')+
-  rays('M21 53h11l4-7 7 17 8-27 8 22 5-8h8',mint)+led(72,50,gold,3)+
-  p('M51 77h16')+led(95,77,mint,2)+
-  p('M78 42l2-14c2-15 23-15 25 0l2 14Z',red)+r(74,41,37,8,3,gold)+
-  rays('M87 33l1-5 3-2',ivory)+group(rays('M92 11V6M74 17l-5-5M111 17l5-5',red),'class="cc-blink"');
- const evidence=()=>{
-  const grooves='M-14 2C-14-17 14-17 14 1q0 8 4 13M-9 8C-6 3-11-6 0-6q9 0 8 9q0 10 6 15M-4 16q6-6 5-16M-15-10C-8-21 7-20 14-12M-14 8l-3 4M3 12l4 8';
-  return group(r(24,16,66,85,6,shade)+r(19,12,66,85,6,ivory)+r(24,17,56,75,4,mint)+c(52,47,23,ivory)+c(52,47,16,shade)+c(52,47,6,gold)+
-   p('M68 77L45 58l6-5 24 15Z',ivory)+c(71,73,6,red)+p('M32 83h17')+led(56,83),
-   'transform="rotate(-8 50 53)"')+
-   c(85,73,30,shade)+c(83,70,29,ivory)+move(83,70,p(grooves,'none','stroke-width="3" stroke="'+red+'"'))+
-   rays('M93 18v9M107 25l-6 6M113 39h-8',shade);
- };
- const specimen=()=>{
-  const bug=p('M-8-11l-6-9M7-11l6-9M-13-4h-6l-5-5M13-4h6l5-5M-14 5h-9M14 5h9M-12 14h-7l-4 6M12 14h7l4 6')+
-   c(0,-9,9,ink)+p('M-14 6q0-12 14-12T14 6q0 17-14 17T-14 6Z',red)+p('M0-6v29')+c(-5,-9,1.5,gold,'stroke="none"')+c(5,-9,1.5,gold,'stroke="none"')+
-   p('M-8 6V4q0-3 3-4','none','stroke="'+ivory+'" stroke-width="2"');
-  return slab(19,88,70,20,11,13,mint,ivory)+r(26,92,25,5,2,shade)+led(79,94)+
-   p('M26 36L64 15l40 20v46l-20 11H26Z',mint)+p('M84 45l20-10v46L84 92Z',shade)+
-   p('M26 36l34-18 44 17-20 12Z',ivory)+p('M26 36l58 11v45H26Z',ivory)+
-   move(55,64,bug)+p('M35 13l-10 6 10 6M86 9l11 6-9 7','none','stroke="'+red+'" stroke-width="3.8"')+
-   p('M92 58l5-3M92 66l5-3M92 74l5-3');
- };
- const embedded=()=>slab(16,54,75,19,10,41,mint,shade)+p('M17 59h68v30H17Z',mint)+
-  p('M42 68H31v10H21M42 77l-5 5v6M61 73h9l6-6h7M61 81h11l6 5')+
-  many(3,i=>p('M'+(42+i*8)+' 61v26M36 '+(67+i*6)+'h30'))+
-  r(40,64,22,19,3,ink)+r(45,68,12,10,2,ivory)+
-  many(4,i=>r(25+i*15,92,7,8,1,gold))+led(26,66,red)+led(80,78)+
-  r(94,23,6,31,2,ink)+c(97,22,5,red)+r(89,49,15,14,2,gold)+
-  group(p('M23 23Q48-1 73 23M31 31Q48 15 65 31M40 39q8-8 16 0','none','stroke-width="6" stroke="'+shade+'"')+
-   c(48,48,4.6,gold),'class="cc-blink"');
- const intelligence=()=>{
-  const grid=p('M-35 0h70M0-35v70M-29-19Q0-9 29-19M-29 19Q0 9 29 19M0-35C-23-29-23 29 0 35C23 29 23-29 0-35Z','none','stroke="'+shade+'" stroke-width="1.8"');
-  return slab(38,97,42,10,6,5,mint,ivory)+p('M59 92V77h10v15',gold)+
-   p('M32 18C-8 47 31 111 83 76','none','stroke-width="5"')+
-   move(63,47,c(0,0,35,mint)+group(grid,'transform="rotate(-14)"'))+
-   p('M37 40L56 25l33 10-32 24-20-19','none','stroke-width="2.8"')+
-   c(37,40,4,gold)+c(56,25,4,ivory)+led(89,35,red,5)+c(57,59,4,gold)+
-   c(86,75,16,ivory)+c(86,75,8,red)+p('M86 54v12M86 84v12M65 75h12M95 75h12');
- };
- const governance=()=>{
-  const pan=move(0,0,p('M0 0l-18 35h36Z','none','stroke-width="2"')+p('M-20 35h40c-3 20-37 20-40 0Z',gold)+p('M-13 40h26','none','stroke="'+ivory+'"'));
-  return slab(36,95,49,9,6,8,mint,shade)+p('M48 95l10-10h12l10 10Z',gold)+r(59,21,10,65,4,ivory)+
-   p('M23 36Q36 26 64 31Q92 26 105 36','none','stroke-width="5"')+
-   move(24,35,pan)+move(104,35,pan)+c(64,30,7,gold)+c(64,14,5,red)+
-   p('M64 44q8 7 18 7v12q0 15-18 23Q46 78 46 63V51q10 0 18-7Z',shade)+
-   rays('M55 64l6 6 12-14',ivory);
- };
- const enterprise=()=>{
-  const tower=(x,y,w,h,paint,n)=>slab(x,y,w,11,7,h,ivory,paint)+
-   many(n,j=>many(2,i=>r(x+5+i*(w-5)/2,y+6+j*12,(w-15)/2,5,1,(i+j)%3===1?gold:ivory)));
-  return p('M9 90l38-18 73 13-28 20H36Z',mint)+tower(47,23,31,67,mint,5)+p('M67 15v-6')+led(67,8,red,3)+
-   tower(15,51,26,40,ivory,3)+tower(80,45,24,46,shade,3)+
-   p('M63 52q10 8 23 9v13q0 18-23 30Q40 92 40 74V61q13-1 23-9Z',red)+
-   p('M63 58q7 5 18 7v9q0 15-18 24Z','#842537','stroke="none"')+
-   p('M57 75v-4a6 6 0 0 1 12 0v4',ivory)+r(53,74,20,15,3,gold)+p('M63 80v4');
- };
- return [cloud,brain,checklist,monitor,evidence,specimen,embedded,intelligence,governance,enterprise].map(draw=>
-  group('<ellipse cx="64" cy="102" rx="43" ry="6" fill="'+shade+'" stroke="none" opacity=".15"/>'+draw(),
-   'stroke="'+ink+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"'));
-})();
-
-const lapArtwork=[
- 'laptop wifi network router plug map globe timer',
- 'code cpu split team drive bars folder clock',
- 'shield network filter shieldx lock server log filecheck',
- 'monitor user folder box filter gear log drive',
- 'file filter code alert split lock test gear',
- 'shield tag key lock pen filecheck timer key',
- 'user key team file lock clock split list',
- 'db link key eye atom split log disk',
- 'list network check key truck team test split',
- 'globe lock clock gear key code drive test',
- 'cloud box network user gear line disk cloudcheck',
- 'chart filter split brain network box target eye',
- 'target building book filecheck scale tool gear check',
- 'log server chart alert search shield tool mail',
- 'target drive filecheck clock folder network split file',
- 'shieldx tag search split cpu log balance filecheck',
- 'cpu network key router lock wifi line plug',
- 'map search eye clock split scale target brain',
- 'balance filter book chart shield user filecheck check',
- 'building network shield key cloudcheck monitor scale filecheck'
-].map(row=>row.split(' '));
-
-const moduleArt=[...moduleArtA,...moduleArtB];
-// Reusable artwork for the circuit. The scenery can scale independently of
-// the road surface, car and subject illustration, which retain their proportions.
-function trackLibrary(){
- return `<svg class="art-source" aria-hidden="true" width="0" height="0"><defs>
-   <pattern id="cc-dots" patternUnits="userSpaceOnUse" width="10" height="10">
-    <circle cx="2" cy="2" r=".9" fill="#214838" opacity=".17"/>
-   </pattern>
-   <pattern id="cc-seats" patternUnits="userSpaceOnUse" width="18" height="12">
-    <path fill="#69878a" d="M0 0h18v12H0z"/><path stroke="#335457" d="M0 0h18M0 6h18"/>
-    <path stroke-width="3" stroke-dasharray="3 3" stroke="#e8efe5" d="M0 3h15M3 9h9"/>
-    <path stroke-width="3" stroke="#e4ad54" d="M0 3h3M9 9h3"/>
-    <path stroke-width="3" stroke="#b64250" d="M15 9h3"/>
-   </pattern>
-   <pattern id="cc-check" patternUnits="userSpaceOnUse" width="12" height="12">
-    <rect width="12" height="12" fill="#fff8de"/><path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#203936"/>
-   </pattern>
-   <g id="cc-tree">
-    <ellipse cx="5" cy="9" rx="15" ry="12" fill="#154a43" opacity=".15"/>
-    <path d="M-15 0C-16-6-12-12-7-12C-4-18 5-17 8-12C16-10 18-2 15 3C14 12 7 16 1 14C-6 18-14 11-13 6Q-17 4-15 0Z" fill="currentColor" stroke="#244e42" stroke-width="1.2"/>
-    <path d="M-11 3C-18-5-7-17 1-13C13-10 4 1-1 3Q-5 7-11 3" fill="#fff8ba" opacity=".28"/>
-    <path d="M-10-5Q-8-9-4-9M-1-2l3-1" fill="none" stroke="#fff9c6" opacity=".62" stroke-width="2" stroke-linecap="round"/>
-    <path d="M3 11Q11 10 12 3" fill="none" stroke="#193a34" opacity=".29" stroke-width="3" stroke-linecap="round"/>
-   </g>
-   <g id="cc-stand">
-    <rect x="-20" y="-54" width="56" height="123" fill="#315044" opacity=".2" rx="4"/>
-    <rect x="-28" y="-61" width="56" height="122" fill="#f9f2cc" stroke="#284b47" stroke-width="2" rx="4"/>
-    <rect x="-24" y="-57" width="40" height="114" fill="url(#cc-seats)"/>
-    <path d="M-25-18H20M-25 20H20" fill="none" stroke="#fff4d9" stroke-width="4"/>
-    <rect x="10" y="-59" width="17" height="118" rx="2" fill="#2f6c68"/>
-    <path d="M14-57V56M10-29H27M10 0H27M10 29H27" fill="none" stroke="#98c8af" stroke-width="2"/>
-    <path stroke="#973a43" stroke-width="2" d="M25-59V57"/>
-   </g>
-   <g id="cc-pit">
-    <path d="M-25-53h62V70h-62z" fill="#143b35" opacity=".16"/>
-    <rect x="-34" y="-60" width="62" height="120" rx="2" fill="#f8eaca" stroke="#385452" stroke-width="2"/>
-    <path fill="#8ab4ac" stroke="#33615f" d="M-10-56h34v110h-34z"/>
-    <path d="M-5-56v110M16-56v110M-10-18h34M-10 18h34" fill="none" stroke="#ecf7f2" stroke-width="2.3"/>
-    <path stroke="#477971" stroke-width="2" d="M-8-52v104M21-52v104"/>
-    <path stroke="#354845" d="M-32-39h20M-32-15h20M-32 15h20M-32 39h20" stroke-width="3"/>
-    <path stroke="#b54651" d="M-30-57v114" stroke-width="4"/>
-    <circle cx="6" cy="0" r="8" fill="#d2dfca" stroke="#37625d" stroke-width="1.5"/>
-    <path d="M0-2L12 2M7-6L5 6" stroke="#3d6c64" stroke-width="2"/>
-   </g>
-   <g id="cc-flagpole">
-    <ellipse cx="1" cy="2" rx="6" ry="3" fill="#053b32" opacity=".3"/>
-    <path d="M0 0V-42" stroke="#204741" stroke-width="3" stroke-linecap="round"/>
-    <path d="M1-40Q9-46 17-41T33-42V-22Q24-17 17-21T1-21Z" stroke="#213f39" stroke-width="1.5" fill="url(#cc-check)"/>
-   </g>
-   <g id="cc-pond">
-    <path d="M-6-46Q17-52 28-27C37-9 60-4 49 14Q40 31 9 36Q-51 44-46-7T-6-46Z" fill="#8accc5" stroke="#fcf5d8" stroke-width="9"/>
-    <path d="M-35 11C-53-15-14-56 10-36" fill="none" stroke="#418984" stroke-width="5" opacity=".65"/>
-    <path d="M-22-12q6 4 12 0t12 0M-6-3q5 4 10 0t10 0M11 14q6 4 12 0t12 0" fill="none" stroke="#eef9ed" stroke-width="2.8" stroke-linecap="round"/>
-   </g>
-   <g id="cc-cone">
-    <path fill="#183d35" opacity=".28" d="M-9 0H9L16 7H-6Z"/>
-    <path fill="#e25431" stroke="#903929" d="M-8 3L-2-15H2L8 3Z"/><path d="M-5-5H5" stroke="white" stroke-width="3"/>
-    <rect x="-10" y="2" width="20" height="4" fill="#213f39" rx="1"/>
-   </g>
-   <g id="cc-light">
-    <path fill="#283c3b" d="M-3 0H3V-41H-3z"/><ellipse rx="7" ry="4" fill="#3a544e"/>
-    <rect x="-19" y="-50" width="38" height="14" rx="2" stroke="#48625d" fill="#122f2d" stroke-width="2"/>
-    <path stroke="#fff2c1" stroke-dasharray="3 2" stroke-width="7" d="M-16-43h33"/>
-   </g>
-  </defs></svg>`
-}
-function courseLandscape(i){
- const terrain=[
-  ['#ddebcf','#beddbf','#8ab999','#51957b','#eaad4b'],
-  ['#d6ece6','#b3d9d5','#8ac4bc','#397f79','#f0ba63'],
-  ['#f1e6c6','#e7d6ad','#ddb883','#668e74','#c97d54'],
-  ['#dae9e4','#c5d8d0','#99c2bb','#43887a','#db9a75'],
-  ['#e0e7cd','#cbdbaf','#9bb689','#508576','#e4a539']
- ][Math.floor(i/4)];
- const [ground,grass,fence,pine,fall]=terrain;
- const place=(type,x,y,scale=1,angle=0,col='')=>`<use href="#cc-${type}" transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})" color="${col||pine}"/>`;
- const copse=(x,y,z=1)=>{
-  const colors=[pine,fall,'#71b48f',pine,'#a2c66b','#43937a'];
-  return [[0,0,1],[-22,11,.76],[20,10,.85],[-4,21,.78],[19,-13,.67],[-21,-12,.56]].map(([a,b,c],k)=>
-   place('tree',x+z*a,y+z*b,z*c,(i*13+k*18)%95,colors[(i*5+k)%6])).join('')
- };
- const pool=i%4===0||i%4===2;
- const infield=pool?place('pond',81,510,1.45,16):place('pit',88,514,1.09,25);
- const stand=i%3===1?'pit':'stand';
- const contour=Array.from({length:4},(_,n)=>`<path transform="translate(${-n*11} ${n*6})" d="M5 117C75 74 91 126 69 196S-25 211 5 322M490 342Q410 425 432 518T356 669"/>`).join('');
- return `<svg class="cc-landscape" viewBox="0 0 460 660" preserveAspectRatio="none" aria-hidden="true">
-   <rect width="460" height="660" fill="${ground}"/>
-   <path d="M0 8Q95 12 121 85C145 151 119 163 147 197C176 232 220 195 269 276C307 337 265 390 188 436C125 478 178 589 85 643Q52 663 0 664Z" fill="${grass}"/>
-   <path d="M460 52Q388 16 322 90T355 279Q422 345 369 456T377 668H460Z" fill="${grass}"/>
-   <path d="M0 215Q52 267 6 378M460 358Q374 478 431 648L460 657" fill="${fence}" opacity=".36"/>
-   <rect width="460" height="660" fill="url(#cc-dots)" opacity=".58"/>
-   <g stroke="${fence}" stroke-width="1.4" opacity=".63" fill="none">${contour}</g>
-   <g fill="none" stroke="#fffae1" stroke-width="10" opacity=".84">
-    <path d="M117-4V56Q117 80 98 94L53 128Q38 140 38 162V221M353-5V97L394 151V206Q394 221 425 220L464 220"/>
-    <path d="M335 669V596Q335 577 349 559L387 508H460M10 401L132 466Q180 496 132 578L107 626V664"/>
-   </g>
-   <g stroke="#436f60" stroke-dasharray="4 5" stroke-width="1" fill="none" opacity=".7"><path d="M117-4V56Q117 80 98 94L53 128Q38 140 38 162V221M335 669V596Q335 577 349 559L387 508H460"/></g>
-   ${place(stand,148,138,.99,-20)}
-   ${place(stand==='pit'?'stand':'pit',397,110,.91,-20)}
-   ${copse(42,46,1.06)}${copse(78,174,.80)}${copse(448,196,.95)}
-   ${place('tree',167,44,.88,0,pine)}${place('tree',145,26,.68,10,fall)}
-   ${place('tree',329,53,1.07,14,pine)}${place('tree',332,78,.74,0,'#91b963')}
-   ${infield}${copse(31,454,.9)}${copse(141,585,1.02)}${copse(397,591,1.24)}
-   ${copse(437,470,.68)}${place('tree',61,607,1.25,0,pine)}${place('tree',86,598,.73,0,fall)}
-   ${place('flagpole',209,220,.82)}${place('flagpole',422,434,.80)}
-   ${place('cone',263,388,.8)}${place('cone',249,408,.75)}${place('cone',233,427,.72)}
-   ${place('light',37,238,.76,-9)}${place('light',392,533,.82,6)}
-   <path d="M22 146l10-9M22 156l10-9M404 326l9-8M404 338l9-8M82 377l7-6M127 76l7-6" stroke="#599779" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
- </svg>`
-}
-function circuitStrip(i){
- const id='cc-road-'+i;
- return `<div class="cc-world" aria-hidden="true">
-    ${courseLandscape(i)}
-    <svg class="cc-track" fill="none" aria-hidden="true"><defs><path id="${id}" class="cc-roadpath"/></defs>
-     ${['verge','guard','gravel','kerb','stripes','border','pin','course','wear','tarmac','dashes','trace'].map(c=>'<use href="#'+id+'" class="cc-'+c+'"/>').join('')}
-    </svg>
-    <div class="cc-module-disc">
-     <svg class="cc-module-art" viewBox="0 0 128 116" aria-hidden="true">${moduleArt[i]}</svg>
-    </div>
-    <div class="cc-gridline cc-launch"></div><div class="cc-gridline cc-flagfall"></div>
-    <div class="cc-tower">${'<i></i>'.repeat(5)}</div>
-   </div>`
-}
 function roadmap(){
  const stops=outlines.map((o,i)=>{
-  const laps=data.slice(i*8,i*8+8).map((m,k)=>
-   `<a class="cc-lesson" style="--lap:${k}" href="${materialURL(m,'slides')}" aria-label="Lap ${displayId(m)} · ${esc(m.title)} · Slides">${sym(lapArtwork[i][k])}<b>${displayId(m)}</b><span>${esc(m.title)}</span>${arrow}</a>`
+  const laps=data.slice(i*8,i*8+8).map(m=>
+   `<a class="cc-lesson" href="${materialURL(m,'slides')}" aria-label="Lap ${displayId(m)} · ${esc(m.title)} · Slides"><b>${displayId(m)}</b><span>${esc(m.title)}</span></a>`
   ).join('');
   return `<article class="cc-stop" data-module="${i+1}" aria-labelledby="cc-name-${i}">
-   ${circuitStrip(i)}
+   <div class="cc-track" aria-hidden="true"></div>
    <div class="cc-brief">
     <div class="cc-meta"><b>Module ${i+1}</b><span>${esc(groups[Math.floor(i/4)])}</span></div>
     <h2 id="cc-name-${i}"><a href="${courseURL(i)}">${esc(courseName(i))}</a></h2>
     <p>${esc(o.goal)}</p>
     <div class="cc-lap-label">Laps</div><nav class="cc-grid" aria-label="Module ${i+1} laps">${laps}</nav>
-    <a class="cc-open" href="${courseURL(i)}" aria-label="Open module ${i+1} · ${esc(courseName(i))}">Open module ${i+1} ${arrow}</a>
+    <a class="cc-open" href="${courseURL(i)}" aria-label="Open module ${i+1} · ${esc(courseName(i))}">Open module ${i+1}</a>
    </div></article>`
  }).join('');
  const options=outlines.map((_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(courseName(i))+'</option>').join('');
- return trim+`<div class="cc-circuit">
-  <header class="cc-banner"><h1 aria-label="CyberCraft Roadmap"><a href="#home" title="CyberCraft home">${crescent}Cyber<em>Craft</em></a> <span>Roadmap</span></h1>
-   <div class="cc-total"><span class="cc-flag" aria-hidden="true"></span>20 modules &nbsp; / &nbsp; 160 laps</div></header>
+ return `<div class="cc-circuit">
+  <header class="cc-banner"><h1 aria-label="CyberCraft Roadmap"><a href="#home" title="CyberCraft home">Cyber<em>Craft</em></a> <span>Roadmap</span></h1>
+   <div class="cc-total">20 modules &nbsp; / &nbsp; 160 laps</div></header>
   <nav class="cc-panel" aria-label="Roadmap navigation">
-   <label class="cc-choose"><strong>Module <span id="cc-current">1</span> <small>/ 20</small></strong><span class="cc-chevron"></span>
+   <label class="cc-choose"><strong id="cc-line">Module <span id="cc-current">1</span> <small>/ 20</small></strong>
     <span id="cc-selection"></span><select id="cc-jump" aria-label="Jump to module">${options}</select></label>
-   <label class="cc-filter">${sym('search')}<input type="search" id="query" aria-label="Search modules and laps" placeholder="Find a module or lap"></label>
-   <div class="cc-controls"><button type="button" id="cc-prev" aria-label="Previous module" title="Previous module">${arrow}</button>
-   <button type="button" id="cc-next" aria-label="Next module" title="Next module">${arrow}</button></div>
-   <span id="cc-line" aria-hidden="true"></span></nav>
+   <label class="cc-filter"><input type="search" id="query" aria-label="Search modules and laps" placeholder="Find a module or lap"></label>
+   <div class="cc-controls"><button type="button" id="cc-prev" aria-label="Previous module" title="Previous module">Previous</button>
+   <button type="button" id="cc-next" aria-label="Next module" title="Next module">Next</button></div>
+  </nav>
   <p id="noMatch" role="status" hidden>No matching module or lap. Try a topic or a lap number.</p>
-  <div class="cc-stops">${trackLibrary()}${racer}${stops}</div>
-  <div class="cc-finish"><span class="cc-flag" aria-hidden="true"></span><button type="button" id="cc-top">Back to the start ↑</button></div>
- </div><footer class="subfoot">${credit}<a href="#home">CyberCraft home</a></footer>`+trim
+  <div class="cc-stops">
+   <div class="cc-surface" aria-hidden="true"></div>
+   <img id="cc-car" src="formula.webp" alt="" width="156" height="420" draggable="false" fetchpriority="high">
+   ${stops}
+  </div>
+  <div class="cc-finish"><button type="button" id="cc-top">Back to the start</button></div>
+ </div><footer class="subfoot"><span>Designed by <b>ADNAN BASHIR</b></span><a href="#home">CyberCraft home</a></footer>`
 }
 let closeRoadmap, returnModule=0, roadQuery='';
 function bindRoadmap(){
  const list=document.querySelector('.cc-stops'),stops=all('.cc-stop',list),panel=document.querySelector('.cc-panel');
- const jump=by('cc-jump'),car=by('cc-car'),prev=by('cc-prev'),next=by('cc-next'),query=by('query'),line=by('cc-line');
+ const jump=by('cc-jump'),car=by('cc-car'),prev=by('cc-prev'),next=by('cc-next'),query=by('query'),surface=list.querySelector('.cc-surface');
  let rows=[],active=-1,frame=0;
  const controller=new AbortController(),signal=controller.signal;
  const motion=()=>media.matches?'instant':'smooth';
@@ -1888,23 +1414,40 @@ function bindRoadmap(){
   const y=scrollY+el.getBoundingClientRect().top-panel.offsetHeight-6;
   window.scrollTo({top:Math.max(0,y),behavior})
  }
+ // Centre of the asphalt at 50 px intervals in the 1024 × 1100 aerial image.
+ // Reflect the samples at each end so the car turns smoothly across joins.
+ const centre=[602,600,596,588,570,538,493,442,393,348,305,274,264,280,322,380,436,485,534,583,626,654,663];
+ function racingLine(t){
+  const last=centre.length-1;
+  const index=Math.min(last-1,Math.floor(t*last)),u=t*last-index;
+  const a=centre[index],b=centre[index+1];
+  const da=index?(b-centre[index-1])/2:0;
+  const db=index+1<last?(centre[index+2]-a)/2:0;
+  const c=3*(b-a)-2*da-db,d=2*(a-b)+da+db;
+  return {x:a+u*(da+u*(c+u*d)),slope:last*(da+u*(2*c+3*d*u))}
+ }
+ let width=0,tiles=[];
  function layout(){
-  const visible=stops.filter(el=>!el.hidden);
-  const base=list.getBoundingClientRect().top;
-  rows=visible.map((el,j)=>{
-   const i=Number(el.dataset.module)-1,track=el.querySelector('.cc-track'),rect=track.getBoundingClientRect();
-   const w=rect.width,h=rect.height,mid=w/2,direction=i%2?-1:1;
-   const bend=Math.max(0,Math.min(w*.276,mid-(w<135?21:47)))*direction;
-   // Vary the lead-in and exit to create broad turns and tighter hairpins.
-   const peak=[.52,.47,.55,.49,.45][i%5];
-   const x=mid+bend,turn=h*peak,tail=h-turn;
-   return {el,i,w,h,mid,peak,bend,top:rect.top-base,path:track.querySelector('.cc-roadpath'),trace:track.querySelector('.cc-trace'),
-    d:`M${mid} 0C${mid} ${turn/3} ${x} ${2*turn/3} ${x} ${turn}C${x} ${turn+tail/3} ${mid} ${turn+2*tail/3} ${mid} ${h}`}
+  const bounds=list.getBoundingClientRect();
+  rows=stops.filter(el=>!el.hidden).map(el=>{
+   const rect=el.querySelector('.cc-track').getBoundingClientRect();
+   return {el,i:Number(el.dataset.module)-1,top:rect.top-bounds.top,h:rect.height}
   });
-  rows.forEach(({el,path,bend,d},j)=>{
-   el.classList.toggle('cc-first',!j);el.classList.toggle('cc-last',j===rows.length-1);
-   path.setAttribute('d',d)
-  });
+  width=surface.getBoundingClientRect().width;
+  // Keep the asphalt continuous across module boundaries, including after
+  // a search or text reflow. Alternate the direction at the two apexes.
+  tiles=[];
+  if(width>0&&rows.length){
+   const scale=Math.max(width*1.18,Math.sqrt(width*410));
+   const lengths=[1,.96,1.09,1.04,.94,1.12];
+   for(let top=0;top<bounds.height;){
+    const h=Math.round(scale*lengths[tiles.length%lengths.length]);
+    tiles.push({top,h,flip:tiles.length%2===1});top+=h
+   }
+   car.style.width=Math.max(14,Math.min(40,width*.079))+'px'
+  }
+  const strips=tiles.map(({top,h})=>`<div style="top:${top}px;height:${h+1}px"></div>`).join('');
+  if(surface.innerHTML!==strips)surface.innerHTML=strips;
   car.hidden=!rows.length;by('noMatch').hidden=!!rows.length;
   document.querySelector('.cc-finish').hidden=!rows.length;
   active=-1;paint()
@@ -1912,38 +1455,29 @@ function bindRoadmap(){
  function paint(){
   frame=0;
   if(!rows.length){
-   prev.disabled=next.disabled=true;by('cc-current').textContent='–';by('cc-selection').textContent='';line.style.transform='scaleX(0)';return
+   prev.disabled=next.disabled=true;by('cc-current').textContent='–';by('cc-selection').textContent='';return
   }
   const rect=list.getBoundingClientRect(),anchor=panel.offsetHeight+(innerHeight-panel.offsetHeight)*.46;
-  // Leave the start lights visible, and bring the car right up to the
-  // finish flag when the document reaches the bottom.
-  const margin=car.offsetHeight/2+24;
+  const margin=car.offsetHeight/2+10;
   const toFinish=document.documentElement.scrollHeight-innerHeight-scrollY;
-  const towardsEnd=Math.max(0,Math.min(1,1-toFinish/Math.min(innerHeight*.40,rows[rows.length-1].h*.55)));
+  const towardsEnd=document.documentElement.scrollHeight<=innerHeight?0:Math.max(0,Math.min(1,1-toFinish/Math.min(innerHeight*.40,rows[rows.length-1].h*.55)));
   const follow=anchor-rect.top;
   const y=Math.max(margin,Math.min(rect.height-margin,follow+(rect.height-margin-follow)*towardsEnd));
   let j=rows.findIndex(row=>y<row.top+row.h);
   if(j<0)j=rows.length-1;
-  const row=rows[j],{i,mid,bend,peak,h,top}=row;
+  const {i}=rows[j];
   if(active!==j){
    active=j;prev.disabled=!j;next.disabled=j===rows.length-1;
    jump.value=String(i+1);by('cc-current').textContent=i+1;by('cc-selection').textContent=courseName(i);
-   rows.forEach((r,k)=>{
-    r.el.classList.toggle('is-current',k===j);
-    r.trace.style.clipPath=k<j?'none':'inset(0 0 100% 0)'
-   })
+   rows.forEach((r,k)=>r.el.classList.toggle('is-current',k===j))
   }
-  const t=Math.max(0,Math.min(1,(y-top)/h)),first=t<peak;
-  const u=first?t/peak:(1-t)/(1-peak);
-  const x=mid+bend*u*u*(3-2*u);
-  const dx=6*bend*u*(1-u)/(h*(first?peak:peak-1));
-  car.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-Math.atan(dx)}rad)`;
-  row.trace.style.clipPath='inset(0 0 '+(100-t*100)+'% 0)';
-  const progress=i===19&&towardsEnd>=.995?1:!i&&scrollY<1?0:(i+t)/20;
-  line.style.transform='scaleX('+progress+')';
-  for(const r of rows){
-   if(r.top+rect.top<innerHeight-40&&r.top+rect.top+r.h>0)r.el.classList.add('cc-arrived')
-  }
+  const tile=tiles.find(t=>y<t.top+t.h);
+  if(!tile)return;
+  const t=(y-tile.top)/tile.h;
+  const line=racingLine(tile.flip?1-t:t);
+  const x=line.x*width/1024;
+  const dx=line.slope*width/(1024*tile.h)*(tile.flip?-1:1);
+  car.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-Math.atan(dx)}rad)`
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
  const searchIndex=stops.map((el,i)=>({
@@ -1979,7 +1513,7 @@ function bindRoadmap(){
  };
  by('cc-top').onclick=()=>{query.value='';searchMap('',false);window.scrollTo({top:0,behavior:motion()})};
  const resize=new ResizeObserver(layout);
- resize.observe(list);resize.observe(panel);
+ resize.observe(list);resize.observe(panel);resize.observe(surface);
  window.addEventListener('resize',layout,{signal});
  window.addEventListener('scroll',schedule,{passive:true,signal});
  query.value=roadQuery;searchMap(roadQuery,false);
