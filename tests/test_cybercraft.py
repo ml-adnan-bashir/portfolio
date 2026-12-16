@@ -1,4 +1,4 @@
-"""Exercise CyberCraft navigation offline at phone and desktop widths."""
+"""Exercise the CyberCraft board, track and readers at phone and desktop widths."""
 import os
 import re
 import shutil
@@ -23,6 +23,35 @@ window.addEventListener('load', () => {
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     layout();
   };
+  const checkLaps = (container, module) => {
+    const lessons = container.querySelectorAll('a.cc-lesson');
+    check(lessons.length === 8, 'Expected 8 links in module ' + module);
+    lessons.forEach((lesson, j) => {
+      const id = module + '.' + (j+1);
+      check(lesson.offsetWidth && lesson.innerText.match(/\d+\.\d+/)?.[0] === id,
+            'Missing or padded number ' + id);
+      check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
+    });
+  };
+  const space = n => find('#cc-board button[data-space="' + n + '"]');
+  const position = n => {
+    const selected = document.querySelectorAll('#cc-board button[aria-current="step"]');
+    check(selected.length === 1 && selected[0] === space(n), 'Expected piece at ' + n);
+    const detail = find('#cc-board-detail');
+    check(detail?.querySelector('a.cc-open[href="#module/' + n + '"]')?.offsetWidth,
+          'Wrong module link on space ' + n);
+    checkLaps(detail, n);
+    layout();
+  };
+  const roll = from => {
+    const button = find('#cc-roll');
+    check(button?.offsetWidth && !button.disabled, 'Cannot roll at ' + from);
+    button.click();
+    const dice = [...document.querySelectorAll('.cc-die')].map(d => Number(d.dataset.value));
+    check(dice.length === 2 && dice.every(d => Number.isInteger(d) && d >= 1 && d <= 6),
+          'Expected two six-sided dice');
+    position(Math.min(20, from + dice[0] + dice[1]));
+  };
   try {
     const start = find('a.start[href="#roadmap"]');
     check(start?.offsetWidth, 'Missing roadmap start link');
@@ -31,6 +60,28 @@ window.addEventListener('load', () => {
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
+    check(document.querySelectorAll('#cc-board button[data-space]').length === 20,
+          'Expected 20 board spaces');
+    position(1);
+    roll(1);
+    find('#cc-reset').click();
+    position(1);
+    for (let n = 1; n <= 20; n++) {
+      check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
+      space(n).click();
+      position(n);
+    }
+    space(19).click();
+    roll(19);
+    find('#cc-reset').click();
+    position(1);
+    space(7).click();
+    go(find('#cc-board-detail a.cc-lesson[href^="#7.2/"]').hash);
+    check(find('.reading b')?.innerText.trim() === '7.2', 'Wrong board lap');
+    go(find('.reader a[href="#roadmap"]').hash);
+    position(7);
+    go(find('a[href="#track"]').hash);
+    check(find('a[href="#roadmap"]')?.offsetWidth, 'Missing return link from track to board');
     const stops = document.querySelectorAll('article.cc-stop');
     check(stops.length === 20, 'Expected 20 modules, found ' + stops.length);
     const images = document.querySelectorAll('.cc-stops img');
@@ -42,15 +93,8 @@ window.addEventListener('load', () => {
       const tracks = stop.querySelectorAll('div.cc-track');
       check(tracks.length === 1 && tracks[0].offsetWidth > 0 && tracks[0].offsetHeight > 0,
             'Missing road in module ' + (i+1));
-      const lessons = stop.querySelectorAll('a.cc-lesson');
       check(stop.querySelector('a[href="#module/' + (i+1) + '"]'), 'Missing module link ' + (i+1));
-      check(lessons.length === 8, 'Expected 8 links in module ' + (i+1));
-      lessons.forEach((lesson, j) => {
-        const id = (i+1) + '.' + (j+1);
-        check(lesson.offsetWidth && lesson.innerText.match(/\d+\.\d+/)?.[0] === id,
-              'Missing or padded number ' + id);
-        check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
-      });
+      checkLaps(stop, i+1);
     });
     const jump = find('select#cc-jump');
     check(jump?.options.length === 20 &&
@@ -70,6 +114,7 @@ window.addEventListener('load', () => {
       if (count === 1) check(shown[0].querySelector('a[href="#module/20"]'), 'Wrong module for 20.8');
       layout();
     }
+    go(find('a[href="#roadmap"]').hash);
     for (const hash of ['#module/1', '#course/01']) {
       go(hash);
       const entries = document.querySelectorAll('section.module');
@@ -91,9 +136,10 @@ window.addEventListener('load', () => {
       check(title && !/\b(?:lap\s+0\d|0\d+\.\d+|\d+\.0\d+)\b/i.test(title),
             'Missing or padded lap title at ' + hash);
     }
+    go('#track');
     for (const module of [12,20,1]) {
       go('#module/' + module);
-      go('#roadmap');
+      go('#track');
       const section = find('.cc-stop.is-current');
       check(section?.dataset.module === String(module), 'Lost position for module ' + module);
       check(find('#cc-jump').value === String(module), 'Unmatched navigator value');
