@@ -77,11 +77,14 @@ def describe(pdf, url, title=None):
         if name == credit:
             credit = ''
     year = ''
-    if not title and re.search(r'(?:^|/)research/', url):
-        match = re.search(r'\s+\(?((?:19|20)\d\d)\)?$', clean)
-        if match:
-            year = match[1]
-            name = re.sub(r'\s+\(?'+year+r'\)?$', '', name) or name
+    if re.search(r'(?:^|/)research/', url):
+        # Prefer an explicit filename year. Never substitute PDF creation time.
+        year_pattern = r'(?:^|\s)\(?((?:19|20)\d{2})\)?(?=\s|$)'
+        years = re.findall(year_pattern, clean) or re.findall(year_pattern, name)
+        if years:
+            year = years[-1]
+            if name == clean:
+                name = re.sub(rf'^(?:\(?{year}\)?\s+)|(?:\s+\(?{year}\)?)$', '', name).strip() or name
     return {'title': name, 'credit': credit, 'year': year}
 
 
@@ -91,7 +94,10 @@ def pdf_card(details, url, thumbnail, *, category='', folder='', info='', rank=0
     wrapper, link, save = (('shelf-card', 'shelf-open', 'shelf-save') if shelf else
                            ('research-paper', 'paper-open', 'paper-download'))
     attrs = f' data-category="{escape(category)}"' if shelf else ''
-    attrs += f' data-upload-rank="{int(rank)}"'
+    if shelf:
+        attrs += f' data-upload-rank="{int(rank)}"'
+    else:
+        attrs += f' data-publication-year="{int(details.get("year") or 0)}"'
     href = quote(url)
     title = escape(details['title'])
     subtitle = escape(details.get('subtitle', ''))

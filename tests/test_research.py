@@ -43,6 +43,18 @@ class ResearchTests(unittest.TestCase):
         self.assertIn('A &amp; B #1', html)
         self.assertEqual(cover.call_count, 2)
 
+    @patch('research.make_cover', return_value=False)
+    @patch('pdf_cards.pdf_metadata', return_value={})
+    def test_publication_year_ties_and_undated_papers(self, metadata, cover):
+        for name in ['Beta_2021', 'Zeta_2024', 'Alpha_2021', 'Undated', '2008_Early']:
+            self.upload('research/' + name + '.pdf', name.encode())
+        html = research_papers(self.site, [])
+        titles = ['Zeta', 'Alpha', 'Beta', 'Early', 'Undated']
+        positions = [html.index(f'<strong>{title}</strong>') for title in titles]
+        self.assertEqual(positions, sorted(positions))
+        self.assertEqual(html.count('data-publication-year="2021"'), 2)
+        self.assertNotIn('data-upload-rank', html)
+
     def test_replaced_and_removed_uploads(self):
         def render(pdf, preview):
             preview.write_bytes(b'image')

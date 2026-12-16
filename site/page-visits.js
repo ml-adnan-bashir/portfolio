@@ -10,7 +10,9 @@
     frame.id = 'portfolio-header-frame';
     frame.title = 'Portfolio navigation';
     const group = location.pathname.match(/\/(research-apps|lecture-apps|apps|Almari)\//);
-    frame.src = new URL('portfolio-header.html?v=collections-3#' + (group?.[1]==='Almari'?'apps':group?.[1]||'home'), site);
+    const course = /\/lecture-apps\/cybercraft\/(?:index\.html)?$/.test(location.pathname);
+    const section = course ? 'cybercraft' : group?.[1]==='Almari'?'apps':group?.[1]||'home';
+    frame.src = new URL('portfolio-header.html?v=collections-4#' + section, site);
     document.documentElement.dataset.portfolioBand = '';
     document.getElementById('portfolio-home-band')?.remove();
     document.body.prepend(frame);

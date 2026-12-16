@@ -51,11 +51,11 @@ python3 -m unittest discover -s tests -v
 
 ## Display order
 
-The App Store, Reading Room and Research show the latest uploads first. Replacing a file moves it up. Files uploaded together are listed alphabetically. Lecture Apps keeps courses together and puts the course with the most recent upload first. All projects lists apps across courses in a single grid.
+The App Store and Reading Room show the latest uploads first. Replacing a file moves it up. Files uploaded together are listed alphabetically. Lecture Apps keeps courses together and puts the course with the most recent upload first. All projects lists apps across courses in a single grid.
 
-Each collection has its own **Sort by** menu. Use **Arrange tabs** in the top navigation to move tabs up or down. Both choices are saved in the current browser.
+Research shows the latest publication year first. Undated PDFs follow the dated papers. Each collection has its own sort menu, saved in the current browser. The header keeps a consistent order.
 
-Home features CyberCraft while its course is available in `site/lecture-apps/cybercraft/`. The PDF Showcase remains independent.
+CyberCraft has a dedicated header link and Home feature. Its original `site/lecture-apps/cybercraft/` URL remains valid and it no longer counts as an App Store listing. The PDF Showcase remains independent.
 
 ## Ownership and usage
 

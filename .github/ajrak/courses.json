@@ -5,8 +5,7 @@
       ["CS344", "Artificial Intelligence", "BS Cyber Security", "Search, reasoning and machine learning for intelligent agents."],
       ["CS260", "Computer Networks", "BS Cyber Security", "How data moves across networks, from applications to routing and reliable delivery."],
       ["CY752", "Cloud Computing Security", "MS Cyber Security", "Identity, isolation, encryption and monitoring in cloud environments."],
-      ["CS630", "Cloud Computing", "MS Computer Science", "Virtualization, cloud architecture and the design of scalable services."],
-      ["CF212", "Digital Systems Lab", "Undergraduate", "Design and testing of digital logic circuits."]
+      ["CS630", "Cloud Computing", "MS Computer Science", "Virtualization, cloud architecture and the design of scalable services."]
     ]
   },
   {

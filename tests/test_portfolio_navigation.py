@@ -21,24 +21,12 @@ CHECK = """
     check(document.documentElement.scrollWidth <= innerWidth, 'Overflow on ' + id);
   };
   try {
-    const tabs = all('header nav a');
+    const tabs = all('header nav a[href^="#"]');
     check(tabs.map(a => a.textContent.trim()).join('|') ===
           'Home|App Store|Reading Room|Research|Teaching|About', 'Wrong tabs');
-    const arrange = document.querySelector('header .arrange-tabs');
-    arrange.click();
-    const editor = document.querySelector('.tab-editor[open]');
-    check(editor && editor.querySelectorAll('li').length === tabs.length, 'Missing tab editor');
-    editor.querySelector('[aria-label="Move App Store up"]').click();
-    check(editor.querySelector('li span').textContent === 'App Store', 'Tab did not move');
-    editor.querySelector('.tab-save').click();
-    check(document.querySelector('header nav a') === tabs[1], 'Wrong navigation order');
-    if (editor.open) editor.close();
-    arrange.click();
-    const reset = document.querySelector('.tab-editor[open]');
-    reset.querySelector('.tab-reset').click();
-    reset.querySelector('.tab-save').click();
-    if (reset.open) reset.close();
-    check(document.querySelector('header nav a') === tabs[0], 'Could not reset tabs');
+    check(!document.querySelector('header .arrange-tabs, .tab-editor'), 'Public tab editor');
+    check(!/Digital Systems Lab|CF212/i.test(document.getElementById('teaching').textContent),
+          'Unlisted course on teaching page');
     const brand = document.querySelector('header .brand');
     const signature = brand.querySelector('.signature');
     const size = element => parseFloat(getComputedStyle(element).fontSize);
@@ -60,9 +48,15 @@ CHECK = """
     }
     go('home');
     check(brand.contains(signature) && !brand.inert, 'Signature did not return');
-    const craft = document.querySelector('#lecture-apps a[href$="cybercraft/index.html"]');
+    const craft = document.querySelector('header nav .cybercraft-tab');
     const feature = document.querySelector('#home .course-feature');
-    if (craft) check(feature?.href === craft.href, 'CyberCraft feature target');
+    check(craft?.href.endsWith('/cybercraft/index.html') && craft.href === feature?.href, 'CyberCraft navigation');
+    check(craft.querySelector('img[alt="CyberCraft"]') && craft.offsetWidth > 90, 'Missing CyberCraft wordmark');
+    check(!all('#lecture-apps a,#apps a,#all-projects a').some(a => a.href.includes('cybercraft')), 'Duplicate course tile');
+    check(craft.getBoundingClientRect().right <= innerWidth, 'CyberCraft overflows the header');
+    const signatureRect = brand.getBoundingClientRect();
+    const craftRect = craft.getBoundingClientRect();
+    check(signatureRect.right <= craftRect.left || signatureRect.bottom <= craftRect.top, 'Overlapping header brands');
     const collate = new Intl.Collator('en', {sensitivity:'base', numeric:true});
     const sorts = all('.upload-sort');
     for (const sort of sorts) {
@@ -74,12 +68,14 @@ CHECK = """
         for (const grid of page.querySelectorAll('.grid,.shelf-grid,.research-pdfs')) {
           const cards = [...grid.children];
           const title = c => c.querySelector('strong').textContent;
-          const rank = c => Number(mode === 'oldest' && c.dataset.oldest || c.dataset.uploadRank);
+          const rank = c => page.id === 'research'
+            ? Number(c.dataset.publicationYear)
+            : Number(mode === 'oldest' && c.dataset.oldest || c.dataset.uploadRank);
           cards.slice(1).forEach((card, i) => {
             const prev = cards[i];
             if (mode === 'newest' || mode === 'oldest') {
               if (rank(card)) check(mode === 'newest' ? rank(prev) >= rank(card) : rank(prev) <= rank(card),
-                                    'Incorrect upload order on ' + page.id);
+                                    'Incorrect date order on ' + page.id);
             } else check(collate.compare(title(prev),title(card)) * (mode === 'az' ? 1 : -1) <= 0,
                          'Incorrect alphabetical order on ' + page.id);
           });
@@ -103,6 +99,8 @@ CHECK = """
     };
     go('research');
     checkCards('#research .research-paper');
+    const years = all('#research .research-paper').map(p => Number(p.dataset.publicationYear));
+    check(years.every((year,i) => year >= 0 && (!i || years[i-1] >= year)), 'Publication years out of order');
     check(all('.intro .research-summary p').length === 3, 'Missing research summary');
     check(all('#research a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');
@@ -174,7 +172,7 @@ CHECK = """
 class PortfolioNavigationTests(unittest.TestCase):
     def test_pages(self):
         css = (SITE / "ajrak/portfolio.css").read_text()
-        js = (SITE / "ajrak/tabs.js").read_text() + "\n" + (SITE / "ajrak/portfolio.js").read_text()
+        js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
             content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">""")

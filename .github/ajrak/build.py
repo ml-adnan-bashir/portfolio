@@ -299,11 +299,14 @@ def teaching_history():
     return ''.join(result)
 
 
-def sort_control():
-    return ('<label class="sort-control">Sort by '
+def sort_control(*, publications=False):
+    label = 'Sort papers by ' if publications else 'Sort by '
+    newest = 'Latest publication' if publications else 'Newest first'
+    oldest = 'Earliest publication' if publications else 'Oldest first'
+    return (f'<label class="sort-control">{label}'
             '<select class="upload-sort" autocomplete="off">'
-            '<option value="newest">Newest first</option>'
-            '<option value="oldest">Oldest first</option>'
+            f'<option value="newest">{newest}</option>'
+            f'<option value="oldest">{oldest}</option>'
             '<option value="az">Title A–Z</option>'
             '<option value="za">Title Z–A</option></select></label>')
 
@@ -316,13 +319,13 @@ def latest(apps):
     return max((e['rank'] for e in apps), default=0)
 
 
-def featured_course(entries):
-    """Only feature a visible course, so moves or removals never leave a dead link."""
-    course = next((e for e in entries if e['path'].removeprefix('../') ==
-                   'lecture-apps/cybercraft/index.html'), None)
-    if not course:
+CYBERCRAFT = 'lecture-apps/cybercraft/index.html'
+WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft.svg" alt="CyberCraft" width="5081" height="917">'
+
+
+def featured_course(url):
+    if not url:
         return ''
-    url = quote(course['path'])
     return (
         f'<a class="course-feature" href="{url}">'
         '<svg class="feature-trim" aria-hidden="true" width="28" height="100%">'
@@ -333,7 +336,7 @@ def featured_course(entries):
         '<path d="M41 28 28 41l13 13m6-26 13 13-13 13M44 32v18"/>'
         '<circle cx="44" cy="60" r="2"/></svg>'
         '<span class="course-caption"><span class="kicker">Featured</span>'
-        '<strong>CyberCraft</strong>'
+        f'<strong>{WORDMARK}</strong>'
         '<span>160 interactive modules in networks, software, AI and cybersecurity.</span></span>'
         '<span class="feature-go">Explore courses <span aria-hidden="true">↗</span></span></a>'
     )
@@ -440,6 +443,13 @@ def build(site):
     almari_visible = {p.resolve().relative_to(root.resolve()).as_posix() for p in visible_almari_paths(root, canonical_paths)}
     visible_entries = [e for e in entries if not catalog_hidden(repo_path(e)) and
                        (e['group'] != 'Almari' or repo_path(e) in almari_visible)]
+    # CyberCraft has a dedicated navigation link. Retain the source URL and
+    # legacy route, but omit it from the grids, counts and course jump list.
+    course = next((e for e in visible_entries if e['path'].removeprefix('../') == CYBERCRAFT), None)
+    craft_url = quote(course['path']) if course else ''
+    craft_tab = (f'<a class="cybercraft-tab" href="{craft_url}">{WORDMARK}</a>' if craft_url else '')
+    shell = shell.replace('@@COURSE-TAB@@', craft_tab)
+    visible_entries = [e for e in visible_entries if e is not course]
     ranks = upload_ranks(root, (site / e['path'] for e in visible_entries))
     for entry in visible_entries:
         entry['rank'] = ranks[site / entry['path']]
@@ -459,7 +469,7 @@ def build(site):
     titles = app_titles(entries)
     data = json.dumps(titles, separators=(',', ':')).replace('<', r'\u003c')
     header += f'<script type="application/json" id="app-titles">{data}</script>'
-    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/tabs.js?v=1"></script><script data-portfolio-type src="ajrak/header-size.js?v=app-titles-2"></script></body></html>')
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=course-nav-1"></script></body></html>')
     for entry in entries:
         if entry['redirect']:
             continue
@@ -472,7 +482,9 @@ def build(site):
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
         section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=collections-3#{section}"></iframe>'.encode()
+        if entry is course:
+            section = 'cybercraft'
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=collections-4#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
@@ -490,7 +502,7 @@ def build(site):
         return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases,
                     rank=e['rank'])
     combined = sorted(bygroup['Apps'] + bygroup['Almari'], key=app_key)
-    fragments = {'FEATURE-COURSE': featured_course(visible_entries)}
+    fragments = {'FEATURE-COURSE': featured_course(craft_url)}
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
     def course_id(code): return 'course-'+(slug(code) or hashlib.sha256(code.encode()).hexdigest()[:8])
@@ -545,7 +557,7 @@ def build(site):
     fragments['PAPERS'] = papers
     if papers:
         shell = shell.replace('<div id="papers" class="research-pdfs">',
-                              sort_control() + '<div id="papers" class="research-pdfs">', 1)
+                              sort_control(publications=True) + '<div id="papers" class="research-pdfs">', 1)
     add_study_shelf(site, teaching, fragments)
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
@@ -563,6 +575,8 @@ def build(site):
     routes={'about':'about','research':'research','teaching':'teaching','projects':'all-projects', **{g:g for g in GROUPS},'almari':'apps'}
     for filename,route in routes.items():
         aliases={'papers':'research/papers','mathematics':'research','journey':'about/journey',**{c:'lecture-apps/'+course_id(c) for c in courses}}
+        if course:
+            aliases['cybercraft'] = 'cybercraft'
         redirects=json.dumps(aliases,ensure_ascii=True).replace('<','\\u003c')
         dest='index.html#'+route
         (site/(filename+'.html')).write_text(f'<!doctype html><meta charset="utf-8"><title>{escape(route)}</title><script>const anchors={redirects};location.replace("index.html"+location.search+"#"+(Object.hasOwn(anchors,location.hash.slice(1))?anchors[location.hash.slice(1)]:{json.dumps(route)}))</script><noscript><meta http-equiv="refresh" content="0;url={dest}"></noscript><a href="{dest}">Open portfolio</a>')
