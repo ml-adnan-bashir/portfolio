@@ -34,6 +34,19 @@ window.addEventListener('load', () => {
   };
   const space = n => find('#cc-board button[data-space="' + n + '"]');
   const section = n => find('#cc-board-detail section.cc-stop[data-module="' + n + '"]');
+  const overview = () => {
+    const width = find('.cc-board-page').getBoundingClientRect().width;
+    check(find('#cc-board').getBoundingClientRect().width >= width * .95, 'Overview is too narrow');
+    const colors = ['#9f3746','#c2603c','#db9b37','#32837c','#174e48'];
+    const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
+    for (let n = 1; n <= 20; n++) {
+      const name = space(n).querySelector('.cc-space-name');
+      check(name?.getBoundingClientRect().width && name.textContent.trim() === section(n).querySelector('h2').textContent.trim(),
+            'Missing or incorrect overview label ' + n);
+      check(zone(space(n)) === colors[Math.floor((n-1)/4)] && zone(section(n)) === zone(space(n)),
+            'Incorrect board or module color ' + n);
+    }
+  };
   const position = n => {
     const selected = document.querySelectorAll('#cc-board button[aria-current="step"]');
     check(selected.length === 1 && selected[0] === space(n), 'Expected board space ' + n);
@@ -51,6 +64,14 @@ window.addEventListener('load', () => {
     section(n).scrollIntoView({block:'start', behavior:'instant'});
     window.dispatchEvent(new Event('scroll'));
     position(n);
+    if (innerWidth > 900 && n > 1) {
+      const board = find('#cc-board').getBoundingClientRect();
+      const page = find('.cc-board-page').getBoundingClientRect();
+      const text = section(n).getBoundingClientRect();
+      check(Math.abs(board.width / page.width - .25) < .04 && board.right <= text.left + 1 &&
+            text.width >= .65 * page.width && board.top >= -1 && board.bottom <= innerHeight + 1,
+            'Incorrect docked layout at module ' + n);
+    }
   };
   try {
     const start = find('a.start[href="#roadmap"]');
@@ -68,6 +89,7 @@ window.addEventListener('load', () => {
     check(document.querySelectorAll('#cc-board-detail section.cc-stop').length === 20,
           'Expected all 20 modules on the page');
     position(1);
+    overview();
     for (let n = 1; n <= 20; n++) {
       check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
       check(section(n)?.querySelector('a.cc-open[href="#module/' + n + '"]')?.offsetWidth,
@@ -76,6 +98,9 @@ window.addEventListener('load', () => {
       scrollToModule(n);
     }
     for (const n of [19,18,12,6,2,1]) scrollToModule(n);
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event('scroll'));
+    overview();
     const query = find('#cc-find');
     check(query, 'Missing module and lap search');
     query.value = '20.8';
