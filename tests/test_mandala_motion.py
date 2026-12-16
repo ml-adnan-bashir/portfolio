@@ -18,6 +18,14 @@ CHECK = """
   const check = (ok, message) => { if (!ok) throw Error(message) };
   const same = (a,b) => ['x','y','width','height'].every(k => Math.abs(a[k]-b[k]) < 1);
   const go = id => { location.hash=id; route(); };
+  const signature = document.querySelector('.signature');
+  const sampleName = progress => {
+    const move = signature.getAnimations()[0];
+    check(move, 'Missing signature motion');
+    move.pause();
+    move.currentTime = move.effect.getTiming().duration * progress;
+    return signature.getBoundingClientRect();
+  };
   const sample = progress => {
     const move = disc.getAnimations()[0];
     check(move, 'Missing movement');
@@ -51,6 +59,22 @@ CHECK = """
     check(same(corner,box()), 'Corner moved between short and scrolling sections');
     go('home');
     check(same(corner,sample(0)) && same(home,sample(1)), 'Jump returning Home');
+    const top = signature.getBoundingClientRect();
+    go('about');
+    check(same(top,sampleName(0)), 'Signature jumped on the way down');
+    const mid = sampleName(.35);
+    check(mid.top > top.top, 'Signature did not travel down');
+    go('home');
+    check(same(mid,sampleName(0)), 'Signature jumped on reversal');
+    check(same(top,sampleName(1)), 'Signature missed the header');
+    go('about');
+    const end = sampleName(1);
+    settleSignature();
+    check(same(end,signature.getBoundingClientRect()), 'Signature moved on landing');
+    check(signature.closest('h1') && document.querySelector('header .brand').inert,
+          'Signature did not become the About heading');
+    go('research');
+    check(same(top,sampleName(1)), 'Signature missed the header on Research');
     document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
   } catch (error) { document.body.textContent = error.message; }
 })();

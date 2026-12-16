@@ -12,6 +12,40 @@ const stage=artwork.querySelector('.mandala-stage');
 // The artwork itself is a native button, separate from the magnifier.
 const mandalaButton=artwork.querySelector('.mandala-art');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const brand=document.querySelector('header .brand');
+const signature=brand.querySelector('.signature');
+const aboutName=document.querySelector('#about .about-name');
+let signatureMove=null;
+function settleSignature(){
+ if(!signatureMove)return;
+ signatureMove.cancel();
+ signatureMove=null;
+ signature.parentElement.style.removeProperty('width');
+ signature.parentElement.style.removeProperty('height');
+ signature.classList.remove('in-transit');
+ signature.style.removeProperty('left');
+ signature.style.removeProperty('top');
+}
+function moveSignature(from){
+ const to=signature.getBoundingClientRect();
+ if(!to.width||!from.width||from.bottom<=0||from.top>=innerHeight)return;
+ // Keep the destination's space while the single signature crosses the header
+ // rule. Fixed positioning takes it outside the mandala's clipping region.
+ const slot=signature.parentElement;
+ const bounds=slot.getBoundingClientRect();
+ slot.style.width=bounds.width+'px';
+ slot.style.height=bounds.height+'px';
+ signature.style.left=to.left+'px';
+ signature.style.top=to.top+'px';
+ signature.classList.add('in-transit');
+ signatureMove=signature.animate([
+  {transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},
+  {transform:'none'}
+ ],{duration:640,easing:'cubic-bezier(.4,0,.2,1)'});
+ signatureMove.onfinish=event=>{if(event.target===signatureMove)settleSignature()};
+}
+window.addEventListener('resize',settleSignature);
+window.addEventListener('scroll',()=>{if(window.scrollY)settleSignature()},{passive:true});
 let travel=null;
 function stopTravel(){
  if(!travel)return;
@@ -40,7 +74,7 @@ function showMotion(){
  mandalaButton.setAttribute('aria-label',stopped?'Resume mandala rotation':'Pause mandala rotation');
 }
 function useMotionPreference(){
- if(motion.matches)stopTravel();
+ if(motion.matches){stopTravel();settleSignature()}
  paused.home=paused.corner=motion.matches||document.body.dataset.paused==='true';
  showMotion();
 }
@@ -78,6 +112,14 @@ function route(){
  if(['papers','publications'].includes(parts[0]))parts[1]='papers';
  const current=pages.find(page=>page.id===id)||pages[0];
  const was=hero.dataset.section;
+ const nameSlot=current.id==='about'?aboutName:brand;
+ const movingName=signature.parentElement!==nameSlot;
+ const nameFrom=movingName&&was&&!motion.matches&&signature.animate?signature.getBoundingClientRect():null;
+ if(movingName){
+  settleSignature();
+  nameSlot.append(signature);
+  brand.inert=nameSlot!==brand;
+ }
  const changingPosition=was && (was==='home')!==(current.id==='home');
  // Measure before cancelling so a quick reversal starts at the visible position.
  const from=changingPosition&&!motion.matches&&stage.animate?stage.getBoundingClientRect():null;
@@ -100,6 +142,7 @@ function route(){
  if(location.hash)copy.querySelector('h1').focus({preventScroll:true});
  const target=parts[1] && document.getElementById(parts[1]);
  if(target && current.contains(target)){
+  settleSignature();
   stopTravel();
   target.scrollIntoView();
  }else{
@@ -107,6 +150,7 @@ function route(){
   // Clear the last scroll zoom before measuring the Home layout.
   if(current.id==='home')stage.style.removeProperty('--scroll-scale');
   if(from)moveMandala(from);
+  if(nameFrom)moveSignature(nameFrom);
  }
 }
 window.addEventListener('hashchange',route);route();

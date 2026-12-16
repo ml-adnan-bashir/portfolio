@@ -24,16 +24,30 @@ CHECK = """
     const tabs = all('header nav a');
     check(tabs.map(a => a.textContent.trim()).join('|') ===
           'Home|Apps Almari|Study Shelf|Research|Teaching|About', 'Wrong tabs');
-    tabs.forEach(a => go(a.hash.slice(1)));
+    const brand = document.querySelector('header .brand');
+    const signature = brand.querySelector('.signature');
+    const size = element => parseFloat(getComputedStyle(element).fontSize);
+    const brandSize = size(signature);
+    check(signature.textContent === 'Adnan Bashir', 'Unexpected signature');
+    check(brand.hash === '#home', 'Lost signature home link');
+    for (const a of tabs) {
+      const section = a.hash.slice(1);
+      go(section);
+      const heading = document.querySelector('.intro[data-section] h1');
+      check(size(heading) <= brandSize * 1.25, 'Oversize heading on ' + section);
+      check(all('.signature').length === 1, 'Repeated signature on ' + section);
+      if (section === 'about') {
+        check(brand.inert && !brand.textContent && heading.contains(signature),
+              'Name should move into the About heading');
+        check(!signature.getAnimations().length, 'Motion should be reduced');
+        check(getComputedStyle(signature).fontFamily.includes('Alex Brush'), 'Signature font lost');
+      } else check(!brand.inert && brand.contains(signature), 'Missing signature on ' + section);
+    }
+    go('home');
+    check(brand.contains(signature) && !brand.inert, 'Signature did not return');
     check(all('footer a').map(a => a.hash).join('|') === '#home',
           'Unexpected shared footer links');
     check(document.getElementById('visit-counter'), 'Lost visit counter');
-    const signature = document.querySelector('header .brand');
-    check(signature.textContent.trim() === 'Adnan Bashir' && !signature.children.length,
-          'The header needs the name alone');
-    check(getComputedStyle(signature).fontFamily.includes('Alex Brush'), 'Signature font lost');
-    check(signature.hash === '#home' && signature.scrollWidth <= signature.clientWidth + 1,
-          'Signature link or width changed');
     const checkCards = selector => {
       const cards = all(selector);
       for (const card of cards) {
