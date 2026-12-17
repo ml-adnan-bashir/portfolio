@@ -298,8 +298,16 @@ body.full .reader.slides .toolbar,body.full .reader.slides .readerEnd{display:no
 .craft-learn{color:#992f40}
 .craft-build{color:#a14a24}
 .craft-secure{color:#11605a;white-space:nowrap}
-/* Use just the first C of the pair inside the word secure. */
+/* Switch between the two colored Cs in the logo after "secure" appears. */
 .craft-c{display:inline-block;width:.76em;height:.58em;line-height:.58em;overflow:hidden;color:transparent;background:url("../../ajrak/cybercraft-symbol.svg?v=ethno") left center/auto 100% no-repeat}
+@media screen and (prefers-reduced-motion:no-preference){
+ .intro .craft-secure .craft-c{animation:cc-secure-swap 3.6s step-end 2.56s infinite}
+ .still .intro .craft-secure .craft-c{animation-play-state:paused}
+ @keyframes cc-secure-swap{
+  0%,100%{background-position:left center}
+  50%{background-position:right center}
+ }
+}
 @media(forced-colors:active),print{.craft-c{display:inline;color:inherit;background:none}}
 @media(max-width:760px){.intro .craft-tagline{font-size:clamp(17px,4.8vw,23px)}}
 /* Brand mark on the introduction and readers */
