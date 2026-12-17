@@ -2025,6 +2025,7 @@ function animateIntro(){
 const promoButton=`<button type="button" id="watch-promo" aria-haspopup="dialog">
  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor" fill="none" stroke-width="1.4"/><path d="M8 5.8 14 10 8 14.2Z" fill="currentColor"/></svg>Watch promo</button>`;
 
+const promoCreditStart=18, promoDuration=promoCreditStart+3;
 // All geometry is in film coordinates. Reuse the exact outlines from the
 // homepage, including the two different word spacings, at any pixel density.
 function promoArt(ctx){
@@ -2140,7 +2141,27 @@ function promoArt(ctx){
   title(line2,4,500,'400 46px Plex,sans-serif',ivory,'left');
   ctx.restore()
  }
+ // Draw the heart as a solid shape so mobile emoji fonts cannot recolor it.
+ const heart=new Path2D('M0 2 C-6 -4 -26 -16 -26 -30 C-26 -46 -8 -50 0 -37 C8 -50 26 -46 26 -30 C26 -16 6 -4 0 2Z');
+ function endCard(age){
+  ctx.save();
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,1280,720);
+  ctx.globalAlpha=ease(age/.38);
+  const regular='400 64px Plex,sans-serif',bold='700 64px Plex,sans-serif';
+  const lead='Designed with ',byline=' by ',name='ADNAN BASHIR';
+  ctx.font=regular;
+  const left=ctx.measureText(lead).width,right=ctx.measureText(byline).width;
+  ctx.font=bold;
+  const width=left+52+right+ctx.measureText(name).width;
+  ctx.translate(640-width/2+left+26,377);
+  title(lead,-26,0,regular,'#000','right');
+  ctx.fillStyle='#e00020';ctx.fill(heart);
+  title(byline,26,0,regular,'#000','left');
+  title(name,26+right,0,bold,'#000','left');
+  ctx.restore()
+ }
  function paint(t){
+  if(t>=promoCreditStart)return endCard(t-promoCreditStart);
   const end=t>=closing;
   const lamp=ctx.createRadialGradient(end?640:360,305,60,560,360,790);
   lamp.addColorStop(0,end?'#fffdf4':'#104049');lamp.addColorStop(1,end?'#f1e8d5':night);
@@ -2177,10 +2198,10 @@ function playPromo(){
  dialog.id='cc-promo';
  dialog.setAttribute('aria-label','CyberCraft promo');
  dialog.innerHTML=`<button type="button" id="promo-close" aria-label="Close promo">${icon('M6 6L18 18M6 18L18 6')}</button>
-  <canvas role="img" aria-label="CyberCraft. Learn. See how code, networks and AI work together. Build. Turn ideas into software and connected systems. Secure. Protect people, data and essential services. Forge your own path through 20 modules and 160 laps."></canvas>
+  <canvas role="img" aria-label="CyberCraft. Learn. See how code, networks and AI work together. Build. Turn ideas into software and connected systems. Secure. Protect people, data and essential services. Forge your own path through 20 modules and 160 laps. Designed with love by ADNAN BASHIR."></canvas>
   <div class="promo-bar">
    <button type="button" id="promo-toggle" autofocus></button>
-   <input type="range" id="promo-seek" min="0" max="18" step=".05" value="0" aria-label="Promo position in seconds">
+   <input type="range" id="promo-seek" min="0" max="${promoDuration}" step=".05" value="0" aria-label="Promo position in seconds">
    <span id="promo-time"></span>
    <button type="button" id="promo-replay" aria-label="Replay promo">${icon('M3 5V11H9M3 11a9 9 0 1 1 2 7')}</button>
   </div>`;

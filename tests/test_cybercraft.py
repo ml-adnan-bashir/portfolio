@@ -82,8 +82,27 @@ window.addEventListener('load', () => {
     toggle.click();
     check(/pause/i.test(label()), 'Promo did not resume');
     toggle.click();
+    const seek = find('#promo-seek'), canvas = dialog.querySelector('canvas');
+    check(canvas.getAttribute('aria-label').endsWith('Designed with love by ADNAN BASHIR.'),
+          'Missing accessible promo credit');
+    seek.value = seek.max;
+    seek.dispatchEvent(new Event('input'));
+    check(find('#promo-time').textContent === '0:21 / 0:21' && /play/i.test(label()),
+          'The promo should stop on its three-second credit');
+    const {width, height} = canvas;
+    const ctx = canvas.getContext('2d');
+    const pixels = ctx.getImageData(0, Math.floor(height / 2), width, 1).data;
+    const colors = [];
+    for (let i = 0; i < pixels.length; i += 4) {
+      const [r, g, b] = pixels.subarray(i, i+3);
+      if (r > 180 && g < 60 && b < 85) colors.push('red');
+      else if (Math.max(r, g, b) < 65) colors.push('black');
+    }
+    check(pixels.slice(0, 4).every(c => c === 255) && colors[0] === 'black' &&
+          colors.includes('red') && colors.at(-1) === 'black',
+          'Expected a red heart between black words on white');
     find('#promo-replay').click();
-    check(/pause/i.test(label()), 'Replay did not restart playback');
+    check(/pause/i.test(label()) && seek.valueAsNumber === 0, 'Replay did not restart playback');
     find('#promo-close').click();
     check(!dialog.open && document.activeElement === watch, 'Close should return focus to Watch promo');
   };
