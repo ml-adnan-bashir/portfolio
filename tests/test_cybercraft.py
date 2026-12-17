@@ -45,6 +45,13 @@ window.addEventListener('load', () => {
     const crescent = find('.craft-secure .craft-c');
     check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
           'Missing brand initial in secure');
+    const swap = crescent.getAnimations().find(a => a.animationName === 'cc-secure-swap');
+    check(swap?.playState === 'running', 'The color toggle should run even with reduced motion');
+    const positions = [0.25, 0.75, 1.25].map(phase => {
+      swap.currentTime = phase * swap.effect.getTiming().duration;
+      return getComputedStyle(crescent).backgroundPositionX;
+    });
+    check(positions.join(',') === '0%,100%,0%', 'The C should cycle through both logo colors');
     for (const el of [...pair, ...letters, ...words, find('.introGo .start')]) {
       const rect = el.getBoundingClientRect();
       check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= innerWidth + 1,
