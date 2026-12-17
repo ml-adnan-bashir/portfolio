@@ -135,13 +135,32 @@ window.addEventListener('load', () => {
     check(ribbon?.getBoundingClientRect().width && ribbon.querySelectorAll('path[data-band]').length === 20,
           'Expected one spiral section per module');
     const box = ribbon.getBoundingClientRect();
-    let last = Infinity;
+    // The winding pole is offset from the midpoint of the visible band.
+    const bands = [...ribbon.querySelectorAll('path[data-band]')].map(e => e.getBoundingClientRect());
+    const x = (Math.min(...bands.map(r => r.left)) + Math.max(...bands.map(r => r.right))) / 2;
+    const y = (Math.min(...bands.map(r => r.top)) + Math.max(...bands.map(r => r.bottom))) / 2;
+    for (const item of [ribbon.querySelector('circle:last-of-type'), find('#cc-place')]) {
+      const r = item.getBoundingClientRect();
+      check(Math.hypot(x - r.x - r.width/2, y - r.y - r.height/2) < 1, 'Counter is off center');
+    }
+    const digits = find('#cc-place').getBoundingClientRect();
+    const radii = [];
+    let angle = 0, turns = 0;
     for (let n = 1; n <= 20; n++) {
       const r = space(n).getBoundingClientRect();
-      const radius = Math.hypot(r.x + r.width/2 - box.x - box.width/2, r.y + r.height/2 - box.y - box.height/2);
-      check(radius < last && radius > box.width * .1, 'Spiral must wind inward around counter at ' + n);
-      last = radius;
+      const dx = r.x + r.width/2 - x, dy = r.y + r.height/2 - y;
+      const next = Math.atan2(dy, dx);
+      if (n > 1) {
+        const increment = (next - angle + 2*Math.PI) % (2*Math.PI);
+        check(increment > 0 && increment < Math.PI/2, 'Spiral order at module ' + n);
+        turns += increment;
+      }
+      angle = next;
+      radii.push(Math.hypot(dx, dy));
+      check(radii.at(-1) > digits.width/2 + r.width/2, 'Module overlaps counter ' + n);
     }
+    check(turns > 3*Math.PI && Math.max(...radii.slice(-5)) < Math.min(...radii.slice(0,5)),
+          'Expected a spiral ending inside the first turn');
     const colors = ['#9f3746','#c2603c','#db9b37','#32837c','#174e48'];
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
