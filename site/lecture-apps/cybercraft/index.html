@@ -779,9 +779,8 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-wide .cc-space{font-size:3.86cqw}
 .cc-space.cc-lit span{background:#113d36;color:#ffefc8;box-shadow:0 0 0 .52cqw #f6c56a,0 .6cqw 1.2cqw #27190d66;transform:scale(1.13)}
 .cc-space.cc-done:after{content:'✓';position:absolute;right:-1%;top:-1%;background:#16443c;color:#fff;display:grid;place-items:center;font-size:2.5cqw;width:36%;aspect-ratio:1;border-radius:50%;border:.2cqw solid #fff}
-.cc-score{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:1.65cqw;align-items:center}
-#cc-phase{letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#42584e;font:700 2.2cqw/1 var(--body)}
-#cc-board #cc-place{font-size:9.55cqw}
+.cc-score{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#cc-board #cc-place{font-size:10.5cqw}
 .cc-panel{display:none;min-width:0}
 .cc-wide .cc-panel{display:block;padding:24px clamp(18px,2.6cqw,39px) 24px 1.3cqw}
 .cc-dock-title{text-align:center;font:700 clamp(15px,1.18vw,19px)/1.25 var(--body);margin:5px auto}
@@ -2411,9 +2410,12 @@ const boardLabels=[
 // Use the same equal-length segments for the full and docked Archimedean spiral.
 const spiral=(()=>{
  const start=2.41, sweep=Math.PI*3.72, outer=432, pitch=(outer-171)/sweep;
+ // Opposite extrema on each axis are half a turn apart. Offset the
+ // pole by half their radial difference to center the visible ribbon.
+ const pole=500+pitch*Math.PI/2;
  const point=(t,offset=0)=>{
   const r=outer-t*pitch+offset, a=start+t;
-  return [500+r*Math.cos(a),500+r*Math.sin(a)]
+  return [pole+r*Math.cos(a),pole+r*Math.sin(a)]
  };
  // Invert cumulative arc length so the inner stops have as much room as the outer ones.
  const F=r=>(r*Math.hypot(r,pitch)+pitch*pitch*Math.asinh(r/pitch))/(2*pitch);
@@ -2450,11 +2452,11 @@ function boardPage(){
       <div class="cc-route">
        <svg class="cc-spiral" viewBox="0 0 1000 1000" aria-hidden="true">
         <circle cx="500" cy="500" r="480" fill="none" stroke="#cfc1a3" stroke-width="3" stroke-dasharray="2 13"/>
-        <circle cx="500" cy="500" r="107" fill="#fffaf1" stroke="#cfc1a3" stroke-width="2"/>
+        <circle cx="500" cy="500" r="128" fill="#fffaf1" stroke="#cfc1a3" stroke-width="2"/>
         <g stroke="#fff9e9" stroke-linejoin="round" stroke-width="3">${tiles}</g>
        </svg>
        ${spaces}
-       <div class="cc-score" aria-hidden="true"><span id="cc-phase">Module</span><b id="cc-place"><span class="cc-digit"></span><span class="cc-digit"></span></b></div>
+       <div class="cc-score" aria-hidden="true"><b id="cc-place"><span class="cc-digit"></span><span class="cc-digit"></span></b></div>
       </div>
       <div class="cc-dock-title"></div>
      </div>
