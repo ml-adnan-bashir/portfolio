@@ -2409,7 +2409,7 @@ const boardLabels=[
 ];
 // Use the same equal-length segments for the full and docked Archimedean spiral.
 const spiral=(()=>{
- const start=2.41, sweep=Math.PI*3.72, outer=432, pitch=(outer-171)/sweep;
+ const start=2.41, sweep=Math.PI*3.90, outer=432, inner=180, pitch=(outer-inner)/sweep;
  // Opposite extrema on each axis are half a turn apart. Offset the
  // pole by half their radial difference to center the visible ribbon.
  const pole=500+pitch*Math.PI/2;
@@ -2419,7 +2419,7 @@ const spiral=(()=>{
  };
  // Invert cumulative arc length so the inner stops have as much room as the outer ones.
  const F=r=>(r*Math.hypot(r,pitch)+pitch*pitch*Math.asinh(r/pitch))/(2*pitch);
- const span=(F(outer)-F(171))/20;
+ const span=(F(outer)-F(inner))/20;
  function at(s){
   let lo=0,hi=sweep;
   for(let k=0;k<22;k++){
@@ -2451,8 +2451,6 @@ function boardPage(){
      <div class="cc-orbit">
       <div class="cc-route">
        <svg class="cc-spiral" viewBox="0 0 1000 1000" aria-hidden="true">
-        <circle cx="500" cy="500" r="480" fill="none" stroke="#cfc1a3" stroke-width="3" stroke-dasharray="2 13"/>
-        <circle cx="500" cy="500" r="128" fill="#fffaf1" stroke="#cfc1a3" stroke-width="2"/>
         <g stroke="#fff9e9" stroke-linejoin="round" stroke-width="3">${tiles}</g>
        </svg>
        ${spaces}
