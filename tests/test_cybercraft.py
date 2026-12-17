@@ -36,22 +36,14 @@ window.addEventListener('load', () => {
     check(pair.every(el => el.getBoundingClientRect().bottom < initials[0].getBoundingClientRect().top),
           'CC must sit above the name');
     const tagline = find('.intro .craft-tagline');
-    check(tagline?.textContent === 'Forge your own path. Learn, build, and secure.', 'Incorrect tagline');
+    check(tagline?.textContent === 'Forge your own path. Learn. Build. Innovate. Secure.', 'Incorrect tagline');
     const words = [...tagline.querySelectorAll('.cc-word')];
     check(words.map(el => el.textContent.replace(/[.,]/g, '').trim()).join(' ') ===
-          'Forge your own path Learn build and secure' && words.length === 8, 'Expected one reveal per tagline word');
-    const colors = ['learn', 'build', 'secure'].map(word => getComputedStyle(find('.craft-' + word)).color);
-    check(new Set(colors).size === 3, 'Expected distinct tagline colors');
-    const crescent = find('.craft-secure .craft-c');
-    check(crescent?.textContent === 'c' && getComputedStyle(crescent).backgroundImage.includes('cybercraft-symbol.svg'),
-          'Missing brand initial in secure');
-    const swap = crescent.getAnimations().find(a => a.animationName === 'cc-secure-swap');
-    check(swap?.playState === 'running', 'The color toggle should run even with reduced motion');
-    const positions = [0.25, 0.75, 1.25].map(phase => {
-      swap.currentTime = phase * swap.effect.getTiming().duration;
-      return getComputedStyle(crescent).backgroundPositionX;
-    });
-    check(positions.join(',') === '0%,100%,0%', 'The C should cycle through both logo colors');
+          'Forge your own path Learn Build Innovate Secure' && words.length === 8, 'Expected one reveal per tagline word');
+    const colors = ['learn', 'build', 'innovate', 'secure'].map(word => getComputedStyle(find('.craft-' + word)).color);
+    check(new Set(colors).size === 4, 'Expected distinct tagline colors');
+    check(new Set(pair.map(el => getComputedStyle(el).fill)).size === 2, 'Expected both brand colors');
+    check(find('.introGo a[href="#toolkit"]')?.offsetWidth, 'Missing home toolkit link');
     for (const el of [...pair, ...letters, ...words, find('.introGo .start')]) {
       const rect = el.getBoundingClientRect();
       check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= innerWidth + 1,
@@ -87,19 +79,19 @@ window.addEventListener('load', () => {
           'Missing accessible promo credit');
     seek.value = seek.max;
     seek.dispatchEvent(new Event('input'));
-    check(find('#promo-time').textContent === '0:21 / 0:21' && /play/i.test(label()),
+    check(find('#promo-time').textContent === '0:26 / 0:26' && /play/i.test(label()),
           'The promo should stop on its three-second credit');
     const {width, height} = canvas;
     const ctx = canvas.getContext('2d');
-    const pixels = ctx.getImageData(0, Math.floor(height / 2), width, 1).data;
-    const colors = [];
+    const pixels = ctx.getImageData(0, Math.floor(height*.4), width, Math.ceil(height*.2)).data;
+    const red = [], black = [];
     for (let i = 0; i < pixels.length; i += 4) {
-      const [r, g, b] = pixels.subarray(i, i+3);
-      if (r > 180 && g < 60 && b < 85) colors.push('red');
-      else if (Math.max(r, g, b) < 65) colors.push('black');
+      const [r, g, b] = pixels.subarray(i, i+3), x = (i/4) % width;
+      if (r > 180 && g < 75 && b < 95) red.push(x);
+      else if (Math.max(r, g, b) < 100) black.push(x);
     }
-    check(pixels.slice(0, 4).every(c => c === 255) && colors[0] === 'black' &&
-          colors.includes('red') && colors.at(-1) === 'black',
+    check(pixels.slice(0, 4).every(c => c === 255) && red.length && black.length &&
+          Math.min(...black) < Math.min(...red) && Math.max(...black) > Math.max(...red),
           'Expected a red heart between black words on white');
     find('#promo-replay').click();
     check(/pause/i.test(label()) && seek.valueAsNumber === 0, 'Replay did not restart playback');
@@ -116,14 +108,15 @@ window.addEventListener('load', () => {
     check(lessons.length === 8, 'Expected 8 links in module ' + module);
     lessons.forEach((lesson, j) => {
       const id = module + '.' + (j+1);
-      check(lesson.offsetWidth && lesson.innerText.match(/\d+\.\d+/)?.[0] === id,
+      check(lesson.offsetWidth && lesson.querySelector('b').textContent === 'Lap ' + (j+1) &&
+            lesson.getAttribute('aria-label').startsWith('Lap ' + id + ' ·'),
             'Missing or padded number ' + id);
       check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
     });
   };
   const topicLabels = (container, n) => {
-    const list = container?.querySelector(':scope > p + ul.cc-topics');
-    check(list?.offsetWidth, 'Missing topic list after the introduction for module ' + n);
+    const list = container?.querySelector(':scope > ul.cc-topics');
+    check(list?.offsetWidth, 'Missing topic list for module ' + n);
     const items = [...list.querySelectorAll(':scope > li')];
     const labels = items.map(li => li.textContent.trim());
     check(labels.length >= 5 && labels.every(Boolean) && new Set(labels).size === labels.length,
@@ -138,29 +131,29 @@ window.addEventListener('load', () => {
   const overview = () => {
     const width = find('.cc-board-page').getBoundingClientRect().width;
     check(find('#cc-board').getBoundingClientRect().width >= width * .95, 'Overview is too narrow');
-    const ribbon = find(innerWidth > 740 ? '#cc-board .cc-ribbon' : '#cc-board .cc-phone-path');
-    check(ribbon?.getBoundingClientRect().width && getComputedStyle(ribbon).visibility === 'visible',
-          'Missing curved path in the overview');
-    const rect = n => space(n).getBoundingClientRect();
-    if (innerWidth > 740) {
-      check(rect(1).top > rect(7).top && rect(7).top < rect(14).top && rect(14).top > rect(20).top,
-            'Overview should follow the same bends as the docked board');
-    } else {
-      check(rect(1).top < rect(20).top && rect(1).left < rect(3).left,
-            'Phone overview should follow a vertical curve');
+    const ribbon = find('#cc-board .cc-spiral');
+    check(ribbon?.getBoundingClientRect().width && ribbon.querySelectorAll('path[data-band]').length === 20,
+          'Expected one spiral section per module');
+    const box = ribbon.getBoundingClientRect();
+    let last = Infinity;
+    for (let n = 1; n <= 20; n++) {
+      const r = space(n).getBoundingClientRect();
+      const radius = Math.hypot(r.x + r.width/2 - box.x - box.width/2, r.y + r.height/2 - box.y - box.height/2);
+      check(radius < last && radius > box.width * .1, 'Spiral must wind inward around counter at ' + n);
+      last = radius;
     }
     const colors = ['#9f3746','#c2603c','#db9b37','#32837c','#174e48'];
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
-      const name = space(n).querySelector('.cc-space-name');
+      const name = find('.cc-entry[data-entry="' + n + '"] span');
       const full = section(n).querySelector('h2').textContent.trim();
       check(name?.getBoundingClientRect().width && name.textContent.trim() &&
             name.textContent.length <= 25 && space(n).getAttribute('aria-label').includes(full),
             'Missing short label or full module name ' + n);
-      const hint = space(n).querySelector('.cc-hint');
-      const summary = document.getElementById(space(n).getAttribute('aria-describedby'));
-      const words = summary?.textContent.trim().split(/\s+/).length;
-      check(hint?.contains(summary) && words >= 8 && words <= 12, 'Missing short preview ' + n);
+      space(n).dispatchEvent(new PointerEvent('pointerenter', {pointerType:'mouse'}));
+      check(find('.cc-readout h2').textContent === name.textContent &&
+            find('.cc-readout p').textContent === [...section(n).querySelectorAll('.cc-topics li')].map(li=>li.textContent.trim()).join(' · ') &&
+            find('.cc-pathlinks a[href="#toolkit/' + n + '"]'), 'Incorrect hover preview at ' + n);
       check(zone(space(n)) === colors[Math.floor((n-1)/4)] && zone(section(n)) === zone(space(n)),
             'Incorrect board or module color ' + n);
     }
@@ -170,15 +163,13 @@ window.addEventListener('load', () => {
     check(selected.length === 1 && selected[0] === space(n), 'Expected board space ' + n);
     const current = document.querySelectorAll('#cc-board-detail section.is-current');
     check(current.length === 1 && current[0] === section(n), 'Expected active module ' + n);
-    check(find('#cc-board .cc-turn').textContent.trim() === '', 'Unexpected text beneath the dice');
+    check(!find('.cc-die,.cc-dice'), 'Obsolete dice on roadmap');
     check(find('#cc-announcement').textContent === 'Module ' + n + ' of 20. ' +
           section(n).querySelector('h2').textContent.trim() + '.', 'Unexpected module announcement');
-    const dice = [...document.querySelectorAll('.cc-die')].filter(d => d.offsetWidth)
-                    .map(d => Number(d.dataset.value));
-    check(dice.length === Math.ceil(n / 6) &&
-          dice.every(d => Number.isInteger(d) && d >= 1 && d <= 6) &&
-          dice.reduce((sum, d) => sum + d, 0) === n,
-          'Wrong dice for module ' + n + ' (' + dice.join(', ') + ')');
+    const digits = [...document.querySelectorAll('#cc-place .cc-digit')];
+    check(digits.map(el=>el.dataset.value).join('') === String(n).padStart(2, '0') &&
+          digits.every(el=>el.querySelector('.top') && el.querySelector('.bottom')),
+          'Wrong split-flap number for ' + n);
     layout();
   };
   const scrollToModule = n => {
@@ -211,6 +202,8 @@ window.addEventListener('load', () => {
           'Expected all 20 modules on the page');
     position(1);
     overview();
+    space(1).click();
+    position(1);
     const roadmapTopics = new Map();
     for (let n = 1; n <= 20; n++) {
       check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
@@ -225,9 +218,9 @@ window.addEventListener('load', () => {
     window.dispatchEvent(new Event('scroll'));
     overview();
     space(1).focus({preventScroll:true});
-    check(space(1).querySelector('.cc-hint').offsetWidth && space(1).querySelector('.cc-space-name').textContent === 'Computer Networks',
-          'Focus should enlarge Computer Networks and show its preview');
-    space(1).querySelector('.cc-hint').click();
+    check(find('.cc-readout h2').textContent === 'Computer Networks' && space(1).matches('.cc-lit'),
+          'Focus should highlight Computer Networks and show its preview');
+    space(1).click();
     position(1);
     check(getComputedStyle(section(1)).visibility === 'visible', 'First step did not open its module');
     find('.cc-expand').click();
@@ -252,16 +245,39 @@ window.addEventListener('load', () => {
     for (const [n, labels] of roadmapTopics) {
       go('#module/' + n);
       const topics = topicLabels(find('.courseHead'), n);
+      check(find('.theory .part-title')?.textContent === 'Module ' + n + '.1 · Theory' &&
+            find('#practice .part-title')?.textContent === 'Module ' + n + '.2 · Hands-on Lab' &&
+            find('.parts a[href="#toolkit/' + n + '"]') && find('#practice a[href="#toolkit/' + n + '"]'),
+            'Missing course sections or toolkit for module ' + n);
       check(JSON.stringify(topics) === JSON.stringify(labels), 'Inconsistent topic list for module ' + n);
+    }
+    go('#toolkit');
+    check(find('h1')?.textContent === 'CyberCraft Toolkit' &&
+          document.querySelectorAll('.kit-module').length === 20, 'Expected one toolkit with all modules');
+    check(find('#get-book') && find('#get-py'), 'Missing starter downloads');
+    for (const guide of ['notebooks','kaggle','colab','python']) {
+      go('#toolkit/' + guide);
+      check(document.activeElement.id === guide && find('#' + guide + ' ol'), 'Missing guide ' + guide);
+    }
+    for (let n=1; n<=20; n++) {
+      go('#toolkit/' + n);
+      const kit = find('#kit-' + n);
+      check(find('#kit-choose').value === String(n) && kit.querySelector('.cc-kit-check') &&
+            kit.querySelector('a[href="#module/' + n + '"]') &&
+            kit.querySelector('a[href="#module/' + n + '/practice"]'), 'Incomplete toolkit ' + n);
     }
     for (const hash of ['#module/1', '#course/01']) {
       go(hash);
-      const entries = document.querySelectorAll('section.module');
-      check(entries.length === 8 && entries[0].querySelector('.modid')?.innerText.trim() === '1.1',
+      const entries = document.querySelectorAll('.theory article');
+      check(entries.length === 8 && entries[0].querySelector('small')?.textContent.trim() === 'Lap 1',
             'Incorrect module contents at ' + hash);
-      check(find('a[href="#roadmap"]') && find('section.module a[href="#1.1/slides/1"]'),
+      check(find('a[href="#roadmap"]') && find('.theory a[href="#1.1/slides/1"]'),
             'Missing module navigation at ' + hash);
+      check(document.querySelectorAll('#practice .nlActivity').length === 16 &&
+            document.querySelectorAll('#practice .nlWidget').length === 9, 'Missing networking labs');
     }
+    go('#module/1/lab/2');
+    check(find('#nl-lab-2')?.open, 'Deep link to lab 2 did not open it');
     for (const [hash, id, heading] of [
       ['#1.1/slides/1', '1.1', '.slideMeta'],
       ['#7.2/notes/1', '7.2', '.nBrand'],
@@ -275,12 +291,23 @@ window.addEventListener('load', () => {
       check(title && !/\b(?:lap\s+0\d|0\d+\.\d+|\d+\.0\d+)\b/i.test(title),
             'Missing or padded lap title at ' + hash);
     }
-    for (const n of [1,2,3,4,5,6,7,8,9,10,11]) {
+    for (let n=1; n<=6; n++) {
       go('#1.1/slides/' + n);
+      check(find('#page .pairLink')?.hash === '#1.1/notes/' + n, 'Missing network note link ' + n);
+      if (n===1) check(document.querySelectorAll('.netList a').length===5, 'Missing foundation topics');
+      else check(find('.netLine')?.offsetWidth, 'Missing network diagram ' + n);
+    }
+    go('#1.1/notes/6');
+    check(find('#paperNotes [data-sect="6"] a')?.hash === '#1.1/slides/6', 'Missing network slide');
+    find('#wholeNotes').click();
+    check(document.querySelectorAll('.nLecture').length===8 &&
+          document.querySelectorAll('.nLecture .netLine').length===40, 'Incomplete network notes');
+    for (const n of [1,2,3,4,5,6,7,8,9,10,11]) {
+      go('#2.1/slides/' + n);
       const page = find('#page .lesson');
       const title = page.querySelector('h1[aria-label]');
       check(title?.offsetWidth && page.querySelector('.lessonName path'), 'Missing lecture heading or wordmark ' + n);
-      const link = '#1.1/notes/' + n;
+      const link = '#2.1/notes/' + n;
       check(page.querySelector('.pairLink').hash === link && find('.tabs a[href="' + link + '"]'),
             'Mismatched lecture notes ' + n);
       if(n===1) check(page.querySelectorAll('.lessonMap li').length===4,'Missing opening diagram');
@@ -289,8 +316,8 @@ window.addEventListener('load', () => {
       check(page.querySelector('.pageFoot').getBoundingClientRect().bottom<=rect.bottom+1 &&
             title.getBoundingClientRect().right<=rect.right+1, 'Clipped contents on slide '+n);
     }
-    go('#1.1/notes/11');
-    check(find('#paperNotes [data-sect="11"] a')?.hash==='#1.1/slides/11', 'Missing matching slide');
+    go('#2.1/notes/11');
+    check(find('#paperNotes [data-sect="11"] a')?.hash==='#2.1/slides/11', 'Missing matching slide');
     check(find('#paperNotes .guideQR img')?.src.startsWith('data:image/png;base64,'), 'Missing QR');
     check(find('.nLecture')?.innerText.length > 3500 && !find('.nLecture .writing'), 'Expected full teaching notes');
     find('#wholeNotes').click();
