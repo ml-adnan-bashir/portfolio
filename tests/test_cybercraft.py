@@ -134,16 +134,14 @@ window.addEventListener('load', () => {
     const ribbon = find('#cc-board .cc-spiral');
     check(ribbon?.getBoundingClientRect().width && ribbon.querySelectorAll('path[data-band]').length === 20,
           'Expected one spiral section per module');
-    const box = ribbon.getBoundingClientRect();
     // The winding pole is offset from the midpoint of the visible band.
     const bands = [...ribbon.querySelectorAll('path[data-band]')].map(e => e.getBoundingClientRect());
     const x = (Math.min(...bands.map(r => r.left)) + Math.max(...bands.map(r => r.right))) / 2;
     const y = (Math.min(...bands.map(r => r.top)) + Math.max(...bands.map(r => r.bottom))) / 2;
-    for (const item of [ribbon.querySelector('circle:last-of-type'), find('#cc-place')]) {
-      const r = item.getBoundingClientRect();
-      check(Math.hypot(x - r.x - r.width/2, y - r.y - r.height/2) < 1, 'Counter is off center');
-    }
+    check(!ribbon.querySelector('circle'), 'No decorative rings around the track or flaps');
     const digits = find('#cc-place').getBoundingClientRect();
+    check(Math.hypot(x - digits.x - digits.width/2, y - digits.y - digits.height/2) < 1,
+          'Split-flap digits should be centered on the visible track');
     const radii = [];
     let angle = 0, turns = 0;
     for (let n = 1; n <= 20; n++) {
