@@ -134,8 +134,14 @@ window.addEventListener('load', () => {
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
       const name = space(n).querySelector('.cc-space-name');
-      check(name?.getBoundingClientRect().width && name.textContent.trim() === section(n).querySelector('h2').textContent.trim(),
-            'Missing or incorrect overview label ' + n);
+      const full = section(n).querySelector('h2').textContent.trim();
+      check(name?.getBoundingClientRect().width && name.textContent.trim() &&
+            name.textContent.length <= 25 && space(n).getAttribute('aria-label').includes(full),
+            'Missing short label or full module name ' + n);
+      const hint = space(n).querySelector('.cc-hint');
+      const summary = document.getElementById(space(n).getAttribute('aria-describedby'));
+      const words = summary?.textContent.trim().split(/\s+/).length;
+      check(hint?.contains(summary) && words >= 8 && words <= 12, 'Missing short preview ' + n);
       check(zone(space(n)) === colors[Math.floor((n-1)/4)] && zone(section(n)) === zone(space(n)),
             'Incorrect board or module color ' + n);
     }
@@ -199,7 +205,10 @@ window.addEventListener('load', () => {
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event('scroll'));
     overview();
-    space(1).click();
+    space(1).focus({preventScroll:true});
+    check(space(1).querySelector('.cc-hint').offsetWidth && space(1).querySelector('.cc-space-name').textContent === 'Computer Networks',
+          'Focus should enlarge Computer Networks and show its preview');
+    space(1).querySelector('.cc-hint').click();
     position(1);
     check(getComputedStyle(section(1)).visibility === 'visible', 'First step did not open its module');
     find('.cc-expand').click();
