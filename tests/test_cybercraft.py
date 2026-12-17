@@ -194,40 +194,39 @@ window.addEventListener('load', () => {
     }
     for (const [hash, id, heading] of [
       ['#1.1/slides/1', '1.1', '.slideMeta'],
-      ['#7.2/handout/1', '7.2', '.folio'],
+      ['#7.2/notes/1', '7.2', '.nBrand'],
       ['#20.8/cheat', '20.8', '.cc-tags'],
       ['#01.01/slides/1', '1.1', '.slideMeta'],
     ]) {
       go(hash);
       check(find('.reading b')?.innerText.trim() === id, 'Wrong reader ID for ' + hash);
       check(find('.reader a[href="#roadmap"]'), 'Missing roadmap link at ' + hash);
-      const title = find('#page ' + heading)?.innerText;
+      const title = find('.reader ' + heading)?.innerText;
       check(title && !/\b(?:lap\s+0\d|0\d+\.\d+|\d+\.0\d+)\b/i.test(title),
             'Missing or padded lap title at ' + hash);
     }
-    for (const [mode, other, destinations] of [
-      ['slides', 'handout', [1,1,2,3,4,5,6,8,8,9]],
-      ['handout', 'slides', [1,3,4,5,6,7,7,8,10,2]],
-    ]) {
-      destinations.forEach((dest, i) => {
-        const hash = '#1.1/' + mode + '/' + (i+1);
-        go(hash);
-        const page = find('#page .lesson');
-        const visibleTitle = [...page.querySelectorAll('h1 svg')].find(svg => svg.getBoundingClientRect().width > 1);
-        check(visibleTitle && page.querySelector('h1[aria-label]') && page.querySelector('.lessonName path'),
-              'Missing lecture heading or wordmark at ' + hash);
-        const link = '#1.1/' + other + '/' + dest;
-        check(page.querySelector('.pairLink').hash === link && find('.tabs a[href="' + link + '"]'),
-              'Mismatched companion page at ' + hash);
-        if (mode === 'handout' && !i) check(page.querySelector('.guideQR img').src.startsWith('data:image/png;base64,'),
-                                          'Missing slide QR code');
-        if (mode === 'slides' && !i) check(page.querySelectorAll('.lessonMap li').length === 4,
-                                         'Missing opening diagram');
-        const rect = page.getBoundingClientRect(), footer = page.querySelector('.pageFoot').getBoundingClientRect();
-        check(footer.bottom <= rect.bottom + 1 && visibleTitle.getBoundingClientRect().right <= rect.right + 1,
-              'Clipped page contents at ' + hash);
-      });
+    for (const n of [1,2,3,4,5,6,7,8,9,10,11]) {
+      go('#1.1/slides/' + n);
+      const page = find('#page .lesson');
+      const title = page.querySelector('h1[aria-label]');
+      check(title?.offsetWidth && page.querySelector('.lessonName path'), 'Missing lecture heading or wordmark ' + n);
+      const link = '#1.1/notes/' + n;
+      check(page.querySelector('.pairLink').hash === link && find('.tabs a[href="' + link + '"]'),
+            'Mismatched lecture notes ' + n);
+      if(n===1) check(page.querySelectorAll('.lessonMap li').length===4,'Missing opening diagram');
+      if(n===11) check(page.querySelector('table.traceTable'), 'Missing case study');
+      const rect=page.getBoundingClientRect();
+      check(page.querySelector('.pageFoot').getBoundingClientRect().bottom<=rect.bottom+1 &&
+            title.getBoundingClientRect().right<=rect.right+1, 'Clipped contents on slide '+n);
     }
+    go('#1.1/notes/11');
+    check(find('#paperNotes [data-sect="11"] a')?.hash==='#1.1/slides/11', 'Missing matching slide');
+    check(find('#paperNotes .guideQR img')?.src.startsWith('data:image/png;base64,'), 'Missing QR');
+    check(find('.nLecture')?.innerText.length > 3500 && !find('.nLecture .writing'), 'Expected full teaching notes');
+    find('#wholeNotes').click();
+    check(document.querySelectorAll('.nLecture').length===8 && find('.nEnd'), 'Incomplete chapter');
+    go('#7.2/handout/2');
+    check(location.hash==='#7.2/notes/3','Legacy handout should open matching notes');
     for (const module of [12,20,1]) {
       go('#module/' + module);
       go(find('a[href="#roadmap"]').hash);
