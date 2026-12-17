@@ -64,6 +64,29 @@ window.addEventListener('load', () => {
     }
     layout();
   };
+  const checkPromo = () => {
+    const watch = find('.introGo button#watch-promo');
+    check(watch?.offsetWidth && watch.getBoundingClientRect().top >= find('.introGo .start').getBoundingClientRect().bottom - 1,
+          'Expected a promo button below Explore CyberCraft');
+    check(!find('#cc-promo[open]') && !find('#cc-promo')?.offsetWidth, 'Promo should start hidden');
+    watch.focus();
+    watch.click();
+    const dialog = find('dialog#cc-promo');
+    check(dialog?.open && dialog.offsetWidth, 'Watch promo did not open the player');
+    layout();
+    const toggle = find('#promo-toggle');
+    const label = () => toggle.getAttribute('aria-label') || toggle.textContent;
+    check(/pause/i.test(label()), 'Promo did not start playing');
+    toggle.click();
+    check(/play|resume/i.test(label()), 'Promo did not pause');
+    toggle.click();
+    check(/pause/i.test(label()), 'Promo did not resume');
+    toggle.click();
+    find('#promo-replay').click();
+    check(/pause/i.test(label()), 'Replay did not restart playback');
+    find('#promo-close').click();
+    check(!dialog.open && document.activeElement === watch, 'Close should return focus to Watch promo');
+  };
   const go = hash => {
     history.replaceState(null, '', hash);
     window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -96,6 +119,17 @@ window.addEventListener('load', () => {
   const overview = () => {
     const width = find('.cc-board-page').getBoundingClientRect().width;
     check(find('#cc-board').getBoundingClientRect().width >= width * .95, 'Overview is too narrow');
+    const ribbon = find(innerWidth > 740 ? '#cc-board .cc-ribbon' : '#cc-board .cc-phone-path');
+    check(ribbon?.getBoundingClientRect().width && getComputedStyle(ribbon).visibility === 'visible',
+          'Missing curved path in the overview');
+    const rect = n => space(n).getBoundingClientRect();
+    if (innerWidth > 740) {
+      check(rect(1).top > rect(7).top && rect(7).top < rect(14).top && rect(14).top > rect(20).top,
+            'Overview should follow the same bends as the docked board');
+    } else {
+      check(rect(1).top < rect(20).top && rect(1).left < rect(3).left,
+            'Phone overview should follow a vertical curve');
+    }
     const colors = ['#9f3746','#c2603c','#db9b37','#32837c','#174e48'];
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
@@ -139,6 +173,7 @@ window.addEventListener('load', () => {
     const start = find('a.start[href="#roadmap"]');
     check(start?.offsetWidth, 'Missing roadmap start link');
     checkIntro();
+    checkPromo();
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
@@ -242,6 +277,7 @@ window.addEventListener('load', () => {
     go('#track');
     check(find('#cc-board')?.offsetWidth && !find('#cc-car'),
           'Old track link did not lead to the board');
+    closeRoadmap?.();
     document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
   } catch (error) { document.body.textContent = error.message; }
 });
