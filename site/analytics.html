@@ -41,10 +41,69 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
 @media(max-width:680px){body:before{height:12px}.wrap{width:93%}.private{display:none}.actions{gap:5px}.actions button{padding:8px}.signature{font-size:1.85rem}.tabs{gap:18px}.tabs button{font-size:.89rem}.mast .sw{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.sw button{padding:8px 6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:15px 12px}.stat b{font-size:.84rem}.stat:nth-child(2n){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid,.flow{gap:13px}.data td:first-child{min-width:170px}.plot{grid-template-columns:35px minmax(0,1fr);font-size:.72rem;grid-template-rows:147px 20px}.xs span:nth-child(even){display:none}.data{font-size:.86rem}.panel .tools>*{flex:auto}.data td{padding:11px 6px}.tabs button{flex-shrink:0}}
 @media(max-width:380px){.signature{font-size:1.59rem}.actions button{font-size:.78rem}.sw button{font-size:.78rem}.tabs{gap:12px}.tabs button{font-size:.81rem}}
 @media(max-width:480px){.tabs{gap:5px;justify-content:space-between;flex-wrap:wrap}.tabs button{font-size:clamp(11px,3.35vw,14px);padding-inline:0}.tabs button span{display:none}}
-.stats.summary{grid-template-columns:1.1fr repeat(4,minmax(0,1fr))}
-.stat[data-item=total]{border-right-color:var(--line);background:#f1f5ee}
-.stat[data-item=total][aria-pressed=true]{background:#164940;color:#fff;box-shadow:none}
-.stat[data-item=total][aria-pressed=true] small{color:#e0f2ea}
+/* Equal side columns keep the register centered as the timestamp changes. */
+header:has(#visitCounter:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);column-gap:14px;padding-block:15px 18px}
+header .actions{justify-self:end;justify-content:flex-end}
+#visitCounter{
+ display:grid;justify-items:center;width:100%;border:0;padding:0;gap:7px;
+ color:var(--ink);background:transparent;border-radius:7px;container-type:inline-size;
+ font-variant-numeric:tabular-nums;line-height:1.1;user-select:none
+}
+.flap-label{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.flap-label span{color:var(--sub);font-weight:600}
+.flap-board{
+ display:flex;gap:.075em;padding:.145em .165em .16em;
+ font:700 min(calc(var(--size) + 8px),calc(98cqw / (var(--places)*.87 + .3)))/1 Inter,Arial,sans-serif;
+ color:#ffe9b7;background:linear-gradient(#303837,#151a19 9%,#0f1312 92%,#282f2c);
+ border-radius:.16em;box-shadow:0 0 0 1px #101614,inset 0 1px #ffffff42,0 .05em .045em #18211f25,0 .12em .25em #23312723
+}
+#visitCounter:hover .flap-board{color:#fff1ca}
+.flap-digit{
+ position:relative;width:.79em;height:1.14em;perspective:4em;background:#0d100f;
+ border-radius:.07em;box-shadow:0 0 0 .024em #080b0a,0 1px #ffffff35
+}
+.flap-leaf{
+ position:absolute;inset:0 0 auto;height:50%;display:block;overflow:hidden;
+ border-radius:.065em .065em .022em .022em;backface-visibility:hidden;
+ background:linear-gradient(#464c4b,#2e3332 85%,#292e2c);
+ box-shadow:inset 0 1px #ffffff38,inset 0 -1px #12171588;
+ transform-origin:50% 100%
+}
+.flap-leaf::before{
+ content:attr(data-n);display:block;line-height:1.14em;text-align:center;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 1px #0007
+}
+.flap-leaf.lower{
+ inset:auto 0 0;transform-origin:50% 0;border-radius:.022em .022em .065em .065em;
+ background:linear-gradient(#1b201f,#303635 65%,#323735);
+ box-shadow:inset 0 -1px #ffffff15
+}
+.flap-leaf.lower::before{margin-top:-.57em}
+.flap-digit::after{
+ content:"";position:absolute;left:0;right:0;top:50%;height:max(1px,.038em);
+ transform:translateY(-50%);background:#0a0e0d;box-shadow:0 1px #ffffff1c;z-index:5
+}
+.flap-digit::before{
+ content:"";position:absolute;inset:calc(50% - .058em) 0 auto;
+ height:.116em;border-inline:.049em solid #111514;border-radius:.012em;z-index:6
+}
+.flap-leaf.falling{z-index:3;animation:fold-away 175ms cubic-bezier(.47,.01,.94,.48) var(--lag) both}
+.flap-leaf.landing{z-index:4;animation:fold-in 245ms cubic-bezier(.16,.72,.3,1) calc(var(--lag) + 174ms) both}
+@keyframes fold-away{from{transform:rotateX(0)}to{transform:rotateX(-90deg);filter:brightness(.46)}}
+@keyframes fold-in{
+ 0%{transform:rotateX(90deg);filter:brightness(.53)}
+ 73%{transform:rotateX(0);filter:brightness(1)}
+ 86%{transform:rotateX(5deg)}
+ 100%{transform:rotateX(0)}
+}
+@media(max-width:1190px){header .actions time{flex-basis:100%;text-align:right;margin:0}header .private{display:none}}
+@media(max-width:920px){
+ header:has(#visitCounter:not([hidden])){grid-template-columns:minmax(0,1fr) auto;padding-block:15px;row-gap:15px}
+ #visitCounter{grid-row:2;grid-column:1/-1;justify-self:center;max-width:340px}
+}
+@media(max-width:420px){.flap-label{font-size:.75rem}}
+@media(max-width:370px){header:has(#visitCounter:not([hidden])){column-gap:4px}.signature{font-size:clamp(21px,7.4vw,26px)}}
+@media(prefers-reduced-motion:reduce){.flap-leaf.falling,.flap-leaf.landing{animation-duration:1ms;animation-delay:0ms}}
 .graph{cursor:crosshair;color:var(--chart);touch-action:pan-y;outline-offset:6px}
 .graph:focus-visible{outline:2px solid var(--gold)}
 .graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -61,10 +120,8 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
  .mast .sw{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
  .stats.summary{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stats.summary .stat{border:0;border-bottom:1px solid var(--line);padding:15px}
- .stats.summary .stat:nth-child(even){border-right:1px solid var(--line)}
+ .stats.summary .stat:nth-child(odd){border-right:1px solid var(--line)}
  .stats.summary .stat:nth-last-child(-n+2){border-bottom:0}
- .stats.summary [data-item=total]{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}
- .stats.summary [data-item=total] .big{grid-column:2;grid-row:1/3;margin:0}
  .mast .sw button{padding-inline:2px;white-space:nowrap}
 }
 @media(max-width:680px){
@@ -95,6 +152,10 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
 </style></head><body>
 <div class="wrap">
 <header><div class="logobox"><a class="signature" href="index.html">Adnan Bashir</a><span class="private">Private analytics</span></div>
+<button type="button" id="visitCounter" data-item="total" aria-controls="view" title="Show total visits over time" hidden>
+ <span class="flap-label">Total visits <span>· All time</span></span>
+ <span class="flap-board" id="visitDigits" aria-hidden="true"></span>
+</button>
 <div class="actions" hidden id="actions"><time id="updated"></time><button id="refresh">Refresh</button><button id="lock" class="mainbtn">Lock</button></div></header>
 <main>
 <div id="signin"><div class="kicker">Owner access</div><h1>Portfolio analytics</h1>
@@ -186,7 +247,7 @@ function breakdown(field,items){
 }
 function overview(){
  const c=data.current,r=data.range;
- const top=stats([['Total visits',fmt(data.total),'All time · Includes clicks','total'],...Object.keys(labels).map(k=>[labels[k],fmt(metricValue(k)),compare(k),k])],true);
+ const top=stats(Object.keys(labels).map(k=>[labels[k],fmt(metricValue(k)),compare(k),k]),true);
  const va=c.visitors,rt=c.returning;
  const audience=va?'<div class="donut" style="--pct:'+pct(rt,va)+'"><div><strong>'+pct(rt,va)+'</strong><small>Returning</small></div></div><div class="key" style="--color:var(--chart)">Returning<b>'+fmt(rt)+'</b></div><div class="key" style="--color:#c8d8cd">First session only<b>'+fmt(va-rt)+'</b></div>':'<p class="empty">No recognized browsers in this range. Anonymous views still count.</p>';
  const audienceDetail=pane('Visitor mix','Distinct browsers in this period',audience,'<button class="under" data-go="audience">Details</button>');
@@ -211,7 +272,7 @@ function overview(){
     :browserMetric?'Each browser counts once per day. The range total counts it once across all days.'+(start?' Tracking began '+date(since,true)+'.':'')
     :start?'Dated activity begins '+date(since,true)+'. Earlier records are included in Max.':'Select a metric above to change the chart.';
  }
- each('[data-item]').forEach(b=>b.onclick=()=>{metric=b.dataset.item;render();document.querySelector('[data-item="'+metric+'"]').focus({preventScroll:true})});
+ each('#view [data-item]').forEach(b=>b.onclick=()=>{metric=b.dataset.item;render();document.querySelector('[data-item="'+metric+'"]').focus({preventScroll:true})});
 }
 function draw(points,cumulative){
  const area=$('trend'),k=points.length-1;
@@ -312,8 +373,56 @@ function detail(){
  $('export').onclick=()=>csv(tab,[['Name','Target','Category',noun,...(!link?['Unique visitors']:[]),'Share','Last seen UTC'],...sorted.map(r=>[r.name,r.target,r.group,r.n,...(!link?[r.identified?r.visitors:'']:[]),pct(r.n,total),r.latest?new Date(r.latest*1000).toISOString():''])]);
  filter();
 }
+// Keep a single board outside the report panels. Changing tabs or the
+// date range should never reset the counter to zero or restart a flip.
+const register=$('visitCounter'),digits=$('visitDigits');
+function clearRegister(){
+ register.hidden=true;
+ register.removeAttribute('aria-label');
+ register.removeAttribute('aria-pressed');
+ digits.replaceChildren();
+}
+function leaf(n,kind){
+ const face=document.createElement('span');
+ face.className='flap-leaf '+kind;face.dataset.n=n;
+ return face;
+}
+function showVisits(total){
+ const value=String(total).padStart(7,'0');
+ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ register.hidden=false;
+ register.setAttribute('aria-label','Total visits, all time, '+fmt(total));
+ register.setAttribute('aria-pressed',String(tab==='overview'&&metric==='total'));
+ digits.style.setProperty('--places',value.length);
+ // Insert at the high end if the counter gains another place.
+ while(digits.children.length<value.length){
+  const cell=document.createElement('span');
+  cell.className='flap-digit';digits.prepend(cell);
+ }
+ while(digits.children.length>value.length)digits.firstElementChild.remove();
+ let changed=0;
+ Array.from(digits.children).forEach((cell,i)=>{
+  const old=cell.dataset.value,next=value[i];
+  if(old===next)return;
+  cell.dataset.value=next;
+  const top=leaf(next,'upper'),bottom=leaf(next,'lower');
+  cell.replaceChildren(top,bottom);
+  if(!motion)return;
+  cell.style.setProperty('--lag',Math.min(changed++,8)*43+'ms');
+  const previous=leaf(old??'','lower'),fall=leaf(old??'','upper falling'),land=leaf(next,'lower landing');
+  cell.append(previous,fall,land);
+  const settle=()=>{previous.remove();fall.remove();land.remove()};
+  land.addEventListener('animationend',settle,{once:true});
+  land.addEventListener('animationcancel',settle,{once:true});
+ });
+}
+register.onclick=()=>{
+ if(!data)return;
+ tab='overview';metric='total';render();
+};
 function render(){
  const r=data.range;
+ showVisits(data.total);
  $('updated').textContent='Updated '+stamp(r.now)+' PKT';
  $('rangeText').textContent=r.max?'All time · Pakistan time':(r.from===r.to?'':date(r.from)+' – ')+date(r.to,true)+' · Pakistan time'+(r.sinceDate&&r.sinceDate>r.from?' · Measured since '+date(r.sinceDate):'');
  each('[data-days]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.days===String(days))));
@@ -324,7 +433,7 @@ function render(){
 function lock(){
  request++;data=null;session='';tab='overview';metric='total';days='max';
  try{sessionStorage.removeItem(key)}catch{}
- $('view').replaceChildren();$('rangeText').textContent=$('updated').textContent=$('error').textContent=$('status').textContent='';
+ clearRegister();$('view').replaceChildren();$('rangeText').textContent=$('updated').textContent=$('error').textContent=$('status').textContent='';
  $('report').hidden=$('actions').hidden=true;$('signin').hidden=false;
  $('login').reset();busy(false)
 }
@@ -342,7 +451,7 @@ async function update(fields,next=days){
   if(!res.ok)throw Error(res.status===429?'Too many attempts. Try again in 15 minutes.':'Could not load the report. Please try again.');
   const nextData=await res.json();
   if(ticket!==request)return;
-  if(!Number.isFinite(nextData.opening)||!nextData.range||!nextData.current||!Array.isArray(nextData.rows)||!Array.isArray(nextData.series)||!Array.isArray(nextData.selected))throw Error('Report data is incomplete. Please refresh.');
+  if(!Number.isSafeInteger(nextData.total)||nextData.total<0||!Number.isFinite(nextData.opening)||!nextData.range||!nextData.current||!Array.isArray(nextData.rows)||!Array.isArray(nextData.series)||!Array.isArray(nextData.selected))throw Error('Report data is incomplete. Please refresh.');
   if(nextData.session){session=nextData.session;try{sessionStorage.setItem(key,session)}catch{}}
   data=nextData;days=next;
   render();$('report').hidden=$('actions').hidden=false;$('signin').hidden=true;$('status').textContent='';
@@ -358,7 +467,7 @@ $('lock').onclick=()=>{
 };
 each('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 each('[data-days]').forEach(b=>b.onclick=()=>{update({session},b.dataset.days)});
-window.addEventListener('pageshow',e=>{if(e.persisted&&session){$('report').hidden=$('actions').hidden=true;$('signin').hidden=false;data=null;$('view').replaceChildren();update({session})}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&session){clearRegister();$('report').hidden=$('actions').hidden=true;$('signin').hidden=false;data=null;$('view').replaceChildren();update({session})}});
 if(session)update({session});
 
 </script></body></html>
