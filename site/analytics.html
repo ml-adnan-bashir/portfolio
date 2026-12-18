@@ -31,7 +31,6 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
 .plot{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:177px 20px;column-gap:6px;row-gap:9px;margin-top:30px;font-size:.78rem;color:var(--sub)}
 .ys{position:relative;text-align:right}.ys span{position:absolute;right:3px;transform:translateY(50%)}.xs{grid-column:2;display:flex;justify-content:space-between}
 .graph{position:relative;display:flex;align-items:stretch;border-bottom:1px solid #c1cdc2;background:linear-gradient(to bottom,#dce4da 1px,transparent 1px);background-size:100% 25%}
-.col{padding:0;border:0;background:transparent;position:relative;flex:1;border-radius:0;display:flex;align-items:end;justify-content:center;min-width:0}.col .bar{width:73%;max-width:48px;background:var(--chart);border-radius:3px 3px 0 0}.col:focus,.col:hover{background:#0f6b5a10}.col:hover .bar,.col:focus .bar{background:#0d463e}.col.unknown{background:repeating-linear-gradient(135deg,transparent 0 4px,#586b5f0c 4px 6px)}
 #point{font-size:.9rem;color:var(--teal);font-weight:700}#trendHint{margin-top:12px}.under{border:0;background:none;padding:0;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .heat{display:grid;grid-template-columns:42px repeat(24,1fr);gap:4px;min-width:610px;margin:16px 0 6px;align-items:center}.heat span{font-size:.78rem;color:var(--sub)}.heat i{height:23px;border-radius:3px;background:#eff2eb;display:block}.heat i:focus{outline:2px solid #a24434}
 .scroll{overflow:auto}.empty{font-size:.95rem;color:var(--sub);padding:20px 0}.data{width:100%;border-collapse:collapse;font-size:.9rem}.data td,.data th{padding:13px 8px;border-bottom:1px solid var(--line);text-align:right}.data td:first-child,.data th:first-child{text-align:left}.data th{font-size:.82rem;color:var(--sub);background:#f3f6ef;font-weight:700;white-space:nowrap}.data tr:hover{background:#f3f8f3}.data td:first-child{overflow-wrap:anywhere;max-width:560px}.data td small{display:block;font-size:.8rem;margin-top:3px}.data td:not(:first-child){white-space:nowrap}.data th button{font:inherit;border:0;padding:0;background:none}.data th[aria-sort]{color:var(--teal)}
@@ -42,6 +41,57 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
 @media(max-width:680px){body:before{height:12px}.wrap{width:93%}.private{display:none}.actions{gap:5px}.actions button{padding:8px}.signature{font-size:1.85rem}.tabs{gap:18px}.tabs button{font-size:.89rem}.mast .sw{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.sw button{padding:8px 6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:15px 12px}.stat b{font-size:.84rem}.stat:nth-child(2n){border-right:none}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid,.flow{gap:13px}.data td:first-child{min-width:170px}.plot{grid-template-columns:35px minmax(0,1fr);font-size:.72rem;grid-template-rows:147px 20px}.xs span:nth-child(even){display:none}.data{font-size:.86rem}.panel .tools>*{flex:auto}.data td{padding:11px 6px}.tabs button{flex-shrink:0}}
 @media(max-width:380px){.signature{font-size:1.59rem}.actions button{font-size:.78rem}.sw button{font-size:.78rem}.tabs{gap:12px}.tabs button{font-size:.81rem}}
 @media(max-width:480px){.tabs{gap:5px;justify-content:space-between;flex-wrap:wrap}.tabs button{font-size:clamp(11px,3.35vw,14px);padding-inline:0}.tabs button span{display:none}}
+.stats.summary{grid-template-columns:1.1fr repeat(4,minmax(0,1fr))}
+.stat[data-item=total]{border-right-color:var(--line);background:#f1f5ee}
+.stat[data-item=total][aria-pressed=true]{background:#164940;color:#fff;box-shadow:none}
+.stat[data-item=total][aria-pressed=true] small{color:#e0f2ea}
+.graph{cursor:crosshair;color:var(--chart);touch-action:pan-y;outline-offset:6px}
+.graph:focus-visible{outline:2px solid var(--gold)}
+.graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.graph i{position:absolute;left:var(--x);pointer-events:none}
+.graph .spot{width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--teal);top:var(--y);transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0a655c4d}
+.graph .rule{height:100%;border-left:1px dashed #15584c78}
+.plot{grid-template-columns:5em minmax(0,1fr);padding-right:4px}
+.xs span:only-child{margin:auto}
+.data tr td.numeric{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}
+.data th button{min-height:24px}
+.rankname small{font-weight:500}
+@media(max-width:1070px){.stats.summary .stat{padding-inline:14px}.stat b{font-size:.88rem}.stat small{font-size:.8rem}.mast .sw button{padding-inline:10px}}
+@media(max-width:900px){
+ .mast .sw{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .stats.summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats.summary .stat{border:0;border-bottom:1px solid var(--line);padding:15px}
+ .stats.summary .stat:nth-child(even){border-right:1px solid var(--line)}
+ .stats.summary .stat:nth-last-child(-n+2){border-bottom:0}
+ .stats.summary [data-item=total]{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}
+ .stats.summary [data-item=total] .big{grid-column:2;grid-row:1/3;margin:0}
+ .mast .sw button{padding-inline:2px;white-space:nowrap}
+}
+@media(max-width:680px){
+ .tabs{justify-content:space-between;gap:6px}
+ .tabs button{font-size:.9rem}
+ .xs span:nth-child(even){display:inline}
+ .plot{font-size:.75rem;grid-template-columns:4em minmax(0,1fr)}
+ .rankname{font-size:.85rem}.rankname small{font-size:.8rem}
+ .data td:first-child{min-width:128px}
+ .data td,.data th{padding-inline:5px}.data .numeric{white-space:normal}
+ .data th [data-sort=visitors]{white-space:normal;max-width:60px}
+}
+@media(max-width:560px){.mast .sw{grid-template-columns:repeat(3,1fr)}.mast .sw button{font-size:.9rem}.tabs button span{display:none}.rankname:has(.vis){flex-wrap:wrap;gap:2px 8px}}
+@media(max-width:615px){
+ .data.destinations,.destinations thead,.destinations tbody{display:block}
+ .destinations tr{display:grid;gap:6px 12px;border-bottom:1px solid var(--line);padding:14px 0;grid-template-columns:repeat(3,1fr)}
+ .destinations thead tr{display:flex;flex-wrap:wrap;background:#f3f6ef;align-items:center;padding:8px;gap:3px 15px}
+ .destinations.data th,.destinations.data td{padding:0;border:0;text-align:left;min-width:0;white-space:normal}
+ .destinations.data th [data-sort=visitors]{max-width:none;white-space:nowrap}
+ .destinations tbody td:first-child,.destinations tbody td:last-child{grid-column:1/-1}
+ .destinations tbody td:first-child{padding-bottom:5px}
+ .destinations tbody td:first-child small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .destinations tbody td:not(:first-child):not(:last-child){font-size:1rem;font-weight:700}
+ .destinations tbody td:not(:first-child):before{content:attr(data-name);display:block;font-size:.8rem;color:var(--sub);font-weight:500}
+ .destinations tbody td:last-child{font-size:.8rem;color:var(--sub)}
+ .destinations tbody td:last-child:before{display:inline;margin-right:5px}
+}
 </style></head><body>
 <div class="wrap">
 <header><div class="logobox"><a class="signature" href="index.html">Adnan Bashir</a><span class="private">Private analytics</span></div>
@@ -51,16 +101,17 @@ header{padding:19px 0 16px;border-bottom:1px solid var(--line)}.signature{font:2
 <p class="muted">Sign in to review traffic, returning visitors and the pages your students use.</p>
 <form id="login"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="mainbtn">View analytics</button></form><p id="status" role="status"></p></div>
 <section id="report" hidden>
-<div class="mast row"><div><h1 id="mainTitle">Portfolio analytics</h1><p id="rangeText" class="muted"></p></div><div class="sw" id="period" aria-label="Date range" role="group"><button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button></div></div>
+<div class="mast row"><div><h1 id="mainTitle">Portfolio analytics</h1><p id="rangeText" class="muted"></p></div><div class="sw" id="period" aria-label="Date range" role="group"><button data-days="1">Today</button><button data-days="7">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button><button data-days="365">1 year</button><button data-days="max" title="All time">Max</button></div></div>
 <p id="error" role="status"></p>
-<nav class="tabs" id="tabs" aria-label="Reports"><button data-tab="overview">Overview</button><button data-tab="audience">Audience</button><button data-tab="page">Pages<span> &amp; apps</span></button><button data-tab="link">Links</button><button data-tab="history">History</button></nav>
+<nav class="tabs" id="tabs" aria-label="Reports"><button data-tab="overview">Overview</button><button data-tab="audience">Audience</button><button data-tab="page">Pages<span> &amp; apps</span></button><button data-tab="link">Links</button></nav>
 <div id="view" class="flow"></div>
 <details class="details" id="methods"><summary>How the numbers are calculated</summary>
-<p>Dates and hours use Pakistan time (UTC+5). Each range includes today through the refresh time. Comparisons use the same length and time of day in the previous period. A dash means that measurement was unavailable. Shaded dates predate collection.</p>
-<p>Each page opening, reload or tracked in-page navigation counts as a view. File and external link clicks are counted separately. Previously recorded URLs are preserved as recorded. The report does not identify individual students.</p>
+<p>Total visits matches the public counter. It includes the original 1,704 visits and every recorded page view and link click since then. The same event is counted only once. The total stays visible when you change dates.</p>
+<p>Max includes all records. The graph begins with the visits already counted before the first dated event. Shorter ranges include the preceding balance in the running total. The other metrics use the selected dates. Times are in Pakistan time (UTC+5). One year means 365 days including today.</p>
+<p>Page views include reloads and tracked navigation. The page table combines earlier and newer records wherever a page address is available. The original 1,704 visits have no page breakdown. Dashes indicate unavailable measurements.</p>
 <p>A visitor represents one recognized browser. A 30-minute pause starts a new session. Returning visitors had an active session in the range and at least one earlier session, including earlier in the same range. First-session-only visitors are the remaining recognized browsers. A session crossing midnight counts once within a multi-day selection.</p>
-<p>Browser keys expire after 180 days. Different devices and cleared storage may count separately. Browsers blocking storage or requesting privacy still contribute views without a visitor ID. Daily visitor counts cannot be added to get a range total.</p>
-<p>Sources describe the origin of each page view. Direct includes unreported referrers. Screen widths are measured in CSS pixels. The weekly series preserves the original Monday boundaries in Berlin time and uses independent, rotating IDs.</p>
+<p>Browser keys expire after 180 days. Counts already measured are retained after expiry. Different devices and cleared storage may count separately. Browsers blocking storage or requesting privacy still contribute views without a visitor ID. Daily visitor counts cannot be added to get a range total.</p>
+<p>Sources describe the origin of each page view. Direct includes unreported referrers. Screen widths are measured in CSS pixels. Original weekly counts use Monday boundaries in Berlin time and independent, rotating IDs.</p>
 </details>
 <details class="details" id="appearance"><summary>Appearance</summary><div class="controls"><label>Bar width<input type="range" data-option="pieSize" min="180" max="550" value="420"></label><label>Metric size<input type="range" data-option="digitSize" min="20" max="60" value="40"></label><label>Text size<input type="range" data-option="textSize" min="14" max="24" value="16"></label><label>Metal finish<select data-option="finish"><option value="brushed">Brushed brass</option><option value="lathe">Lathe rings</option><option value="matte">Matte crosshatch</option></select></label><label>Dashboard title<input data-option="heading" value="Portfolio analytics" maxlength="64"></label><label>Visits label<input data-option="visits" value="Page views" maxlength="64"></label><label>Visitors label<input data-option="viewers" value="Unique visitors" maxlength="64"></label><label>Chart title<input data-option="pie" value="Visit share" maxlength="64"></label><label>Most viewed label<input data-option="most" value="Most viewed" maxlength="64"></label><label>Least viewed label<input data-option="least" value="Least viewed" maxlength="64"></label></div><small id="save-state" role="status"></small></details>
 </section></main></div>
@@ -75,7 +126,7 @@ const date=(iso,long=false)=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-G
 const stamp=ts=>new Date(ts*1000).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const labels={views:'Page views',visitors:'Unique visitors',returning:'Returning visitors',clicks:'Link clicks'};
 const settingsKey='portfolio-analytics-appearance-v1',controls=each('[data-option]');
-let data,tab='overview',metric='views',days=30,archive=false,request=0,session='',options={};
+let data,tab='overview',metric='total',days='max',request=0,session='',options={};
 try {session=sessionStorage.getItem(key)||'';const prefs=JSON.parse(localStorage.getItem(settingsKey)||'{}');
   for(const input of controls){const v=prefs[input.dataset.option];if(typeof v==='string'&&!['Estimated audience','Total page visits'].includes(v))input.value=v;}
 } catch {}
@@ -115,19 +166,19 @@ const desc={views:'Includes reloads',visitors:'Distinct browsers',returning:'Two
 function metricValue(k,s=data.current){return ['visitors','returning'].includes(k)&&!s.identified?null:s[k]}
 function compare(k){
   const r=data.range,old=data.previous[k],now=data.current[k],since=['visitors','returning'].includes(k)?r.recognizedSince:r.since;
-  if(!since||since>r.prior||!old)return esc(desc[k]);
+  if(r.max||!since||since>r.prior||!old)return esc(desc[k]);
   const p=Math.round((now-old)/old*100);
   return '<span class="'+(p<0?'neg':'pos')+'">'+(p>0?'+':'')+p+'% vs prior period</span>';
 }
 function stats(rows,buttons=false){
- return '<div class="stats">'+rows.map(([a,n,h,k])=>{
+ return '<div class="stats'+(buttons?' summary':'')+'">'+rows.map(([a,n,h,k])=>{
   const el=buttons?'button':'div';
   return '<'+el+' class="stat"'+(buttons?' data-item="'+k+'" aria-pressed="'+(metric===k)+'"':'')+'><b>'+esc(a)+'</b><span class="big">'+esc(n)+'</span><small>'+h+'</small></'+el+'>'}).join('')+'</div>'
 }
 function bars(list,total,empty='No activity recorded in this range.'){
  if(!list.length||!total)return '<p class="empty">'+empty+'</p>';
  const max=Math.max(...list.map(o=>o.n),1);
- return '<div class="bars">'+list.map((o,i)=>'<div title="'+esc(o.target||o.name)+'"><div class="rankname"><span>'+esc(o.name||nameOf(o.target))+'</span><b>'+fmt(o.n)+' <small>· '+pct(o.n,total)+'</small></b></div><div class="track"><div class="fill" style="width:'+Math.max(.4,o.n*100/max)+'%;background-color:'+['#17695f','#317c72','#4a9485','#7fa697','#a5854c','#ae6959'][i%6]+'"></div></div></div>').join('')+'</div>'
+ return '<div class="bars">'+list.map((o,i)=>'<div title="'+esc(o.target||o.name)+'"><div class="rankname"><span>'+esc(o.name||nameOf(o.target))+'</span><b>'+fmt(o.n)+(o.kind==='page'?' <small class="vis">views · '+fmt(o.identified?o.visitors:null)+' unique</small>':' <small>· '+pct(o.n,total)+'</small>')+'</b></div><div class="track"><div class="fill" style="width:'+Math.max(.4,o.n*100/max)+'%;background-color:'+['#17695f','#317c72','#4a9485','#7fa697','#a5854c','#ae6959'][i%6]+'"></div></div></div>').join('')+'</div>'
 }
 const pane=(title,text,body,action='')=>'<section class="panel"><div class="row"><h2>'+esc(title)+'</h2>'+action+'</div>'+(text?'<p class="hint">'+esc(text)+'</p>':'')+body+'</section>';
 function breakdown(field,items){
@@ -135,45 +186,79 @@ function breakdown(field,items){
 }
 function overview(){
  const c=data.current,r=data.range;
- const top=stats(Object.keys(labels).map(k=>[labels[k],fmt(metricValue(k)),compare(k),k]),true);
+ const top=stats([['Total visits',fmt(data.total),'All time · Includes clicks','total'],...Object.keys(labels).map(k=>[labels[k],fmt(metricValue(k)),compare(k),k])],true);
  const va=c.visitors,rt=c.returning;
  const audience=va?'<div class="donut" style="--pct:'+pct(rt,va)+'"><div><strong>'+pct(rt,va)+'</strong><small>Returning</small></div></div><div class="key" style="--color:var(--chart)">Returning<b>'+fmt(rt)+'</b></div><div class="key" style="--color:#c8d8cd">First session only<b>'+fmt(va-rt)+'</b></div>':'<p class="empty">No recognized browsers in this range. Anonymous views still count.</p>';
  const audienceDetail=pane('Visitor mix','Distinct browsers in this period',audience,'<button class="under" data-go="audience">Details</button>');
- const graph='<section class="panel"><div class="row"><h2>'+esc(labels[metric])+'</h2><span id="point" role="status"></span></div><p class="hint">Daily totals · Pakistan time</p><div id="trend"></div><p class="hint" id="trendHint"></p></section>';
+ const cumulative=metric==='total';
+ const graph='<section class="panel"><div class="row"><h2>'+esc(cumulative?'Total visits over time':labels[metric])+'</h2><span id="point" role="status"></span></div><p class="hint">'+(cumulative?'Running total':'Daily totals')+' · Pakistan time</p><div id="trend"></div><p class="hint" id="trendHint"></p></section>';
  const best=data.selected.filter(x=>x.kind==='page').slice(0,6);
  const groups={};for(const o of data.selected)if(o.kind==='page'){const n=cluster(o.target);groups[n]=(groups[n]||0)+o.n}
  const ranked=Object.entries(groups).map(([name,n])=>({name,n})).sort((a,b)=>b.n-a.n);
  const jump='<button class="under" data-go="page">All pages</button>';
  const total=pane(options.pie||'Visit share','Page views by section',bars(ranked,c.views));
- const footer=pane('Recorded history','Earlier visits are included here even when their dates are unavailable.','<p>'+fmt(data.history.views)+' page views · '+fmt(data.history.clicks)+' link clicks · '+fmt(data.weekly)+' distinct browsers this week (Berlin time)</p>','<button class="under" data-go="history">View history</button>');
- $('view').innerHTML=top+'<div class="grid">'+graph+audienceDetail+'</div><div class="grid pair">'+pane(options.most||'Most viewed','Top pages and their share of page views',bars(best,c.views),jump)+total+'</div>'+footer;
+ $('view').innerHTML=top+'<div class="grid">'+graph+audienceDetail+'</div><div class="grid pair">'+pane(options.most||'Most viewed','Page views and unique visitors',bars(best,c.views),jump)+total+'</div>';
  const browserMetric=metric==='returning'||metric==='visitors',since=browserMetric?r.recognizedDate:r.sinceDate;
- const points=data.series.map(a=>({label:date(a.date),n:since&&a.date>=since?a[metric]:null}));
- if(!since||since>r.to){
+ const points=data.series.filter(a=>since&&a.date>=since).map(a=>({date:a.date,n:a[metric]}));
+ if(cumulative)points.unshift({date:null,n:data.opening});
+ if(!points.length){
   $('trend').innerHTML='<p class="empty">This chart will start with the first '+(browserMetric?'recognized browser':'dated event')+'.</p>';
  }else{
-  draw(points);$('trendHint').textContent=since>=r.from?'Measurement began on '+date(since,true)+'. Earlier days are shaded.':'Select a metric above to change the chart.';
+  draw(points,cumulative);
+  const start=since&&since>=r.from;
+  $('trendHint').textContent=cumulative
+    ?(!since?'Previous visits are included. The chart will grow with the next recorded visit.':(r.max||start?'Visits without dates are included in the opening balance. Dated activity begins '+date(since,true)+'.':'The graph starts with all visits recorded before '+date(r.from,true)+'.'))
+    :browserMetric?'Each browser counts once per day. The range total counts it once across all days.'+(start?' Tracking began '+date(since,true)+'.':'')
+    :start?'Dated activity begins '+date(since,true)+'. Earlier records are included in Max.':'Select a metric above to change the chart.';
  }
  each('[data-item]').forEach(b=>b.onclick=()=>{metric=b.dataset.item;render();document.querySelector('[data-item="'+metric+'"]').focus({preventScroll:true})});
 }
-function draw(points){
- const max=Math.max(1,...points.map(x=>x.n||0)),step=Math.max(1,Math.ceil(max/4)),limit=4*step;
- const ticks=[0,1,2,3,4].map(i=>'<span style="bottom:'+i*25+'%">'+fmt(i*step)+'</span>').join('');
- const pick=[...new Set(Array.from({length:Math.min(5,points.length)},(_,i)=>Math.round(i*(points.length-1)/4)))];
- const text=p=>p.label+' · '+(p.n===null?'Unavailable':fmt(p.n));
- $('trend').innerHTML='<div class="plot"><div class="ys">'+ticks+'</div><div class="graph">'+points.map((p,i)=>'<button class="col '+(p.n==null?'unknown':'')+'" data-point="'+i+'" aria-label="'+esc(text(p))+'" tabindex="'+(i===points.length-1?0:-1)+'"><span class="bar" style="height:'+(p.n===null?0:100*p.n/limit)+'%"></span></button>').join('')+'</div><div class="xs">'+pick.map(i=>'<span>'+esc(points[i].label)+'</span>').join('')+'</div></div>';
- const cols=each('[data-point]');
- $('point').textContent=text(points.at(-1));
- cols.forEach((b,i)=>{
-   b.onpointerenter=b.onfocus=b.onclick=()=>{$('point').textContent=text(points[i])};
-   b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const next=cols[i+(e.key==='ArrowLeft'?-1:1)];if(next){b.tabIndex=-1;next.tabIndex=0;next.focus()}}};
- });
+function draw(points,cumulative){
+ const area=$('trend'),k=points.length-1;
+ const vals=points.map(p=>p.n),low=Math.min(...vals),high=Math.max(...vals);
+ const delta=Math.max(4,cumulative?high-low:high);
+ const unit=10**Math.max(0,Math.floor(Math.log10(delta/4)));
+ const step=Math.ceil(delta/4/unit)*unit;
+ const floor=cumulative?Math.max(0,Math.floor(low/unit)*unit-(high===low?2*step:0)):0;
+ const pitch=Math.max(step,Math.ceil((high-floor)/4)),span=pitch*4;
+ const x=i=>k?1000*i/k:500,y=n=>200-200*(n-floor)/span;
+ const line=points.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(p.n).toFixed(2)).join(' ');
+ const ticks=[0,1,2,3,4].map(i=>'<span style="bottom:'+i*25+'%">'+fmt(floor+pitch*i)+'</span>').join('');
+ const year=points.length>300,compact=matchMedia('(max-width:680px)').matches;
+ const count=Math.min(points.length,compact?3:year?4:5);
+ const picks=Array.from({length:count},(_,i)=>Math.round(i*k/Math.max(1,count-1)));
+ const label=p=>p.date?date(p.date,year):'Start';
+ const text=p=>(p.date?date(p.date,true):'Opening balance')+' · '+fmt(p.n);
+ const chart='<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".23"/><stop offset="100%" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs>'+
+   (k?'<path d="'+line+' L1000 200 L0 200 Z" fill="url(#water)"/><path fill="none" stroke="currentColor" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="'+line+'"/>':'')+'</svg>';
+ area.innerHTML='<div class="plot"><div class="ys">'+ticks+'</div><div class="graph" role="slider" tabindex="0" aria-label="'+esc(cumulative?'Total visits':labels[metric])+'" aria-valuemin="0" aria-valuemax="'+k+'">'+chart+'<i class="rule"></i><i class="spot"></i></div><div class="xs">'+picks.map(i=>'<span>'+esc(label(points[i]))+'</span>').join('')+'</div></div>';
+ const g=area.querySelector('.graph');
+ let current=k;
+ function show(index){
+  current=Math.min(k,Math.max(0,index));
+  const pt=points[current];
+  $('point').textContent=text(pt);
+  g.style.setProperty('--x',x(current)/10+'%');
+  g.style.setProperty('--y',y(pt.n)/2+'%');
+  g.setAttribute('aria-valuenow',current);
+  g.setAttribute('aria-valuetext',text(pt));
+ }
+ g.onpointerdown=g.onpointermove=e=>{
+   const box=g.getBoundingClientRect();show(Math.round((e.clientX-box.left)*k/box.width));
+ };
+ g.onpointerleave=e=>{if(e.pointerType==='mouse'&&!g.matches(':focus-visible'))show(k)};
+ g.onkeydown=e=>{
+  const next={ArrowRight:current+1,ArrowLeft:current-1,ArrowUp:current+1,ArrowDown:current-1,Home:0,End:k,PageDown:current-7,PageUp:current+7}[e.key];
+  if(typeof next==='number'){e.preventDefault();show(next)}
+ };
+ show(k);
 }
 function audience(){
  const c=data.current,daysOfWeek=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],maximum=Math.max(1,...data.hours.map(x=>x.n));
+ const measured=data.hours.reduce((s,o)=>s+o.n,0);
  const traffic=breakdown('source',[['direct','Direct or unreported'],['internal','Internal navigation'],['search','Search'],['social','Social'],['external','Other sites'],['unknown','Unknown']]);
  const screens=breakdown('screen',[['compact','Small · under 640 px'],['medium','Medium · 640–1,023 px'],['wide','Wide · 1,024 px and up'],['unknown','Unknown']]);
- const headline=stats([['Sessions',fmt(c.sessions||null),'Recognized browsers'],['Views per session',fmt(c.sessions?c.identified/c.sessions:null),'Identified views only'],['Single-page sessions',pct(c.singlePage,c.sessions),'One page view'],['Recognition rate',pct(c.identified,c.views),fmt(c.identified)+' of '+fmt(c.views)+' views']]);
+ const headline=stats([['Sessions',fmt(c.sessions||null),'Recognized browsers'],['Views per session',fmt(c.sessions?c.identified/c.sessions:null),'Identified views only'],['Single-page sessions',pct(c.singlePage,c.sessions),'One page view'],['Recognition rate',pct(c.identified,measured),fmt(c.identified)+' of '+fmt(measured)+' dated views']]);
  let map='<div class="scroll"><div class="heat"><span></span>';
  for(let h=0;h<24;h++)map+='<span>'+(h%3?'':String(h).padStart(2,'0'))+'</span>';
  daysOfWeek.forEach((day,i)=>{
@@ -185,35 +270,33 @@ function audience(){
  });
  const peak=[...data.hours].sort((a,b)=>b.n-a.n)[0];
  map+='</div></div><p id="heatLabel" class="muted">'+(peak?'Busiest hour · '+daysOfWeek[peak.weekday]+' '+String(peak.hour).padStart(2,'0')+':00 · '+fmt(peak.n)+' views':'No dated traffic yet.')+'</p>';
- $('view').innerHTML=headline+'<div class="grid pair">'+pane('Traffic sources','Origin of page views, including in-site navigation',bars(traffic,c.views))+pane('Screen widths','Page views grouped by browser width',bars(screens,c.views))+'</div>'+pane('When people visit','Page views by weekday and hour in Pakistan. Darker cells have more views.',map)+pane('Daily audience','Each day counts distinct browsers independently.','<div class="scroll"><table class="data"><thead><tr><th>Day</th><th>Views</th><th>Visitors</th><th>Returning</th><th>Clicks</th></tr></thead><tbody>'+[...data.series].reverse().filter(a=>data.range.sinceDate&&a.date>=data.range.sinceDate).map(a=>'<tr><td>'+date(a.date,true)+'</td><td>'+fmt(a.views)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.visitors)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.returning)+'</td><td>'+fmt(a.clicks)+'</td></tr>').join('')+'</tbody></table></div>','<button id="dailyCsv">Export CSV</button>');
+ $('view').innerHTML=headline+'<div class="grid pair">'+pane('Traffic sources','Origin of dated page views, including internal navigation',bars(traffic,measured))+pane('Screen widths','Dated page views grouped by browser width',bars(screens,measured))+'</div>'+pane('When people visit','Page views by weekday and hour in Pakistan. Darker cells have more views.',map)+pane('Daily audience','Each day counts distinct browsers independently.','<div class="scroll"><table class="data"><thead><tr><th>Day</th><th>Views</th><th>Visitors</th><th>Returning</th><th>Clicks</th></tr></thead><tbody>'+[...data.series].reverse().filter(a=>data.range.sinceDate&&a.date>=data.range.sinceDate).map(a=>'<tr><td>'+date(a.date,true)+'</td><td>'+fmt(a.views)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.visitors)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.returning)+'</td><td>'+fmt(a.clicks)+'</td></tr>').join('')+'</tbody></table></div>','<button id="dailyCsv">Export CSV</button>');
+ if(data.range.max&&data.weeks.length){
+  const list=data.weeks.map(x=>({name:'Week of '+date(x.monday,true),n:x.n}));
+  const weekly=bars(list,list.reduce((s,w)=>s+w.n,0)).replace(/<small>· [^<]+<\/small>/g,'');
+  $('view').insertAdjacentHTML('beforeend','<details class="details"><summary>Weekly audience records</summary><p>These earlier weekly measurements use Berlin time. Each week was measured independently, so adding the weeks would count repeat visitors more than once.</p>'+weekly+'</details>');
+ }
  each('[data-heat]').forEach(el=>{el.onpointerenter=el.onfocus=()=>{$('heatLabel').textContent=el.dataset.heat}});
- $('dailyCsv').onclick=()=>csv('daily',[['Date (PKT)','Views','Unique browsers','Returning browsers','Link clicks'],...data.series.filter(x=>data.range.sinceDate&&x.date>=data.range.sinceDate).map(x=>[x.date,x.views,!x.visitors&&x.views?'':x.visitors,!x.visitors&&x.views?'':x.returning,x.clicks])]);
-}
-function historyView(){
- const past=data.history;
- const k=stats([['Recorded page views',fmt(past.views),'All recorded dates'],['Recorded link clicks',fmt(past.clicks),'Files and external links'],['Earlier offset',fmt(data.baseline),'No page breakdown'],['Public counter',fmt(data.total),'Views + clicks + offset']]);
- const pages=data.rows.filter(x=>x.kind==='page');
- const list=data.weeks.map(x=>({name:'Week of '+date(x.monday,true),n:x.n}));
- const weeks=bars(list,list.reduce((s,w)=>s+w.n,0),'No weekly data recorded.').replace(/<small>· [^<]+<\/small>/g,'');
- $('view').innerHTML=k+'<div class="grid pair">'+pane('Weekly browsers','Up to 12 recorded weeks, beginning on Monday in Berlin. The current week is incomplete.',weeks)+pane('Historical counts','Before dated tracking, the portfolio stored only page totals, link clicks and separate weekly counts.','<p>The public counter includes an earlier offset of '+fmt(data.baseline)+'. It is excluded from every visitor metric.</p><p class="hint">The dated reports start '+(data.range.sinceDate?date(data.range.sinceDate,true):'with the first new view')+'. Weekly IDs cannot be matched across weeks.</p>')+'</div><div class="grid pair">'+pane(options.most||'Most viewed','All recorded page views',bars(pages.slice(0,7),past.views),'<button class="under" data-go="page" data-all>All pages</button>')+pane(options.least||'Least viewed','Pages with at least one recorded view',bars(pages.slice(-7).reverse(),past.views),'<button class="under" data-go="link" data-all>All links</button>')+'</div>';
+ $('dailyCsv').onclick=()=>csv('daily',[['Date (PKT)','Total visits to date','Views','Unique visitors','Returning visitors','Link clicks'],...data.series.filter(x=>data.range.sinceDate&&x.date>=data.range.sinceDate).map(x=>[x.date,x.total,x.views,!x.visitors&&x.views?'':x.visitors,!x.visitors&&x.views?'':x.returning,x.clicks])]);
 }
 function csv(name,rows){
  const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
  const file=new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='portfolio-'+name+'-'+(archive?'all':data.range.from)+'-'+data.range.to+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='portfolio-'+name+'-'+(data.range.max?'all':data.range.from)+'-'+data.range.to+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function detail(){
  const link=tab==='link',noun=link?'Clicks':'Views';
- const rows=(archive?data.rows:data.selected).filter(x=>x.kind===tab).map(x=>({...x,name:nameOf(x.target),group:cluster(x.target)}));
- const columns=[['name',link?'Destination':'Page or app'],['n',noun],...(!archive&&!link?[['visitors','Visitors']]:[]),['share','Share'],...(!archive?[['latest','Last activity']]:[])];
+ const rows=data.selected.filter(x=>x.kind===tab).map(x=>({...x,name:nameOf(x.target),group:cluster(x.target)}));
+ const columns=[['name',link?'Destination':'Page or app'],['n',noun],...(!link?[['visitors','Unique visitors']]:[]),['share','Share'],['latest','Last activity']];
  const total=rows.reduce((a,r)=>a+r.n,0);
  const groups=[...new Set(rows.map(r=>r.group))].sort();
  const tools='<div class="row tools"><input id="page-filter" type="search" aria-label="Search names or URLs" placeholder="Search names or URLs"><select aria-label="Category" id="segment"><option value="">All categories</option>'+groups.map(n=>'<option>'+esc(n)+'</option>').join('')+'</select><button id="export">Export CSV</button></div>';
- const scope='<div class="sw" role="group" aria-label="Table period"><button data-scope="range" aria-pressed="'+!archive+'">Selected dates</button><button data-scope="history" aria-pressed="'+archive+'">All records</button></div>';
- const table='<p class="muted count" id="page-count-summary" role="status"></p><div class="scroll"><table class="data"><thead><tr>'+columns.map(([col,label])=>'<th><button data-sort="'+col+'">'+label+'</button></th>').join('')+'</tr></thead><tbody id="page-rows"></tbody></table></div><p class="empty" id="none" hidden>No matching records.</p>';
- $('view').innerHTML=pane(link?'Links and downloads':'Pages and apps',archive?'All recorded activity, including visits without dates.':link?'External links and file clicks. Internal pages count their own views.':'Each page counts its own visitors. A browser may appear on several pages.',tools+table,scope);
+ const table='<p class="muted count" id="page-count-summary" role="status"></p><div class="scroll"><table class="data destinations"><thead><tr>'+columns.map(([col,label])=>'<th><button data-sort="'+col+'">'+label+'</button></th>').join('')+'</tr></thead><tbody id="page-rows"></tbody></table></div><p class="empty" id="none" hidden>No matching records.</p>';
+ const about=link?'File and external link clicks.':('One browser can count once on each page it visits. '+(data.range.recognizedDate?'Visitor tracking began '+date(data.range.recognizedDate,true)+'.':'A dash means there is no browser history for this page.'));
+ $('view').innerHTML=pane(link?'Links and downloads':'Pages and apps',about+(data.range.max?' Earlier records with a known address are included.':''),tools+table);
  let sort='n',direction=-1,sorted=[];
  function filter(){
+  if(!link)$('view').querySelector('h2').textContent=sort==='n'&&direction===1?(options.least||'Least viewed')+' pages and apps':'Pages and apps';
   const q=$('page-filter').value.trim().toLowerCase(),group=$('segment').value;
   sorted=rows.filter(x=>(!group||group===x.group)&&[x.target,x.name].some(v=>v.toLowerCase().includes(q)));
   const selected=sorted.reduce((n,x)=>n+x.n,0);
@@ -221,27 +304,25 @@ function detail(){
   sorted.sort((a,b)=>direction*(key==='name'?a.name.localeCompare(b.name):a[key]-b[key])||a.name.localeCompare(b.name));
   $('page-count-summary').textContent=fmt(sorted.length)+' of '+fmt(rows.length)+' destinations · '+fmt(selected)+' '+noun.toLowerCase()+' · '+pct(selected,total)+' of total';
   $('none').hidden=sorted.length>0;
-  $('page-rows').innerHTML=sorted.map(r=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.target)+'</small></td><td>'+fmt(r.n)+'</td>'+(!archive&&!link?'<td>'+fmt(r.identified?r.visitors:null)+'</td>':'')+'<td>'+pct(r.n,total)+'</td>'+(!archive?'<td>'+stamp(r.latest)+'</td>':'')+'</tr>').join('');
+  $('page-rows').innerHTML=sorted.map(r=>'<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.target)+'</small></td><td data-name="'+noun+'">'+fmt(r.n)+'</td>'+(!link?'<td class="numeric" data-name="Unique visitors">'+fmt(r.identified?r.visitors:null)+'</td>':'')+'<td data-name="Share">'+pct(r.n,total)+'</td><td data-name="Last activity">'+(r.latest?stamp(r.latest)+(data.range.max||days==='365'?' · '+new Date((r.latest+18000)*1000).getUTCFullYear():''):'—')+'</td>'+'</tr>').join('');
   each('[data-sort]').forEach((el,i)=>{const active=el.dataset.sort===sort;el.textContent=columns[i][1]+(active?(direction>0?' ▲':' ▼'):'');if(active)el.parentElement.setAttribute('aria-sort',direction>0?'ascending':'descending');else el.parentElement.removeAttribute('aria-sort')});
  }
  each('[data-sort]').forEach(el=>el.onclick=()=>{direction=el.dataset.sort===sort?-direction:el.dataset.sort==='name'?1:-1;sort=el.dataset.sort;filter()});
- each('[data-scope]').forEach(el=>el.onclick=()=>{archive=el.dataset.scope==='history';render()});
  $('page-filter').oninput=filter;$('segment').onchange=filter;
- $('export').onclick=()=>csv(tab,[['Name','Target','Category',noun,...(!archive&&!link?['Unique browsers']:[]),'Share',...(!archive?['Last seen UTC']:[])],...sorted.map(r=>[r.name,r.target,r.group,r.n,...(!archive&&!link?[r.identified?r.visitors:'']:[]),pct(r.n,total),...(!archive?[new Date(r.latest*1000).toISOString()]:[])])]);
+ $('export').onclick=()=>csv(tab,[['Name','Target','Category',noun,...(!link?['Unique visitors']:[]),'Share','Last seen UTC'],...sorted.map(r=>[r.name,r.target,r.group,r.n,...(!link?[r.identified?r.visitors:'']:[]),pct(r.n,total),r.latest?new Date(r.latest*1000).toISOString():''])]);
  filter();
 }
 function render(){
  const r=data.range;
  $('updated').textContent='Updated '+stamp(r.now)+' PKT';
- $('rangeText').textContent=tab==='history'||archive?'All recorded activity':(r.from===r.to?'':date(r.from)+' – ')+date(r.to,true)+' · Pakistan time'+(r.sinceDate&&r.sinceDate>r.from?' · Measured since '+date(r.sinceDate):'');
- $('period').hidden=tab==='history';
- each('[data-days]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.days===days&&!archive)));
+ $('rangeText').textContent=r.max?'All time · Pakistan time':(r.from===r.to?'':date(r.from)+' – ')+date(r.to,true)+' · Pakistan time'+(r.sinceDate&&r.sinceDate>r.from?' · Measured since '+date(r.sinceDate):'');
+ each('[data-days]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.days===String(days))));
  each('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
- if(tab==='overview')overview();else if(tab==='audience')audience();else if(tab==='history')historyView();else detail();
- each('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;archive=b.hasAttribute('data-all');render();$('tabs').scrollIntoView()});
+ if(tab==='overview')overview();else if(tab==='audience')audience();else detail();
+ each('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;render();$('tabs').scrollIntoView()});
 }
 function lock(){
- request++;data=null;session='';tab='overview';metric='views';archive=false;
+ request++;data=null;session='';tab='overview';metric='total';days='max';
  try{sessionStorage.removeItem(key)}catch{}
  $('view').replaceChildren();$('rangeText').textContent=$('updated').textContent=$('error').textContent=$('status').textContent='';
  $('report').hidden=$('actions').hidden=true;$('signin').hidden=false;
@@ -261,7 +342,7 @@ async function update(fields,next=days){
   if(!res.ok)throw Error(res.status===429?'Too many attempts. Try again in 15 minutes.':'Could not load the report. Please try again.');
   const nextData=await res.json();
   if(ticket!==request)return;
-  if(!nextData.range||!nextData.current||!Array.isArray(nextData.rows)||!Array.isArray(nextData.series)||!Array.isArray(nextData.selected))throw Error('Report data is incomplete. Please refresh.');
+  if(!Number.isFinite(nextData.opening)||!nextData.range||!nextData.current||!Array.isArray(nextData.rows)||!Array.isArray(nextData.series)||!Array.isArray(nextData.selected))throw Error('Report data is incomplete. Please refresh.');
   if(nextData.session){session=nextData.session;try{sessionStorage.setItem(key,session)}catch{}}
   data=nextData;days=next;
   render();$('report').hidden=$('actions').hidden=false;$('signin').hidden=true;$('status').textContent='';
@@ -275,8 +356,8 @@ $('lock').onclick=()=>{
  const token=session;lock();
  fetch(api,{method:'POST',body:new URLSearchParams({session:token,action:'logout'}),credentials:'omit',keepalive:true}).catch(()=>{});
 };
-each('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;archive=false;render()});
-each('[data-days]').forEach(b=>b.onclick=()=>{archive=false;update({session},+b.dataset.days)});
+each('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+each('[data-days]').forEach(b=>b.onclick=()=>{update({session},b.dataset.days)});
 window.addEventListener('pageshow',e=>{if(e.persisted&&session){$('report').hidden=$('actions').hidden=true;$('signin').hidden=false;data=null;$('view').replaceChildren();update({session})}});
 if(session)update({session});
 
