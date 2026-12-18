@@ -1,3 +1,5 @@
+For GitHub uploads see UPLOAD-GUIDE.txt. These notes cover the older local editor.
+
 PORTFOLIO BUILDER — START HERE
 
 1. Open index-builder.html in desktop Chrome or Edge.
@@ -17,7 +19,7 @@ slots stay hidden until used. No dummy app pages are included.
 
 The included starting pages are exactly the latest pages supplied in your ZIP.
 Save also updates the builder defaults, so your next session starts from the
-saved version. The alternate index-builder(1).html opens the same new builder.
+saved version.
 
 Keep builder/ and builder-defaults.js beside index-builder.html.
 See BUILDER-README.md for all controls, backup behavior, and the ZIP fallback.

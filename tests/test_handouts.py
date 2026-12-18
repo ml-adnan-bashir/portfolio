@@ -27,36 +27,37 @@ class StudyShelfTests(unittest.TestCase):
         return path
 
     def test_nested_files_and_removal(self):
-        file = self.upload('handouts/CS260/Week 1/Notes.PDF')
-        self.upload('handouts/README.md')
-        self.upload('handouts/.old/Notes.pdf')
-        self.upload('handouts/.hidden.pdf')
+        file = self.upload('site/handouts/CS260/Week 1/Notes.PDF')
+        self.upload('site/handouts/README.md')
+        self.upload('handouts/ignored.pdf')
+        self.upload('site/handouts/.old/Notes.pdf')
+        self.upload('site/handouts/.hidden.pdf')
         self.upload('site/handouts/Guide.pdf')
         self.upload('elsewhere/Test.pdf')
-        (self.root / 'handouts/link.pdf').symlink_to(file)
+        (self.root / 'site/handouts/link.pdf').symlink_to(file)
         self.assertEqual([(url, group) for _, url, group in pdf_uploads(self.site)],
-                         [('../handouts/CS260/Week 1/Notes.PDF', 'CS260 / Week 1'),
+                         [('handouts/CS260/Week 1/Notes.PDF', 'CS260 / Week 1'),
                           ('handouts/Guide.pdf', '')])
         file.unlink()
         self.assertEqual(len(list(pdf_uploads(self.site))), 1)
 
     @patch('handouts.make_snippet', return_value=None)
     def test_safe_links_and_fallback(self, render):
-        self.upload('handouts/CS344_AI & <B> #1.PdF')
-        self.upload('handouts/CS260_Cheat_Sheet.pdf', b'second')
+        self.upload('site/handouts/CS344_AI & <B> #1.PdF')
+        self.upload('site/handouts/CS260_Cheat_Sheet.pdf', b'second')
         cards, count, home = shelf(self.site, [])
         self.assertEqual(count, 2)
         self.assertEqual(home, '')
         self.assertIn('CS344 AI &amp; &lt;B&gt; #1', cards)
         self.assertLess(cards.index('CS260 Cheat Sheet'), cards.index('CS344 AI'))
-        self.assertIn('../handouts/CS344_AI%20%26%20%3CB%3E%20%231.PdF', cards)
+        self.assertIn('handouts/CS344_AI%20%26%20%3CB%3E%20%231.PdF', cards)
         self.assertEqual(cards.count(' download '), 2)
         self.assertNotIn('<img', cards)
 
     @patch('handouts.make_snippet', return_value=2)
     def test_categories_and_nested_labels(self, render):
         for key in CATEGORIES:
-            self.upload(f'handouts/{key}/CS260/{key}.pdf', key.encode())
+            self.upload(f'site/handouts/{key}/CS260/{key}.pdf', key.encode())
         self.upload('site/handouts/Field & Lab/Guide.PDF', b'guide')
         cards, count, home = shelf(self.site, [])
         self.assertEqual(count, len(CATEGORIES) + 1)
@@ -70,15 +71,15 @@ class StudyShelfTests(unittest.TestCase):
 
     @patch('handouts.make_snippet', return_value=1)
     def test_showcase_wins_over_duplicate_pdf_and_legacy_url(self, render):
-        self.upload('handouts/cheat-sheets/Copy.pdf')
-        featured = self.upload('handouts/showcase/Toolkit.pdf')
+        self.upload('site/handouts/cheat-sheets/Copy.pdf')
+        featured = self.upload('site/handouts/showcase/Toolkit.pdf')
         legacy = self.upload('site/pdfs/Old.pdf')
         other = self.upload('site/pdfs/Other.pdf', b'other')
         cards, count, home = shelf(self.site, [('Old', legacy, 'pdfs/Old.pdf'),
                                               ('Other', other, 'pdfs/Other.pdf')])
         self.assertEqual(count, 2)
         self.assertEqual(render.call_count, 2)
-        self.assertIn('../handouts/showcase/Toolkit.pdf', home)
+        self.assertIn('handouts/showcase/Toolkit.pdf', home)
         self.assertIn('pdfs/Other.pdf', cards)
         self.assertNotIn('pdfs/Old.pdf', cards)
         self.assertNotIn('Copy.pdf', cards)
@@ -98,8 +99,8 @@ class StudyShelfTests(unittest.TestCase):
                             '-c', 'commit.gpgsign=false', *args], cwd=checkout, check=True)
 
         git('init', '-q')
-        first = 'handouts/showcase/A.pdf'
-        last = 'handouts/showcase/Z [2].PDF'
+        first = 'site/handouts/showcase/A.pdf'
+        last = 'site/handouts/showcase/Z [2].PDF'
         for name in (first, last):
             self.upload('checkout/' + name, name.encode())
             git('add', '--', name)
@@ -120,8 +121,8 @@ class StudyShelfTests(unittest.TestCase):
 
     @patch('handouts.make_snippet', return_value=1)
     def test_showcase_local_timestamp_fallback(self, render):
-        older = self.upload('handouts/showcase/Old.pdf')
-        self.upload('handouts/showcase/New.pdf', b'new')
+        older = self.upload('site/handouts/showcase/Old.pdf')
+        self.upload('site/handouts/showcase/New.pdf', b'new')
         os.utime(older, (1, 1))
         with patch('handouts.CHECKOUT', self.root):
             self.assertIn('New.pdf', shelf(self.site, [])[2])
@@ -132,7 +133,7 @@ class StudyShelfTests(unittest.TestCase):
             preview.write_bytes(b'preview')
             return 1
 
-        file = self.upload('handouts/Notes.pdf')
+        file = self.upload('site/handouts/Notes.pdf')
         with patch('handouts.make_snippet', render):
             html, _, _ = shelf(self.site, [])
             file.write_bytes(b'revision')

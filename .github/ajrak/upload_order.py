@@ -1,4 +1,5 @@
 """Order portfolio files by real uploads, independent of Pages staging times."""
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -18,24 +19,39 @@ def upload_ranks(root, files, *, repo=None):
         return {}
     checkout = Path(repo) if repo is not None else (root if (root / '.git').exists() else CHECKOUT)
     if (checkout / '.git').exists():
+        # Include historical names so Git can recognize the site/ migration as
+        # renames in one query. A move should never look like a fresh upload.
+        sources = set(paths.values())
+        previous = set()
+        for mapping in (Path(__file__).resolve().parents[2] / 'scripts/legacy-routes.json', Path(__file__).resolve().with_name('pdf-aliases.json')):
+            routes = json.loads(mapping.read_text(encoding='utf-8'))
+            previous.update(old for old, new in routes.items() if new in sources)
         try:
             log = subprocess.check_output(
-                ['git', '--literal-pathspecs', 'log', '--topo-order', '--no-renames',
-                 '--diff-filter=AMT', '--format=%x00%an', '--name-only', '-z', '--',
-                 *paths.values()], cwd=checkout, stderr=subprocess.DEVNULL, timeout=30)
+                ['git', '--literal-pathspecs', 'log', '--topo-order', '--find-renames=90%',
+                 '--diff-filter=AMTR', '--format=%x00%an', '--name-status', '-z', '--',
+                 *sorted(sources | previous)], cwd=checkout, stderr=subprocess.DEVNULL, timeout=30)
         except (OSError, subprocess.SubprocessError) as exc:
             print('Upload history unavailable:', exc)
         else:
             # The leading NUL in the format plus -z separates commits with two
             # NULs. Within a commit paths are unquoted and separated by one NUL.
             latest = {}
+            tracked = {name: name for name in sources}
             for i, batch in enumerate(os.fsdecode(log).lstrip('\0').split('\0\0')):
                 author, _, names = batch.partition('\0\n')
-                if author.casefold() in ('github-actions[bot]', 'github-actions'):
-                    continue
-                for name in names.split('\0'):
-                    if name:
-                        latest.setdefault(name, -i)
+                automated = author.casefold() in ('github-actions[bot]', 'github-actions')
+                fields = iter(names.rstrip('\0').split('\0'))
+                for status in fields:
+                    if not status:
+                        continue
+                    name = next(fields)
+                    if status.startswith('R'):
+                        target = next(fields)
+                        if target in tracked:
+                            tracked[name] = tracked.pop(target)
+                    elif not automated and name in tracked:
+                        latest[tracked.pop(name)] = -i
             if latest:
                 # Unknown paths sort last, without consulting staged copy times.
                 ranks = {v: n for n, v in enumerate(sorted(set(latest.values())), 1)}

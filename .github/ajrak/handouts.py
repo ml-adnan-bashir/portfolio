@@ -27,17 +27,16 @@ def category_for(folder):
 
 
 def pdf_uploads(site, collection='handouts'):
-    """Primary upload folder first. Accept the site/ layout used for app uploads too."""
-    for base, prefix in ((site.parent, '../'), (site, '')):
-        folder = base / collection
-        if not folder.is_dir() or folder.is_symlink():
+    """Only site/handouts and site/research are editable upload locations."""
+    folder = site / collection
+    if not folder.is_dir() or folder.is_symlink():
+        return
+    for pdf in sorted(folder.rglob('*')):
+        parts = pdf.relative_to(folder).parts
+        if (pdf.suffix.lower() != '.pdf' or not pdf.is_file() or pdf.is_symlink()
+                or any(part.startswith('.') for part in parts)):
             continue
-        for pdf in sorted(folder.rglob('*')):
-            parts = pdf.relative_to(folder).parts
-            if (pdf.suffix.lower() != '.pdf' or not pdf.is_file() or pdf.is_symlink()
-                    or any(part.startswith('.') for part in parts)):
-                continue
-            yield pdf, prefix + pdf.relative_to(base).as_posix(), ' / '.join(parts[:-1])
+        yield pdf, pdf.relative_to(site).as_posix(), ' / '.join(parts[:-1])
 
 
 def file_info(pages, size):

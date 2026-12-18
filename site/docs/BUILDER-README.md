@@ -1,3 +1,5 @@
+> For GitHub uploads, use the [upload guide](UPLOAD-GUIDE.txt). The notes below describe the older local visual editor. Its paths are relative to `site/`. GitHub Actions rebuilds the published homepage.
+
 # Portfolio Builder
 
 This builder starts from the exact `index.html` and `projects.html` in your supplied portfolio. Their content, embedded Computer Modern fonts, mathematical signal, current sizes, project selection, PDFs, and visit counter are the defaults. Opening the builder does not replace your pages.

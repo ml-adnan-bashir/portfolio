@@ -1,5 +1,4 @@
 """Render the visitor site into the Pages staging directory. Source pages stay editable."""
-import filecmp
 import shutil
 import hashlib
 import json
@@ -18,10 +17,10 @@ from upload_order import upload_ranks
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
-from portfolio_layout import ROOT_PAGES, almari_paths, LEGACY_ROUTES, write_legacy_redirects, validate_release, catalog_hidden, visible_almari_paths
+from portfolio_layout import write_legacy_redirects, validate_release, catalog_hidden
 TITLES = json.loads((HERE / 'titles.json').read_text())
 ICONS = json.loads((HERE / 'icons.json').read_text())
-GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps', 'almari': 'Almari'}
+GROUPS = {'research-apps': 'Research Apps', 'lecture-apps': 'Lecture Apps', 'apps': 'Apps'}
 GENERIC = 'M3 5h26v22H3z M3 11h26 M7 8h1 M11 8h1 M10 17l-3 3 3 3m12-6 3 3-3 3'
 
 
@@ -111,43 +110,25 @@ def is_upload(path):
 
 
 def app_uploads(site):
-    """Keep each link relative to the real upload so its assets still resolve."""
-    collections = {**GROUPS, 'projects': 'Apps', 'Almari': 'Apps', 'almari': 'Apps'}
-    for base, prefix in ((site, ''), (site.parent, '../')):
-        for folder, category in collections.items():
-            # The original archive has its own historical alias handling below.
-            if base == site.parent and folder == 'Almari':
-                continue
-            root = base / folder
-            if root.is_symlink():
-                continue
-            for path in sorted(root.rglob('*')):
-                if not is_upload(path):
-                    continue
-                parts = path.relative_to(root).parts
-                if any(part.startswith('.') for part in parts):
-                    continue
-                course = ''
-                if folder == 'lecture-apps':
-                    if len(parts) > 1:
-                        code = COURSE.fullmatch(parts[0])
-                        course = course_code(code) if code else parts[0]
-                    elif match := COURSE.match(path.stem):
-                        course = course_code(match)
-                # Keep the archive's special redirect rules exclusive to ../Almari/.
-                kind = 'apps' if category == 'Apps' else folder
-                yield kind, category, course, path, prefix + path.relative_to(base).as_posix()
-
-    # Standalone uploads at the repository root have no collection folder.
-    for path in sorted(site.parent.iterdir()):
-        if not is_upload(path) or path.name in ROOT_PAGES or path.name in LEGACY_ROUTES:
+    """Discover only the three canonical upload folders, including nested apps."""
+    for folder, category in GROUPS.items():
+        root = site / folder
+        if root.is_symlink():
             continue
-        if path.stem.casefold() in {'analytics', 'appearance', 'portfolio-header', 'index-builder'}:
-            continue
-        match = COURSE.match(path.stem)
-        folder = 'lecture-apps' if match else 'apps'
-        course = course_code(match) if match else ''
-        yield folder, GROUPS[folder], course, path, '../' + path.name
+        for path in sorted(root.rglob('*')):
+            if not is_upload(path):
+                continue
+            parts = path.relative_to(root).parts
+            if any(part.startswith('.') for part in parts):
+                continue
+            course = ''
+            if folder == 'lecture-apps':
+                if len(parts) > 1:
+                    code = COURSE.fullmatch(parts[0])
+                    course = course_code(code) if code else parts[0]
+                elif match := COURSE.match(path.stem):
+                    course = course_code(match)
+            yield category, course, path, path.relative_to(site).as_posix()
 
 
 def upload_title(head, path):
@@ -166,49 +147,43 @@ def upload_title(head, path):
 def catalog(site, custom, settings):
     entries = []
     seen_ids = set()
-    candidates = list(app_uploads(site))
-    for path in almari_paths(site.parent):
-        rel = '../' + path.relative_to(site.parent).as_posix()
-        candidates.append(('almari', GROUPS['almari'], '', path, rel))
-
-    listed = {}
-    for folder, category, course, path, rel in candidates:
-        logical = rel.removeprefix('../')
-        if '/' not in logical:
-            logical = '/'.join(part for part in (folder, course, path.name) if part)
-        # The archive has its own visibility and release checks. Prefer its
-        # original URL if a mirrored site/Almari upload is identical.
-        if rel.startswith('Almari/'):
-            original = site.parent / rel
-            if original.is_file() and not original.is_symlink() and filecmp.cmp(path, original, shallow=False):
-                continue
-        if logical in listed and filecmp.cmp(path, listed[logical], shallow=False):
-            continue
+    listed = set()
+    def priority(item):
+        rel = item[-1]
+        # A renamed copy must not replace an established link.
+        return (rel not in TITLES and rel != CYBERCRAFT, bool(re.search(r'\(\d+\)\.html?$', rel, re.I)), rel)
+    for category, course, path, rel in sorted(app_uploads(site), key=priority):
         with path.open(encoding='utf-8-sig',errors='replace') as f:
             head = f.read(65536)
         tracker_tag = r"""<script\b[^>]*\bsrc=["'][^"']*page-visits\.js(?:\?[^"']*)?["'][^>]*>\s*</script\s*>"""
-        if folder != 'almari' and not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
+        if not re.sub(tracker_tag, '', head, flags=re.I).strip() and path.stat().st_size <= 65536:
             continue
         is_redirect = bool(re.search(r'''<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh\b''',head,re.I))
-        if folder != 'almari' and is_redirect:
+        if is_redirect:
             continue
-        if folder != 'almari' and 'This activity is coming soon. Your instructor will add' in head:
+        if 'This activity is coming soon. Your instructor will add' in head:
             continue
         meta=settings.get(rel,{})
-        if folder != 'almari' and meta.get('enabled') is False:
+        if meta.get('enabled') is False:
             continue
-        listed[logical] = path
+        # Keep only one tile for exact standalone copies, even when renamed.
+        # Two directory apps may share a launcher but load different assets.
+        if not catalog_hidden('site/' + rel) and not re.search(
+                r"""<(?:script|link|iframe|img|source)\b[^>]*\b(?:src|href)=["'](?![a-z]+:|/|[^"']*page-visits\.js)""",
+                head, re.I):
+            digest = hashlib.sha256(path.read_bytes()).digest()
+            if digest in listed:
+                continue
+            listed.add(digest)
         details = TITLES.get(rel, {})
-        if folder == 'almari' and is_redirect and path.parent == site.parent / 'Almari':
-            details = TITLES.get(LEGACY_ROUTES.get(path.name, '').removeprefix('site/'), {})
-        if not is_redirect and details.get('course'):
+        if details.get('course'):
             course = details['course']
             category = GROUPS['lecture-apps']
         name = (details.get('title') or custom.get(rel, [''])[0].strip()
                 or meta.get('name') or upload_title(head, path))
         # Keep incoming bookmarks and the icon independent of the display title.
         app_id = details.get('id') or slug(name) or 'app'
-        if logical == CYBERCRAFT:
+        if rel == CYBERCRAFT:
             app_id = 'cybercraft-cybersecurity-courses'
             name = 'CyberCraft'
         key = 'project-' + app_id
@@ -436,15 +411,10 @@ def build(site):
     entries=sorted(catalog(site,parser.links,settings), key=lambda e: (e['title'].casefold(), e['path'].casefold(), e['path']))
     # Keep every old project route functional, but expose each application only once.
     root = site.parent
-    def repo_path(e):
-        return (site / e['path']).resolve().relative_to(root.resolve()).as_posix()
-    canonical_paths = {repo_path(e) for e in entries if e['group'] != 'Almari' and not catalog_hidden(repo_path(e))}
-    almari_visible = {p.resolve().relative_to(root.resolve()).as_posix() for p in visible_almari_paths(root, canonical_paths)}
-    visible_entries = [e for e in entries if not catalog_hidden(repo_path(e)) and
-                       (e['group'] != 'Almari' or repo_path(e) in almari_visible)]
+    visible_entries = [e for e in entries if not catalog_hidden('site/' + e['path'])]
     # CyberCraft has a dedicated navigation link. Retain the source URL and
     # legacy route, but omit it from the grids, counts and course jump list.
-    course = next((e for e in visible_entries if e['path'].removeprefix('../') == CYBERCRAFT), None)
+    course = next((e for e in visible_entries if e['path'] == CYBERCRAFT), None)
     craft_url = quote(course['path']) if course else ''
     craft_tab = (f'<a class="cybercraft-tab" href="{craft_url}">{WORDMARK}</a>' if craft_url else '')
     shell = shell.replace('@@COURSE-TAB@@', craft_tab)
@@ -480,7 +450,7 @@ def build(site):
             app.write_bytes(AppCredits().format_html(raw))
             continue
         raw = re.sub(br'<div id="portfolio-home-band">.*?</div>', b'', raw, flags=re.S)
-        section = 'apps' if entry['group']=='Almari' else slug(entry['group'])
+        section = slug(entry['group'])
         if entry is course:
             section = 'cybercraft'
         frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=ethno#{section}"></iframe>'.encode()
@@ -500,7 +470,6 @@ def build(site):
         aliases = ' '.join([e['app_id'].replace('-', ' '), course.replace('-', '')]).strip()
         return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases,
                     rank=e['rank'])
-    combined = sorted(bygroup['Apps'] + bygroup['Almari'], key=app_key)
     fragments = {'FEATURE-COURSE': featured_course(craft_url)}
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
@@ -508,13 +477,11 @@ def build(site):
     course_names={}
     for code in courses:
         course_names[code] = code.upper() or 'Other lecture apps'
-        for base in (site, site.parent):
-            file = base / 'lecture-apps' / code / 'course.txt'
-            if file.is_file() and not file.is_symlink():
-                lines = file.read_text(errors='replace').strip().splitlines()
-                if lines:
-                    course_names[code] = lines[0]
-                    break
+        file = site / 'lecture-apps' / code / 'course.txt'
+        if file.is_file() and not file.is_symlink():
+            lines = file.read_text(errors='replace').strip().splitlines()
+            if lines:
+                course_names[code] = lines[0]
     ordered = sorted(courses, key=lambda c: (-latest(courses[c]), course_names[c].casefold()))
     jumps = ''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() if COURSE.fullmatch(c) else course_names[c])}</a>'
                     for c in ordered)
@@ -525,9 +492,9 @@ def build(site):
     app_collections(fragments, [
         ('research-apps', 'Research Apps', bygroup['Research Apps']),
         ('lecture-apps', 'Lecture Apps', bygroup['Lecture Apps']),
-        ('misc-apps', 'Miscellaneous Apps', combined)
+        ('misc-apps', 'Miscellaneous Apps', bygroup['Apps'])
     ], card)
-    fragments['PROJECT-PAGES']=''.join(page(e['key'],'App Store' if e['group'] in ('Apps','Almari') else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('App Store' if e['group'] in ('Apps','Almari') else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
+    fragments['PROJECT-PAGES']=''.join(page(e['key'],'App Store' if e['group'] == 'Apps' else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('App Store' if e['group'] == 'Apps' else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
     fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
     fragments['TEACHING'] = teaching_history()
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
@@ -584,7 +551,7 @@ def build(site):
     for admin_page in site.glob('index-builder*.html'):
         admin_page.unlink()
     write_legacy_redirects(site.parent)
-    validate_release(site.parent)
+    validate_release(site.parent, [e['path'] for e in visible_entries])
     print('Published catalog:',len(visible_entries),'unique visible apps in',len(courses),'lecture groups; retained',len(entries)-len(visible_entries),'unlisted compatibility routes')
 
 

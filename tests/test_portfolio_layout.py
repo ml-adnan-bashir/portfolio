@@ -1,36 +1,42 @@
-"""Stdlib tests for the public collection and old URL compatibility."""
+"""Exercise canonical upload locations and build-only compatibility links."""
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 import portfolio_layout as layout
 
 
 class LayoutTests(unittest.TestCase):
-    def test_discovery(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for name in ["Almari/index.html", "Almari/new tool.HTML", "Almari/nested/index.htm",
-                         "Almari/.hidden/private.html", "Almari/notes.txt", "elsewhere/page.html"]:
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("test")
-            self.assertEqual([p.relative_to(root).as_posix() for p in layout.almari_paths(root)],
-                             ["Almari/nested/index.htm", "Almari/new tool.HTML"])
+    def test_only_one_source_tree(self):
+        for name in ("apps", "projects", "Almari", "lecture-apps", "research-apps", "templates",
+                     "handouts", "research", "site/archive", "site/projects"):
+            self.assertFalse((ROOT / name).exists(), name)
+        for name in layout.LEGACY_ROUTES:
+            self.assertFalse((ROOT / name).exists(), name)
+        for folder in ("apps", "lecture-apps", "research-apps", "handouts", "research"):
+            self.assertTrue((ROOT / "site" / folder).is_dir(), folder)
+        aliases = json.loads((ROOT / ".github/ajrak/pdf-aliases.json").read_text())
+        for source, target in aliases.items():
+            self.assertFalse((ROOT / source).exists(), source)
+            self.assertTrue(target.startswith("site/"), target)
 
-    def test_legacy_redirect(self):
+    def test_nested_legacy_redirects(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            target = root / "site/apps/demo.html"
+            target = root / "site/apps/new name.html"
             target.parent.mkdir(parents=True)
             target.write_text("demo")
-            with patch.dict(layout.LEGACY_ROUTES, {"old.html": "site/apps/demo.html"}, clear=True):
+            routes = {old: "site/apps/new name.html" for old in ("old.html", "apps/demo/index.html")}
+            with patch.dict(layout.LEGACY_ROUTES, routes, clear=True):
                 layout.write_legacy_redirects(root)
-                redirect = (root / "old.html").read_text()
-                self.assertIn('location.replace("site/apps/demo.html"+location.search+location.hash)', redirect)
+                for old, prefix in (("old.html", ""), ("apps/demo/index.html", "../../")):
+                    redirect = (root / old).read_text()
+                    self.assertIn(f'location.replace("{prefix}site/apps/new%20name.html"+location.search+location.hash)', redirect)
                 layout.write_legacy_redirects(root)
                 (root / "old.html").write_text("do not overwrite")
                 with self.assertRaises(ValueError):
@@ -39,41 +45,34 @@ class LayoutTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     layout.write_legacy_redirects(root)
 
-    def test_release_detects_missing_tile(self):
+    def test_outside_site_target_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for name in (*layout.ROOT_PAGES, "Almari/index.html", "Almari/new tool.html",
-                         "site/index.html", "site/almari.html", "site/portfolio-header.html", "site/page-visits.js"):
+            (root / "site").mkdir()
+            (root / "outside.html").write_text("unpublished")
+            with patch.dict(layout.LEGACY_ROUTES, {"old.html": "site/../outside.html"}, clear=True):
+                with self.assertRaises(ValueError):
+                    layout.write_legacy_redirects(root)
+
+    def test_release_requires_one_tile_per_visible_app(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("index.html", "site/apps/demo.html", "site/portfolio-header.html", "site/page-visits.js"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("")
-            home = '<nav><a href="#apps">Almari</a></nav><section id="home"><a href="#apps">Almari</a></section>'
+            home = '<nav><a href="#apps">Apps</a></nav><section id="home"><a href="#apps">Apps</a></section>'
             site = root / "site/index.html"
             with patch.dict(layout.LEGACY_ROUTES, {}, clear=True):
-                site.write_text(home + '<section id="apps"><a class="tile" href="../Almari/new%20tool.html">New</a></section>')
-                layout.validate_release(root)
-                site.write_text(home + '<section id="apps"></section>')
-                with self.assertRaises(ValueError):
-                    layout.validate_release(root)
-
-    def test_skip_duplicate_aliases_and_cloudlens(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            for name in ["Almari/index.html", "site/apps/example.html", "site/apps/CloudLens.html",
-                         "Almari/unique.html", "Almari/independent.html"]:
-                path = root / name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("<title>Example</title><body>Content</body>")
-            for name, target in [("alias.html", "../site/apps/example.html"),
-                                 ("CloudLens.html", "../site/apps/CloudLens.html"),
-                                 ("external.html", "https://example.com/app"),
-                                 ("query.html", "../site/apps/example.html?mode=other")]:
-                (root / "Almari" / name).write_text(layout.redirect_html(target))
-            visible = layout.visible_almari_paths(root, {"site/apps/example.html"})
-            self.assertEqual([p.name for p in visible], ["external.html", "independent.html", "query.html", "unique.html"])
-            self.assertTrue(layout.catalog_hidden("site/apps/CloudLens.html"))
-            self.assertEqual(layout.local_redirect_target(root, root/"Almari/alias.html"), "site/apps/example.html")
-            self.assertIsNone(layout.local_redirect_target(root, root/"Almari/query.html"))
+                for count in (1, 0, 2):
+                    tile = '<a class="tile" href="apps/demo.html">New</a>'
+                    site.write_text(home + '<section id="misc-apps">' + tile * count + '</section>')
+                    if count == 1:
+                        layout.validate_release(root, ["apps/demo.html"])
+                    else:
+                        with self.assertRaises(ValueError):
+                            layout.validate_release(root, ["apps/demo.html"])
+        self.assertTrue(layout.catalog_hidden("site/apps/CloudLens.html"))
 
 
 if __name__ == "__main__":

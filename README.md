@@ -4,46 +4,31 @@
 
 An academic and professional portfolio for machine learning, artificial intelligence, cybersecurity, interactive teaching and research tools. This repository is the source of a personal website, not a general-purpose software library.
 
-## Repository layout
+## Where to upload
 
-| Directory | Purpose |
-| --- | --- |
-| `site/` | Canonical website, applications, shared Ajrak styles, assets and published resources |
-| [`research/`](research/) | Research papers and diagrams in PDF format |
-| [`handouts/`](handouts/) | Categorized Reading Room PDFs and the Home feature |
-| `apps/` | General app uploads and existing compatibility URLs |
-| `lecture-apps/` | Lecture uploads grouped by course and existing compatibility URLs |
-| `research-apps/` | Research tool uploads and existing compatibility URLs |
-| `projects/` | Project uploads and historical project URLs |
-| `Almari/` | Public standalone HTML uploads and archived resource links |
-| `templates/` | Reusable HTML starter templates |
-| `scripts/` | Discovery, URL migration and validation utilities |
-| `tests/` | Automated regression tests |
-| `docs/` | Repository maintenance and publishing documentation |
-| `.github/` | Ajrak source templates, build logic and Pages workflow |
+All public files live under [site/](site/). Choose a destination below, upload to `master` and wait for **Track portfolio HTML uploads** to finish in GitHub Actions. Replace the existing file at its original path when updating an app. The portfolio rebuilds its catalog, search results and navigation automatically.
 
-The root HTML files are the main navigation entry points. Existing historical app URLs are generated during deployment so previously shared bookmarks and QR codes remain valid.
+| Content | Destination | Upload |
+| --- | --- | --- |
+| Computer Networks | [site/lecture-apps/cs-260/](site/lecture-apps/cs-260/) | [Upload](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/lecture-apps/cs-260) |
+| Artificial Intelligence | [site/lecture-apps/cs-344/](site/lecture-apps/cs-344/) | [Upload](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/lecture-apps/cs-344) |
+| Cloud Computing Security | [site/lecture-apps/cy-752/](site/lecture-apps/cy-752/) | [Upload](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/lecture-apps/cy-752) |
+| Other courses | [site/lecture-apps/](site/lecture-apps/) | Choose or create a course folder |
+| Research apps | [site/research-apps/](site/research-apps/) | [Upload](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/research-apps) |
+| Miscellaneous apps | [site/apps/](site/apps/) | [Upload](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/apps) |
+| Papers and diagrams | [site/research/](site/research/) | [Upload PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/research) |
+| Reading Room | [site/handouts/](site/handouts/) | [Choose a category](site/handouts/README.md) |
+| Featured PDF on Home | [site/handouts/showcase/](site/handouts/showcase/) | [Upload a PDF](https://github.com/ml-adnan-bashir/portfolio/upload/master/site/handouts/showcase) |
 
-## Publishing
+Upload an `.html` or `.htm` file with a descriptive title. Keep supporting images, scripts and styles in the same relative locations. For a new course, create a directory such as `site/lecture-apps/cs-630/` and put the course name on the first line of `course.txt`. The [starter template](site/templates/portfolio-page.html) is available for new pages. Only the most recent Showcase PDF appears on Home.
 
-[Upload research PDFs](https://github.com/ml-adnan-bashir/portfolio/upload/master/research) to add papers or diagrams to [Research](https://ml-adnan-bashir.github.io/portfolio/site/index.html#research). Each upload gets a first-page preview and a download link.
+## Maintenance
 
-Upload PDFs to the [Reading Room folders](handouts/). Only the latest PDF in [Showcase](https://github.com/ml-adnan-bashir/portfolio/upload/master/handouts/showcase) appears on Home. Both the full collection and the featured document include a preview, an open link and a download button.
+The root `index.html` forwards visitors to the site. The Pages build generates old addresses for bookmarks and QR codes. The other root folders hold build configuration, maintenance scripts, tests and documentation. See the [maintenance guide](docs/architecture.md).
 
 Update the [teaching record](.github/ajrak/courses.json) when a semester changes. Put the current term first and keep older terms in reverse chronological order.
 
-Commit a public `.html` or `.htm` file to `master`. The site adds it to its collection and Home search after the upload workflow deploys. You can use the folders below either at the repository root or inside `site/`. Keep supporting assets alongside the file.
-
-| Example upload | Where it appears |
-| --- | --- |
-| `lecture-apps/cs-260/CS260_Practice.html` | Lecture Apps → Computer Networks |
-| `site/lecture-apps/cs-344/week-13/index.html` | Lecture Apps → Artificial Intelligence |
-| `research-apps/demo/index.html` | Research Apps |
-| `apps/tool.html`, `projects/tool.html`, `Almari/tool.html` | App Store → Miscellaneous Apps |
-
-Use a descriptive HTML title. A new course folder such as `lecture-apps/cs-630/` can include a `course.txt` file with the display name on its first line. Standalone repository-root uploads with a course prefix such as `CS260_` appear under that course. Other standalone uploads go to Miscellaneous Apps. Keep existing navigation files, historical redirects and `Almari/index.html` intact. No manual index edits are needed. See [the maintenance guide](docs/architecture.md).
-
-Run the lightweight regression tests with:
+Run the regression tests from the repository root.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -61,4 +46,4 @@ CyberCraft has a dedicated header link and Home feature. Its original `site/lect
 
 This is a personal portfolio. Publication of source does not by itself grant a blanket open-source license. Individual projects, third-party assets and dependencies may have their own notices or terms. For security issues, see [SECURITY.md](SECURITY.md).
 
-App Store groups Research Apps, Lecture Apps and Miscellaneous Apps under one tab. The separate source folders and historical URLs remain intact. The Home search indexes public catalog and document links locally in the browser.
+App Store groups Research Apps, Lecture Apps and Miscellaneous Apps under one tab. The Home search indexes public catalog and document links locally in the browser.

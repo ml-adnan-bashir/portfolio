@@ -123,7 +123,6 @@ window.addEventListener('load', () => {
           'Expected at least five distinct topic labels for module ' + n);
     check(items.every(li => li.offsetWidth && getComputedStyle(li).visibility === 'visible'),
           'Hidden topic in module ' + n);
-    if (n === 5) check(labels.includes('Python'), 'Missing Python topic in module 5');
     return labels;
   };
   const space = n => find('#cc-board button[data-space="' + n + '"]');
@@ -163,6 +162,14 @@ window.addEventListener('load', () => {
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
       const name = find('.cc-entry[data-entry="' + n + '"] span');
+      if(n>4){
+        space(n).dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+        check(name?.offsetWidth && find('.cc-readout h2').textContent===name.textContent &&
+              find('.cc-readout p').textContent==='Coming soon' &&
+              space(n).getAttribute('aria-label').includes('Coming soon') &&
+              !find('.cc-pathlinks a[href]') && !section(n), 'Unreleased module preview '+n);
+        continue;
+      }
       const full = section(n).querySelector('h2').textContent.trim();
       check(name?.getBoundingClientRect().width && name.textContent.trim() &&
             name.textContent.length <= 25 && space(n).getAttribute('aria-label').includes(full),
@@ -215,14 +222,14 @@ window.addEventListener('load', () => {
     check(!find('#cc-piece'), 'The current space should be highlighted without a pawn');
     check(!find('#cc-roll,#cc-reset,#cc-car,.cc-track,.cc-surface,a[href="#track"]'),
           'Unexpected roll, reset or racetrack control');
-    check(document.querySelectorAll('#cc-board-detail section.cc-stop').length === 20,
-          'Expected all 20 modules on the page');
+    check(document.querySelectorAll('#cc-board-detail section.cc-stop').length === 4,
+          'Expected four published modules');
     position(1);
     overview();
     space(1).click();
     position(1);
     const roadmapTopics = new Map();
-    for (let n = 1; n <= 20; n++) {
+    for (let n = 1; n <= 4; n++) {
       check(space(n)?.offsetWidth && space(n).offsetHeight, 'Missing board space ' + n);
       check(section(n)?.querySelector('a.cc-open[href="#module/' + n + '"]')?.offsetWidth,
             'Missing module link ' + n);
@@ -230,7 +237,7 @@ window.addEventListener('load', () => {
       checkLaps(section(n), n);
       roadmapTopics.set(n, topicLabels(section(n), n));
     }
-    for (const n of [19,18,12,6,2,1]) scrollToModule(n);
+    for (const n of [3,2,1]) scrollToModule(n);
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event('scroll'));
     overview();
@@ -244,21 +251,27 @@ window.addEventListener('load', () => {
     overview();
     const query = find('#cc-find');
     check(query, 'Missing module and lap search');
-    query.value = 'duplicate detection';
+    query.value = 'Python Automation';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    check(find('#cc-hits [data-jump="5"]')?.offsetWidth, 'Search did not find a programming topic');
+    check(find('#cc-hits a[href="#module/5"]')?.textContent.includes('Coming soon'), 'Missing availability in search');
     query.value = '20.8';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    check(find('#cc-hits a[href^="#20.8/"]')?.offsetWidth, 'Missing search result for 20.8');
+    check(!find('#cc-hits a[href^="#20.8/"]') && find('#cc-hits').textContent.includes('Coming soon'), 'Unreleased lap in search');
     layout();
     query.value = '';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    space(7).click();
-    position(7);
-    go(section(7).querySelector('a.cc-lesson[href^="#7.2/"]').hash);
-    check(find('.reading b')?.innerText.trim() === '7.2', 'Wrong board lap');
+    space(4).click();
+    position(4);
+    go(section(4).querySelector('a.cc-lesson[href^="#4.2/"]').hash);
+    check(find('.reading b')?.innerText.trim() === '4.2', 'Wrong board lap');
     go(find('.reader a[href="#roadmap"]').hash);
-    position(7);
+    position(4);
+    for (const hash of ['#module/5','#course/07','#module/9/practice','#toolkit/12','#7.2/slides/1',
+                        '#12.6/handout/1','#05.01/notes/2','#20.8/cheat']){
+      go(hash);
+      check(find('.cc-wait p')?.textContent==='Coming soon' && find('.cc-wait a[href="#roadmap"]') &&
+            !find('.reader,.kit-module,.theory,#practice'), 'Unreleased material at '+hash);
+    }
     for (const [n, labels] of roadmapTopics) {
       go('#module/' + n);
       const topics = topicLabels(find('.courseHead'), n);
@@ -270,13 +283,13 @@ window.addEventListener('load', () => {
     }
     go('#toolkit');
     check(find('h1')?.textContent === 'CyberCraft Toolkit' &&
-          document.querySelectorAll('.kit-module').length === 20, 'Expected one toolkit with all modules');
+          document.querySelectorAll('.kit-module').length === 4, 'Expected toolkit for published modules');
     check(find('#get-book') && find('#get-py'), 'Missing starter downloads');
     for (const guide of ['notebooks','kaggle','colab','python']) {
       go('#toolkit/' + guide);
       check(document.activeElement.id === guide && find('#' + guide + ' ol'), 'Missing guide ' + guide);
     }
-    for (let n=1; n<=20; n++) {
+    for (let n=1; n<=4; n++) {
       go('#toolkit/' + n);
       const kit = find('#kit-' + n);
       check(find('#kit-choose').value === String(n) && kit.querySelector('.cc-kit-check') &&
@@ -297,8 +310,8 @@ window.addEventListener('load', () => {
     check(find('#nl-lab-2')?.open, 'Deep link to lab 2 did not open it');
     for (const [hash, id, heading] of [
       ['#1.1/slides/1', '1.1', '.slideMeta'],
-      ['#7.2/notes/1', '7.2', '.nBrand'],
-      ['#20.8/cheat', '20.8', '.cc-tags'],
+      ['#3.2/notes/1', '3.2', '.nBrand'],
+      ['#4.8/cheat', '4.8', '.cc-tags'],
       ['#01.01/slides/1', '1.1', '.slideMeta'],
     ]) {
       go(hash);
@@ -339,9 +352,9 @@ window.addEventListener('load', () => {
     check(find('.nLecture')?.innerText.length > 3500 && !find('.nLecture .writing'), 'Expected full teaching notes');
     find('#wholeNotes').click();
     check(document.querySelectorAll('.nLecture').length===8 && find('.nEnd'), 'Incomplete chapter');
-    go('#7.2/handout/2');
-    check(location.hash==='#7.2/notes/3','Legacy handout should open matching notes');
-    for (const module of [12,20,1]) {
+    go('#3.2/handout/2');
+    check(location.hash==='#3.2/notes/3','Legacy handout should open matching notes');
+    for (const module of [3,4,1]) {
       go('#module/' + module);
       go(find('a[href="#roadmap"]').hash);
       position(module);

@@ -1,8 +1,22 @@
 {
-  "handouts/Prompt_Writing_Toolkit.pdf": "handouts/showcase/Prompt_Writing_Toolkit.pdf",
-  "site/pdfs/analytical-reasoning.pdf": "handouts/notes/analytical-reasoning.pdf",
-  "site/pdfs/mcq-strategy.pdf": "handouts/strategies/mcq-strategy.pdf",
-  "site/pdfs/mathematics-formulas.pdf": "handouts/cheat-sheets/mathematics-formulas.pdf",
-  "site/pdfs/physics-formulas.pdf": "handouts/cheat-sheets/physics-formulas.pdf",
-  "site/pdfs/nat-ics-practice.pdf": "handouts/practice-papers/nat-ics-practice.pdf"
+  "handouts/Prompt_Writing_Toolkit.pdf": "site/handouts/showcase/Prompt_Writing_Toolkit.pdf",
+  "handouts/books/The_Cloud_Covenant_by_adnan_bashir.pdf": "site/handouts/books/The_Cloud_Covenant_by_adnan_bashir.pdf",
+  "handouts/cheat-sheets/CS260_Computer_Networks_Cheat_Sheet.pdf": "site/handouts/cheat-sheets/CS260_Computer_Networks_Cheat_Sheet.pdf",
+  "handouts/cheat-sheets/CS344_Artificial_Intelligence_Cheat_Sheet.pdf": "site/handouts/cheat-sheets/CS344_Artificial_Intelligence_Cheat_Sheet.pdf",
+  "handouts/cheat-sheets/CY752_Cloud_Computing_Security_Cheat_Sheet.pdf": "site/handouts/cheat-sheets/CY752_Cloud_Computing_Security_Cheat_Sheet.pdf",
+  "handouts/cheat-sheets/mathematics-formulas.pdf": "site/handouts/cheat-sheets/mathematics-formulas.pdf",
+  "handouts/cheat-sheets/physics-formulas.pdf": "site/handouts/cheat-sheets/physics-formulas.pdf",
+  "handouts/notes/analytical-reasoning.pdf": "site/handouts/notes/analytical-reasoning.pdf",
+  "handouts/practice-papers/nat-ics-practice.pdf": "site/handouts/practice-papers/nat-ics-practice.pdf",
+  "handouts/showcase/Prompt_Writing_Toolkit.pdf": "site/handouts/showcase/Prompt_Writing_Toolkit.pdf",
+  "handouts/strategies/mcq-strategy.pdf": "site/handouts/strategies/mcq-strategy.pdf",
+  "research/Bot_Presence_in_Twitter_2019.pdf": "site/research/Bot_Presence_in_Twitter_2019.pdf",
+  "research/Girasol_2021.pdf": "site/research/Girasol_2021.pdf",
+  "research/Infect-Me-Not_2016.pdf": "site/research/Infect-Me-Not_2016.pdf",
+  "research/Tracking_Elections_2018.pdf": "site/research/Tracking_Elections_2018.pdf",
+  "site/pdfs/analytical-reasoning.pdf": "site/handouts/notes/analytical-reasoning.pdf",
+  "site/pdfs/mathematics-formulas.pdf": "site/handouts/cheat-sheets/mathematics-formulas.pdf",
+  "site/pdfs/mcq-strategy.pdf": "site/handouts/strategies/mcq-strategy.pdf",
+  "site/pdfs/nat-ics-practice.pdf": "site/handouts/practice-papers/nat-ics-practice.pdf",
+  "site/pdfs/physics-formulas.pdf": "site/handouts/cheat-sheets/physics-formulas.pdf"
 }

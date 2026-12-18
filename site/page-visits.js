@@ -63,7 +63,54 @@
     return url.origin + url.pathname.replace(/\/index\.html$/i, '/');
   }
 
-  function record(kind, url, label) {
+  // Only coarse categories leave the page. A reload or a restored page can
+  // carry the original external referrer even though it is an internal visit.
+  function entrySource() {
+    const type = window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+    if (type === 'reload' || type === 'back_forward') return 'internal';
+    if (document.referrer === '') return 'direct';
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin) return 'internal';
+      if (!/^https?:$/.test(ref.protocol)) return 'unknown';
+      const host = ref.hostname;
+      if (/(^|\.)(google\.(?:com|[a-z]{2}|(?:com|co)\.[a-z]{2})|bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com|baidu\.com|yandex\.(?:com|ru))$/.test(host)) return 'search';
+      if (/(^|\.)(linkedin\.com|lnkd\.in|facebook\.com|instagram\.com|x\.com|twitter\.com|t\.co|reddit\.com|youtube\.com|youtu\.be|tiktok\.com|whatsapp\.com|t\.me)$/.test(host)) return 'social';
+      return 'external';
+    } catch { return 'unknown'; }
+  }
+
+  // Preserve the existing weekly series. The second random ID has a fixed
+  // lifetime so returning to the portfolio never extends its expiry.
+  const browserLifetime = 180 * 86400000;
+  const uuid = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
+  function storedId(key, valid, period) {
+    const [saved, id] = (localStorage.getItem(key) || '').split(':');
+    if (uuid.test(id) && valid(Number(saved))) return id;
+    const next = crypto.randomUUID();
+    const value = period + ':' + next;
+    localStorage.setItem(key, value);
+    if (localStorage.getItem(key) === value) return next;
+  }
+
+  function addViewerIds(body) {
+    const nav = window.navigator;
+    if (nav?.globalPrivacyControl || [nav?.doNotTrack, nav?.msDoNotTrack, window.doNotTrack]
+        .some(value => value === '1' || value === 1 || value === 'yes')) return;
+    try {
+      const now = Date.now();
+      const date = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
+      const week = Math.floor((Date.parse(date + 'T00:00:00Z') / 86400000 + 3) / 7);
+      const viewer = storedId('portfolio-weekly-viewer', saved => saved === week, week);
+      const browser = storedId('portfolio-browser-v1', expires => expires > now && expires <= now + browserLifetime, now + browserLifetime);
+      if (viewer && browser) {
+        body.set('viewer', viewer);
+        body.set('browser', browser);
+      }
+    } catch { /* The view still counts when browser storage is blocked. */ }
+  }
+
+  function record(kind, url, label, source) {
     if (!crypto.randomUUID) return;
     const body = new URLSearchParams({
       id: crypto.randomUUID(),
@@ -72,18 +119,10 @@
       label: String(label || '').replace(/\s+/g, ' ').trim().slice(0, 150)
     });
     if (kind === 'page') {
-      const date = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-      const week = Math.floor((Date.parse(date + 'T00:00:00Z') / 86400000 + 3) / 7);
-      try {
-        const key = 'portfolio-weekly-viewer';
-        const saved = localStorage.getItem(key) || '';
-        let [period, viewer] = saved.split(':');
-        if (period !== String(week) || !viewer) {
-          viewer = crypto.randomUUID();
-          localStorage.setItem(key, week + ':' + viewer);
-        }
-        body.set('viewer', viewer);
-      } catch { /* Visits still count when browser storage is unavailable. */ }
+      const w = window.innerWidth;
+      body.set('screen', !Number.isFinite(w) || w <= 0 ? 'unknown' : w < 640 ? 'compact' : w < 1024 ? 'medium' : 'wide');
+      body.set('source', source);
+      addViewerIds(body);
     }
     const send = () => fetch(endpoint, {
       method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
@@ -176,8 +215,11 @@
     // Project overview and actual app opens have different reporting paths.
     return new URL('overview/' + encodeURIComponent(section) + '.html', location.href);
   }
+  let firstView = true;
   async function opened() {
-    await record('page', ajrak ? sectionTarget() : location, document.title);
+    const source = firstView ? entrySource() : 'internal';
+    firstView = false;
+    await record('page', ajrak ? sectionTarget() : location, document.title, source);
     await refreshTotal();
   }
 
@@ -198,7 +240,7 @@
       event.button === 0 && ['', '_self', '_top', '_parent'].includes((link.target || '').toLowerCase());
     if (!link.hasAttribute('download') && sameDocument && currentTab && target.href.includes('#')) {
       // Re-selecting the current hash generates neither a load nor a hashchange.
-      if (target.hash === location.hash || event.defaultPrevented) opened();
+      if (target.hash === location.hash && !event.defaultPrevented) opened();
       return;
     }
     // Internal HTML records its own load, including when opened in a new tab.

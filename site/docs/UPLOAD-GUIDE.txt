@@ -1,30 +1,27 @@
 PORTFOLIO UPLOAD GUIDE
 
-1. Open a public collection folder on the master branch.
+1. Choose one folder under site/ on the master branch.
 
-   Lecture Apps       lecture-apps/cs-260/    Computer Networks
-                      lecture-apps/cs-344/    Artificial Intelligence
-                      lecture-apps/cy-752/    Cloud Security
-   Research Apps      research-apps/
-   Apps Almari        apps/ or projects/ or Almari/
+   Computer Networks         site/lecture-apps/cs-260/
+   Artificial Intelligence   site/lecture-apps/cs-344/
+   Cloud Computing Security  site/lecture-apps/cy-752/
+   Other courses             site/lecture-apps/<course-code>/
+   Research apps             site/research-apps/
+   Miscellaneous apps        site/apps/
+   Papers and diagrams       site/research/
+   Reading Room              site/handouts/<category>/
+   Featured PDF on Home      site/handouts/showcase/
 
-   Each collection also works under site/. Use one location per app.
-   For a new course, create a folder such as lecture-apps/cs-630/.
-   An optional course.txt in that folder gives the course display name.
+2. Upload an HTML or HTM app with a descriptive title, keeping its images,
+   scripts and styles together. To update an app, replace its file at the
+   same path. For a new course, put its name on the first line of course.txt
+   in its folder. Research and Reading Room accept PDF files.
 
-2. Upload a .html or .htm file with a descriptive <title>. Any public
-   subfolder works. For an app with its own images, styles or scripts,
-   upload the directory with its relative paths intact. No numbered
-   activity slot or index edit is required. Keep existing redirects
-   and the collection index Almari/index.html intact.
+3. Commit to master and wait for Track portfolio HTML uploads in GitHub
+   Actions. The workflow rebuilds the catalog and keeps historical addresses
+   working. You can then find the app or document using Home search.
 
-3. Commit to master. GitHub Actions runs "Track portfolio HTML uploads",
-   adds visit tracking and rebuilds the catalog. Once deployment finishes,
-   refresh the portfolio and search by title or filename on Home.
-   To update an app, replace its file at the same path.
+Direct upload links and category choices are in the repository guide.
+https://github.com/ml-adnan-bashir/portfolio#where-to-upload
 
-Standalone files at the repository root with names such as CS260_Lab.html
-go to that course. Other standalone uploads go to Apps Almari.
-
-All files in this public repository are public. Keep student records,
-private materials and credentials outside the repository.
+This is a public repository. Keep credentials and student data private.

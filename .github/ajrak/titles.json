@@ -1,5 +1,5 @@
 {
-  "apps/CS260_Routing_Lab.html": {
+  "lecture-apps/cs-260/CS260_Routing_Lab.html": {
     "id": "routing-algorithms",
     "title": "IP Routing Algorithms Lab",
     "topics": "Dijkstra and Bellman–Ford",
@@ -12,7 +12,7 @@
     "topics": "OSPF, RIP, BGP and SDN",
     "heading": "Network Plane Explorer"
   },
-  "../lecture-apps/cs-260/CS260_Practice.html": {
+  "lecture-apps/cs-260/CS260_Practice.html": {
     "id": "cs260-computer-networks-tutorial",
     "title": "IP Routing and Data Link Practice",
     "topics": "DNS, Ethernet, CRC and media access"
@@ -28,7 +28,7 @@
     "topics": "ICMP, UDP and rule priority",
     "heading": "Routing & policy lab"
   },
-  "lecture-apps/cs-260/CS344_Robot_Lab.html": {
+  "lecture-apps/cs-344/CS344_Robot_Lab.html": {
     "id": "cs344-how-a-robot-learns-to-turn",
     "title": "Robot Steering with CNNs, RNNs and LSTMs",
     "topics": "Model training and prediction",
@@ -50,13 +50,6 @@
     "title": "RNNs, Attention and Transformers Quiz",
     "topics": "Token embeddings and image captioning",
     "heading": "The origin of spiders"
-  },
-  "apps/testttt.html": {
-    "id": "convolution-filters",
-    "title": "Image Convolution Filters",
-    "topics": "Lecture template",
-    "course": "cs-344",
-    "heading": "Convolution Filters"
   },
   "lecture-apps/cy-752/activity1.html": {
     "id": "cloud-security-cases",
