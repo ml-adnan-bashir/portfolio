@@ -28,6 +28,16 @@
     "topics": "ICMP, UDP and rule priority",
     "heading": "Routing & policy lab"
   },
+  "lecture-apps/cs-344/CS344_Week14.html": {
+    "id": "cs344-week-14-from-one-dot-to-language",
+    "title": "Week 14 · From One Dot to Language",
+    "topics": "Interactive lecture · CNNs, RNNs, autoencoders and NLP"
+  },
+  "lecture-apps/cs-344/CS344_Last_Shuttle.html": {
+    "id": "last-shuttle-text-autoencoder-cs344",
+    "title": "Week 14 · Last Shuttle",
+    "topics": "Text autoencoder game"
+  },
   "lecture-apps/cs-344/CS344_Robot_Lab.html": {
     "id": "cs344-how-a-robot-learns-to-turn",
     "title": "Robot Steering with CNNs, RNNs and LSTMs",

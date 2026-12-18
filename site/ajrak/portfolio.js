@@ -328,7 +328,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
  if(!input)return;
  const results=document.getElementById('search-results'),status=document.getElementById('search-status'),clear=document.getElementById('search-clear');
  const searchable=new Map();
- const normal=value=>String(value||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
+ const normal=value=>String(value||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\bweek(?=\d)/g,'week ').trim();
  const add=(title,href,category,keywords='')=>{
   if(!title||!href)return;
   let url;
