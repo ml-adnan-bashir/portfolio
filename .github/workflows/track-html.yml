@@ -30,6 +30,8 @@ jobs:
           fi
       - name: Test analytics event handling without recording real visits
         run: node tests/test_analytics.cjs
+      - name: Restore missing portfolio apps from verified repository snapshots
+        run: python3 scripts/import_portfolio_apps.py
       - name: Add the shared tracker to published HTML pages
         shell: python
         run: |

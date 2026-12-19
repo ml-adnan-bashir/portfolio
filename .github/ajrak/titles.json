@@ -91,7 +91,7 @@
   },
   "apps/erm/index.html": {
     "id": "business-operations",
-    "title": "Enterprise Resource Management",
+    "title": "ERM · Enterprise Resource Management",
     "topics": "HR, payroll, finance and approvals"
   },
   "apps/CrowdLens.html": {
@@ -151,5 +151,65 @@
     "title": "Encrypted Workshop Materials",
     "topics": "AES-GCM password protection",
     "heading": "Workshop room"
+  },
+  "apps/NCSA/index.html": {
+    "title": "NCSA Website Prototypes",
+    "id": "repo-ncsa-index"
+  },
+  "apps/snips/index.html": {
+    "title": "SNIPS by Shani",
+    "id": "repo-snips-index"
+  },
+  "apps/bashir-benchmark/index.html": {
+    "title": "Bashir Benchmark · NET",
+    "id": "repo-bashir-benchmark-index"
+  },
+  "apps/bashir-benchmark/NET_Hardest_200_Verified_Test.html": {
+    "title": "NET · 200 Advanced MCQs",
+    "id": "repo-bashir-benchmark-net-hardest-200-verified-test"
+  },
+  "apps/fine_collection/index.html": {
+    "title": "Faculty Fine Management · Demo",
+    "id": "repo-fine-collection-index"
+  },
+  "apps/blackbone/index.html": {
+    "title": "Black Bone · Exam Prep",
+    "id": "repo-blackbone-index"
+  },
+  "apps/LAST/index.html": {
+    "title": "NUST NET · Full Practice Test",
+    "id": "repo-last-index"
+  },
+  "apps/non-necessarily/index.html": {
+    "title": "Khwa Makhwa · خواہ مخواہ",
+    "id": "repo-non-necessarily-index"
+  },
+  "apps/non-necessarily/crossword.html": {
+    "title": "Death by Chocolate · Crossword",
+    "id": "repo-non-necessarily-crossword"
+  },
+  "apps/non-necessarily/cloud.html": {
+    "title": "Death by Chocolate · Word Cloud",
+    "id": "repo-non-necessarily-cloud"
+  },
+  "apps/wg-edu/index.html": {
+    "title": "WG-Edu VPN · Desktop Download",
+    "id": "repo-wg-edu-index"
+  },
+  "apps/NCSA/ncsa.html": {
+    "title": "NCSA · Prototype 1",
+    "id": "repo-ncsa-ncsa"
+  },
+  "apps/NCSA/ncsa_2.html": {
+    "title": "NCSA · Prototype 2",
+    "id": "repo-ncsa-ncsa-2"
+  },
+  "apps/NCSA/ncsa_3.html": {
+    "title": "NCSA · Prototype 3",
+    "id": "repo-ncsa-ncsa-3"
+  },
+  "apps/NCSA/ncsa_4.html": {
+    "title": "NCSA · Prototype 4",
+    "id": "repo-ncsa-ncsa-4"
   }
 }
