@@ -67,3 +67,6 @@ html[data-theme=dark] .section-badge{background:white;padding:3px;border-radius:
 @media(max-width:760px){.oth-framed .house-find{padding:0 84px 0 0;min-height:86px}.oth-wheel:not(.partial){width:70px;right:12px;top:calc(var(--portfolio-header-height,110px) + 108px)}.oth-wheel.partial{display:none}.tool-card .section-badge{width:36px;height:36px;right:10px;top:12px}.tool-card .tool-card-main .tool-card-top{padding-right:38px!important}}
 @media(prefers-reduced-motion:reduce){.oth-wheel img{animation:none}}
 .oth-framed .house-find{position:relative}.house-find .oth-wheel:not(.partial){top:50%;transform:translateY(-50%);right:0;width:min(14%,138px)}@media(max-width:760px){.house-find .oth-wheel:not(.partial){width:68px}}
+html body .shell .masthead .header-search input#nav-search, html body .shell .search-form input#home-search{padding-left:46px!important}
+.oth-framed>.oth-wheel.partial{display:none}
+.oth-framed #portfolio-header-frame{overflow:hidden}
