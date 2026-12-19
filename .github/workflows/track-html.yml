@@ -120,6 +120,10 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the published app catalog and visit tracking'
             git push origin HEAD:master
           fi
+      - name: Mirror On the House into the published portfolio
+        timeout-minutes: 12
+        continue-on-error: true
+        run: python3 scripts/mirror_on_the_house.py "$RUNNER_TEMP/portfolio-pages/site/on-the-house"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/portfolio-pages
