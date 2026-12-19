@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "name": "OTH Light · Balanced",
+  "settings": {
+    "light.paper": "#ffffff",
+    "light.ink": "#111111",
+    "light.muted": "#62626b",
+    "light.line": "#e2e2e7",
+    "light.white": "#fafafa",
+    "light.green": "#7800f5",
+    "light.on-green": "#ffffff",
+    "light.sage": "#f1e8ff",
+    "light.lilac": "#f1e8ff",
+    "light.peach": "#f3f3f5",
+    "light.collection": "#111111",
+    "light.danger": "#a1252c",
+    "dark.paper": "#101012",
+    "dark.ink": "#fafafa",
+    "dark.muted": "#b7b7c1",
+    "dark.line": "#35353d",
+    "dark.white": "#1a1a1e",
+    "dark.green": "#b184ff",
+    "dark.on-green": "#101012",
+    "dark.sage": "#292035",
+    "dark.lilac": "#292035",
+    "dark.peach": "#242428",
+    "dark.collection": "#080809",
+    "dark.danger": "#ffb4b4",
+    "type.body": "\"DM Sans\",Arial,sans-serif",
+    "type.heading": "\"DM Sans\",Arial,sans-serif",
+    "type.code": "ui-monospace,SFMono-Regular,Consolas,monospace",
+    "type.bodySize": 17,
+    "type.lineHeight": 1.6,
+    "type.bodyWeight": "400",
+    "type.headingWeight": "700",
+    "type.eyebrowSize": 13,
+    "type.eyebrowSpacing": 1.2,
+    "type.eyebrowCase": "uppercase",
+    "type.sectionHeading": 34,
+    "type.contentHeading": 44,
+    "type.contentBody": 17,
+    "type.contentLine": 1.75,
+    "layout.maxWidth": 1320,
+    "layout.sidePadding": 44,
+    "layout.tabletPadding": 26,
+    "layout.mobilePadding": 20,
+    "layout.smallPadding": 16,
+    "layout.contentWidth": 790,
+    "layout.catalogueTop": 46,
+    "layout.catalogueBottom": 46,
+    "layout.collectionBottom": 46,
+    "layout.heroVisible": true,
+    "layout.valuesVisible": true,
+    "layout.catalogueVisible": true,
+    "layout.appsVisible": true,
+    "layout.collectionVisible": true,
+    "layout.footerVisible": true,
+    "header.height": 88,
+    "header.gap": 20,
+    "header.logoWidth": 65,
+    "header.logoHeight": 42,
+    "header.wordmarkSize": 26,
+    "header.brandGap": 12,
+    "header.navSize": 15,
+    "header.navGap": 22,
+    "header.border": 1,
+    "header.position": "static",
+    "header.navVisible": true,
+    "header.themeVisible": true,
+    "header.savedVisible": true,
+    "header.aboutVisible": true,
+    "hero.titleSize": 58,
+    "hero.titleMobile": 42,
+    "hero.titleLine": 1.08,
+    "hero.titleSpacing": -2,
+    "hero.italic": "normal",
+    "hero.align": "left",
+    "hero.bodySize": 17,
+    "hero.bodyWidth": 480,
+    "hero.top": 46,
+    "hero.bottom": 46,
+    "hero.gap": 52,
+    "hero.columns": "1.12fr 1fr",
+    "hero.artOrder": "1",
+    "hero.artVisible": true,
+    "hero.quickVisible": true,
+    "hero.artRadius": 11,
+    "hero.artPadding": 22,
+    "hero.artHeight": 390,
+    "hero.imageHeight": 260,
+    "hero.paperRotation": -8,
+    "hero.paperWidth": 178,
+    "hero.notesVisible": true,
+    "hero.stampVisible": true,
+    "search.radius": 11,
+    "search.border": 1,
+    "search.fontSize": 17,
+    "search.topSpace": 22,
+    "search.buttonSize": 46,
+    "search.navWidth": 330,
+    "search.navRadius": 30,
+    "search.resultsRadius": 11,
+    "search.resultsShadow": "0 12px 38px #12251b1a",
+    "search.filterRadius": 24,
+    "search.filterSize": 15,
+    "search.filterGap": 8,
+    "search.filtersVisible": true,
+    "search.countVisible": true,
+    "cards.columns": 3,
+    "cards.mobileColumns": 1,
+    "cards.gap": 18,
+    "cards.radius": 11,
+    "cards.border": 1,
+    "cards.padding": 22,
+    "cards.height": 186,
+    "cards.titleSize": 19,
+    "cards.titleWeight": "600",
+    "cards.bodySize": 15,
+    "cards.bodyLine": 1.6,
+    "cards.captionSize": 13,
+    "cards.iconBox": 32,
+    "cards.iconRadius": 8,
+    "cards.iconSize": 18,
+    "cards.shadow": "none",
+    "cards.hoverShadow": "0 10px 24px #00000016",
+    "cards.hoverLift": -2,
+    "cards.descriptionsVisible": true,
+    "cards.iconsVisible": true,
+    "cards.labelsVisible": true,
+    "cards.bookmarksVisible": true,
+    "apps.columns": 3,
+    "apps.mobileColumns": 1,
+    "apps.gap": 18,
+    "apps.padding": 22,
+    "apps.titleSize": 19,
+    "apps.bodySize": 15,
+    "apps.pageHeading": 44,
+    "apps.iconsVisible": true,
+    "collection.text": "#f8fafc",
+    "collection.padding": 30,
+    "collection.radius": 11,
+    "collection.gap": 26,
+    "collection.headingSize": 34,
+    "collection.headingLine": 1.15,
+    "collection.bodySize": 15,
+    "collection.linkSize": 15,
+    "collection.linkSpace": 20,
+    "collection.numbersVisible": true,
+    "collection.arrowsVisible": true,
+    "buttons.radius": 8,
+    "buttons.height": 46,
+    "buttons.paddingX": 22,
+    "buttons.paddingY": 12,
+    "buttons.textSize": 15,
+    "buttons.weight": "600",
+    "buttons.border": 1,
+    "buttons.shadow": "none",
+    "buttons.textLinkSize": 15,
+    "buttons.iconStroke": 1.65,
+    "buttons.focusWidth": 2,
+    "workspace.headingSize": 44,
+    "workspace.headingMobile": 34,
+    "workspace.descriptionSize": 17,
+    "workspace.sidebarWidth": 260,
+    "workspace.gap": 26,
+    "workspace.radius": 11,
+    "workspace.border": 1,
+    "workspace.padding": 22,
+    "workspace.topPaddingY": 16,
+    "workspace.topPaddingX": 22,
+    "workspace.stepSize": 13,
+    "workspace.stepGap": 18,
+    "workspace.uploadHeight": 194,
+    "workspace.uploadRadius": 9,
+    "workspace.uploadBorder": 1,
+    "workspace.uploadBorderStyle": "dashed",
+    "workspace.uploadTitle": 19,
+    "workspace.sidebarText": 15,
+    "workspace.noteRadius": 5,
+    "workspace.notePadding": 22,
+    "workspace.sidebarVisible": true,
+    "workspace.stepsVisible": true,
+    "workspace.badgeVisible": true,
+    "workspace.breadcrumbVisible": true,
+    "workspace.relatedVisible": true,
+    "forms.radius": 8,
+    "forms.border": 1,
+    "forms.height": 46,
+    "forms.paddingX": 14,
+    "forms.paddingY": 12,
+    "forms.size": 17,
+    "forms.labelSize": 15,
+    "forms.helpSize": 13,
+    "forms.gap": 18,
+    "forms.textareaHeight": 230,
+    "forms.fileRadius": 5,
+    "forms.filePadding": 14,
+    "forms.fileGap": 8,
+    "results.heading": 34,
+    "results.topGap": 24,
+    "results.padding": 24,
+    "results.imageHeight": 480,
+    "results.pdfHeight": 450,
+    "results.htmlHeight": 550,
+    "results.textSize": 15,
+    "results.statSize": 34,
+    "results.statRadius": 5,
+    "results.downloadGap": 10,
+    "footer.size": 13,
+    "footer.topSpace": 26,
+    "footer.bottomSpace": 30,
+    "footer.linkGap": 16,
+    "footer.border": 1,
+    "footer.linksVisible": true,
+    "effects.globalShadow": "0 12px 32px #00000012",
+    "effects.cardTransition": 0.16,
+    "effects.scroll": "auto",
+    "effects.reduceMotion": false
+  },
+  "scopes": {},
+  "elements": [
+    {
+      "id": "theme-surface-copy",
+      "selector": ".help-note",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "color": "var(--ink)"
+      }
+    },
+    {
+      "id": "theme-surface-collection",
+      "selector": ".collection p,.collection .eyebrow,.collection-links span",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "opacity": "1",
+        "color": "#f8fafc"
+      }
+    },
+    {
+      "id": "theme-surface-placeholder",
+      "selector": "input::placeholder,textarea::placeholder",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "color": "var(--muted)",
+        "opacity": "1"
+      }
+    },
+    {
+      "id": "theme-surface-filter",
+      "selector": ".filter",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "background": "var(--white)",
+        "color": "var(--ink)"
+      }
+    },
+    {
+      "id": "theme-surface-filter-selected",
+      "selector": ".filter[aria-pressed=\"true\"]",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "background": "var(--green)",
+        "color": "var(--on-green)"
+      }
+    },
+    {
+      "id": "theme-surface-wrap",
+      "selector": ".footer-links,.filters,.download-list",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "flex-wrap": "wrap"
+      }
+    },
+    {
+      "id": "theme-surface-card",
+      "selector": ".tool-card h3,.app-card h3",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "line-height": "1.3"
+      }
+    },
+    {
+      "id": "theme-surface-subheading",
+      "selector": ".section-head h2,.hero h1,.tool-heading h1,.app-hero h1,.content-page h1",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "overflow-wrap": "anywhere"
+      }
+    },
+    {
+      "id": "theme-size-copy",
+      "selector": ".quick-tasks a,.section-head>p,.catalogue-status,.app-hero>p,.aside-block p,.aside-block li,.related-link,.result-text,.output-header>p,.file-name,.text-input-block textarea",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "font-size": "15px",
+        "line-height": "1.65"
+      }
+    },
+    {
+      "id": "theme-size-secondary",
+      "selector": ".search-hint,.values-strip,.breadcrumb,.badge,.file-privacy,.dropzone p,.dropzone small,.file-size,.file-count,.input-note,.stat span,.licence-list details,.licence-list pre,.search-results small",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "font-size": "13px",
+        "line-height": "1.6"
+      }
+    },
+    {
+      "id": "theme-size-labels",
+      "selector": ".aside-block h2,.header-search input,.search-results strong,.compact-actions .text-button,.collection-links a",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "font-size": "15px"
+      }
+    },
+    {
+      "id": "theme-size-subheading",
+      "selector": ".content-page h2,.bench-footer h2",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "font-size": "34px",
+        "line-height": "1.2"
+      }
+    },
+    {
+      "id": "theme-size-bench-copy",
+      "selector": ".bench-footer p",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "font-size": "15px"
+      }
+    },
+    {
+      "id": "theme-size-card-heading",
+      "selector": ".tool-card h3",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "max-width": "none",
+        "overflow-wrap": "normal"
+      }
+    },
+    {
+      "id": "theme-size-card-top",
+      "selector": ".tool-card-top",
+      "scope": "global",
+      "media": "all",
+      "state": "normal",
+      "styles": {
+        "align-items": "start",
+        "padding-right": "22px",
+        "gap": "10px"
+      }
+    },
+    {
+      "id": "theme-size-tablet-grid",
+      "selector": ".tool-grid,.apps-grid",
+      "scope": "global",
+      "media": {
+        "min": 761,
+        "max": 1000
+      },
+      "state": "normal",
+      "styles": {
+        "grid-template-columns": "repeat(2,minmax(0,1fr))"
+      }
+    },
+    {
+      "id": "theme-size-mobile-header",
+      "selector": ".masthead",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "flex-wrap": "wrap",
+        "min-height": "0",
+        "padding-block": "16px",
+        "row-gap": "14px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-search",
+      "selector": ".header-search",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "max-width": "none",
+        "min-width": "0",
+        "flex-basis": "100%"
+      }
+    },
+    {
+      "id": "theme-size-mobile-nav",
+      "selector": ".nav",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "margin-left": "auto",
+        "gap": "10px",
+        "font-size": "14px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-brand",
+      "selector": ".wordmark",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "font-size": "23px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-hero",
+      "selector": ".hero",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "padding-block": "36px",
+        "gap": "24px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-panel",
+      "selector": ".collection",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "padding": "22px",
+        "gap": "22px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-section",
+      "selector": ".section-head",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "align-items": "start",
+        "gap": "12px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-workspace",
+      "selector": ".workspace-top",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "flex-wrap": "wrap",
+        "gap": "12px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-step",
+      "selector": ".steps",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "gap": "12px",
+        "font-size": "12px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-step-button",
+      "selector": ".workspace-top .text-button",
+      "scope": "global",
+      "media": {
+        "max": 420
+      },
+      "state": "normal",
+      "styles": {
+        "font-size": "14px",
+        "margin-left": "0"
+      }
+    },
+    {
+      "id": "theme-size-mobile-content",
+      "selector": ".tool-heading h1,.content-page h1,.app-hero h1",
+      "scope": "global",
+      "media": {
+        "max": 760
+      },
+      "state": "normal",
+      "styles": {
+        "font-size": "34px",
+        "letter-spacing": "-1px"
+      }
+    },
+    {
+      "id": "theme-size-mobile-controls",
+      "selector": ".process-row",
+      "scope": "global",
+      "media": {
+        "max": 420
+      },
+      "state": "normal",
+      "styles": {
+        "flex-wrap": "wrap"
+      }
+    }
+  ],
+  "customCSS": "",
+  "fonts": [],
+  "sectionOrder": [],
+  "theme": {
+    "id": "oth-light-balanced",
+    "size": "balanced",
+    "mode": "light"
+  }
+}
