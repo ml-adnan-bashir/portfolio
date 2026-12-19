@@ -50,6 +50,8 @@ CHECK = """
     check(brand.contains(signature) && !brand.inert, 'Signature did not return');
     const craft = document.querySelector('header nav .cybercraft-tab');
     const feature = document.querySelector('#home .course-feature');
+    const oth = document.querySelector('header nav .on-house-tab');
+    check(oth?.href.endsWith('/on-the-house/index.html') && oth.getBoundingClientRect().right <= innerWidth, 'On the House navigation');
     check(craft?.href.endsWith('/cybercraft/index.html') && craft.href === feature?.href, 'CyberCraft navigation');
     check(craft.querySelector('img[alt="CyberCraft"]') && craft.offsetWidth > 90, 'Missing CyberCraft wordmark');
     check(!all('#lecture-apps a,#apps a,#all-projects a').some(a => a.href.includes('cybercraft')), 'Duplicate course tile');
@@ -101,8 +103,9 @@ CHECK = """
     checkCards('#research .research-paper');
     const years = all('#research .research-paper').map(p => Number(p.dataset.publicationYear));
     check(years.every((year,i) => year >= 0 && (!i || years[i-1] >= year)), 'Publication years out of order');
-    check(all('.intro .research-summary p').length === 3, 'Missing research summary');
-    check(all('#research a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
+    check(all('#research .research-summary p').length === 1 && all('#research .research-summary strong').length === 3, 'Missing concise research summary');
+    check(document.querySelector('#research a[href$="research-notebook.png"] img[alt]'), 'Missing research visual');
+    check(all('#research #papers a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');
     for (const path of ['papers','publications','research/papers','research/mathematics']) {
       location.hash = path;
