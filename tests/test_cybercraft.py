@@ -303,9 +303,20 @@ window.addEventListener('load', () => {
             'Incorrect module contents at ' + hash);
       check(find('a[href="#roadmap"]') && find('.theory a[href="#1.1/slides/1"]'),
             'Missing module navigation at ' + hash);
-      check(document.querySelectorAll('#practice .nlActivity').length === 16 &&
+      check(document.querySelectorAll('#practice .nlActivity').length === 22 &&
             document.querySelectorAll('#practice .nlWidget').length === 9, 'Missing networking labs');
     }
+    go('#module/3');
+    check(document.querySelectorAll('.theory article').length === 8 &&
+          document.querySelectorAll('#practice .nlActivity').length === 16,
+          'Missing source-based security theory or labs');
+    go('#module/3/lab/2');
+    check(find('#nl-lab-2')?.open, 'Security deep link did not open');
+    go('#3.1/notes/1');
+    find('#wholeNotes').click();
+    check(document.querySelectorAll('.nLecture').length===8 &&
+          document.querySelectorAll('.nLecture .netLine').length===40 &&
+          find('.nLecture .nBrand').innerText.includes('Network Security'), 'Incomplete security notes');
     go('#module/1/lab/2');
     check(find('#nl-lab-2')?.open, 'Deep link to lab 2 did not open it');
     for (const [hash, id, heading] of [
