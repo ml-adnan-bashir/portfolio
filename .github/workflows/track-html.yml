@@ -114,6 +114,7 @@ jobs:
           if [ ! -f site/on-the-house/assets/export-manifest.json ]; then
             python3 scripts/mirror_on_the_house.py site/on-the-house
           fi
+          python3 scripts/version_house.py
           test -s site/on-the-house/assets/app.js
           test -s site/on-the-house/apps/image-room/index.html
           mkdir -p "$RUNNER_TEMP/portfolio-pages/site/on-the-house"
