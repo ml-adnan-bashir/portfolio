@@ -103,7 +103,7 @@ CHECK = """
     checkCards('#research .research-paper');
     const years = all('#research .research-paper').map(p => Number(p.dataset.publicationYear));
     check(years.every((year,i) => year >= 0 && (!i || years[i-1] >= year)), 'Publication years out of order');
-    check(all('#research .research-summary p').length === 1 && all('#research .research-summary strong').length === 3, 'Missing concise research summary');
+    check(all('.intro .research-summary p').length === 1 && all('.intro .research-summary strong').length === 3, 'Missing concise research summary');
     check(document.querySelector('#research a[href$="research-notebook.png"] img[alt]'), 'Missing research visual');
     check(all('#research #papers a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');

@@ -72,7 +72,7 @@ jobs:
           for path in Path(".").rglob("*"):
               if path.suffix.lower() not in {".html", ".htm"} or any(p.startswith(".") for p in path.parts):
                   continue
-              if path.is_symlink() or path.as_posix() == "site/analytics.html":
+              if path.is_symlink() or path.as_posix() == "site/analytics.html" or path.as_posix().startswith("site/on-the-house/"):
                   continue
               raw = path.read_bytes()
               # Latin-1 gives a reversible, one-byte-per-character view for ASCII markup.
@@ -106,6 +106,17 @@ jobs:
         run: PORTFOLIO_SITE="$RUNNER_TEMP/portfolio-pages/site" python3 -m unittest discover -s tests -v
       - name: Verify tracker coverage across the staged public site
         run: python3 scripts/check_tracker_coverage.py "$RUNNER_TEMP/portfolio-pages"
+      - name: Import the complete On the House static site into GitHub
+        timeout-minutes: 12
+        run: |
+          if [ ! -f site/on-the-house/assets/export-manifest.json ]; then
+            python3 scripts/mirror_on_the_house.py site/on-the-house
+          fi
+          test -s site/on-the-house/assets/app.js
+          test -s site/on-the-house/apps/image-room/index.html
+          mkdir -p "$RUNNER_TEMP/portfolio-pages/site/on-the-house"
+          cp -a site/on-the-house/. "$RUNNER_TEMP/portfolio-pages/site/on-the-house/"
+          git add -f -- site/on-the-house
       - name: Save the catalog and instrumented HTML in the publishing branch
         run: |
           # The default Pages build also reads master. Keep its thumbnails and header
@@ -120,10 +131,6 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the published app catalog and visit tracking'
             git push origin HEAD:master
           fi
-      - name: Mirror On the House into the published portfolio
-        timeout-minutes: 12
-        continue-on-error: true
-        run: python3 scripts/mirror_on_the_house.py "$RUNNER_TEMP/portfolio-pages/site/on-the-house"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/portfolio-pages

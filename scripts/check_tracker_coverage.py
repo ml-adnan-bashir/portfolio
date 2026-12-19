@@ -43,7 +43,7 @@ def check(root):
         if not path.is_file() or path.is_symlink() or path.suffix.lower() not in {".html", ".htm"}:
             continue
         rel = path.relative_to(root).as_posix()
-        if rel in EXCLUDED:
+        if rel in EXCLUDED or rel.startswith('site/on-the-house/'):
             excluded += 1
             continue
         page = Page(ORIGIN + "/portfolio/" + rel)
