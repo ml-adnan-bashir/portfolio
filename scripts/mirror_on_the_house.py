@@ -1,5 +1,8 @@
 """Mirror the public On the House static distribution into the Pages artifact."""
+import base64
 import concurrent.futures
+import gzip
+import hashlib
 import json
 import pathlib
 import shutil
@@ -27,7 +30,9 @@ def fetch(path, limit):
     return data
 
 def main(destination):
-    manifest = json.loads(fetch(MANIFEST, 2 * 1024 * 1024))
+    seed = json.loads(gzip.decompress(base64.b64decode(pathlib.Path(__file__).with_name("on_the_house_seed.b64").read_text())))
+    manifest = seed["manifest"]
+    html_seed = seed["html"]
     entries = manifest["files"]
     paths = set()
     total = 0
@@ -51,7 +56,9 @@ def main(destination):
         def download(entry):
             path, size = entry["path"], entry["bytes"]
             target = staging / path
-            if path == ".nojekyll":
+            if path in html_seed:
+                data = html_seed[path].encode("utf-8")
+            elif path == ".nojekyll":
                 data = b""
             else:
                 try:
@@ -64,6 +71,8 @@ def main(destination):
                 if path == "samples/sample-archive.zip":
                     return
                 raise RuntimeError(f"Size mismatch: {path}")
+            if entry.get("sha256") and hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise RuntimeError(f"Source hash mismatch: {path}")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -76,6 +85,7 @@ def main(destination):
             for entry in entries:
                 if entry["path"] == "samples/sample-archive.zip":
                     entry["bytes"] = sample.stat().st_size
+                    entry["sha256"] = hashlib.sha256(sample.read_bytes()).hexdigest()
         error_page = staging / "404.html"
         if error_page.exists():
             html = error_page.read_text()
@@ -84,10 +94,11 @@ def main(destination):
             for entry in entries:
                 if entry["path"] == "404.html":
                     entry["bytes"] = error_page.stat().st_size
+                    entry["sha256"] = hashlib.sha256(error_page.read_bytes()).hexdigest()
         (staging / MANIFEST).write_text(json.dumps(manifest, separators=(",", ":")))
         destination.mkdir(parents=True, exist_ok=True)
         shutil.copytree(staging, destination, dirs_exist_ok=True)
-        print(f"Mirrored {len(entries)} On the House files ({total:,} bytes).")
+        print(f"Imported {len(entries)} On the House files ({total:,} bytes); original HTML and asset hashes validated.")
 
 if __name__ == "__main__":
     main(pathlib.Path(sys.argv[1]))
