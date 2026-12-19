@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCSA Prototypes | Air University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #05080e;
+    --bg-card: #0b1120;
+    --cyan: #00f0c8;
+    --cyan-glow: rgba(0, 240, 200, 0.15);
+    --border: rgba(0, 240, 200, 0.15);
+    --text-main: #e8edf5;
+    --text-muted: #7b8da8;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4rem 2rem;
+    background-image: radial-gradient(circle at 50% 0%, var(--cyan-glow), transparent 50%);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .header h1 span { color: var(--cyan); }
+
+  .header p {
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 30px var(--cyan-glow);
+  }
+
+  .version-tag {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: rgba(0, 240, 200, 0.1);
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    width: fit-content;
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .btn {
+    display: inline-block;
+    text-align: center;
+    padding: 0.8rem 1.5rem;
+    background: transparent;
+    color: var(--cyan);
+    text-decoration: none;
+    border: 1px solid var(--cyan);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--cyan);
+    color: var(--bg-deep);
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>NCSA <span>Prototypes</span></h1>
+    <p>DESIGN ITERATIONS FOR DEAN REVIEW</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="version-tag">v1.0</div>
+      <h2>Base Structure</h2>
+      <p>The initial static HTML conversion with basic layout and matrix rain background.</p>
+      <a href="ncsa.html" class="btn">View Prototype 1</a>
+    </div>
+
+    <div class="card">
+      <div class="version-tag">v2.0</div>
+      <h2>Minimal & Responsive</h2>
+      <p>Replaced emojis with sleek SVG icons and introduced responsive sizing across the UI.</p>
+      <a href="ncsa_2.html" class="btn">View Prototype 2</a>
+    </div>
+
+    <div class="card">
+      <div class="version-tag">v3.0</div>
+      <h2>Settings Panel</h2>
+      <p>Introduced the interactive settings gear to adjust UI scale, colors, and toggle animations.</p>
+      <a href="ncsa_3.html" class="btn">View Prototype 3</a>
+    </div>
+
+    <div class="card">
+      <div class="version-tag">v4.0</div>
+      <h2>Full Multimedia</h2>
+      <p>The final version featuring local video backgrounds, dynamic formatting, and full branding images.</p>
+      <a href="ncsa_4.html" class="btn">View Prototype 4</a>
+    </div>
+  </div>
+
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
+</body>
+</html>
