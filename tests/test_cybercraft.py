@@ -316,7 +316,7 @@ window.addEventListener('load', () => {
     find('#wholeNotes').click();
     check(document.querySelectorAll('.nLecture').length===8 &&
           document.querySelectorAll('.nLecture .netLine').length===40 &&
-          find('.nLecture .nBrand').innerText.includes('Network Security'), 'Incomplete security notes');
+          find('.nLecture .nBrand').textContent.includes('Network Security'), 'Incomplete security notes');
     go('#module/1/lab/2');
     check(find('#nl-lab-2')?.open, 'Deep link to lab 2 did not open it');
     for (const [hash, id, heading] of [
