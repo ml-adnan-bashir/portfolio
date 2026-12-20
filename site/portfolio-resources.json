@@ -1,0 +1,2441 @@
+[
+ {
+  "id": "9c76c6ddbb",
+  "kind": "Apps",
+  "name": "A* Search Quiz",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/activity1.html",
+  "tags": "Uniform-cost and greedy best-first search A* Search and Heuristics Quiz",
+  "visible": true
+ },
+ {
+  "id": "c6b2b695da",
+  "kind": "Apps",
+  "name": "Advanced NET Questions",
+  "group": "Apps",
+  "url": "apps/bashir-benchmark/NET_Hardest_200_Verified_Test.html",
+  "tags": " NET · 200 Advanced MCQs",
+  "visible": true
+ },
+ {
+  "id": "7bfbe3ddf3",
+  "kind": "Apps",
+  "name": "C2 Beacon Detection",
+  "group": "Apps",
+  "url": "apps/pcc26_11.html",
+  "tags": "Pakistan Cybersecurity Challenge 2026 Random Forests for C2 Beacon Detection",
+  "visible": true
+ },
+ {
+  "id": "0ce43e81fe",
+  "kind": "Apps",
+  "name": "Change-Point Detector",
+  "group": "Research Apps",
+  "url": "research-apps/segstream/index.html",
+  "tags": "28 boundary metrics and feature selection Time-Series Change-Point Detection",
+  "visible": true
+ },
+ {
+  "id": "7f21424ec3",
+  "kind": "Apps",
+  "name": "Chocolate Crossword",
+  "group": "Apps",
+  "url": "apps/non-necessarily/crossword.html",
+  "tags": " Death by Chocolate · Crossword",
+  "visible": true
+ },
+ {
+  "id": "b7588ea642",
+  "kind": "Apps",
+  "name": "Chocolate Word Cloud",
+  "group": "Apps",
+  "url": "apps/non-necessarily/cloud.html",
+  "tags": " Death by Chocolate · Word Cloud",
+  "visible": true
+ },
+ {
+  "id": "52e18abb0a",
+  "kind": "Apps",
+  "name": "Cloud Controls Lab",
+  "group": "CY-752",
+  "url": "lecture-apps/cy-752/activity1.html",
+  "tags": "Shared responsibility, IAM and encryption Cloud Security Controls Lab",
+  "visible": true
+ },
+ {
+  "id": "3d8fdea8fb",
+  "kind": "Apps",
+  "name": "Cloud Security Scenarios",
+  "group": "CY-752",
+  "url": "lecture-apps/cy-752/CY752_Week14_Visual_Lab.html",
+  "tags": "Week 14 · Security tools and use cases CY752 · Cloud Security in Practice",
+  "visible": true
+ },
+ {
+  "id": "3ea4bd35bd",
+  "kind": "Apps",
+  "name": "Cloud Threat Quiz",
+  "group": "CY-752",
+  "url": "lecture-apps/cy-752/activity2.html",
+  "tags": "STRIDE, logging and recovery Cloud Threat Modeling and Incident Response Quiz",
+  "visible": true
+ },
+ {
+  "id": "eca81cb860",
+  "kind": "Apps",
+  "name": "Cloud Tools Quiz",
+  "group": "CY-752",
+  "url": "lecture-apps/cy-752/Quiz-Three.html",
+  "tags": "Week 14 · Security software scenarios Quiz Three · CY-752",
+  "visible": true
+ },
+ {
+  "id": "528567ab1f",
+  "kind": "Apps",
+  "name": "Faculty Fine Tracker",
+  "group": "Apps",
+  "url": "apps/fine_collection/index.html",
+  "tags": " Faculty Fine Management · Demo",
+  "visible": true
+ },
+ {
+  "id": "b0e57d0b1e",
+  "kind": "Apps",
+  "name": "Internet Speed Test",
+  "group": "Apps",
+  "url": "apps/raftar/index.html",
+  "tags": "Download and upload throughput Internet Speed and Latency Test",
+  "visible": true
+ },
+ {
+  "id": "b2bb9332ec",
+  "kind": "Apps",
+  "name": "IP Routing Lab",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/CS260_Routing_Lab.html",
+  "tags": "Dijkstra and Bellman–Ford IP Routing Algorithms Lab",
+  "visible": true
+ },
+ {
+  "id": "e4c28e27fb",
+  "kind": "Apps",
+  "name": "Khwa Makhwa Games",
+  "group": "Apps",
+  "url": "apps/non-necessarily/index.html",
+  "tags": " Khwa Makhwa · خواہ مخواہ",
+  "visible": true
+ },
+ {
+  "id": "bdead44746",
+  "kind": "Apps",
+  "name": "LPG Cylinder Orders",
+  "group": "Apps",
+  "url": "apps/custom/phonecast.html",
+  "tags": "Minhaj Fon Gas · Order enquiries 11 kg LPG Cylinder Pricing and Orders",
+  "visible": true
+ },
+ {
+  "id": "70fc8ba05c",
+  "kind": "Apps",
+  "name": "Medical Exam Prep",
+  "group": "Apps",
+  "url": "apps/blackbone/index.html",
+  "tags": " Black Bone · Exam Prep",
+  "visible": true
+ },
+ {
+  "id": "424f65d78c",
+  "kind": "Apps",
+  "name": "NCSA Design 1",
+  "group": "Apps",
+  "url": "apps/NCSA/ncsa.html",
+  "tags": " NCSA · Prototype 1",
+  "visible": true
+ },
+ {
+  "id": "08e6079b6f",
+  "kind": "Apps",
+  "name": "NCSA Design 2",
+  "group": "Apps",
+  "url": "apps/NCSA/ncsa_2.html",
+  "tags": " NCSA · Prototype 2",
+  "visible": true
+ },
+ {
+  "id": "32a49d880d",
+  "kind": "Apps",
+  "name": "NCSA Design 3",
+  "group": "Apps",
+  "url": "apps/NCSA/ncsa_3.html",
+  "tags": " NCSA · Prototype 3",
+  "visible": true
+ },
+ {
+  "id": "69caf986b7",
+  "kind": "Apps",
+  "name": "NCSA Design 4",
+  "group": "Apps",
+  "url": "apps/NCSA/ncsa_4.html",
+  "tags": " NCSA · Prototype 4",
+  "visible": true
+ },
+ {
+  "id": "1070a1efff",
+  "kind": "Apps",
+  "name": "NCSA Website Gallery",
+  "group": "Apps",
+  "url": "apps/NCSA/index.html",
+  "tags": " NCSA Website Prototypes",
+  "visible": true
+ },
+ {
+  "id": "f18f885597",
+  "kind": "Apps",
+  "name": "NET Benchmark",
+  "group": "Apps",
+  "url": "apps/bashir-benchmark/index.html",
+  "tags": " Bashir Benchmark · NET",
+  "visible": true
+ },
+ {
+  "id": "597b235a6c",
+  "kind": "Apps",
+  "name": "NET Exam Simulator",
+  "group": "Apps",
+  "url": "apps/net-simulator/index.html",
+  "tags": "Bashir Benchmark · Math, physics and English NUST Entry Test (NET) Simulator",
+  "visible": true
+ },
+ {
+  "id": "e33af1b8eb",
+  "kind": "Apps",
+  "name": "NET Mock Exam",
+  "group": "Apps",
+  "url": "apps/LAST/index.html",
+  "tags": " NUST NET · Full Practice Test",
+  "visible": true
+ },
+ {
+  "id": "3a19a59480",
+  "kind": "Apps",
+  "name": "Network Planes",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/CS260_Network_Plane_Explorer_Visualizer.html",
+  "tags": "OSPF, RIP, BGP and SDN IP Data and Control Planes",
+  "visible": true
+ },
+ {
+  "id": "d08924311f",
+  "kind": "Apps",
+  "name": "Networking Practice",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/CS260_Practice.html",
+  "tags": "DNS, Ethernet, CRC and media access IP Routing and Data Link Practice",
+  "visible": true
+ },
+ {
+  "id": "dd55bcb6ca",
+  "kind": "Apps",
+  "name": "Neural Network Fundamentals",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/CS344_Week14.html",
+  "tags": "Interactive lecture · CNNs, RNNs, autoencoders and NLP Week 14 · From One Dot to Language",
+  "visible": true
+ },
+ {
+  "id": "e9f4fbb844",
+  "kind": "Apps",
+  "name": "Neural Network Tutorial",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html",
+  "tags": "MLPs, CNNs, RNNs, LSTMs and autoencoders Neural Networks and k-NN Tutorial",
+  "visible": true
+ },
+ {
+  "id": "3e1b76235f",
+  "kind": "Apps",
+  "name": "OLinear Forecasting",
+  "group": "Research Apps",
+  "url": "research-apps/olinear.html",
+  "tags": "Orthogonal transforms and normalized mixing OLinear Time-Series Forecasting",
+  "visible": true
+ },
+ {
+  "id": "9aac8fdd5f",
+  "kind": "Apps",
+  "name": "Packet Encapsulation Lab",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/activity1.html",
+  "tags": "DNS, HTTP and the five Internet layers TCP/IP Encapsulation Lab",
+  "visible": true
+ },
+ {
+  "id": "05f42d7592",
+  "kind": "Apps",
+  "name": "Packet Filtering Lab",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/activity2.html",
+  "tags": "ICMP, UDP and rule priority IPv4 Subnet Routing and Packet Filtering",
+  "visible": true
+ },
+ {
+  "id": "79704f59d2",
+  "kind": "Apps",
+  "name": "Packet Journey Simulator",
+  "group": "CS-260",
+  "url": "lecture-apps/cs-260/CS260_Week_14.html",
+  "tags": "Wi-Fi, Ethernet and TCP CS260 Week 14",
+  "visible": true
+ },
+ {
+  "id": "a393eea75a",
+  "kind": "Apps",
+  "name": "Phone Tilt Scale",
+  "group": "Apps",
+  "url": "apps/tilt-scale/index.html",
+  "tags": "Gyroscope and beam balance calibration Phone Tilt and Mass Measurement",
+  "visible": true
+ },
+ {
+  "id": "68dfcceff0",
+  "kind": "Apps",
+  "name": "PSX Market Report",
+  "group": "Apps",
+  "url": "apps/custom/NCCPL-Report-App-mu2t1eal-iyyf.html",
+  "tags": "NCCPL · KSE-100, share prices and market cap PSX Daily Market Report",
+  "visible": true
+ },
+ {
+  "id": "23b7b8b62e",
+  "kind": "Apps",
+  "name": "Resource Manager",
+  "group": "Apps",
+  "url": "apps/erm/index.html",
+  "tags": "HR, payroll, finance and approvals ERM · Enterprise Resource Management",
+  "visible": true
+ },
+ {
+  "id": "9b2a25ca06",
+  "kind": "Apps",
+  "name": "Robot Steering Simulator",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/CS344_Robot_Lab.html",
+  "tags": "Model training and prediction Robot Steering with CNNs, RNNs and LSTMs",
+  "visible": true
+ },
+ {
+  "id": "dff696891b",
+  "kind": "Apps",
+  "name": "Sequence Models Quiz",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/CS344_Quiz.html",
+  "tags": "Token embeddings and image captioning RNNs, Attention and Transformers Quiz",
+  "visible": true
+ },
+ {
+  "id": "3a3edb48a3",
+  "kind": "Apps",
+  "name": "Snips Appointments",
+  "group": "Apps",
+  "url": "apps/snips/index.html",
+  "tags": " SNIPS by Shani",
+  "visible": true
+ },
+ {
+  "id": "be51a986af",
+  "kind": "Apps",
+  "name": "Tap Tempo",
+  "group": "Apps",
+  "url": "apps/zarb/index.html",
+  "tags": "Average tempo and range Tap Tempo and BPM Calculator",
+  "visible": true
+ },
+ {
+  "id": "9e1a77edb2",
+  "kind": "Apps",
+  "name": "Text Autoencoder Game",
+  "group": "CS-344",
+  "url": "lecture-apps/cs-344/CS344_Last_Shuttle.html",
+  "tags": "Text autoencoder game Week 14 · Last Shuttle",
+  "visible": true
+ },
+ {
+  "id": "7d68a3f0bf",
+  "kind": "Apps",
+  "name": "Urdu Word Clouds",
+  "group": "Apps",
+  "url": "apps/urdu-cloud/index.html",
+  "tags": "Urdu fonts and color palettes Urdu Word Cloud Generator",
+  "visible": true
+ },
+ {
+  "id": "054bdd9ef7",
+  "kind": "Apps",
+  "name": "Venue & Fleet",
+  "group": "Apps",
+  "url": "apps/cantt-events/index.html",
+  "tags": "Hall bookings and vehicle tracking Event Hall Booking and Fleet Tracking",
+  "visible": true
+ },
+ {
+  "id": "f1d980ec6c",
+  "kind": "Apps",
+  "name": "Video Person Detection",
+  "group": "Apps",
+  "url": "apps/CrowdLens.html",
+  "tags": "Review of precomputed detections YOLOv8s Person Detection in Video",
+  "visible": true
+ },
+ {
+  "id": "9992817bc2",
+  "kind": "Apps",
+  "name": "WG-Edu VPN",
+  "group": "Apps",
+  "url": "apps/wg-edu/index.html",
+  "tags": " WG-Edu VPN · Desktop Download",
+  "visible": true
+ },
+ {
+  "id": "27e102931d",
+  "kind": "Apps",
+  "name": "Workshop Files",
+  "group": "Apps",
+  "url": "apps/project1.html",
+  "tags": "AES-GCM password protection Encrypted Workshop Materials",
+  "visible": true
+ },
+ {
+  "id": "002cbed625",
+  "kind": "Reading Room",
+  "name": "Prompt Writing Toolkit",
+  "group": "Showcase",
+  "url": "handouts/showcase/Prompt_Writing_Toolkit.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "bdc9939fa6",
+  "kind": "Reading Room",
+  "name": "CS260 Computer Networks Cheat Sheet",
+  "group": "Cheat Sheets",
+  "url": "handouts/cheat-sheets/CS260_Computer_Networks_Cheat_Sheet.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "ad95b0c7d9",
+  "kind": "Reading Room",
+  "name": "CS344 Artificial Intelligence Cheat Sheet",
+  "group": "Cheat Sheets",
+  "url": "handouts/cheat-sheets/CS344_Artificial_Intelligence_Cheat_Sheet.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "897444dcc1",
+  "kind": "Reading Room",
+  "name": "CY752 Cloud Computing Security Cheat Sheet",
+  "group": "Cheat Sheets",
+  "url": "handouts/cheat-sheets/CY752_Cloud_Computing_Security_Cheat_Sheet.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "31cafb6b4d",
+  "kind": "Reading Room",
+  "name": "The Cloud Covenant",
+  "group": "Books",
+  "url": "handouts/books/The_Cloud_Covenant_by_adnan_bashir.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "67465115e7",
+  "kind": "Reading Room",
+  "name": "NET Mathematics",
+  "group": "Cheat Sheets",
+  "url": "handouts/cheat-sheets/mathematics-formulas.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "64c3ba76cc",
+  "kind": "Reading Room",
+  "name": "NET Physics",
+  "group": "Cheat Sheets",
+  "url": "handouts/cheat-sheets/physics-formulas.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "d2413667f0",
+  "kind": "Reading Room",
+  "name": "NAT-ICS Analytical Reasoning",
+  "group": "Handouts & Notes",
+  "url": "handouts/notes/analytical-reasoning.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "f05939a672",
+  "kind": "Reading Room",
+  "name": "NAT-ICS Practice Test",
+  "group": "Practice Papers",
+  "url": "handouts/practice-papers/nat-ics-practice.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "8b51010547",
+  "kind": "Reading Room",
+  "name": "NET MCQ Strategy Book",
+  "group": "Exam Strategies",
+  "url": "handouts/strategies/mcq-strategy.pdf",
+  "tags": "",
+  "visible": true
+ },
+ {
+  "id": "5b689001ad",
+  "kind": "Toolkit",
+  "name": "1Password",
+  "group": "Identity and access",
+  "url": "https://1password.com",
+  "tags": "Manage team vaults and sign-in credentials.",
+  "visible": true
+ },
+ {
+  "id": "4c85d3b000",
+  "kind": "Toolkit",
+  "name": "AbuseIPDB",
+  "group": "Threat intelligence",
+  "url": "https://abuseipdb.com",
+  "tags": "Review reported abuse associated with an IP address.",
+  "visible": true
+ },
+ {
+  "id": "77306fc522",
+  "kind": "Toolkit",
+  "name": "AdGuard Home",
+  "group": "Network defense",
+  "url": "https://github.com/AdguardTeam/AdGuardHome",
+  "tags": "Enforce DNS filtering across a local network.",
+  "visible": true
+ },
+ {
+  "id": "dcd4702710",
+  "kind": "Toolkit",
+  "name": "Aegis",
+  "group": "Identity and access",
+  "url": "https://getaegis.app",
+  "tags": "Store one-time authentication codes on Android.",
+  "visible": true
+ },
+ {
+  "id": "0b0981d4f3",
+  "kind": "Toolkit",
+  "name": "age",
+  "group": "Secrets and encryption",
+  "url": "https://github.com/FiloSottile/age",
+  "tags": "Encrypt files for selected recipients.",
+  "visible": true
+ },
+ {
+  "id": "b14cd25429",
+  "kind": "Toolkit",
+  "name": "AIDE",
+  "group": "Endpoint protection",
+  "url": "https://aide.github.io",
+  "tags": "Detect changes to protected files.",
+  "visible": true
+ },
+ {
+  "id": "37e5b4b15d",
+  "kind": "Toolkit",
+  "name": "ALEAPP",
+  "group": "Digital forensics",
+  "url": "https://github.com/abrignoni/ALEAPP",
+  "tags": "Parse Android evidence for forensic review.",
+  "visible": true
+ },
+ {
+  "id": "ad14dc04f9",
+  "kind": "Toolkit",
+  "name": "AlienVault OTX",
+  "group": "Threat intelligence",
+  "url": "https://otx.alienvault.com",
+  "tags": "Review community reports on threat indicators.",
+  "visible": true
+ },
+ {
+  "id": "6018ee7024",
+  "kind": "Toolkit",
+  "name": "Amazon Macie",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/macie/",
+  "tags": "Identify sensitive data in S3 storage.",
+  "visible": true
+ },
+ {
+  "id": "45c49fabfd",
+  "kind": "Toolkit",
+  "name": "AppArmor",
+  "group": "Endpoint protection",
+  "url": "https://apparmor.net",
+  "tags": "Restrict application access with security profiles.",
+  "visible": true
+ },
+ {
+  "id": "29ca3a054b",
+  "kind": "Toolkit",
+  "name": "Arkime",
+  "group": "Network defense",
+  "url": "https://arkime.com",
+  "tags": "Index and search large packet archives.",
+  "visible": true
+ },
+ {
+  "id": "beacd554d2",
+  "kind": "Toolkit",
+  "name": "ATT&CK Navigator",
+  "group": "Threat intelligence",
+  "url": "https://mitre-attack.github.io/attack-navigator/",
+  "tags": "Visualize defensive coverage across ATT&CK techniques.",
+  "visible": true
+ },
+ {
+  "id": "c259489407",
+  "kind": "Toolkit",
+  "name": "Auditd",
+  "group": "Detection and logs",
+  "url": "https://github.com/linux-audit/audit-userspace",
+  "tags": "Record security-relevant Linux system events.",
+  "visible": true
+ },
+ {
+  "id": "ba8f2314e0",
+  "kind": "Toolkit",
+  "name": "Authelia",
+  "group": "Identity and access",
+  "url": "https://authelia.com",
+  "tags": "Add multi-factor access controls to web services.",
+  "visible": true
+ },
+ {
+  "id": "30d264d4dc",
+  "kind": "Toolkit",
+  "name": "Authentik",
+  "group": "Identity and access",
+  "url": "https://goauthentik.io",
+  "tags": "Apply identity policies across applications.",
+  "visible": true
+ },
+ {
+  "id": "1f2fd46629",
+  "kind": "Toolkit",
+  "name": "Autopsy",
+  "group": "Digital forensics",
+  "url": "https://autopsy.com",
+  "tags": "Examine disk images through a graphical case workspace.",
+  "visible": true
+ },
+ {
+  "id": "011ec2c933",
+  "kind": "Toolkit",
+  "name": "Autoruns",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+  "tags": "Review programs configured to start automatically.",
+  "visible": true
+ },
+ {
+  "id": "93f879aa40",
+  "kind": "Toolkit",
+  "name": "AWS CloudTrail",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/cloudtrail/",
+  "tags": "Audit AWS account and API activity.",
+  "visible": true
+ },
+ {
+  "id": "2d2199d670",
+  "kind": "Toolkit",
+  "name": "AWS GuardDuty",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/guardduty/",
+  "tags": "Detect suspicious activity in AWS accounts.",
+  "visible": true
+ },
+ {
+  "id": "6ada8bd0d0",
+  "kind": "Toolkit",
+  "name": "AWS IAM Access Analyzer",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/iam/access-analyzer/",
+  "tags": "Review unintended access to AWS resources.",
+  "visible": true
+ },
+ {
+  "id": "e05a0f7ba9",
+  "kind": "Toolkit",
+  "name": "AWS KMS",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/kms/",
+  "tags": "Control use of cloud encryption keys.",
+  "visible": true
+ },
+ {
+  "id": "a1e1df68fc",
+  "kind": "Toolkit",
+  "name": "AWS Security Hub",
+  "group": "Cloud and containers",
+  "url": "https://aws.amazon.com/security-hub/",
+  "tags": "Review AWS security findings in one place.",
+  "visible": true
+ },
+ {
+  "id": "6863981b7e",
+  "kind": "Toolkit",
+  "name": "Azure Key Vault",
+  "group": "Cloud and containers",
+  "url": "https://azure.microsoft.com/en-us/products/key-vault",
+  "tags": "Manage application secrets and certificates.",
+  "visible": true
+ },
+ {
+  "id": "694d8aaebf",
+  "kind": "Toolkit",
+  "name": "BitLocker",
+  "group": "Secrets and encryption",
+  "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/",
+  "tags": "Protect Windows volumes against offline access.",
+  "visible": true
+ },
+ {
+  "id": "6ead34c666",
+  "kind": "Toolkit",
+  "name": "Bitwarden",
+  "group": "Identity and access",
+  "url": "https://bitwarden.com",
+  "tags": "Manage and share credentials with access controls.",
+  "visible": true
+ },
+ {
+  "id": "ec14af7e1b",
+  "kind": "Toolkit",
+  "name": "BlockBlock",
+  "group": "Endpoint protection",
+  "url": "https://objective-see.org/products/blockblock.html",
+  "tags": "Alert on new persistence entries in macOS.",
+  "visible": true
+ },
+ {
+  "id": "eff1257512",
+  "kind": "Toolkit",
+  "name": "BorgBackup",
+  "group": "Privacy and recovery",
+  "url": "https://borgbackup.org",
+  "tags": "Store authenticated encrypted backup archives.",
+  "visible": true
+ },
+ {
+  "id": "859fb09e90",
+  "kind": "Toolkit",
+  "name": "Boundary",
+  "group": "Certificates and transport",
+  "url": "https://developer.hashicorp.com/boundary",
+  "tags": "Broker authorized infrastructure sessions.",
+  "visible": true
+ },
+ {
+  "id": "a843f004e8",
+  "kind": "Toolkit",
+  "name": "Caddy",
+  "group": "Certificates and transport",
+  "url": "https://caddyserver.com",
+  "tags": "Automate HTTPS for hosted services.",
+  "visible": true
+ },
+ {
+  "id": "587c60db01",
+  "kind": "Toolkit",
+  "name": "CAINE",
+  "group": "Digital forensics",
+  "url": "https://caine-live.net",
+  "tags": "Run forensic examinations from a live environment.",
+  "visible": true
+ },
+ {
+  "id": "e5347dc9dc",
+  "kind": "Toolkit",
+  "name": "Cerbos",
+  "group": "Identity and access",
+  "url": "https://cerbos.dev",
+  "tags": "Enforce application authorization policies.",
+  "visible": true
+ },
+ {
+  "id": "1494cc4fe9",
+  "kind": "Toolkit",
+  "name": "cert-manager",
+  "group": "Certificates and transport",
+  "url": "https://cert-manager.io",
+  "tags": "Manage Kubernetes certificate lifecycles.",
+  "visible": true
+ },
+ {
+  "id": "5bcc7cf409",
+  "kind": "Toolkit",
+  "name": "Certbot",
+  "group": "Certificates and transport",
+  "url": "https://certbot.eff.org",
+  "tags": "Automate HTTPS certificate issuance and renewal.",
+  "visible": true
+ },
+ {
+  "id": "467d470813",
+  "kind": "Toolkit",
+  "name": "Chainsaw",
+  "group": "Incident response",
+  "url": "https://github.com/WithSecureLabs/chainsaw",
+  "tags": "Review Windows event logs using detection rules.",
+  "visible": true
+ },
+ {
+  "id": "a6b9431895",
+  "kind": "Toolkit",
+  "name": "Cilium",
+  "group": "Cloud and containers",
+  "url": "https://cilium.io",
+  "tags": "Enforce network policies between workloads.",
+  "visible": true
+ },
+ {
+  "id": "30df4ebc50",
+  "kind": "Toolkit",
+  "name": "CISA KEV",
+  "group": "Threat intelligence",
+  "url": "https://github.com/cisagov/kev-data",
+  "tags": "Prioritize patches using confirmed exploitation reports.",
+  "visible": true
+ },
+ {
+  "id": "2b0388e50f",
+  "kind": "Toolkit",
+  "name": "CISA Logging Made Easy",
+  "group": "Incident response",
+  "url": "https://github.com/cisagov/LME",
+  "tags": "Centralize security logs for small teams.",
+  "visible": true
+ },
+ {
+  "id": "9aeecb756f",
+  "kind": "Toolkit",
+  "name": "Cisco Talos",
+  "group": "Threat intelligence",
+  "url": "https://talosintelligence.com",
+  "tags": "Check sender and domain reputation.",
+  "visible": true
+ },
+ {
+  "id": "98b9eeecbc",
+  "kind": "Toolkit",
+  "name": "ClamAV",
+  "group": "Endpoint protection",
+  "url": "https://github.com/Cisco-Talos/clamav",
+  "tags": "Check files for known malware signatures.",
+  "visible": true
+ },
+ {
+  "id": "f103e20108",
+  "kind": "Toolkit",
+  "name": "Corelight",
+  "group": "Network defense",
+  "url": "https://corelight.com",
+  "tags": "Collect network evidence for security investigations.",
+  "visible": true
+ },
+ {
+  "id": "7c9fe63a89",
+  "kind": "Toolkit",
+  "name": "Cortex",
+  "group": "Incident response",
+  "url": "https://github.com/TheHive-Project/Cortex",
+  "tags": "Enrich case indicators with automated analyzers.",
+  "visible": true
+ },
+ {
+  "id": "699c01b1d3",
+  "kind": "Toolkit",
+  "name": "Cosign",
+  "group": "Software supply chain",
+  "url": "https://github.com/sigstore/cosign",
+  "tags": "Verify signatures on container images.",
+  "visible": true
+ },
+ {
+  "id": "8a1c5ad684",
+  "kind": "Toolkit",
+  "name": "CrowdSec",
+  "group": "Network defense",
+  "url": "https://crowdsec.net",
+  "tags": "Block abusive traffic using shared reputation data.",
+  "visible": true
+ },
+ {
+  "id": "f436d42b20",
+  "kind": "Toolkit",
+  "name": "Cryptomator",
+  "group": "Secrets and encryption",
+  "url": "https://cryptomator.org",
+  "tags": "Encrypt files before cloud synchronization.",
+  "visible": true
+ },
+ {
+  "id": "bb8463f636",
+  "kind": "Toolkit",
+  "name": "Cryptsetup",
+  "group": "Secrets and encryption",
+  "url": "https://gitlab.com/cryptsetup/cryptsetup",
+  "tags": "Manage encrypted Linux disk volumes.",
+  "visible": true
+ },
+ {
+  "id": "d01df76fb4",
+  "kind": "Toolkit",
+  "name": "CSP Evaluator",
+  "group": "Secure development",
+  "url": "https://csp-evaluator.withgoogle.com",
+  "tags": "Review a draft content security policy.",
+  "visible": true
+ },
+ {
+  "id": "d68083b7ec",
+  "kind": "Toolkit",
+  "name": "CycloneDX CLI",
+  "group": "Software supply chain",
+  "url": "https://github.com/CycloneDX/cyclonedx-cli",
+  "tags": "Validate and merge software bills of materials.",
+  "visible": true
+ },
+ {
+  "id": "8f14bf829e",
+  "kind": "Toolkit",
+  "name": "Dangerzone",
+  "group": "Privacy and recovery",
+  "url": "https://dangerzone.rocks",
+  "tags": "Convert untrusted documents into flattened PDFs.",
+  "visible": true
+ },
+ {
+  "id": "c47edb44d7",
+  "kind": "Toolkit",
+  "name": "Defender for Cloud",
+  "group": "Cloud and containers",
+  "url": "https://azure.microsoft.com/en-us/products/defender-for-cloud",
+  "tags": "Monitor cloud workload protections.",
+  "visible": true
+ },
+ {
+  "id": "bd493f5844",
+  "kind": "Toolkit",
+  "name": "Dependabot",
+  "group": "Software supply chain",
+  "url": "https://github.com/dependabot/dependabot-core",
+  "tags": "Automate updates for affected dependencies.",
+  "visible": true
+ },
+ {
+  "id": "1c9f475f0a",
+  "kind": "Toolkit",
+  "name": "Dependency-Track",
+  "group": "Software supply chain",
+  "url": "https://dependencytrack.org",
+  "tags": "Track dependency risk across a software portfolio.",
+  "visible": true
+ },
+ {
+  "id": "c96ba6e04b",
+  "kind": "Toolkit",
+  "name": "Dex",
+  "group": "Identity and access",
+  "url": "https://dexidp.io",
+  "tags": "Connect applications to identity providers through OpenID Connect.",
+  "visible": true
+ },
+ {
+  "id": "f551ce25e4",
+  "kind": "Toolkit",
+  "name": "DFIR-IRIS",
+  "group": "Incident response",
+  "url": "https://dfir-iris.org",
+  "tags": "Coordinate incident timelines and case evidence.",
+  "visible": true
+ },
+ {
+  "id": "1b95ee651e",
+  "kind": "Toolkit",
+  "name": "DOMPurify",
+  "group": "Secure development",
+  "url": "https://github.com/cure53/DOMPurify",
+  "tags": "Sanitize untrusted HTML before display.",
+  "visible": true
+ },
+ {
+  "id": "f63805ff6b",
+  "kind": "Toolkit",
+  "name": "Duo",
+  "group": "Identity and access",
+  "url": "https://duo.com",
+  "tags": "Apply multi-factor authentication and device checks.",
+  "visible": true
+ },
+ {
+  "id": "6e137a5add",
+  "kind": "Toolkit",
+  "name": "Duplicati",
+  "group": "Privacy and recovery",
+  "url": "https://duplicati.com",
+  "tags": "Back up encrypted data to remote storage.",
+  "visible": true
+ },
+ {
+  "id": "40105728c4",
+  "kind": "Toolkit",
+  "name": "Elastic Security",
+  "group": "Detection and logs",
+  "url": "https://elastic.co/security",
+  "tags": "Search security events and investigate detections.",
+  "visible": true
+ },
+ {
+  "id": "2b1d7c520b",
+  "kind": "Toolkit",
+  "name": "Ente Auth",
+  "group": "Identity and access",
+  "url": "https://ente.io/auth/",
+  "tags": "Synchronize encrypted authenticator tokens.",
+  "visible": true
+ },
+ {
+  "id": "fcf6be292f",
+  "kind": "Toolkit",
+  "name": "Eric Zimmerman Tools",
+  "group": "Digital forensics",
+  "url": "https://ericzimmerman.github.io",
+  "tags": "Parse Windows registry and file system artifacts.",
+  "visible": true
+ },
+ {
+  "id": "73f160da2e",
+  "kind": "Toolkit",
+  "name": "ExifTool",
+  "group": "Digital forensics",
+  "url": "https://exiftool.org",
+  "tags": "Inspect embedded metadata in evidence files.",
+  "visible": true
+ },
+ {
+  "id": "e7f13911c8",
+  "kind": "Toolkit",
+  "name": "External Secrets Operator",
+  "group": "Secrets and encryption",
+  "url": "https://external-secrets.io",
+  "tags": "Sync Kubernetes secrets from external stores.",
+  "visible": true
+ },
+ {
+  "id": "e5eb6b0fad",
+  "kind": "Toolkit",
+  "name": "Fail2ban",
+  "group": "Network defense",
+  "url": "https://github.com/fail2ban/fail2ban",
+  "tags": "Block repeated failed login attempts.",
+  "visible": true
+ },
+ {
+  "id": "38bfff706d",
+  "kind": "Toolkit",
+  "name": "Falco",
+  "group": "Detection and logs",
+  "url": "https://falco.org",
+  "tags": "Alert on unexpected Linux and container activity.",
+  "visible": true
+ },
+ {
+  "id": "67762b5b34",
+  "kind": "Toolkit",
+  "name": "FileVault",
+  "group": "Secrets and encryption",
+  "url": "https://support.apple.com/guide/mac-help/mh11785/mac",
+  "tags": "Enable encrypted storage on a Mac.",
+  "visible": true
+ },
+ {
+  "id": "6fa552039b",
+  "kind": "Toolkit",
+  "name": "Firewalld",
+  "group": "Network defense",
+  "url": "https://firewalld.org",
+  "tags": "Manage zone-based firewall policies on Linux.",
+  "visible": true
+ },
+ {
+  "id": "d9e60b33e8",
+  "kind": "Toolkit",
+  "name": "FIRST EPSS",
+  "group": "Threat intelligence",
+  "url": "https://first.org/epss/",
+  "tags": "Compare published exploitation probabilities for patch planning.",
+  "visible": true
+ },
+ {
+  "id": "ede47ecbde",
+  "kind": "Toolkit",
+  "name": "Fleet",
+  "group": "Endpoint protection",
+  "url": "https://fleetdm.com",
+  "tags": "Track device inventory and endpoint policy compliance.",
+  "visible": true
+ },
+ {
+  "id": "227cdfee40",
+  "kind": "Toolkit",
+  "name": "FreeIPA",
+  "group": "Identity and access",
+  "url": "https://freeipa.org",
+  "tags": "Manage Linux identities and centralized access policies.",
+  "visible": true
+ },
+ {
+  "id": "2bfa631fab",
+  "kind": "Toolkit",
+  "name": "FTK Imager",
+  "group": "Digital forensics",
+  "url": "https://exterro.com/digital-forensics-software/ftk-imager",
+  "tags": "Create and review forensic images.",
+  "visible": true
+ },
+ {
+  "id": "2e7ba3c04c",
+  "kind": "Toolkit",
+  "name": "Gatekeeper",
+  "group": "Cloud and containers",
+  "url": "https://open-policy-agent.github.io/gatekeeper/website/",
+  "tags": "Enforce Kubernetes admission policies.",
+  "visible": true
+ },
+ {
+  "id": "c35550a507",
+  "kind": "Toolkit",
+  "name": "GnuPG",
+  "group": "Secrets and encryption",
+  "url": "https://gnupg.org",
+  "tags": "Encrypt files and verify digital signatures.",
+  "visible": true
+ },
+ {
+  "id": "bb2e318e4f",
+  "kind": "Toolkit",
+  "name": "GnuTLS",
+  "group": "Certificates and transport",
+  "url": "https://gnutls.org",
+  "tags": "Implement secure transport in applications.",
+  "visible": true
+ },
+ {
+  "id": "7e315125c2",
+  "kind": "Toolkit",
+  "name": "Gocryptfs",
+  "group": "Secrets and encryption",
+  "url": "https://nuetzlich.net/gocryptfs/",
+  "tags": "Create encrypted directories on Linux.",
+  "visible": true
+ },
+ {
+  "id": "2be393d0e7",
+  "kind": "Toolkit",
+  "name": "Google Cloud KMS",
+  "group": "Cloud and containers",
+  "url": "https://cloud.google.com/security-key-management",
+  "tags": "Manage encryption keys for Google Cloud.",
+  "visible": true
+ },
+ {
+  "id": "28c20ac95e",
+  "kind": "Toolkit",
+  "name": "Google Safe Browsing",
+  "group": "Threat intelligence",
+  "url": "https://transparencyreport.google.com/safe-browsing/search",
+  "tags": "Check whether Google flags a URL as unsafe.",
+  "visible": true
+ },
+ {
+  "id": "85e61616ca",
+  "kind": "Toolkit",
+  "name": "Google Security Command Center",
+  "group": "Cloud and containers",
+  "url": "https://cloud.google.com/security-command-center",
+  "tags": "Consolidate cloud risk and threat findings.",
+  "visible": true
+ },
+ {
+  "id": "7a3dfe450d",
+  "kind": "Toolkit",
+  "name": "Google Tink",
+  "group": "Secure development",
+  "url": "https://developers.google.com/tink",
+  "tags": "Use maintained cryptographic primitives in applications.",
+  "visible": true
+ },
+ {
+  "id": "cb4d52f67c",
+  "kind": "Toolkit",
+  "name": "Graylog",
+  "group": "Detection and logs",
+  "url": "https://graylog.org",
+  "tags": "Collect and search centralized security logs.",
+  "visible": true
+ },
+ {
+  "id": "a09e444425",
+  "kind": "Toolkit",
+  "name": "GreyNoise",
+  "group": "Threat intelligence",
+  "url": "https://greynoise.io",
+  "tags": "Put unsolicited internet traffic in context.",
+  "visible": true
+ },
+ {
+  "id": "3258809944",
+  "kind": "Toolkit",
+  "name": "GRR Rapid Response",
+  "group": "Incident response",
+  "url": "https://github.com/google/grr",
+  "tags": "Gather endpoint evidence during an investigation.",
+  "visible": true
+ },
+ {
+  "id": "c7090db2bb",
+  "kind": "Toolkit",
+  "name": "GUAC",
+  "group": "Software supply chain",
+  "url": "https://guac.sh",
+  "tags": "Trace relationships between components and build records.",
+  "visible": true
+ },
+ {
+  "id": "c456fcdbfb",
+  "kind": "Toolkit",
+  "name": "Guymager",
+  "group": "Digital forensics",
+  "url": "https://guymager.sourceforge.io",
+  "tags": "Acquire forensic disk images on Linux.",
+  "visible": true
+ },
+ {
+  "id": "31bd7c4be3",
+  "kind": "Toolkit",
+  "name": "gVisor",
+  "group": "Cloud and containers",
+  "url": "https://gvisor.dev",
+  "tags": "Isolate containers behind a sandboxed runtime.",
+  "visible": true
+ },
+ {
+  "id": "d2210eb968",
+  "kind": "Toolkit",
+  "name": "HashiCorp Vault",
+  "group": "Secrets and encryption",
+  "url": "https://developer.hashicorp.com/vault",
+  "tags": "Control access to secrets and issue temporary credentials.",
+  "visible": true
+ },
+ {
+  "id": "5b2f50eff0",
+  "kind": "Toolkit",
+  "name": "Have I Been Pwned",
+  "group": "Identity and access",
+  "url": "https://haveibeenpwned.com",
+  "tags": "Check whether an email appears in known breaches.",
+  "visible": true
+ },
+ {
+  "id": "80a7e21b11",
+  "kind": "Toolkit",
+  "name": "Hayabusa",
+  "group": "Incident response",
+  "url": "https://github.com/Yamato-Security/hayabusa",
+  "tags": "Build investigation timelines from Windows event logs.",
+  "visible": true
+ },
+ {
+  "id": "6d59a3038c",
+  "kind": "Toolkit",
+  "name": "Headscale",
+  "group": "Certificates and transport",
+  "url": "https://headscale.net",
+  "tags": "Self-host coordination for a private device network.",
+  "visible": true
+ },
+ {
+  "id": "a14c2bddda",
+  "kind": "Toolkit",
+  "name": "Helmet",
+  "group": "Secure development",
+  "url": "https://helmetjs.github.io",
+  "tags": "Set protective HTTP headers in Express.",
+  "visible": true
+ },
+ {
+  "id": "b9e9a8224c",
+  "kind": "Toolkit",
+  "name": "Hindsight",
+  "group": "Digital forensics",
+  "url": "https://github.com/obsidianforensics/hindsight",
+  "tags": "Review Chromium browser history artifacts.",
+  "visible": true
+ },
+ {
+  "id": "f26d3ac158",
+  "kind": "Toolkit",
+  "name": "iLEAPP",
+  "group": "Digital forensics",
+  "url": "https://github.com/abrignoni/iLEAPP",
+  "tags": "Parse iOS logs and application artifacts.",
+  "visible": true
+ },
+ {
+  "id": "1d97709b56",
+  "kind": "Toolkit",
+  "name": "in-toto",
+  "group": "Software supply chain",
+  "url": "https://in-toto.io",
+  "tags": "Verify that required build steps took place.",
+  "visible": true
+ },
+ {
+  "id": "605214226a",
+  "kind": "Toolkit",
+  "name": "Infisical",
+  "group": "Secrets and encryption",
+  "url": "https://infisical.com",
+  "tags": "Distribute application secrets across environments.",
+  "visible": true
+ },
+ {
+  "id": "cee21e5181",
+  "kind": "Toolkit",
+  "name": "IPFire",
+  "group": "Network defense",
+  "url": "https://ipfire.org",
+  "tags": "Protect network gateways with a Linux firewall.",
+  "visible": true
+ },
+ {
+  "id": "87a9480615",
+  "kind": "Toolkit",
+  "name": "Istio",
+  "group": "Cloud and containers",
+  "url": "https://istio.io",
+  "tags": "Authenticate and encrypt service traffic.",
+  "visible": true
+ },
+ {
+  "id": "cf7625988e",
+  "kind": "Toolkit",
+  "name": "KAPE",
+  "group": "Incident response",
+  "url": "https://www.kroll.com/en/publications/cyber/kroll-artifact-parser-extractor-kape",
+  "tags": "Collect and process Windows forensic artifacts.",
+  "visible": true
+ },
+ {
+  "id": "3f560577a3",
+  "kind": "Toolkit",
+  "name": "Kata Containers",
+  "group": "Cloud and containers",
+  "url": "https://katacontainers.io",
+  "tags": "Run containers inside lightweight virtual machines.",
+  "visible": true
+ },
+ {
+  "id": "2314e112fa",
+  "kind": "Toolkit",
+  "name": "KeePassXC",
+  "group": "Identity and access",
+  "url": "https://keepassxc.org",
+  "tags": "Store passwords in a local encrypted database.",
+  "visible": true
+ },
+ {
+  "id": "5207436ecd",
+  "kind": "Toolkit",
+  "name": "Keycloak",
+  "group": "Identity and access",
+  "url": "https://keycloak.org",
+  "tags": "Manage single sign-on and application roles.",
+  "visible": true
+ },
+ {
+  "id": "0b25aa92ee",
+  "kind": "Toolkit",
+  "name": "Kleopatra",
+  "group": "Secrets and encryption",
+  "url": "https://apps.kde.org/kleopatra/",
+  "tags": "Manage certificates and signed messages.",
+  "visible": true
+ },
+ {
+  "id": "68178f7095",
+  "kind": "Toolkit",
+  "name": "KnockKnock",
+  "group": "Endpoint protection",
+  "url": "https://objective-see.org/products/knockknock.html",
+  "tags": "Review persistent software on a Mac.",
+  "visible": true
+ },
+ {
+  "id": "3f6cf4194d",
+  "kind": "Toolkit",
+  "name": "Kopia",
+  "group": "Privacy and recovery",
+  "url": "https://kopia.io",
+  "tags": "Schedule encrypted snapshots for recovery.",
+  "visible": true
+ },
+ {
+  "id": "7e3b8464f5",
+  "kind": "Toolkit",
+  "name": "KubeArmor",
+  "group": "Cloud and containers",
+  "url": "https://kubearmor.io",
+  "tags": "Restrict container access to system resources.",
+  "visible": true
+ },
+ {
+  "id": "91f37d33f2",
+  "kind": "Toolkit",
+  "name": "Kyverno",
+  "group": "Cloud and containers",
+  "url": "https://kyverno.io",
+  "tags": "Apply policy checks to Kubernetes resources.",
+  "visible": true
+ },
+ {
+  "id": "d4617f00a5",
+  "kind": "Toolkit",
+  "name": "libsodium",
+  "group": "Secure development",
+  "url": "https://doc.libsodium.org",
+  "tags": "Add authenticated encryption to applications.",
+  "visible": true
+ },
+ {
+  "id": "cdf41087d8",
+  "kind": "Toolkit",
+  "name": "Linkerd",
+  "group": "Cloud and containers",
+  "url": "https://linkerd.io",
+  "tags": "Protect service communication with mutual TLS.",
+  "visible": true
+ },
+ {
+  "id": "7153ae29d7",
+  "kind": "Toolkit",
+  "name": "LuLu",
+  "group": "Endpoint protection",
+  "url": "https://objective-see.org/products/lulu.html",
+  "tags": "Review outgoing connections on macOS.",
+  "visible": true
+ },
+ {
+  "id": "d55dd5ecb5",
+  "kind": "Toolkit",
+  "name": "Lynis",
+  "group": "Endpoint protection",
+  "url": "https://cisofy.com/lynis/",
+  "tags": "Review Linux and Unix hardening settings.",
+  "visible": true
+ },
+ {
+  "id": "9b7237cbfe",
+  "kind": "Toolkit",
+  "name": "Malcolm",
+  "group": "Network defense",
+  "url": "https://github.com/cisagov/Malcolm",
+  "tags": "Analyze packet captures and network logs together.",
+  "visible": true
+ },
+ {
+  "id": "6e1cb706c3",
+  "kind": "Toolkit",
+  "name": "MAT2",
+  "group": "Privacy and recovery",
+  "url": "https://0xacab.org/jvoisin/mat2",
+  "tags": "Remove sensitive metadata before sharing files.",
+  "visible": true
+ },
+ {
+  "id": "a6b9ef2778",
+  "kind": "Toolkit",
+  "name": "MemProcFS",
+  "group": "Digital forensics",
+  "url": "https://github.com/ufrisk/MemProcFS",
+  "tags": "Browse memory evidence as a file system.",
+  "visible": true
+ },
+ {
+  "id": "15b653795a",
+  "kind": "Toolkit",
+  "name": "Microsoft Defender for Endpoint",
+  "group": "Endpoint protection",
+  "url": "https://microsoft.com/en-us/security/business/endpoint-security/microsoft-defender-endpoint",
+  "tags": "Detect and respond to endpoint incidents.",
+  "visible": true
+ },
+ {
+  "id": "33f698e724",
+  "kind": "Toolkit",
+  "name": "Microsoft Sentinel",
+  "group": "Detection and logs",
+  "url": "https://azure.microsoft.com/en-us/products/microsoft-sentinel",
+  "tags": "Investigate cloud and enterprise security events.",
+  "visible": true
+ },
+ {
+  "id": "3a5ce8703e",
+  "kind": "Toolkit",
+  "name": "Microsoft Threat Modeling Tool",
+  "group": "Secure development",
+  "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool",
+  "tags": "Review design risks in data flows.",
+  "visible": true
+ },
+ {
+  "id": "c61b0fb480",
+  "kind": "Toolkit",
+  "name": "Minisign",
+  "group": "Software supply chain",
+  "url": "https://jedisct1.github.io/minisign/",
+  "tags": "Sign files and verify release authenticity.",
+  "visible": true
+ },
+ {
+  "id": "671ef2f40c",
+  "kind": "Toolkit",
+  "name": "MISP",
+  "group": "Threat intelligence",
+  "url": "https://misp-project.org",
+  "tags": "Share structured threat indicators and events.",
+  "visible": true
+ },
+ {
+  "id": "822175ea3e",
+  "kind": "Toolkit",
+  "name": "MITRE D3FEND",
+  "group": "Threat intelligence",
+  "url": "https://d3fend.mitre.org",
+  "tags": "Explore defensive countermeasures and their relationships.",
+  "visible": true
+ },
+ {
+  "id": "f49cf4b01f",
+  "kind": "Toolkit",
+  "name": "MVT",
+  "group": "Digital forensics",
+  "url": "https://mvt.re",
+  "tags": "Check mobile backups for signs of compromise.",
+  "visible": true
+ },
+ {
+  "id": "50d9cb2960",
+  "kind": "Toolkit",
+  "name": "NetBird",
+  "group": "Certificates and transport",
+  "url": "https://netbird.io",
+  "tags": "Control private access between enrolled devices.",
+  "visible": true
+ },
+ {
+  "id": "a64e286120",
+  "kind": "Toolkit",
+  "name": "nftables",
+  "group": "Network defense",
+  "url": "https://netfilter.org/projects/nftables/",
+  "tags": "Define Linux packet filtering policies.",
+  "visible": true
+ },
+ {
+  "id": "f243b16e54",
+  "kind": "Toolkit",
+  "name": "ntopng",
+  "group": "Network defense",
+  "url": "https://www.ntop.org/guides/ntopng/",
+  "tags": "Visualize traffic patterns by host and protocol.",
+  "visible": true
+ },
+ {
+  "id": "6d2c1738c4",
+  "kind": "Toolkit",
+  "name": "NVD",
+  "group": "Threat intelligence",
+  "url": "https://nvd.nist.gov",
+  "tags": "Review public security advisories and affected versions.",
+  "visible": true
+ },
+ {
+  "id": "37de405a81",
+  "kind": "Toolkit",
+  "name": "OnionShare",
+  "group": "Privacy and recovery",
+  "url": "https://onionshare.org",
+  "tags": "Share files over an encrypted Tor connection.",
+  "visible": true
+ },
+ {
+  "id": "644c058b5f",
+  "kind": "Toolkit",
+  "name": "Open Policy Agent",
+  "group": "Identity and access",
+  "url": "https://openpolicyagent.org",
+  "tags": "Evaluate access rules as code.",
+  "visible": true
+ },
+ {
+  "id": "14b77d2f1e",
+  "kind": "Toolkit",
+  "name": "OpenBao",
+  "group": "Secrets and encryption",
+  "url": "https://openbao.org",
+  "tags": "Manage secrets and encryption policies.",
+  "visible": true
+ },
+ {
+  "id": "5ba781fdf5",
+  "kind": "Toolkit",
+  "name": "OpenCTI",
+  "group": "Threat intelligence",
+  "url": "https://filigran.io/solutions/open-cti/",
+  "tags": "Connect threat reports, actors and observables.",
+  "visible": true
+ },
+ {
+  "id": "d3bc2610ef",
+  "kind": "Toolkit",
+  "name": "OpenFGA",
+  "group": "Identity and access",
+  "url": "https://openfga.dev",
+  "tags": "Model and test fine-grained permissions.",
+  "visible": true
+ },
+ {
+  "id": "a846ae8b06",
+  "kind": "Toolkit",
+  "name": "OpenSCAP",
+  "group": "Endpoint protection",
+  "url": "https://open-scap.org",
+  "tags": "Assess system configuration against security baselines.",
+  "visible": true
+ },
+ {
+  "id": "30e416acf1",
+  "kind": "Toolkit",
+  "name": "OpenSearch Security Analytics",
+  "group": "Detection and logs",
+  "url": "https://opensearch.org/docs/latest/security-analytics/",
+  "tags": "Detect threats in indexed events.",
+  "visible": true
+ },
+ {
+  "id": "156b7a6ef1",
+  "kind": "Toolkit",
+  "name": "OpenSSF Scorecard",
+  "group": "Software supply chain",
+  "url": "https://scorecard.dev",
+  "tags": "Review open-source project security practices.",
+  "visible": true
+ },
+ {
+  "id": "fd0dcb70e8",
+  "kind": "Toolkit",
+  "name": "OpenSSL",
+  "group": "Certificates and transport",
+  "url": "https://openssl.org",
+  "tags": "Manage certificates and verify signatures.",
+  "visible": true
+ },
+ {
+  "id": "ad67fcec33",
+  "kind": "Toolkit",
+  "name": "OpenVPN",
+  "group": "Certificates and transport",
+  "url": "https://openvpn.net",
+  "tags": "Manage secure remote network access.",
+  "visible": true
+ },
+ {
+  "id": "2eca192844",
+  "kind": "Toolkit",
+  "name": "OPNsense",
+  "group": "Network defense",
+  "url": "https://opnsense.org",
+  "tags": "Manage firewall rules and protected network segments.",
+  "visible": true
+ },
+ {
+  "id": "eaf2f7021f",
+  "kind": "Toolkit",
+  "name": "osquery",
+  "group": "Endpoint protection",
+  "url": "https://osquery.io",
+  "tags": "Query operating system state with SQL.",
+  "visible": true
+ },
+ {
+  "id": "b8bc7d6943",
+  "kind": "Toolkit",
+  "name": "OverSight",
+  "group": "Endpoint protection",
+  "url": "https://objective-see.org/products/oversight.html",
+  "tags": "Monitor Mac microphone and camera use.",
+  "visible": true
+ },
+ {
+  "id": "1bc4f92892",
+  "kind": "Toolkit",
+  "name": "OWASP ASVS",
+  "group": "Secure development",
+  "url": "https://owasp.org/www-project-application-security-verification-standard/",
+  "tags": "Select security requirements for web applications.",
+  "visible": true
+ },
+ {
+  "id": "979030abb9",
+  "kind": "Toolkit",
+  "name": "OWASP Core Rule Set",
+  "group": "Secure development",
+  "url": "https://coreruleset.org",
+  "tags": "Apply maintained web firewall rules.",
+  "visible": true
+ },
+ {
+  "id": "d43487f4f6",
+  "kind": "Toolkit",
+  "name": "OWASP DefectDojo",
+  "group": "Secure development",
+  "url": "https://defectdojo.com",
+  "tags": "Organize remediation work and consolidate findings.",
+  "visible": true
+ },
+ {
+  "id": "69fad46818",
+  "kind": "Toolkit",
+  "name": "OWASP Dependency-Check",
+  "group": "Secure development",
+  "url": "https://owasp.org/www-project-dependency-check/",
+  "tags": "Match project dependencies to published advisories.",
+  "visible": true
+ },
+ {
+  "id": "e37fa2e5ed",
+  "kind": "Toolkit",
+  "name": "OWASP MASVS",
+  "group": "Secure development",
+  "url": "https://mas.owasp.org/MASVS/",
+  "tags": "Define mobile app security requirements.",
+  "visible": true
+ },
+ {
+  "id": "cf953913cc",
+  "kind": "Toolkit",
+  "name": "OWASP ModSecurity",
+  "group": "Secure development",
+  "url": "https://github.com/owasp-modsecurity/ModSecurity",
+  "tags": "Filter harmful HTTP requests at a web gateway.",
+  "visible": true
+ },
+ {
+  "id": "254c75d83e",
+  "kind": "Toolkit",
+  "name": "OWASP SAMM",
+  "group": "Secure development",
+  "url": "https://owaspsamm.org",
+  "tags": "Assess secure development practices.",
+  "visible": true
+ },
+ {
+  "id": "56c2bb9da9",
+  "kind": "Toolkit",
+  "name": "OWASP Threat Dragon",
+  "group": "Secure development",
+  "url": "https://owasp.org/www-project-threat-dragon/",
+  "tags": "Diagram trust boundaries and record mitigations.",
+  "visible": true
+ },
+ {
+  "id": "be497049c0",
+  "kind": "Toolkit",
+  "name": "Passbolt",
+  "group": "Identity and access",
+  "url": "https://passbolt.com",
+  "tags": "Share team passwords with granular permissions.",
+  "visible": true
+ },
+ {
+  "id": "b576f32060",
+  "kind": "Toolkit",
+  "name": "pfSense",
+  "group": "Network defense",
+  "url": "https://pfsense.org",
+  "tags": "Configure gateway filtering and VPN access.",
+  "visible": true
+ },
+ {
+  "id": "207e111c06",
+  "kind": "Toolkit",
+  "name": "PhishTank",
+  "group": "Threat intelligence",
+  "url": "https://phishtank.org",
+  "tags": "Check suspected phishing links against verified reports.",
+  "visible": true
+ },
+ {
+  "id": "7aa2d26373",
+  "kind": "Toolkit",
+  "name": "Pi-hole",
+  "group": "Network defense",
+  "url": "https://pi-hole.net",
+  "tags": "Filter unwanted domains at the DNS layer.",
+  "visible": true
+ },
+ {
+  "id": "0234f5e51a",
+  "kind": "Toolkit",
+  "name": "Picocrypt",
+  "group": "Secrets and encryption",
+  "url": "https://github.com/Picocrypt/Picocrypt",
+  "tags": "Protect individual files with password-based encryption.",
+  "visible": true
+ },
+ {
+  "id": "0b4ed80d14",
+  "kind": "Toolkit",
+  "name": "Plaso",
+  "group": "Incident response",
+  "url": "https://github.com/log2timeline/plaso",
+  "tags": "Build timelines from forensic evidence.",
+  "visible": true
+ },
+ {
+  "id": "b40117c1a8",
+  "kind": "Toolkit",
+  "name": "Privacy Badger",
+  "group": "Privacy and recovery",
+  "url": "https://privacybadger.org",
+  "tags": "Limit third-party tracking in the browser.",
+  "visible": true
+ },
+ {
+  "id": "8870737b35",
+  "kind": "Toolkit",
+  "name": "PrivacyIDEA",
+  "group": "Identity and access",
+  "url": "https://privacyidea.org",
+  "tags": "Manage authentication tokens and enrollment.",
+  "visible": true
+ },
+ {
+  "id": "b11c5c6e07",
+  "kind": "Toolkit",
+  "name": "Process Explorer",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
+  "tags": "Inspect running processes and loaded libraries.",
+  "visible": true
+ },
+ {
+  "id": "680c48dfb1",
+  "kind": "Toolkit",
+  "name": "Process Monitor",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
+  "tags": "Trace Windows file and registry events.",
+  "visible": true
+ },
+ {
+  "id": "50083e94d8",
+  "kind": "Toolkit",
+  "name": "Proton Mail",
+  "group": "Privacy and recovery",
+  "url": "https://proton.me/mail",
+  "tags": "Exchange encrypted email.",
+  "visible": true
+ },
+ {
+  "id": "192999e54c",
+  "kind": "Toolkit",
+  "name": "Proton Pass",
+  "group": "Identity and access",
+  "url": "https://proton.me/pass",
+  "tags": "Store passwords and manage email aliases.",
+  "visible": true
+ },
+ {
+  "id": "b110e2e05c",
+  "kind": "Toolkit",
+  "name": "RegRipper",
+  "group": "Digital forensics",
+  "url": "https://github.com/keydet89/RegRipper3.0",
+  "tags": "Extract forensic records from Windows registry hives.",
+  "visible": true
+ },
+ {
+  "id": "3e39fdb516",
+  "kind": "Toolkit",
+  "name": "Rekor",
+  "group": "Software supply chain",
+  "url": "https://github.com/sigstore/rekor",
+  "tags": "Review software signing transparency records.",
+  "visible": true
+ },
+ {
+  "id": "04510a11a3",
+  "kind": "Toolkit",
+  "name": "Renovate",
+  "group": "Software supply chain",
+  "url": "https://docs.renovatebot.com",
+  "tags": "Keep dependencies current through reviewed updates.",
+  "visible": true
+ },
+ {
+  "id": "35637124e1",
+  "kind": "Toolkit",
+  "name": "Restic",
+  "group": "Privacy and recovery",
+  "url": "https://restic.net",
+  "tags": "Create encrypted backups and verify snapshots.",
+  "visible": true
+ },
+ {
+  "id": "4a07fd7fda",
+  "kind": "Toolkit",
+  "name": "Santa",
+  "group": "Endpoint protection",
+  "url": "https://github.com/northpolesec/santa",
+  "tags": "Control application execution on macOS.",
+  "visible": true
+ },
+ {
+  "id": "a80b003eaf",
+  "kind": "Toolkit",
+  "name": "Sealed Secrets",
+  "group": "Secrets and encryption",
+  "url": "https://github.com/bitnami-labs/sealed-secrets",
+  "tags": "Protect Kubernetes secrets stored in Git.",
+  "visible": true
+ },
+ {
+  "id": "a511bb8942",
+  "kind": "Toolkit",
+  "name": "SecureDrop",
+  "group": "Privacy and recovery",
+  "url": "https://securedrop.org",
+  "tags": "Receive confidential submissions from sources.",
+  "visible": true
+ },
+ {
+  "id": "4df2ade62c",
+  "kind": "Toolkit",
+  "name": "Security Onion",
+  "group": "Network defense",
+  "url": "https://securityonionsolutions.com",
+  "tags": "Investigate alerts alongside network evidence.",
+  "visible": true
+ },
+ {
+  "id": "2bef147e92",
+  "kind": "Toolkit",
+  "name": "SELinux",
+  "group": "Endpoint protection",
+  "url": "https://github.com/SELinuxProject/selinux",
+  "tags": "Enforce mandatory access controls on Linux.",
+  "visible": true
+ },
+ {
+  "id": "6bf7dc522d",
+  "kind": "Toolkit",
+  "name": "Shuffle",
+  "group": "Incident response",
+  "url": "https://shuffler.io",
+  "tags": "Automate incident response workflows.",
+  "visible": true
+ },
+ {
+  "id": "0970ef2b2b",
+  "kind": "Toolkit",
+  "name": "SIFT Workstation",
+  "group": "Digital forensics",
+  "url": "https://sans.org/tools/sift-workstation/",
+  "tags": "Examine evidence in a forensic Linux environment.",
+  "visible": true
+ },
+ {
+  "id": "79b310884a",
+  "kind": "Toolkit",
+  "name": "Sigcheck",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sigcheck",
+  "tags": "Verify file signatures and publisher information.",
+  "visible": true
+ },
+ {
+  "id": "e1b1947534",
+  "kind": "Toolkit",
+  "name": "Sigma",
+  "group": "Detection and logs",
+  "url": "https://sigmahq.io",
+  "tags": "Describe log detections in a portable rule format.",
+  "visible": true
+ },
+ {
+  "id": "812d2479ee",
+  "kind": "Toolkit",
+  "name": "Signal",
+  "group": "Privacy and recovery",
+  "url": "https://signal.org",
+  "tags": "Exchange end-to-end encrypted messages.",
+  "visible": true
+ },
+ {
+  "id": "7395578131",
+  "kind": "Toolkit",
+  "name": "Sigstore",
+  "group": "Software supply chain",
+  "url": "https://sigstore.dev",
+  "tags": "Sign releases and verify software provenance.",
+  "visible": true
+ },
+ {
+  "id": "00b62708d2",
+  "kind": "Toolkit",
+  "name": "SimpleX Chat",
+  "group": "Privacy and recovery",
+  "url": "https://simplex.chat",
+  "tags": "Communicate without public user identifiers.",
+  "visible": true
+ },
+ {
+  "id": "e22df84553",
+  "kind": "Toolkit",
+  "name": "SLSA Verifier",
+  "group": "Software supply chain",
+  "url": "https://github.com/slsa-framework/slsa-verifier",
+  "tags": "Verify provenance for software releases.",
+  "visible": true
+ },
+ {
+  "id": "6def6cd606",
+  "kind": "Toolkit",
+  "name": "Smallstep CA",
+  "group": "Certificates and transport",
+  "url": "https://smallstep.com/docs/step-ca/",
+  "tags": "Operate an internal certificate authority.",
+  "visible": true
+ },
+ {
+  "id": "96389a12a3",
+  "kind": "Toolkit",
+  "name": "Snort",
+  "group": "Network defense",
+  "url": "https://snort.org",
+  "tags": "Monitor traffic for intrusion signatures.",
+  "visible": true
+ },
+ {
+  "id": "d05684798c",
+  "kind": "Toolkit",
+  "name": "SOPS",
+  "group": "Secrets and encryption",
+  "url": "https://getsops.io",
+  "tags": "Encrypt sensitive fields in configuration files.",
+  "visible": true
+ },
+ {
+  "id": "f77dfdc94d",
+  "kind": "Toolkit",
+  "name": "Spamhaus Check",
+  "group": "Threat intelligence",
+  "url": "https://check.spamhaus.org",
+  "tags": "Review domain and IP blocklist status.",
+  "visible": true
+ },
+ {
+  "id": "30b03d3c19",
+  "kind": "Toolkit",
+  "name": "SPIRE",
+  "group": "Cloud and containers",
+  "url": "https://spiffe.io/docs/latest/spire-about/",
+  "tags": "Issue verifiable identities to workloads.",
+  "visible": true
+ },
+ {
+  "id": "90ecd2114b",
+  "kind": "Toolkit",
+  "name": "Splunk Enterprise Security",
+  "group": "Detection and logs",
+  "url": "https://splunk.com/en_us/products/enterprise-security.html",
+  "tags": "Correlate security alerts across data sources.",
+  "visible": true
+ },
+ {
+  "id": "1a7f5d9330",
+  "kind": "Toolkit",
+  "name": "strongSwan",
+  "group": "Certificates and transport",
+  "url": "https://strongswan.org",
+  "tags": "Manage IPsec VPN connections.",
+  "visible": true
+ },
+ {
+  "id": "2d73b59744",
+  "kind": "Toolkit",
+  "name": "Suricata",
+  "group": "Network defense",
+  "url": "https://suricata.io",
+  "tags": "Detect suspicious traffic with network rules.",
+  "visible": true
+ },
+ {
+  "id": "625564707d",
+  "kind": "Toolkit",
+  "name": "Syft",
+  "group": "Software supply chain",
+  "url": "https://github.com/anchore/syft",
+  "tags": "Generate software bills of materials from images.",
+  "visible": true
+ },
+ {
+  "id": "89376ccf70",
+  "kind": "Toolkit",
+  "name": "Sysmon",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+  "tags": "Log Windows process and network activity.",
+  "visible": true
+ },
+ {
+  "id": "9fffd4ba64",
+  "kind": "Toolkit",
+  "name": "Tailscale",
+  "group": "Certificates and transport",
+  "url": "https://tailscale.com",
+  "tags": "Connect authorized devices over private networks.",
+  "visible": true
+ },
+ {
+  "id": "96afbde456",
+  "kind": "Toolkit",
+  "name": "tcpdump",
+  "group": "Network defense",
+  "url": "https://tcpdump.org",
+  "tags": "Record network traffic for incident analysis.",
+  "visible": true
+ },
+ {
+  "id": "e8bc4f457f",
+  "kind": "Toolkit",
+  "name": "TCPView",
+  "group": "Endpoint protection",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/tcpview",
+  "tags": "Match open network connections to Windows processes.",
+  "visible": true
+ },
+ {
+  "id": "18b718ea57",
+  "kind": "Toolkit",
+  "name": "Teleport",
+  "group": "Certificates and transport",
+  "url": "https://goteleport.com",
+  "tags": "Audit privileged access to infrastructure.",
+  "visible": true
+ },
+ {
+  "id": "aa22d38a53",
+  "kind": "Toolkit",
+  "name": "Tetragon",
+  "group": "Detection and logs",
+  "url": "https://tetragon.io",
+  "tags": "Observe and enforce runtime policies with eBPF.",
+  "visible": true
+ },
+ {
+  "id": "cf424b0c3e",
+  "kind": "Toolkit",
+  "name": "The Sleuth Kit",
+  "group": "Digital forensics",
+  "url": "https://sleuthkit.org",
+  "tags": "Analyze file systems and disk evidence.",
+  "visible": true
+ },
+ {
+  "id": "16c374e2bb",
+  "kind": "Toolkit",
+  "name": "TheHive",
+  "group": "Incident response",
+  "url": "https://strangebee.com/thehive/",
+  "tags": "Manage incident cases and investigation tasks.",
+  "visible": true
+ },
+ {
+  "id": "3dba938698",
+  "kind": "Toolkit",
+  "name": "Threagile",
+  "group": "Secure development",
+  "url": "https://threagile.io",
+  "tags": "Maintain threat models as versioned files.",
+  "visible": true
+ },
+ {
+  "id": "50e5307b2a",
+  "kind": "Toolkit",
+  "name": "ThreatFox",
+  "group": "Threat intelligence",
+  "url": "https://threatfox.abuse.ch",
+  "tags": "Review malware indicators from community reports.",
+  "visible": true
+ },
+ {
+  "id": "0dba123d94",
+  "kind": "Toolkit",
+  "name": "Thunderbird",
+  "group": "Privacy and recovery",
+  "url": "https://thunderbird.net",
+  "tags": "Manage signed and encrypted email with OpenPGP.",
+  "visible": true
+ },
+ {
+  "id": "a82741fd19",
+  "kind": "Toolkit",
+  "name": "Timesketch",
+  "group": "Incident response",
+  "url": "https://timesketch.org",
+  "tags": "Explore event timelines with an investigation team.",
+  "visible": true
+ },
+ {
+  "id": "d7f6d516b4",
+  "kind": "Toolkit",
+  "name": "Tines",
+  "group": "Incident response",
+  "url": "https://tines.com",
+  "tags": "Coordinate alerts and incident approvals.",
+  "visible": true
+ },
+ {
+  "id": "0c3c4e234f",
+  "kind": "Toolkit",
+  "name": "Tor Browser",
+  "group": "Privacy and recovery",
+  "url": "https://torproject.org",
+  "tags": "Reduce tracking while browsing.",
+  "visible": true
+ },
+ {
+  "id": "de8e24aa8a",
+  "kind": "Toolkit",
+  "name": "TShark",
+  "group": "Network defense",
+  "url": "https://wireshark.org/docs/man-pages/tshark.html",
+  "tags": "Filter packet captures from the command line.",
+  "visible": true
+ },
+ {
+  "id": "1db5b5e686",
+  "kind": "Toolkit",
+  "name": "TUF",
+  "group": "Software supply chain",
+  "url": "https://theupdateframework.io",
+  "tags": "Protect software update delivery with signed metadata.",
+  "visible": true
+ },
+ {
+  "id": "b0d50e5772",
+  "kind": "Toolkit",
+  "name": "Tuta Mail",
+  "group": "Privacy and recovery",
+  "url": "https://tuta.com",
+  "tags": "Protect email and calendar data.",
+  "visible": true
+ },
+ {
+  "id": "362298d0b9",
+  "kind": "Toolkit",
+  "name": "UAC",
+  "group": "Digital forensics",
+  "url": "https://github.com/tclahr/uac",
+  "tags": "Collect Unix evidence for incident response.",
+  "visible": true
+ },
+ {
+  "id": "fccd4a1232",
+  "kind": "Toolkit",
+  "name": "uBlock Origin",
+  "group": "Privacy and recovery",
+  "url": "https://github.com/gorhill/uBlock",
+  "tags": "Filter unwanted browser requests.",
+  "visible": true
+ },
+ {
+  "id": "2d1ded9e6e",
+  "kind": "Toolkit",
+  "name": "Uncoder",
+  "group": "Detection and logs",
+  "url": "https://uncoder.io",
+  "tags": "Translate detections between security platforms.",
+  "visible": true
+ },
+ {
+  "id": "5f79db5270",
+  "kind": "Toolkit",
+  "name": "URLhaus",
+  "group": "Threat intelligence",
+  "url": "https://urlhaus.abuse.ch",
+  "tags": "Check reported malware distribution URLs.",
+  "visible": true
+ },
+ {
+  "id": "c87cced60e",
+  "kind": "Toolkit",
+  "name": "USBGuard",
+  "group": "Endpoint protection",
+  "url": "https://usbguard.github.io",
+  "tags": "Control which USB devices may connect.",
+  "visible": true
+ },
+ {
+  "id": "0448577cdb",
+  "kind": "Toolkit",
+  "name": "Velero",
+  "group": "Privacy and recovery",
+  "url": "https://velero.io",
+  "tags": "Recover Kubernetes resources from backups.",
+  "visible": true
+ },
+ {
+  "id": "7cb14b2664",
+  "kind": "Toolkit",
+  "name": "Velociraptor",
+  "group": "Incident response",
+  "url": "https://docs.velociraptor.app",
+  "tags": "Collect forensic artifacts across endpoints.",
+  "visible": true
+ },
+ {
+  "id": "1b950c4616",
+  "kind": "Toolkit",
+  "name": "VeraCrypt",
+  "group": "Secrets and encryption",
+  "url": "https://veracrypt.fr",
+  "tags": "Protect disk volumes with encryption.",
+  "visible": true
+ },
+ {
+  "id": "1b4b44a2fe",
+  "kind": "Toolkit",
+  "name": "VirusTotal",
+  "group": "Threat intelligence",
+  "url": "https://www.virustotal.com/gui/",
+  "tags": "Look up reputation reports for hashes and domains.",
+  "visible": true
+ },
+ {
+  "id": "d201a0596d",
+  "kind": "Toolkit",
+  "name": "Volatility 3",
+  "group": "Digital forensics",
+  "url": "https://github.com/volatilityfoundation/volatility3",
+  "tags": "Inspect processes and artifacts in memory images.",
+  "visible": true
+ },
+ {
+  "id": "f795ddb048",
+  "kind": "Toolkit",
+  "name": "Wazuh",
+  "group": "Endpoint protection",
+  "url": "https://wazuh.com",
+  "tags": "Monitor endpoint events and file integrity.",
+  "visible": true
+ },
+ {
+  "id": "03947c5279",
+  "kind": "Toolkit",
+  "name": "WireGuard",
+  "group": "Certificates and transport",
+  "url": "https://wireguard.com",
+  "tags": "Create encrypted network tunnels.",
+  "visible": true
+ },
+ {
+  "id": "d89a8cf92c",
+  "kind": "Toolkit",
+  "name": "Wireshark",
+  "group": "Network defense",
+  "url": "https://wireshark.org",
+  "tags": "Inspect packets and reconstruct network conversations.",
+  "visible": true
+ },
+ {
+  "id": "4508216550",
+  "kind": "Toolkit",
+  "name": "YARA",
+  "group": "Detection and logs",
+  "url": "https://virustotal.github.io/yara/",
+  "tags": "Classify suspicious files by matching patterns.",
+  "visible": true
+ },
+ {
+  "id": "a700c0792d",
+  "kind": "Toolkit",
+  "name": "YARA-X",
+  "group": "Detection and logs",
+  "url": "https://virustotal.github.io/yara-x/",
+  "tags": "Apply pattern rules to files with a Rust engine.",
+  "visible": true
+ },
+ {
+  "id": "5e55dbb986",
+  "kind": "Toolkit",
+  "name": "Yubico Authenticator",
+  "group": "Identity and access",
+  "url": "https://yubico.com/products/yubico-authenticator/",
+  "tags": "Manage codes backed by hardware security keys.",
+  "visible": true
+ },
+ {
+  "id": "a712c358dd",
+  "kind": "Toolkit",
+  "name": "Zeek",
+  "group": "Network defense",
+  "url": "https://zeek.org",
+  "tags": "Turn network traffic into structured protocol logs.",
+  "visible": true
+ },
+ {
+  "id": "111eb3b7c4",
+  "kind": "Toolkit",
+  "name": "Zircolite",
+  "group": "Incident response",
+  "url": "https://github.com/wagga40/Zircolite",
+  "tags": "Apply Sigma detections to collected logs.",
+  "visible": true
+ },
+ {
+  "id": "cae1e775a7",
+  "kind": "Toolkit",
+  "name": "ZITADEL",
+  "group": "Identity and access",
+  "url": "https://zitadel.com",
+  "tags": "Manage user identities and federated sign-in.",
+  "visible": true
+ }
+]
