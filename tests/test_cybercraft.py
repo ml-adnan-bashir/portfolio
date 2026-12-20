@@ -43,7 +43,7 @@ window.addEventListener('load', () => {
     const colors = ['learn', 'build', 'innovate', 'secure'].map(word => getComputedStyle(find('.craft-' + word)).color);
     check(new Set(colors).size === 4, 'Expected distinct tagline colors');
     check(new Set(pair.map(el => getComputedStyle(el).fill)).size === 2, 'Expected both brand colors');
-    check(find('.introGo a[href="#toolkit"]')?.offsetWidth, 'Missing home toolkit link');
+    check(!find('a[href^="#toolkit"]'), 'Unexpected home toolkit link');
     for (const el of [...pair, ...letters, ...words, find('.introGo .start')]) {
       const rect = el.getBoundingClientRect();
       check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= innerWidth + 1,
@@ -177,7 +177,7 @@ window.addEventListener('load', () => {
       space(n).dispatchEvent(new PointerEvent('pointerenter', {pointerType:'mouse'}));
       check(find('.cc-readout h2').textContent === name.textContent &&
             find('.cc-readout p').textContent === [...section(n).querySelectorAll('.cc-topics li')].map(li=>li.textContent.trim()).join(' · ') &&
-            find('.cc-pathlinks a[href="#toolkit/' + n + '"]'), 'Incorrect hover preview at ' + n);
+            find('.cc-pathlinks a[href="#module/' + n + '/practice"]') && !find('a[href^="#toolkit"]'), 'Incorrect hover preview at ' + n);
       check(zone(space(n)) === colors[Math.floor((n-1)/4)] && zone(section(n)) === zone(space(n)),
             'Incorrect board or module color ' + n);
     }
@@ -266,7 +266,7 @@ window.addEventListener('load', () => {
     check(find('.reading b')?.innerText.trim() === '4.2', 'Wrong board lap');
     go(find('.reader a[href="#roadmap"]').hash);
     position(4);
-    for (const hash of ['#module/5','#course/07','#module/9/practice','#toolkit/12','#7.2/slides/1',
+    for (const hash of ['#module/5','#course/07','#module/9/practice','#7.2/slides/1',
                         '#12.6/handout/1','#05.01/notes/2','#20.8/cheat']){
       go(hash);
       check(find('.cc-wait p')?.textContent==='Coming soon' && find('.cc-wait a[href="#roadmap"]') &&
@@ -277,24 +277,13 @@ window.addEventListener('load', () => {
       const topics = topicLabels(find('.courseHead'), n);
       check(find('.theory .part-title')?.textContent === 'Module ' + n + '.1 · Theory' &&
             find('#practice .part-title')?.textContent === 'Module ' + n + '.2 · Hands-on Lab' &&
-            find('.parts a[href="#toolkit/' + n + '"]') && find('#practice a[href="#toolkit/' + n + '"]'),
-            'Missing course sections or toolkit for module ' + n);
+            find('.parts a[href="#module/' + n + '/practice"]') && !find('a[href^="#toolkit"]'),
+            'Expected theory and lab without toolkit for module ' + n);
       check(JSON.stringify(topics) === JSON.stringify(labels), 'Inconsistent topic list for module ' + n);
     }
-    go('#toolkit');
-    check(find('h1')?.textContent === 'CyberCraft Toolkit' &&
-          document.querySelectorAll('.kit-module').length === 4, 'Expected toolkit for published modules');
-    check(find('#get-book') && find('#get-py'), 'Missing starter downloads');
-    for (const guide of ['notebooks','kaggle','colab','python']) {
-      go('#toolkit/' + guide);
-      check(document.activeElement.id === guide && find('#' + guide + ' ol'), 'Missing guide ' + guide);
-    }
-    for (let n=1; n<=4; n++) {
-      go('#toolkit/' + n);
-      const kit = find('#kit-' + n);
-      check(find('#kit-choose').value === String(n) && kit.querySelector('.cc-kit-check') &&
-            kit.querySelector('a[href="#module/' + n + '"]') &&
-            kit.querySelector('a[href="#module/' + n + '/practice"]'), 'Incomplete toolkit ' + n);
+    for (const hash of ['#toolkit', '#toolkit/1', '#toolkit/python', '#toolkit/12']) {
+      go(hash);
+      check(find('.introGo') && !find('.kit-page, a[href^="#toolkit"]'), 'Retired toolkit route at ' + hash);
     }
     for (const hash of ['#module/1', '#course/01']) {
       go(hash);
