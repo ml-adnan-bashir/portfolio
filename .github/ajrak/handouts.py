@@ -73,6 +73,8 @@ def shelf(site, teaching, visibility=None):
         details = describe(pdf, url, title)
         if visibility and not visibility.list_item('Reading Room', key, details['title'], folder, url):
             continue
+        if visibility:
+            details['title'] = visibility.display('Reading Room', key, details['title'])
         preview = cache / (key[:20] + '.webp')
         used.add(preview)
         count = make_snippet(pdf, preview)

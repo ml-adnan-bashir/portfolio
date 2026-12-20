@@ -424,6 +424,8 @@ def build(site):
     visible_entries = [e for e in visible_entries if e is not course and
                        visibility.list_item('Apps', e['path'], e['title'], e['course'].upper() or e['group'],
                                             quote(e['path']), e['topics'] + ' ' + TITLES.get(e['path'], {}).get('alias',''))]
+    for e in visible_entries:
+        e['title'] = visibility.display('Apps', e['path'], e['title'])
     ranks = upload_ranks(root, (site / e['path'] for e in visible_entries))
     for entry in visible_entries:
         entry['rank'] = ranks[site / entry['path']]

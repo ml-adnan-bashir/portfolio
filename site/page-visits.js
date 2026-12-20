@@ -1,4 +1,6 @@
 (() => {
+  // Standalone sites opt out of presentation changes, while retaining analytics.
+  if (document.currentScript?.hasAttribute('data-standalone') || location.pathname.endsWith('/apps/NCSA/ncsa_4.html')) return;
   const site = new URL('.', document.currentScript.src);
   const brand = document.querySelector('header.wrap > a.brand[href="#home"]');
   if (!brand && window.top === window.self && !document.getElementById('portfolio-header-frame')) {
@@ -257,6 +259,7 @@
 })();
 
 (() => {
+  if (document.currentScript?.hasAttribute('data-standalone') || location.pathname.endsWith('/apps/NCSA/ncsa_4.html')) return;
   const logos = [
     '.aff-logo img', 'img[src*="ajrak/"][src$=".webp"]', '.logos img', '.partner-marks img',
     'img.logo', 'img#logo', 'img.ncsa', 'img#ncsa-mark', 'img.brand-logo', 'img.eagleMark',

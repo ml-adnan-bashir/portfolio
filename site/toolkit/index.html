@@ -57,6 +57,10 @@ if(typeof hiddenTools !== 'undefined'){
   const hidden=new Set(hiddenTools);
   for(let i=tools.length-1;i>=0;i--)if(hidden.has(tools[i][1]))tools.splice(i,1);
 }
+if(typeof toolLabels !== 'undefined'){
+  for(const tool of tools)if(Object.hasOwn(toolLabels,tool[1]))tool[0]=toolLabels[tool[1]];
+  tools.sort((a,b)=>a[0].localeCompare(b[0],'en'));
+}
 const form=document.querySelector('form'), query=document.querySelector('#query'),
       category=document.querySelector('#category'), list=document.querySelector('ul');
 for(const group of [...new Set(tools.map(row=>row[3]))].sort()){

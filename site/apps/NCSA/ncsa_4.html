@@ -530,7 +530,7 @@ footer { border-top:1px solid var(--border); padding:2.5rem 0 1.5rem; }
 
 <section class="hero" id="hero">
   <div class="hero-glow"></div>
-  <div class="hero-glow-2"></div>mp4
+  <div class="hero-glow-2"></div>
   <div class="container">
     <div class="hero-inner">
       <div class="hero-content">
@@ -891,6 +891,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const secs=document.querySelectorAll('section[id]');
 window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-130)c=s.id});document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
 </script>
-<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
+<script defer data-standalone src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js?v=standalone-1"></script>
 </body>
 </html>
