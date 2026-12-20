@@ -110,7 +110,11 @@ CHECK = """
     const years = all('#research .research-paper').map(p => Number(p.dataset.publicationYear));
     check(years.every((year,i) => year >= 0 && (!i || years[i-1] >= year)), 'Publication years out of order');
     check(all('.intro .research-summary p').length === 1 && all('.intro .research-summary strong').length === 3, 'Missing concise research summary');
-    check(document.querySelector('#research a[href$="research-notebook.png"] img[alt]'), 'Missing research visual');
+    const diagram = document.querySelector('#research .rm-original');
+    const preview = diagram?.querySelector('img[alt]');
+    check(diagram?.pathname.endsWith('/research-notebook.png') &&
+          preview?.alt.trim() && preview.src === diagram.href,
+          'Research visual and full image must link to the same version');
     check(all('#research #papers a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');
     for (const path of ['papers','publications','research/papers','research/mathematics']) {
