@@ -1,4 +1,4 @@
-/* Expand the artwork past the text measure, with room for the corner mandala. */
+/* Keep the toolbar independent of the inline illustration and full-screen zoom. */
 .research-summary button,#research-diagram button{
   color:inherit;font:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer
 }
@@ -96,3 +96,29 @@ html:has(#research-diagram dialog[open]){overflow:hidden}
  #research-diagram .rm-bar .rm-icon{width:40px}
 }
 @media(prefers-reduced-motion:reduce){.rm-mark{transition:none}}
+
+/* Reduce both inline diagrams by 30%. Zoom uses the separate .rm-scroll container. */
+.rm-dock{width:70%;margin-inline:auto}
+.rm-dock .rm-board{column-gap:clamp(.7rem,1.295vw,1.4rem)}
+.rm-dock .rm-mark{--pin:clamp(12px,1.15vw,17px)}
+.rm-dock .rm-mark::before,.rm-dock .rm-mark::after{height:1.35px}
+.rm-views{display:flex;align-items:center;gap:1.1rem}
+#research-diagram .rm-views button[aria-pressed=true]{
+  color:var(--madder);text-decoration:underline;text-underline-offset:.38em;text-decoration-thickness:1.5px
+}
+#research-diagram .rm-links button{color:var(--indigo);font-size:.94em;font-weight:600;min-height:44px}
+#research-diagram .rm-links button:hover{color:var(--madder)}
+.rm-view:has(.rm-sample[hidden]){grid-template-columns:1fr}
+.rm-tools{margin-bottom:.8rem}
+@media(max-width:900px){
+ .rm-dock{max-width:18.2rem}
+ .rm-dock .rm-board{row-gap:1.2rem}
+ .rm-dock .rm-mark{--pin:clamp(12px,3.5vw,16px)}
+ .rm-tools{position:relative;width:min(90vw,39rem);left:50%;transform:translateX(-50%);gap:.55rem}
+}
+@media(max-width:520px){
+ .rm-tools{font-size:.8rem;gap:.35rem;width:92vw}
+ .rm-views{gap:.83rem}
+ #research-diagram .rm-tools :is(button,a){gap:.22rem;white-space:nowrap}
+}
+@media(max-width:380px){#research-diagram .rm-tools svg{display:none}}
