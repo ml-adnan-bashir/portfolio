@@ -5,7 +5,7 @@
 .research-summary button{display:inline;line-height:inherit;text-decoration:underline dotted color-mix(in srgb,var(--indigo) 60%,transparent);text-underline-offset:.21em;text-decoration-thickness:1px}
 .research-summary button:hover{color:var(--madder);text-decoration-style:solid}
 #research-diagram{
-  width:min(94vw,89rem);position:relative;left:50%;transform:translateX(-50%);
+  width:min(65.8vw,62.3rem);position:relative;left:50%;transform:translateX(-50%);
   margin:0 0 2rem;color:var(--soot);line-height:1.5
 }
 #research-diagram [hidden]{display:none!important}
