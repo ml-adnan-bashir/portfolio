@@ -14,7 +14,7 @@
 }
 #research-diagram svg{display:block;width:1.16em;height:1.16em;flex:none}
 .rm-tools,.rm-foot,.rm-bar{display:flex;align-items:center;gap:1rem}
-.rm-tools{max-width:1050px;margin:0 auto 1.1rem;font-size:.95em}
+.rm-tools{max-width:1050px;margin:0 auto 1.5rem;font-size:.95em}
 .rm-rule{height:1px;flex:1;background:color-mix(in srgb,var(--indigo) 37%,transparent)}
 #research-diagram :is(.rm-tools,.rm-foot,.rm-bar) :where(button,a){
   display:inline-flex;gap:.5em;align-items:center;justify-content:center;min-height:44px;
@@ -22,7 +22,7 @@
 }
 #research-diagram :is(.rm-tools,.rm-foot,.rm-bar) :where(button,a):hover,
 #research-diagram .rm-links a:hover{color:var(--madder)}
-.rm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto}
+.rm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1rem,1.85vw,2rem);margin:auto}
 .rm-column,.rm-drawing{position:relative;overflow:hidden;isolation:isolate}
 .rm-column{aspect-ratio:600/1040}
 .rm-column img,.rm-drawing img{position:absolute;display:block;top:0;width:300%;height:auto;max-width:none;pointer-events:none;user-select:none}
@@ -30,13 +30,13 @@
 #research-diagram .rm-area:focus-visible{outline-offset:-3px;border-radius:.6rem;outline:2px dashed var(--madder)}
 .rm-mark{
   --pin:clamp(18px,1.65vw,25px);position:absolute;width:var(--pin);height:var(--pin);
-  transform:translate(-50%,-50%);background:var(--canvas);color:var(--madder);
-  border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;
-  transition:transform .15s,background .15s,color .15s
+  transform:translate(-50%,-50%);background:var(--canvas);background:color-mix(in srgb,var(--cotton) 80%,var(--canvas));color:var(--madder);
+  border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;
+  transition:transform .15s,background .15s,color .15s,border-color .15s
 }
 .rm-mark::before,.rm-mark::after{content:'';width:52%;height:1.8px;background:currentColor;position:absolute;border-radius:1px}
 .rm-mark::after{transform:rotate(90deg)}
-#research-diagram .rm-area:is(:hover,:focus-visible) .rm-mark{background:var(--madder);color:var(--cotton);transform:translate(-50%,-50%) scale(1.16)}
+#research-diagram .rm-area:is(:hover,:focus-visible) .rm-mark{background:var(--indigo);border-color:var(--indigo);color:var(--cotton);transform:translate(-50%,-50%) scale(1.12)}
 html:has(#research-diagram dialog[open]){overflow:hidden}
 #research-diagram dialog{
   margin:auto;padding:0;border:0;background:var(--canvas);color:var(--soot);
@@ -72,7 +72,7 @@ html:has(#research-diagram dialog[open]){overflow:hidden}
 .rm-position{font-variant-numeric:tabular-nums;color:var(--soot);font-size:.9em}
 @media (max-width:1150px){.rm-tools{width:94.5%}}
 @media (max-width:900px){
-  .rm-board{grid-template-columns:1fr;gap:1.5rem}
+  .rm-board{grid-template-columns:1fr;gap:2.25rem}
   .rm-dock{max-width:26rem;margin:auto}
   .rm-tools{font-size:.88rem;gap:.7rem}
   .rm-scroll{padding:.65rem}

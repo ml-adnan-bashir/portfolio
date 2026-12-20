@@ -33,7 +33,7 @@
       links:['seg']
     },
     {
-      id:'learning', group:0, point:[555,372], crop:[25,272,543,246],
+      id:'learning', group:0, point:[568,372], crop:[25,272,543,246],
       title:'Unsupervised machine learning',
       meaning:'An unsupervised method looks for patterns in observations without being given a correct answer for each one.',
       example:'The method sees the three traces without the letters above them. It has to find where the signals change and decide which patterns look alike. A and B are names for those patterns.',
