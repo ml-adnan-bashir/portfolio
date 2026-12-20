@@ -259,7 +259,6 @@
 })();
 
 (() => {
-  if (document.currentScript?.hasAttribute('data-standalone') || location.pathname.endsWith('/apps/NCSA/ncsa_4.html')) return;
   const logos = [
     '.aff-logo img', 'img[src*="ajrak/"][src$=".webp"]', '.logos img', '.partner-marks img',
     'img.logo', 'img#logo', 'img.ncsa', 'img#ncsa-mark', 'img.brand-logo', 'img.eagleMark',
@@ -267,6 +266,7 @@
     'img[alt*="emblem" i]', 'img[alt*="Minhaj Fon Gas"]', 'img[alt="Air University"]',
     'img[alt*="National Cyber Security Academy"]'
   ].join(',');
+  if (document.currentScript?.hasAttribute('data-standalone') || location.pathname.endsWith('/apps/NCSA/ncsa_4.html')) return;
   const styles = document.createElement('style');
   styles.textContent = logos + ',.aff-logo,.partner-marks .mark {background-color:transparent!important;background-image:none!important}';
   document.head.append(styles);
