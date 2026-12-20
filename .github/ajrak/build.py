@@ -445,7 +445,7 @@ def build(site):
     header += f'<script type="application/json" id="app-titles">{data}</script>'
     (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=course-nav-1"></script></body></html>')
     for entry in entries:
-        if entry['redirect']:
+        if entry['redirect'] or entry['path'] == 'apps/NCSA/ncsa_4.html':
             continue
         app = site / entry['path']
         raw = app.read_bytes()

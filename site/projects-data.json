@@ -178,5 +178,25 @@
     "slug": "project-mu2t7e2w",
     "file": "",
     "highlight": true
+  },
+  {
+    "url": "apps/NCSA/ncsa.html",
+    "name": "NCSA Design 1",
+    "enabled": false
+  },
+  {
+    "url": "apps/NCSA/ncsa_2.html",
+    "name": "NCSA Design 2",
+    "enabled": false
+  },
+  {
+    "url": "apps/NCSA/ncsa_3.html",
+    "name": "NCSA Design 3",
+    "enabled": false
+  },
+  {
+    "url": "apps/NCSA/index.html",
+    "name": "NCSA Website Gallery",
+    "enabled": false
   }
 ]
