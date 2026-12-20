@@ -144,48 +144,12 @@
   "visible": true
  },
  {
-  "id": "424f65d78c",
-  "kind": "Apps",
-  "name": "NCSA Design 1",
-  "group": "Apps",
-  "url": "apps/NCSA/ncsa.html",
-  "tags": " NCSA · Prototype 1",
-  "visible": true
- },
- {
-  "id": "08e6079b6f",
-  "kind": "Apps",
-  "name": "NCSA Design 2",
-  "group": "Apps",
-  "url": "apps/NCSA/ncsa_2.html",
-  "tags": " NCSA · Prototype 2",
-  "visible": true
- },
- {
-  "id": "32a49d880d",
-  "kind": "Apps",
-  "name": "NCSA Design 3",
-  "group": "Apps",
-  "url": "apps/NCSA/ncsa_3.html",
-  "tags": " NCSA · Prototype 3",
-  "visible": true
- },
- {
   "id": "69caf986b7",
   "kind": "Apps",
-  "name": "NCSA Design 4",
+  "name": "NCSA Website",
   "group": "Apps",
   "url": "apps/NCSA/ncsa_4.html",
-  "tags": " NCSA · Prototype 4",
-  "visible": true
- },
- {
-  "id": "1070a1efff",
-  "kind": "Apps",
-  "name": "NCSA Website Gallery",
-  "group": "Apps",
-  "url": "apps/NCSA/index.html",
-  "tags": " NCSA Website Prototypes",
+  "tags": " NCSA Design 4 National Cyber Security Academy",
   "visible": true
  },
  {
