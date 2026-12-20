@@ -59,9 +59,9 @@ CHECK = """
     check(craft.getBoundingClientRect().right <= innerWidth, 'CyberCraft overflows the header');
     const toolkit = craft.nextElementSibling;
     check(toolkit?.getAttribute('href') === 'toolkit/index.html' &&
-          toolkit.querySelector('img[alt="CyberCraft Toolkit"]') &&
+          toolkit.querySelector('img[alt="CC Toolkit"][src^="ajrak/toolkit.svg"]') &&
           toolkit.getBoundingClientRect().left >= craft.getBoundingClientRect().right &&
-          toolkit.getBoundingClientRect().right <= innerWidth, 'Toolkit tab beside CyberCraft');
+          toolkit.getBoundingClientRect().right <= innerWidth, 'CC Toolkit tab beside CyberCraft');
     const signatureRect = brand.getBoundingClientRect();
     const craftRect = craft.getBoundingClientRect();
     check(signatureRect.right <= craftRect.left || signatureRect.bottom <= craftRect.top, 'Overlapping header brands');
