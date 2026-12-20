@@ -6,7 +6,7 @@
     ? '#apps' : location.hash;
   // The direct course link has no hash. Check its path for both versions
   // of Pages, including older uploads that still pass the Lecture Apps hash.
-  const craft = document.querySelector('nav .cybercraft-tab');
+  const craft = document.querySelector(location.hash === '#toolkit' ? 'nav .toolkit-tab' : 'nav .cybercraft-tab');
   const parentPath = frame.ownerDocument.location.pathname.replace(/\/$/, '/index.html');
   const active = craft?.pathname === parentPath ? craft :
     [...document.querySelectorAll('nav a[href*="#"]')].find(link => link.hash === group);

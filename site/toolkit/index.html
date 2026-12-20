@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-portfolio-band>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberCraft Toolkit | Adnan Bashir</title>
+<link rel="stylesheet" href="../ajrak/home-band.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202826;--green:#285e54;--red:#8c2933;--line:#d9d6c8;--paper:#faf8f0}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(1150px,92%);margin:clamp(1.25rem,4vw,3.5rem) auto 4rem}
+h1{margin:0}h1 img{display:block;width:min(100%,510px);height:auto}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1.3rem;border-bottom:3px double var(--green)}
+.intro p{font:1.35rem Georgia,serif;color:var(--green);margin:0}
+form{display:grid;grid-template-columns:2fr minmax(260px,1fr) auto;gap:1rem;align-items:end;margin:1.4rem 0 1rem}
+label{font-size:.88rem;font-weight:650;color:var(--green)}
+input,select,button{font:1rem system-ui;color:var(--ink);border:1px solid #969f94;border-radius:5px;padding:0 .85rem;background:#fffef9;width:100%;height:46px;display:block;margin-top:.35rem}
+button{background:var(--green);color:white;border-color:transparent;cursor:pointer;padding-inline:1.4rem}
+button:hover{background:#163f37}
+:focus-visible{outline:3px solid #008cbb;outline-offset:3px}
+aside{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;font-size:.9rem;color:#505d58;margin:1rem 0}
+output{font-weight:650;color:var(--red)}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.8rem}
+li{border-top:1px solid var(--line)}
+li a{display:block;text-decoration:none;color:inherit;padding:1.1rem .2rem 1.35rem;height:100%}
+li a:hover strong{text-decoration:underline;text-underline-offset:4px}
+small{color:var(--red);font-size:.87rem}
+strong{font:600 1.32rem/1.22 Georgia,serif;display:flex;align-items:center;justify-content:space-between;gap:.45rem;color:var(--green);margin:.25rem 0 .45rem}
+strong:after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--red),var(--red)) top right/10px 2px no-repeat,linear-gradient(var(--red),var(--red)) top right/2px 10px no-repeat,linear-gradient(135deg,transparent 44%,var(--red) 45% 55%,transparent 56%)}
+span{display:block;color:#394742}
+@media(max-width:920px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){form{grid-template-columns:1fr auto;gap:.6rem}label:first-child{grid-column:1/-1}label{min-width:0}button{padding-inline:.75rem}select{padding-inline:.35rem}ul{display:block}.intro{gap:.6rem}.intro p{font-size:1.12rem}main{width:90%}}
+</style>
+</head>
+<body>
+<iframe id="portfolio-header-frame" title="Portfolio navigation" src="../portfolio-header.html?v=toolkit1#toolkit"></iframe>
+<main>
+<div class="intro">
+<h1><img src="../ajrak/toolkit.svg" width="670" height="52" alt="CyberCraft Toolkit"></h1>
+<p>Cybersecurity tools and references</p>
+</div>
+<form role="search">
+<label>Search tools<input type="search" placeholder="Try Windows, logs or encryption" id="query"></label>
+<label>Category<select id="category"><option value="">All categories</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<aside><output aria-live="polite"></output> <div>Links open external sites. Keep sensitive files and logs private.</div></aside>
+<ul aria-label="Tools in alphabetical order"></ul>
+<p id="empty" hidden>No matches. Try another keyword or reset the filters.</p>
+<noscript>Enable JavaScript to browse the directory.</noscript>
+</main>
+<script src="tools.js"></script>
+<script>
+const form=document.querySelector('form'), query=document.querySelector('#query'),
+      category=document.querySelector('#category'), list=document.querySelector('ul');
+for(const group of [...new Set(tools.map(row=>row[3]))].sort()){
+  category.add(new Option(group,group));
+}
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const entries=tools.map(([name,url,description,group])=>{
+  const li=document.createElement('li'), link=document.createElement('a');
+  link.href='https://'+url;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  for(const [tag,text] of [['small',group],['strong',name],['span',description]]){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    link.append(el);
+  }
+  li.append(link);
+  list.append(li);
+  return {li,group,key:normalize([name,description,group,url].join(' '))};
+});
+function filter(){
+  const words=query.value.trim().split(/\s+/).map(normalize);
+  let count=0;
+  for(const {li,group,key} of entries){
+    li.hidden=(category.value && category.value!==group)||!words.every(w=>key.includes(w));
+    if(!li.hidden)count++;
+  }
+  document.querySelector('output').textContent=count+' of '+entries.length+' entries · A–Z';
+  document.querySelector('#empty').hidden=count!==0;
+}
+form.onsubmit=e=>e.preventDefault();
+form.onreset=()=>{requestAnimationFrame(filter);query.focus()};
+form.oninput=filter;
+filter();
+</script>
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
+</body></html>
