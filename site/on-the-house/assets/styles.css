@@ -70,3 +70,17 @@ html[data-theme=dark] .section-badge{background:white;padding:3px;border-radius:
 html body .shell .masthead .header-search input#nav-search, html body .shell .search-form input#home-search{padding-left:46px!important}
 .oth-framed>.oth-wheel.partial{display:none}
 .oth-framed #portfolio-header-frame{overflow:hidden}
+
+/* Match the portfolio palette and its three type roles. */
+@font-face{font-family:"LM Roman";src:url(../../type/lmroman12-regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"LM Sans";src:url(../../type/lmsans10-regular.otf) format("opentype");font-display:swap}
+html[data-theme=light]:has(body.oth-framed),html[data-theme=light] body.oth-framed,html[data-theme=light] body.oth-framed #root{
+ --paper:#faf8f0!important;--white:#f5f1e5!important;--ink:#202826!important;--muted:#515c56!important;--line:#d9d4c6!important;--green:#416d63!important;--on-green:#fffae8!important;--lilac:#eee8d9!important;--sage:#e3ebe2!important;--peach:#f2e2d9!important;
+ background-color:#faf8f0!important;color:#202826!important}
+html[data-theme=light] body.oth-framed #root :is(.shell,.masthead,main,.footer,.house-grid,.app-hero,.tool-heading){background-color:#faf8f0!important}
+html[data-theme=light] body.oth-framed #root :is(.tool-card,.workspace,.search-form,.header-search input,.search-results){background-color:#f5f1e5!important}
+html body.oth-framed,html body.oth-framed #root,html body.oth-framed #root :is(.shell,p,small,button,input,select,label,.nav,.breadcrumb,.footer,.eyebrow,.tool-card-bottom){font-family:system-ui,sans-serif!important}
+html body.oth-framed #root :is(h1,h2,.serif){font-family:"LM Roman",Georgia,serif!important;font-weight:400!important;letter-spacing:-.025em!important}
+html body.oth-framed #root :is(.house-grid>a,.house-grid>a>span,.tool-card h3,.tool-heading h1,.app-card h3){font-family:"LM Sans",Arial,sans-serif!important;font-weight:400!important;font-size:1.4rem!important;line-height:1.14!important;letter-spacing:normal!important}
+html body.oth-framed #root .tool-heading h1{font-size:clamp(1.65rem,3vw,2.6rem)!important}
+html body.oth-framed #root .wordmark{font-family:"DM Sans",Arial,sans-serif!important}
