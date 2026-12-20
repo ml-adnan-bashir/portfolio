@@ -1,0 +1,98 @@
+/* Expand the artwork past the text measure, with room for the corner mandala. */
+.research-summary button,#research-diagram button{
+  color:inherit;font:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer
+}
+.research-summary button{display:inline;line-height:inherit;text-decoration:underline dotted color-mix(in srgb,var(--indigo) 60%,transparent);text-underline-offset:.21em;text-decoration-thickness:1px}
+.research-summary button:hover{color:var(--madder);text-decoration-style:solid}
+#research-diagram{
+  width:min(94vw,89rem);position:relative;left:50%;transform:translateX(-50%);
+  margin:0 0 2rem;color:var(--soot);line-height:1.5
+}
+#research-diagram [hidden]{display:none!important}
+#research-diagram :where(a,button,.rm-scroll):focus-visible,.research-summary button:focus-visible{
+  outline:2px solid var(--madder);outline-offset:2px
+}
+#research-diagram svg{display:block;width:1.16em;height:1.16em;flex:none}
+.rm-tools,.rm-foot,.rm-bar{display:flex;align-items:center;gap:1rem}
+.rm-tools{max-width:1050px;margin:0 auto 1.1rem;font-size:.95em}
+.rm-rule{height:1px;flex:1;background:color-mix(in srgb,var(--indigo) 37%,transparent)}
+#research-diagram :is(.rm-tools,.rm-foot,.rm-bar) :where(button,a){
+  display:inline-flex;gap:.5em;align-items:center;justify-content:center;min-height:44px;
+  text-decoration:none;color:var(--indigo);font-weight:600
+}
+#research-diagram :is(.rm-tools,.rm-foot,.rm-bar) :where(button,a):hover,
+#research-diagram .rm-links a:hover{color:var(--madder)}
+.rm-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto}
+.rm-column,.rm-drawing{position:relative;overflow:hidden;isolation:isolate}
+.rm-column{aspect-ratio:600/1040}
+.rm-column img,.rm-drawing img{position:absolute;display:block;top:0;width:300%;height:auto;max-width:none;pointer-events:none;user-select:none}
+#research-diagram .rm-area{position:absolute;display:block;background:transparent;touch-action:manipulation}
+#research-diagram .rm-area:focus-visible{outline-offset:-3px;border-radius:.6rem;outline:2px dashed var(--madder)}
+.rm-mark{
+  --pin:clamp(18px,1.65vw,25px);position:absolute;width:var(--pin);height:var(--pin);
+  transform:translate(-50%,-50%);background:var(--canvas);color:var(--madder);
+  border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;
+  transition:transform .15s,background .15s,color .15s
+}
+.rm-mark::before,.rm-mark::after{content:'';width:52%;height:1.8px;background:currentColor;position:absolute;border-radius:1px}
+.rm-mark::after{transform:rotate(90deg)}
+#research-diagram .rm-area:is(:hover,:focus-visible) .rm-mark{background:var(--madder);color:var(--cotton);transform:translate(-50%,-50%) scale(1.16)}
+html:has(#research-diagram dialog[open]){overflow:hidden}
+#research-diagram dialog{
+  margin:auto;padding:0;border:0;background:var(--canvas);color:var(--soot);
+  font-family:var(--type-body,system-ui);max-width:100%;max-height:100dvh;overflow:hidden
+}
+#research-diagram dialog::backdrop{background:rgb(16 30 30 / .57)}
+#research-diagram dialog[open]{display:flex;flex-direction:column}
+.rm-bar,.rm-foot{flex:none;padding:.45rem clamp(.9rem,2.5vw,1.65rem);border-color:color-mix(in srgb,var(--indigo) 36%,transparent);border-style:solid;border-width:0 0 1px}
+.rm-bar{gap:.25rem}
+#research-diagram .rm-bar .rm-icon{width:44px;height:44px;font-size:1.21rem}
+#research-diagram .rm-bar .rm-close{margin-left:.85rem;color:var(--madder)}
+#research-diagram .rm-bar .rm-fit{min-width:3.5rem;font-variant-numeric:tabular-nums}
+#research-diagram .rm-bar button:disabled{cursor:default;opacity:.4}
+.rm-image{margin-right:auto;font-size:.92rem}
+#research-diagram .rm-full{width:100vw;height:100vh;height:100dvh}
+.rm-scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:1.25rem;touch-action:pan-x pan-y pinch-zoom}
+#research-diagram .rm-scroll:focus-visible{outline-offset:-3px}
+#research-diagram .rm-reader{
+  width:min(57rem,94vw);max-height:min(94vh,94dvh);border:1px solid var(--indigo);border-radius:5px
+}
+.rm-field.kicker{margin:0 auto 0 0;color:var(--indigo);font-size:.83rem;letter-spacing:.1em}
+.rm-view{display:grid;grid-template-columns:40% 1fr;gap:clamp(1.2rem,3vw,2rem);padding:clamp(1.4rem,3.5vw,2.6rem) clamp(1.3rem,3vw,2rem);align-items:center;overflow:auto;overscroll-behavior:contain}
+.rm-drawing{margin:auto;max-width:100%;width:100%}
+.rm-sample{display:grid;place-items:center;min-width:0}
+
+.rm-copy{overflow-wrap:anywhere}
+#rm-title{font:400 calc(clamp(1.65rem,2.55vw,2.25rem) * var(--scale-head,1))/1.12 var(--type-head,Georgia);letter-spacing:-.025em;margin:0 0 .75rem}
+.rm-copy p{font-size:calc(1rem * var(--scale-body,1));line-height:1.54;margin:.68rem 0 0}
+.rm-links{display:flex;flex-wrap:wrap;gap:.65em 1.25em;margin-top:1.1rem}
+.rm-links a{font-size:.91em;color:var(--indigo);text-decoration:underline;text-underline-offset:.21em;font-weight:600}
+.rm-links a::after{content:'↗︎';display:inline-block;padding-left:.31em;font-family:Arial,sans-serif}
+.rm-foot{justify-content:space-between;border-width:1px 0 0;font-size:.94em}
+.rm-position{font-variant-numeric:tabular-nums;color:var(--soot);font-size:.9em}
+@media (max-width:1150px){.rm-tools{width:94.5%}}
+@media (max-width:900px){
+  .rm-board{grid-template-columns:1fr;gap:1.5rem}
+  .rm-dock{max-width:26rem;margin:auto}
+  .rm-tools{font-size:.88rem;gap:.7rem}
+  .rm-scroll{padding:.65rem}
+  .rm-scroll .rm-board{max-width:none}
+  .rm-mark{--pin:clamp(16px,5vw,22px)}
+}
+@media(max-width:700px){
+  .rm-view{display:flex;align-items:stretch;flex-direction:column;gap:1.2rem;padding:1.1rem 1.2rem 1.35rem}
+  .rm-sample{flex:none}
+  .rm-copy{flex:none}
+  .rm-bar,.rm-foot{padding:.22rem .9rem}
+  .rm-drawing{width:min(92%,calc(var(--ratio) * min(22dvh,11rem)))}
+  .rm-bar .rm-image{font-size:.85rem}
+  #research-diagram .rm-bar .rm-close{margin-left:.15rem}
+  #research-diagram .rm-bar{gap:0}
+}
+@media(max-width:360px){
+ .rm-mark{--pin:15px}
+ .rm-bar,.rm-foot{padding-inline:.5rem}
+ .rm-foot{gap:.45rem;font-size:.87em}
+ #research-diagram .rm-bar .rm-icon{width:40px}
+}
+@media(prefers-reduced-motion:reduce){.rm-mark{transition:none}}
