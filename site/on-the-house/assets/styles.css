@@ -156,21 +156,3 @@ html body.oth-framed #root :is(h1,h2,.serif){font-family:"LM Roman",Georgia,seri
 html body.oth-framed #root :is(.house-grid>a,.house-grid>a>span,.tool-card h3,.tool-heading h1,.app-card h3){font-family:"LM Sans",Arial,sans-serif!important;font-weight:400!important;font-size:1.4rem!important;line-height:1.14!important;letter-spacing:normal!important}
 html body.oth-framed #root .tool-heading h1{font-size:clamp(1.65rem,3vw,2.6rem)!important}
 html body.oth-framed #root .wordmark{font-family:"DM Sans",Arial,sans-serif!important}
-
-.oth-symbol :is(g,.brand-dot){fill:#008982!important}
-html[data-theme=dark] .oth-symbol{background:white;border-radius:5px;padding:3px}
-html[data-palette] body #root .house-grid>a{
-  --wash:color-mix(in srgb,var(--tile-ink) 10%,white);
-  background:linear-gradient(145deg,color-mix(in srgb,var(--tile-ink) 3%,white),var(--wash))!important;
-  border:1px solid color-mix(in srgb,var(--tile-ink) 26%,white);
-  border-radius:14px;box-shadow:0 3px 7px #12223510;
-  color:var(--tile-ink);overflow:hidden
-}
-html[data-palette] body #root .house-grid>a::before{display:none}
-html[data-palette] body #root .house-grid>a:is(:hover,:focus-visible){
-  --wash:color-mix(in srgb,var(--tile-ink) 19%,white);
-  border-color:var(--tile-ink);box-shadow:0 5px 12px #12223522
-}
-html[data-palette] .house-grid>a :is(span,small){color:#19283b!important}
-html[data-palette] .house-grid>a img{background:transparent;padding:0}
-html[data-palette] #root .tool-card:has(.section-badge){border-left:4px solid var(--tile-ink)}
