@@ -112,9 +112,12 @@ CHECK = """
     check(all('.intro .research-summary p').length === 1 && all('.intro .research-summary strong').length === 3, 'Missing concise research summary');
     const diagram = document.querySelector('#research .rm-original');
     const preview = diagram?.querySelector('img[alt]');
-    check(diagram?.pathname.endsWith('/research-notebook.png') &&
+    check(diagram?.pathname.endsWith('/segstream-notebook.svg') &&
           preview?.alt.trim() && preview.src === diagram.href,
           'Research visual and full image must link to the same version');
+    check(document.querySelector('#research [data-view="segstream"][aria-pressed="true"]') &&
+          document.querySelector('#research [data-view="overview"]')?.dataset.image.startsWith('ajrak/research-notebook.png'),
+          'Show SegStream first and retain the full research overview');
     check(all('#research #papers a').every(a => a.pathname.toLowerCase().endsWith('.pdf')),
           'Non-PDF link in Research');
     for (const path of ['papers','publications','research/papers','research/mathematics']) {
