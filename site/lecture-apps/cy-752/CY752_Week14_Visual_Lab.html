@@ -19,3 +19,4 @@ const demos=[
 function show(i){let [,story,fields,calc]=demos[i];$('story').textContent=story;[...$('tabs').children].forEach((b,j)=>b.className=j==i?'on':'');$('settings').innerHTML=fields.map((f,j)=>typeof f=='string'?`<label><input type=checkbox ${j==1&&i!=2?'':'checked'}> ${f}</label>`:`<label>${f[0]} <input type=number min=1 max=1000000 required value=${f[1]}></label>`).join('');function update(){let els=[...$('settings').querySelectorAll('input')];let [bad,msg]=els.some(e=>!e.checkValidity())?[1,'Use whole numbers from 1 to 1,000,000.']:calc(els.map(e=>e.type=='checkbox'?e.checked:+e.value));$('result').className=bad?'bad':'';$('result').textContent=msg}$('settings').oninput=update;update()}
 demos.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);$('tabs').append(b)});show(0)
 </script></html>
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>

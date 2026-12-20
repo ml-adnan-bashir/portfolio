@@ -18,3 +18,4 @@ $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():docum
 document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(idx.length-1);if(e.key==='m')$('motion').click();if(e.key==='f')$('full').click()};
 let start;$('stage').ontouchstart=e=>start=e.touches[0].clientX;$('stage').ontouchend=e=>{let d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45)go(i+Math.sign(d))};go(0)
 </script></html>
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
