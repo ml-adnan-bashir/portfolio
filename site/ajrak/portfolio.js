@@ -367,6 +367,8 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
    add(label,link.href,title,keywords+' '+(link.dataset.keywords||''));
   }
  }
+ const toolkit=document.querySelector('header .toolkit-tab');
+ if(toolkit)add(toolkit.querySelector('img')?.alt,toolkit.href,'CyberCraft','cybercraft toolkit cybersecurity tools and references');
  for(const course of document.querySelectorAll('#teaching .course-row')){
   const code=course.querySelector('.course-code').textContent;
   const name=course.querySelector('h4').textContent;
