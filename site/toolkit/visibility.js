@@ -1,1 +1,2 @@
 const hiddenTools = [];
+const toolLabels = {};
