@@ -134,10 +134,24 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the published app catalog and visit tracking'
             git push origin HEAD:master
           fi
+      - name: Check the configured GitHub Pages publishing source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          case "$mode" in
+            legacy) echo "Pages publishes from the branch updated above." ;;
+            workflow) echo "Pages publishes via Actions." ;;
+            *) echo "Unknown Pages publishing mode: $mode" >&2; exit 1 ;;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.mode == 'workflow'
         with:
           path: ${{ runner.temp }}/portfolio-pages
       - uses: actions/deploy-pages@v4
+        if: steps.pages.outputs.mode == 'workflow'
       - name: Read-only live analytics counter health check
         continue-on-error: true
         run: python3 scripts/check_analytics_health.py
