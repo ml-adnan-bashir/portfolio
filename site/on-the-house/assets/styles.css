@@ -157,28 +157,7 @@ html body.oth-framed #root :is(.house-grid>a,.house-grid>a>span,.tool-card h3,.t
 html body.oth-framed #root .tool-heading h1{font-size:clamp(1.65rem,3vw,2.6rem)!important}
 html body.oth-framed #root .wordmark{font-family:"DM Sans",Arial,sans-serif!important}
 
-.has-logo-palette{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.logo-palette{
-  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:40;
-  display:flex;align-items:center;padding:5px 8px;border:1px solid var(--line);
-  background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 4px 20px #161f2226;
-  font:600 14px system-ui,sans-serif;white-space:nowrap
-}
-.logo-palette button{
-  display:grid;place-items:center;height:44px;width:clamp(34px,10vw,44px);
-  background:none;color:inherit;border:0;cursor:pointer;border-radius:24px;padding:0
-}
-.logo-palette button:first-child{width:auto;padding:0 8px;font:600 13px system-ui}
-.logo-palette button:first-child[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.logo-palette button+button::before{
-  content:"";width:24px;height:24px;border-radius:50%;background:var(--ink-chip);
-  box-shadow:0 0 0 1px #8888
-}
-.logo-palette button+button[aria-pressed=true]::before{outline:2px solid currentColor;outline-offset:3px}
-.logo-palette button:focus-visible{outline:2px dashed currentColor}
-@media(max-width:360px){.logo-palette button:first-child{white-space:normal;width:76px;padding:0}}
-@media print{.logo-palette{display:none}}
-.oth-symbol :is(g,.brand-dot){fill:var(--chosen-color,#008982)!important}
+.oth-symbol :is(g,.brand-dot){fill:#008982!important}
 html[data-theme=dark] .oth-symbol{background:white;border-radius:5px;padding:3px}
 html[data-palette] body #root .house-grid>a{
   --wash:color-mix(in srgb,var(--tile-ink) 10%,white);

@@ -32,7 +32,6 @@ function setupLogoColor() {
     ["air", "Air Force blue", "#35688f", "data-desk calculators file-tools"],
     ["navy", "Navy blue", "#002b54", "privacy-tools code-desk quick-qr"]
   ];
-  const key = "oth-section-palette";
   const layer = document.createElement("div");
   // Map the artwork's brightness to shades of one ink. Keep white lettering.
   const filters = groups.map(([id,,hex]) => {
@@ -49,41 +48,11 @@ function setupLogoColor() {
   const rules = groups.map(([id,,hex,apps]) => {
     const images = apps.split(" ").map(app => `img[src$="/sections/${app}.svg"]`).join(",");
     return `
-      :is(${images}) {filter:var(--chosen-filter,url(#ink-${id}))}
-      :is(.house-grid>a,.tool-card):has(:is(${images})) {--tile-ink:var(--chosen-color,${hex})}
-      html[data-palette="${id}"] {--chosen-filter:url(#ink-${id});--chosen-color:${hex}}`;
+      :is(${images}) {filter:url(#ink-${id})}
+      :is(.house-grid>a,.tool-card):has(:is(${images})) {--tile-ink:${hex}}`;
   });
   layer.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
     ${filters.join("")}</svg><style>${rules.join("\n")}</style>`;
   document.body.append(layer);
-  const root = document.documentElement;
-  let selected = "groups";
-  try {
-    const saved = localStorage.getItem(key);
-    if (groups.some(([id]) => id === saved)) selected = saved;
-  } catch {}
-  root.dataset.palette = selected;
-  if (ae) return;
-
-  const bar = document.createElement("div");
-  bar.className = "logo-palette";
-  bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label", "App colors");
-  for (const [id,name,hex] of [["groups","By category"], ...groups]) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.title = name;
-    button.setAttribute("aria-label",name);
-    button.setAttribute("aria-pressed",id === selected);
-    if (hex) button.style.setProperty("--ink-chip",hex);
-    else button.textContent = name;
-    button.onclick = () => {
-      root.dataset.palette = id;
-      for (const item of bar.children) item.setAttribute("aria-pressed",item === button);
-      try { localStorage.setItem(key,id); } catch {}
-    };
-    bar.append(button);
-  }
-  document.body.classList.add("has-logo-palette");
-  document.body.append(bar);
+  document.documentElement.dataset.palette = "groups";
 }
