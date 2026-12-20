@@ -2373,7 +2373,7 @@ function home(){
  return '<div class="front">'+trim+'<div class="introTop">'+flower+'<span>National Cyber Security Academy</span><span class="barline"></span><span>Air University</span></div>'+
  '<div class="splash"><div class="intro"><div class="eyebrow">'+published+' of 20 modules available</div><h1 aria-label="CyberCraft">'+homeMark+'</h1>'+
  homeTagline()+
- '<div class="introGo"><a class="start" href="#roadmap">Explore CyberCraft '+arrow+'</a>'+promoButton+'<a class="kit-link" href="#toolkit">CyberCraft Toolkit '+arrow+'</a></div></div>'+
+ '<div class="introGo"><a class="start" href="#roadmap">Explore CyberCraft '+arrow+'</a>'+promoButton+'</div></div>'+
  '<div class="heroart">'+orbit+ornament('heroWheel')+'</div></div>'+
  '<footer class="introFoot">'+credit+'<span class="barline"></span><span>Islamabad</span></footer>'+trim+'</div>'
 }
@@ -2381,7 +2381,7 @@ function lower(){return '<footer class="subfoot">'+credit+'<a href="#roadmap">Cy
 let closeRoadmap,returnModule=0;
 function mapHeading(){
  return `<header class="cc-banner"><h1 aria-label="CyberCraft Roadmap"><a href="#home" title="CyberCraft home">${nameArt}</a> <span>Roadmap</span></h1>
-  <a class="cc-tools" href="#toolkit">${sym('book')} CyberCraft Toolkit</a>
+
   <div class="cc-board-search"><label>${sym('search')}<input type="search" id="cc-find" aria-controls="cc-hits" aria-label="Search modules, tags and laps" autocomplete="off" placeholder="Module, tag or lap"></label><div id="cc-hits" hidden></div></div>
  </header>`
 }
@@ -2393,7 +2393,7 @@ function zoneStyle(i){
  const k=Math.floor(i/4),tone=['#8d2b3a','#934126','#784b09','#1b6560','#174e48'][k];
  return `--zone:${boardInks[k]};--tone:${tone};--shade:${k===1?'#35190717':k===3?'#04211a0a':'transparent'};--on-zone:${k===2?'#271a07':'#fff'}`
 }
-// Only published modules can provide lessons, progress, toolkit entries or reader routes.
+// Only published modules can provide lessons, progress or reader routes.
 const published=4;
 const boardLabels=[
  ['Computer Networks','Network types, topologies, OSI and TCP/IP layers, switching, routing, transport, applications and performance.'],
@@ -2480,7 +2480,7 @@ function boardPage(){
       </div>
       <div class="cc-readout"><h2></h2><p></p></div>
       <div class="cc-meter" aria-hidden="true">${'<i></i>'.repeat(8)}</div>
-      <nav class="cc-pathlinks" aria-label="Module resources"><a>Theory ${arrow}</a><a>Hands-on Lab ${arrow}</a><a>Toolkit ${arrow}</a></nav>
+      <nav class="cc-pathlinks" aria-label="Module resources"><a>Theory ${arrow}</a><a>Hands-on Lab ${arrow}</a></nav>
       <div class="cc-directory">${directory}</div>
      </div>
      <span class="cc-voice" aria-live="polite" role="status" id="cc-announcement"></span>
@@ -2544,7 +2544,7 @@ function moduleDetail(n,done){
  return `<section class="cc-stop" style="${zoneStyle(i)}" data-module="${n}" id="cc-module-${n}" aria-labelledby="cc-chosen-${n}">
  <div class="cc-meta"><b>Module ${n}</b><span>${esc(groups[Math.floor(i/4)])}</span></div>
  <h2 id="cc-chosen-${n}"><a href="${courseURL(i)}">${esc(courseName(i))}</a></h2>
- <div class="cc-partnav"><h3><a href="${courseURL(i)}">${part(i,1)} →</a></h3><a href="${kitRoute(i)}">CyberCraft Toolkit ↗</a></div>
+ <div class="cc-partnav"><h3><a href="${courseURL(i)}">${part(i,1)} →</a></h3></div>
  ${topicList(i)}
  <div class="cc-progress"><span>Laps</span><span class="cc-count"></span></div>
  <nav class="cc-lap-list" aria-label="Module ${n} laps">${laps}</nav>
@@ -2634,7 +2634,7 @@ function bindBoard(){
   panel.querySelector('p').textContent=pending?'Coming soon':moduleTopics[i].join(' · ');
   all('.cc-meter i',panel).forEach((el,j)=>el.classList.toggle('filled',game.done.has(displayId(data[i*8+j]))));
   const links=all('.cc-pathlinks a',panel);
-  const urls=[courseURL(i),courseURL(i)+'/practice',kitRoute(i)];
+  const urls=[courseURL(i),courseURL(i)+'/practice'];
   links.forEach((a,k)=>{if(pending)a.removeAttribute('href');else a.href=urls[k]});
   if(motion&&!media.matches&&prev!==i){
    const copy=panel.querySelector('.cc-readout');
@@ -2759,10 +2759,10 @@ function bindBoard(){
   if(!q){hits.hidden=true;return}
   const number=/^\d{1,2}(?:\.\d{1,2})?$/.test(q)?q.split('.').map(Number).join('.'):'';
   const result=[];
-  if(!number){
-   if('cybercraft toolkit'.includes(q)||q==='tools')result.push('<a href="#toolkit">CyberCraft Toolkit</a>');
-   for(const [key,label] of guideList)if((key+' '+label).toLowerCase().includes(q))result.push('<a href="#toolkit/'+key+'">Toolkit · '+esc(label)+'</a>');
-  }
+
+
+
+
   const sectionMatch=q.match(/^(\d{1,2})\.([12])$/);
   if(sectionMatch&&+sectionMatch[1]>=1&&+sectionMatch[1]<=published&&!/^lap\s/i.test(search.value.trim())){
    const i=Number(sectionMatch[1])-1,k=Number(sectionMatch[2]);
@@ -3061,289 +3061,10 @@ document.addEventListener('change',event=>{
  }
 });
 
-// Every entry works independently of earlier modules.
-const moduleToolkits=(()=>{
- const pyDocs='https://docs.python.org/3/library/';
- const msDocs='https://learn.microsoft.com/en-us/powershell/module/';
- const item=(name,type,setup,check,url='',link='Official guide')=>({name,type,setup,check,url,link});
- const kit=(intro,...tools)=>({intro,tools});
- const python=item('Python 3 and a text editor','Local option',[
-  'Open Command Prompt on Windows or Terminal on Linux. Enter `py --version` on Windows or `python3 --version` on Linux. If Python 3 is missing, use the Install Python or Jupyter link at the end of these steps.',
-  'In a plain-text editor, enter `print("Ready")` and save it as `hello.py` in a new lab folder. In Notepad, select All files to avoid adding .txt.',
-  'Open a terminal in that folder. Run `py hello.py` on Windows or `python3 hello.py` on Linux.'
- ],'The terminal prints Ready. Use the same launcher for the remaining scripts.','#toolkit/python','Install Python or Jupyter');
- const pyLab=(file,goal,check,src='',name='Practice script')=>item(file,name,[
-  'Create a new plain-text file named `'+file+'` in your lab folder. Copy the Python example from Hands-on Lab into it, preserving the spaces at the start of each line. Save your changes.',
-  goal,
-  'From that folder, run `py '+file+'` on Windows or `python3 '+file+'` on Linux. Save and rerun after each edit.'
- ],check,src?pyDocs+src+'.html':'','Python reference');
- const powershell=(folder,cmd,check,reference,link)=>item('Windows PowerShell','Built in',[
-  'In File Explorer, create a new empty folder named `'+folder+'` in Documents. If that name already exists, use a fresh folder.',
-  'Open the folder. Type `powershell` in the address bar and press Enter. Run `Get-Location` to confirm the folder before creating any files.',
-  'Check the available commands with `Get-Command '+cmd+'`.'
- ],check,msDocs+reference,link);
- const browser=item('Browser and Network panel','Built in',[
-  'Open https://example.com in Chrome, Edge or Firefox. Press F12 or right-click the page and choose Inspect.',
-  'Choose Network and reload the page with the panel open. Select the first document request, then open Headers.'
- ],'The Example Domain page loads and the Network panel shows a document request with a status code.','https://developer.chrome.com/docs/devtools/network/','Chrome Network guide');
- const sheet=(file,how,check)=>item('Excel or LibreOffice Calc','Choose one',[
-  'Open Excel if it is available. Alternatively, download LibreOffice for your operating system, run the installer and open Calc.',
-  'Create a blank spreadsheet. Save it as `'+file+'` using the default workbook format. Keep the first row for column names.',
-  how
- ],check,'https://www.libreoffice.org/download/','Download LibreOffice');
- const csv=(title,header,check)=>item(title,'Sample data',[
-  'Copy the comma-separated sample in Hands-on Lab into a plain-text file. Save as `'+title+'` with the .csv extension. Preserve one record per line.',
-  'Open the CSV in the spreadsheet application. If everything appears in one column, select it and choose Data → Text to Columns. Select comma as the separator and review the preview before confirming.',
-  'Check for '+header+' in row 1. Copy the imported table into your working spreadsheet and keep the source file unchanged.'
- ],check);
- return [
-  kit('Choose the terminal for your operating system. The browser and the built-in lab tools cover the remaining activities. No Python or extra network software is required.',
-   item('Command Prompt','Windows',[
-    'Press Windows + R, type `cmd` and press Enter. Run `ipconfig` to locate the adapter used for your connection.',
-    'Run `ping -n 2 127.0.0.1` to test the local network stack. Use this same window for arp, route, nslookup, netstat and tracert.'
-   ],'Two loopback replies confirm that the local IP stack responds. Check internet access separately in the browser.','https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig','Windows command reference'),
-   item('Terminal','Linux',[
-    'Open Terminal and run `ip addr`, then `ping -c 2 127.0.0.1`. Check for the lab utilities with `command -v ip ping ss nslookup`.',
-    'On Debian or Ubuntu, iproute2 supplies ip and ss, iputils-ping supplies ping, and dnsutils supplies nslookup. Use your software manager for missing packages or use a prepared lab machine. The traceroute utility is optional.'
-   ],'The loopback test returns two replies. Each installed command has a path such as /usr/bin/ss.'),
-   browser,
-   item('Calculator, simulator and packet viewer','Included',[
-    'Open your device’s calculator for the delay and subnet exercises. Keep it beside the lab page.',
-    'Open the simulation and packet exercises in Hands-on Lab. Their controls and sample data are embedded in the page.'
-   ],'The calculator gives 120 for 12,000 ÷ 100. The simulated exercises open directly in the browser.')
-  ),
-  kit('The first experiment uses your operating system’s process viewer. For the three simulations, follow the Python setup below, even if this is your first script.',
-   item('Process viewer and text editor','Built in',[
-    'On Windows, open Notepad. Press Ctrl + Shift + Esc, open Details and locate notepad.exe. Open Windows PowerShell from Start.',
-    'On Linux, launch a text editor and locate it in System Monitor. In Terminal, run `ps -e` to list running processes.'
-   ],'Record the editor’s numeric process ID (PID). Use that value in the lab commands in place of 1234.',msDocs+'microsoft.powershell.management/get-process','PowerShell process guide'),
-   python,
-   item('Scheduling, threads and storage','Python standard library',[
-    'Save the three examples as `schedule.py`, `counter.py` and `save_demo.py`. Keep each in a separate file in your lab folder.',
-    'In that folder, run `py schedule.py` on Windows or `python3 schedule.py` on Linux. Change the filename to run the other examples.',
-    'For the storage example, use a folder where you can write files and keep at least 16 MiB free in temporary storage. Note the path printed by the program.'
-   ],'The scheduler prints intervals for A and B. The other scripts use only Python’s included modules.',pyDocs+'threading.html','Python threading guide')
-  ),
-  kit('Use built-in tools or a prepared lab computer. Only inspect systems you own or are authorized to use. No programming is required.',
-   item('Firewall and network profiles','Windows PowerShell',[
-    'Open Windows PowerShell from Start. Enter `Get-Command Get-NetFirewallProfile,Get-NetConnectionProfile`.',
-    'Run `Get-NetConnectionProfile` and note the network category. Leave the current policy in place.'
-   ],'Both commands are listed and the active connection has a profile. On a managed computer, use a lab machine if the settings are restricted.',msDocs+'netsecurity/get-netfirewallprofile','Firewall profile guide'),
-   browser,
-   item('Wireshark','Optional local tool',['Install Wireshark from the official download page or use the instructor-provided installation.','Open an instructor-provided PCAP; avoid collecting other people’s traffic.','Use the display filter dns or tcp.'],'The packet list displays decoded protocol fields.','https://www.wireshark.org/download.html','Wireshark download'),
-   item('Nmap','Optional localhost inventory',['Install from the official download page.','Run `nmap --version`.','For the lab, inventory only loopback 127.0.0.1 or an instructor-designated isolated target.'],'The tool prints its version and local port states.','https://nmap.org/download.html','Nmap download'),
-   item('Linux terminal and file hash','Built in',['Open Terminal. Check `command -v ip ss sha256sum`.','Use read-only network inspection and calculate hashes of your own lab files.'],'The commands report local network settings and a file digest.'),
-   item('Spreadsheet and paper','Built in or choose one',['Create a blank table for flows, events and controls.','Use fictional addresses and data in the design and SOC labs.'],'You have a workspace for the lab records.')
-  ),
-  kit('Use a local Windows folder on an NTFS drive so you can inspect inherited permissions.',
-   powershell('cc-permissions','Get-Acl,Set-Content,New-Item','The three commands are listed. Leave the terminal open in your new folder.','microsoft.powershell.security/get-acl','Read access permissions'),
-   item('File Explorer','Built in',[
-    'Right-click the new lab folder and open Properties → Security → Advanced.',
-    'Locate the Inherited from column. Close the dialog without changing any entries.'
-   ],'The permissions list shows account or group names and the inheritance source for inherited entries.')
-  ),
-  kit('The log filter reads one local CSV file. Python includes the CSV reader.',
-   python,
-   item('events.csv','Sample data',[
-    'Save the four lines of CSV data shown in the lab as `events.csv` in the same folder as the script. The first line must be `user,result`.',
-    'Check filenames using `dir` on Windows or `ls` on Linux. If the editor appended .txt, rename the file to remove that suffix.'
-   ],'The folder lists events.csv and its contents include three records beneath the header.',pyDocs+'csv.html','Python CSV guide'),
-   pyLab('filter_log.py','Open the terminal in the folder that contains events.csv.','The first run prints a list containing only Ali.')
-  ),
-  kit('Use Windows PowerShell for file creation and hashing. A disposable text file is enough.',
-   powershell('cc-digests','Set-Content,Get-FileHash','Both commands are listed. Start with an empty folder so the lab creates a new sample.txt.','microsoft.powershell.utility/get-filehash','File hash guide'),
-   item('SHA-256','Built in',[
-    'Run `Set-Content check.txt test -NoNewline` in the empty folder.',
-    'Run `(Get-FileHash check.txt -Algorithm SHA256).Hash.Length`.'
-   ],'PowerShell displays 64, the number of hexadecimal characters in a SHA-256 digest.')
-  ),
-  kit('A Python dictionary models roles and permissions. All identities in this exercise are fictional.',python,
-   pyLab('roles.py','Keep the three assertions in the initial version. They compare actual permissions with the intended policy.','The unmodified script prints Passed.','stdtypes')
-  ),
-  kit('Python opens a temporary SQLite database in memory. The exercise runs without a database server.',python,
-   pyLab('balance.py','Keep the in-memory database setting. Each new run creates a fresh table and starting balance.','The script opens SQLite and prints 40 followed by 50.','sqlite3')
-  ),
-  kit('Use a plain Python file to test input validation. All sample inputs are embedded in the script.',python,
-   pyLab('quantity.py','Leave the boundary cases unchanged for the first run. Run normally so Python evaluates the assertions.','The initial test set prints Passed.','functions')
-  ),
-  kit('Use one browser tab for the example site, its Network panel and the JavaScript console.',browser,
-   item('Console','Browser developer tools',[
-    'Keep the example.com tab selected. In Developer Tools choose Console. Type `location.origin` and press Enter.',
-    'Run the short request from the lab in this same tab. Return to Network and select the Fetch/XHR filter.'
-   ],'The origin reads https://example.com. The request appears in the Network list.','https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch','Fetch guide')
-  ),
-  kit('Local files stand in for stored objects and backups. The simulation requires no cloud account.', 
-   powershell('cc-recovery','Copy-Item,Get-FileHash,Measure-Command','All three commands are listed and the path points to the recovery folder.','microsoft.powershell.management/copy-item','Copy files with PowerShell'),
-   item('Recovery timer','Built in',[
-    'Run `Measure-Command { Get-Location }` as a timing check.',
-    'Find TotalMilliseconds. Keep the same PowerShell window open for the lab so the saved hash remains available.'
-   ],'The timing result includes TotalMilliseconds. Use that field when reporting recovery time.')
-  ),
-  kit('The data consists of four scores and four labels. A Python script is enough to compare alert thresholds.',python,
-   pyLab('thresholds.py','Match the four scores to the four labels in order. Keep both threshold values for the baseline run.','Two rows appear, one for 0.5 and another for 0.8.','functions')
-  ),
-  kit('Use a spreadsheet to compare two fictional assets and prioritize fixes.', 
-   sheet('Patch queue','In an unused cell type `=8*3*3`, then press Enter. Clear only this test cell after checking the answer.','The formula evaluates to 72.'),
-   item('Sorting and version fields','Spreadsheet',[
-    'Enter the column names from the lab in row 1 and add Priority in E1. Set the two version columns to Text before entering values.',
-    'Select the entire table when sorting, including all asset names and scores. Indicate that the first row contains headers.'
-   ],'Each score stays attached to its asset and version strings keep their original spelling.')
-  ),
-  kit('Keep the source events separate from the sorted incident timeline.',
-   sheet('Incident timeline','Format column A as Time using a 24-hour display. All timestamps in the sample use UTC.','In a blank cell, 09:06 displays as a time when the cell uses the same format.'),
-   csv('timeline.csv','Time, Host and Event','The imported sample contains four events across three columns.')
-  ),
-  kit('Create a fictional evidence file in a private practice folder and record its details in a separate log.',
-   powershell('cc-evidence','Get-Date,Copy-Item,Get-FileHash,Get-Item','The four commands appear in the output.','microsoft.powershell.utility/get-filehash','Verify file hashes'),
-   item('Custody log','Plain-text editor',[
-    'Create `custody.txt` in the lab folder. Add fields for collector, UTC time, source, copy and SHA-256.',
-    'Run `(Get-Date).ToUniversalTime().ToString("o")` to obtain a UTC timestamp.'
-   ],'The timestamp ends in Z. Keep the log separate from the source file and its copy.')
-  ),
-  kit('Use the trusted Windows Calculator launcher supplied with the operating system.',
-   item('Windows Calculator and PowerShell','Built in',[
-    'Open Windows PowerShell. Run `Test-Path "$env:WINDIR\\System32\\calc.exe"` to check for the practice file.',
-    'Run `Get-Command Get-AuthenticodeSignature,Get-FileHash`. Use a Windows lab PC with Calculator installed if the file is absent.'
-   ],'Test-Path returns True and both commands are listed.',msDocs+'microsoft.powershell.security/get-authenticodesignature','Signature reference'),
-   item('Task Manager','Built in',[
-    'Press Ctrl + Shift + Esc and open Processes.',
-    'Open Calculator from Start. Expand its process group if one appears.'
-   ],'The running application appears in Task Manager. Its process name may differ from the launcher filename.')
-  ),
-  kit('The sensor readings are a local list of timestamps and values. No physical sensor is required.',python,
-   pyLab('sensor_gap.py','Keep timestamps in seconds. Each pair contains the time followed by the reading.','The initial data produces a 15-second gap warning.','functions')
-  ),
-  kit('The sample reports use a fictional indicator. Work entirely within a spreadsheet.',
-   sheet('Source comparison','Create a second sheet for the comparison. Leave the original report table on the first sheet.','The workbook has separate sheets for the original data and comparison.'),
-   csv('reports.csv','Report, Indicator and Original source','The imported data contains three reports. Copy only the indicator and original source columns to the second sheet before checking duplicates.')
-  ),
-  kit('A spreadsheet holds the starting risk assessment and the estimated change after controls.', 
-   sheet('Risk register','In an unused cell, enter `=4*5` and press Enter. Clear that test cell before starting the register.','The formula evaluates to 20.'),
-   item('Register layout','Spreadsheet',[
-    'Add the five field names from the lab to A1 through E1. Use F1 for Initial score, G1 for Residual likelihood and H1 for Residual score.',
-    'Format likelihood, impact and score fields as numbers. Keep the evidence column wide enough for a description and date.'
-   ],'The initial and residual scores have separate columns, so both can be reviewed together.')
-  ),
-  kit('The availability model uses four short test cases. A pencil and paper are enough for the dependency diagram.',python,
-   pyLab('failover.py','Keep all four test cases in the first run. The three values represent the two replicas and the shared database.','The final column reads True, True, False, False.','functions'),
-   item('Dependency diagram','Paper or drawing app',[
-    'Draw separate boxes for replicas A and B, then one box for their shared database.',
-    'Connect each replica to its database dependency. Keep space for a second database in the next experiment.'
-   ],'Both replica paths lead to the same database in the initial drawing.')
-  )
- ];
-})();
-function toolkitHTML(i){
- const kit=moduleToolkits[i];
- const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
- const link=(url,label)=>'<a class="cc-kit-link" href="'+esc(url)+'"'+(url.startsWith('#')?'':' target="_blank" rel="noopener noreferrer"')+'>'+esc(label)+' <span aria-hidden="true">'+(url.startsWith('#')?'→':'↗')+'</span></a>';
- const rows=kit.tools.map((t,n)=>
-  '<details class="cc-kit-item"'+(n===0?' open':'')+'>'+
-  '<summary><span class="cc-kit-num">'+String(n+1).padStart(2,'0')+'</span><strong>'+esc(t.name)+'</strong><span class="cc-kit-kind">'+esc(t.type)+'</span></summary>'+
-  '<div class="cc-kit-body"><ol>'+t.setup.map(step=>'<li>'+fmt(step)+'</li>').join('')+'</ol>'+
-  '<p class="cc-kit-check"><strong>Ready check</strong> '+fmt(t.check)+'</p>'+
-  (t.url?link(t.url,t.link):'')+
-  '</div></details>'
- ).join('');
- const cloud=[6,7,8,11,16,19].includes(i);
- const paths=cloud?'<div class="cc-kit-path">Run the Python example in one notebook cell or use the local script instructions below. In a notebook, use the code block only and skip the terminal commands.<div>'+link('#toolkit/notebooks','First notebook')+link('#toolkit/kaggle','Kaggle')+link('#toolkit/colab','Colab')+link('#toolkit/python','Local Python')+'</div></div>':'';
- return '<div class="cc-kit"><p class="cc-kit-intro">'+esc(kit.intro)+'</p>'+paths+rows+'</div>'
-}
-
-function notebookGuidesHTML(){
- const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
- const external=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" class="cc-kit-link">'+esc(label)+' <span aria-hidden="true">↗</span></a>';
- const guide=(id,title,intro,steps,check,links)=>'<section class="cc-guide" id="'+id+'"><h3>'+esc(title)+'</h3><p>'+fmt(intro)+'</p><div class="cc-kit-body"><ol>'+steps.map(s=>'<li>'+fmt(s)+'</li>').join('')+'</ol><p class="cc-kit-check"><strong>Ready check</strong> '+fmt(check)+'</p>'+links+'</div></section>';
- const example='<pre><code>scores = [2, 4, 6]\nprint(sum(scores))</code></pre>';
- const basics=guide('notebooks','Your first notebook','A notebook is a file with the extension .ipynb. It holds explanations, code cells and their results. Choose one of the three workspaces below.',[
-  'Open `CyberCraft_Start.ipynb` from the download above, or create a new Python notebook. For a new notebook, add a code cell and enter these two lines.',
-  'Select the cell. Press Shift + Enter or use its run button. The first run may take a moment while the Python session starts.',
-  'The starter notebook prints CyberCraft is ready. Run the next code cell to calculate transmission delay. With the two-line example above, change 6 to 10 and run the cell again. A text or Markdown cell displays instructions and does not execute Python.',
-  'For a lab with several cells, start at the top. If a name is undefined, run the cell that creates it first. Restart the session and run all cells in order before saving the final notebook.'
- ],'The starter displays its welcome message and a delay value. The two-line example prints 12 and then 16 after the edit.', '<div class="cc-guide-paths"><a class="cc-kit-link" href="#toolkit">Starter files ↑</a><a class="cc-kit-link" href="#toolkit/kaggle">Kaggle →</a><a class="cc-kit-link" href="#toolkit/colab">Google Colab →</a><a class="cc-kit-link" href="#toolkit/python">Local Python and Jupyter →</a></div>').replace('</li>',example+'</li>');
- const kaggle=guide('kaggle','Kaggle','Use this browser workspace for Python code and course datasets. A Kaggle account is required to save your work.',[
-  'Sign in to Kaggle and open Code. Choose New Notebook and select Python. To open the downloaded starter, use File → Import Notebook and select the .ipynb file. For a course link, use Copy & Edit to make your own editable copy.',
-  'Name the notebook. Run an existing cell or add a code cell, enter the lab’s Python code and press Shift + Enter. The default CPU is enough for the practice scripts.',
-  'For a course dataset, open the Input panel and use Add Input. Select the supplied dataset. Copy its displayed file path and use that path when reading the file.',
-  'Choose Save Version and select the option to run all cells if you want a clean execution. Wait for it to finish. Keep the notebook private unless your instructor requests sharing.'
- ],'Reopen your saved version and confirm the last result is present. A completed run should have no error traceback.',external('https://www.kaggle.com/code','Open Kaggle')+external('https://www.kaggle.com/docs/notebooks','Notebook guide'));
- const colab=guide('colab','Google Colab','Colab runs Python in a browser. Use a Google account to save the notebook in Drive.',[
-  'Open Colab and choose New notebook, or use File → Upload notebook to open a supplied .ipynb file. For a shared read-only notebook, use File → Save a copy in Drive.',
-  'Name the file, choose + Code and enter the Python example. Press Shift + Enter. Connect to a runtime if prompted.',
-  'If a lab needs a file, open the folder icon and upload the practice file. To read it, use the filename shown in the Files panel. Uploaded runtime files can disappear when the session ends.',
-  'Run the cells from the top. Save the notebook in Drive or use File → Download to keep an .ipynb copy. Download separate output files before disconnecting.'
- ],'The cell shows its result and the notebook can be reopened from Drive or from the downloaded copy.',external('https://colab.research.google.com/','Open Colab')+external('https://research.google.com/colaboratory/faq.html','Colab help'));
- const local=guide('python','Local Python and Jupyter','Choose local Python for exercises that read a file on your computer or observe a running process. Install Jupyter only if you plan to open .ipynb notebooks locally.',[
-  'On Windows, open Command Prompt and enter `py --version`. If Python 3 is missing, get the Python install manager from Python.org, run it and open a fresh Command Prompt. Run `py install`, then check the version again.',
-  'On Linux or macOS, open Terminal and enter `python3 --version`. If needed, use your Linux software manager to install Python 3 with venv and pip support, or use the macOS installer from Python.org.',
-  'Create a folder named CyberCraft. Open a terminal there. On Windows, open the folder in File Explorer, type `cmd` in the address bar and press Enter. In a plain-text editor save `print("Ready")` as `hello.py` in that folder. In Notepad, use All files for the file type.',
-  'Run `py hello.py` on Windows or `python3 hello.py` on Linux and macOS. To try the downloaded example, move `CyberCraft_Start.py` into this folder and run `py CyberCraft_Start.py` or `python3 CyberCraft_Start.py` with the same launcher.',
-  'For local notebooks, create an isolated environment in the same terminal. On Windows Command Prompt run `py -m venv .venv` and then `.venv\\Scripts\\activate.bat`. On Linux or macOS run `python3 -m venv .venv` and then `source .venv/bin/activate`.',
-  'With the environment active, enter `python -m pip install notebook`, then `jupyter notebook`. Leave the terminal open. Move `CyberCraft_Start.ipynb` into the CyberCraft folder. In the browser, select the file and run each code cell with Shift + Enter.',
-  'Save your notebook before closing. In the terminal press Ctrl + C and confirm shutdown if prompted. For later sessions, reopen this folder, activate the environment and run `jupyter notebook` again.'
- ],'The .py script prints Ready. The starter script and notebook both show a transmission delay of 120.0 microseconds.',external('https://www.python.org/downloads/','Download Python')+external('https://jupyter.org/install','Install Jupyter')+external('https://docs.jupyter.org/en/latest/running.html','Run a notebook'));
- return '<div class="cc-kit-guides">'+basics+kaggle+colab+local+'</div>'
-}
-
-const guideList=[['notebooks','Running a notebook'],['kaggle','Kaggle'],['colab','Google Colab'],['python','Local Python and Jupyter']];
-function starterFile(ipynb){
- const lines=['print("CyberCraft is ready")','packet_bytes = 1500\nlink_mbps = 100\ndelay_us = packet_bytes * 8 / link_mbps\nprint(f"Transmission delay: {delay_us:.1f} microseconds")'];
- const note=text=>({cell_type:'markdown',metadata:{},source:[text]});
- const code=text=>({cell_type:'code',execution_count:null,metadata:{},outputs:[],source:[text]});
- const book={cells:[note('# CyberCraft · First notebook\nRun the next cell. The output should be **CyberCraft is ready**.'),code(lines[0]),note('## Transmission delay\nA 1,500-byte packet has 12,000 bits. A 100 Mb/s link sends 100 bits per microsecond. Run the next cell to calculate the transmission time in microseconds. This simple model excludes framing overhead and other delays.'),code(lines[1]),note('Change `link_mbps` to 10 and rerun the calculation. The result changes from 120.0 to 1200.0 microseconds.')],metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'}},nbformat:4,nbformat_minor:4};
- const url=URL.createObjectURL(new Blob([ipynb?JSON.stringify(book,null,2):lines.join('\n')+'\n'],{type:ipynb?'application/x-ipynb+json':'text/plain'}));
- const a=document.createElement('a');a.href=url;a.download='CyberCraft_Start.'+(ipynb?'ipynb':'py');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
-}
-function kitRoute(i){return '#toolkit/'+(i+1)}
-function toolkitPage(){
- const guidesNav=guideList.map(([id,name])=>'<a href="#toolkit/'+id+'">'+esc(name)+'</a>').join('');
- const index=boardLabels.slice(0,published).map(([name],i)=>'<a style="'+zoneStyle(i)+'" href="'+kitRoute(i)+'"><b>'+num(i+1)+'</b>'+esc(name)+'</a>').join('');
- const sections=moduleToolkits.slice(0,published).map((kit,i)=>`<section class="kit-module" style="${zoneStyle(i)}" id="kit-${i+1}" tabindex="-1">
-  <div class="eyebrow">Module ${num(i+1)}</div><h2>${esc(courseName(i))}</h2>
-  ${toolkitHTML(i)}
-  <nav class="kit-jump"><a href="${courseURL(i)}">Theory ${arrow}</a><a href="${courseURL(i)}/practice">Hands-on Lab ${arrow}</a><a href="#toolkit">All tools ↑</a></nav>
- </section>`).join('');
- return heading('<a href="#roadmap">'+sym('map')+' Roadmap</a>')+`
- <div class="content kit-page">
- <div class="kit-mast"><div><h1>CyberCraft Toolkit</h1><p>Choose a module to see the tools you need, set them up and check that they work.</p></div>
- <label>Jump to a module<select id="kit-choose"><option value="">Select module</option>${boardLabels.slice(0,published).map(([name],i)=>'<option value="'+(i+1)+'">'+num(i+1)+' · '+esc(name)+'</option>').join('')}</select></label></div>
- <div class="kit-grid">
-  <nav class="kit-index" aria-label="Toolkit contents"><strong>Getting started</strong>${guidesNav}<strong>Module tools</strong>${index}</nav>
-  <div class="kit-body">
-   <section class="kit-starter"><div class="eyebrow">Optional practice files</div><h2>Run your first notebook</h2>
-   <p>Use the notebook in Kaggle, Google Colab or Jupyter. Choose the Python file to try the same example in a terminal. Both files use only Python 3.</p>
-   <div><button id="get-book">↓ Starter notebook (.ipynb)</button><button id="get-py">↓ Python script (.py)</button></div>
-   <p>The first cell prints <code>CyberCraft is ready</code>. The next calculates a transmission delay of 120.0 microseconds.</p></section>
-   <h2 class="kit-guide-title">Notebook and Python guides</h2>
-   ${typeof notebookGuidesHTML==='function'?notebookGuidesHTML():''}
-   ${sections}
-  </div>
- </div></div>${lower()}`
-}
-function bindToolkit(hash){
- const key=hash.split('/')[1]||'';
- const dest=guideList.some(([id])=>id===key)?by(key):by('kit-'+key);
- const picker=by('kit-choose');
- picker.value=Number(key)>0&&Number(key)<=published?key:'';
- picker.onchange=()=>{if(picker.value)location.hash='toolkit/'+picker.value};
- by('get-book').onclick=()=>starterFile(true);
- by('get-py').onclick=()=>starterFile(false);
- const links=all('.kit-index a',main);
- for(const link of links){
-  if(link.hash==='#'+hash)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')
- }
- if(dest){
-  if(dest.tagName==='DETAILS')dest.open=true;
-  dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});dest.scrollIntoView({block:'start',behavior:'instant'});
-  const current=links.find(a=>a.hash==='#'+hash),list=main.querySelector('.kit-index');
-  if(current&&list.scrollHeight>list.clientHeight)list.scrollTop=current.offsetTop-list.clientHeight*.42
- }
-}
-
 function sectionLayout(i,theory,lab){
- return '<nav class="parts"><a href="'+courseURL(i)+'">'+part(i,1)+'</a><a href="'+courseURL(i)+'/practice">'+part(i,2)+'</a><a href="'+kitRoute(i)+'">CyberCraft Toolkit ↗</a></nav>'+
+ return '<nav class="parts"><a href="'+courseURL(i)+'">'+part(i,1)+'</a><a href="'+courseURL(i)+'/practice">'+part(i,2)+'</a></nav>'+
  '<section class="theory"><h2 class="part-title">'+part(i,1)+'</h2>'+theory+'</section>'+
- '<section class="cg" id="practice"><h2 class="part-title">'+part(i,2)+'</h2><a class="kit-link" href="'+kitRoute(i)+'">Tools and setup for this module ↗</a>'+lab+'</section>'
+ '<section class="cg" id="practice"><h2 class="part-title">'+part(i,2)+'</h2>'+lab+'</section>'
 }
 function labPreview(i){
  if(i===0||i===2){const us=i===0?networkUnits:securityUnits,ls=i===0?networkLabs:securityLabs;return '<div class="cg-mini"><h3><a href="'+courseURL(i)+'/practice">'+part(i,2)+' →</a></h3><p>'+ls.length+' beginner labs · 8 units · No Python required</p><ol>'+us.map((u,j)=>'<li>'+esc(u[0][0])+' · '+ls.map((l,k)=>l.unit===j+1?'<a href="'+courseURL(i)+'/lab/'+(k+1)+'">Lab '+(k+1)+'</a>':'').filter(Boolean).join(' / ')+'</li>').join('')+'</ol></div>';}
@@ -3453,7 +3174,7 @@ function display(){
  document.documentElement.classList.toggle('cc-road-open',location.hash==='#roadmap');
  if(by('zoom').open)by('zoom').close();inkWatcher?.disconnect();stage=null;
  const hash=location.hash.slice(1),match=/^(\d{1,2}\.\d{1,2})\/(handout|notes|cheat|slides)(?:\/(\d+))?$/.exec(hash);
- const moduleRoute=/^(?:course|module|toolkit)\/(\d{1,2})(?:\/|$)/.exec(hash);
+ const moduleRoute=/^(?:course|module)\/(\d{1,2})(?:\/|$)/.exec(hash);
  const requested=Number(moduleRoute?.[1]||match?.[1]?.split('.')[0]);
  if(requested>published&&requested<=boardLabels.length){
   body.classList.remove('full','narrow','readingNow');
@@ -3463,7 +3184,7 @@ function display(){
   document.title='CyberCraft | '+courseName(requested-1)+' · Coming soon';
   window.scrollTo(0,0);motionState();return
  }
- const isKit=/^toolkit(?:\/|$)/.test(hash);
+
  const labMatch=/^module\/(1|3)\/lab\/(\d{1,2})$/.exec(hash);
  const course=labMatch?['',labMatch[1]]:/^(?:course|module)\/(\d{1,2})$/.exec(hash.replace(/^(module\/\d{1,2})\/practice$/, '$1'));
  let ptitle='Digital campus for cybersecurity';
@@ -3473,7 +3194,7 @@ function display(){
  if(!mode){
   body.classList.remove('full','narrow');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   if(hash==='roadmap'){ptitle='Roadmap';main.innerHTML=boardPage()}
-  else if(isKit){ptitle='CyberCraft Toolkit';if(!main.querySelector('.kit-page'))main.innerHTML=toolkitPage()}
+
   else if(course&&+course[1]>0&&+course[1]<=published){const i=+course[1]-1;ptitle=courseName(i);returnModule=i+1;main.innerHTML=courseHome(i)}
   else{returnModule=0;main.innerHTML=home();animateIntro();by('watch-promo').onclick=playPromo}
  }else{
@@ -3485,7 +3206,7 @@ function display(){
  }
  body.classList.toggle('readingNow',!!mode);
  window.scrollTo(0,0);motionState();if(course&&hash.endsWith("/practice"))by("practice")?.scrollIntoView();
- if(isKit)bindToolkit(hash);
+
  if(labMatch){
   const lab=by('nl-lab-'+Number(labMatch[2]));
   if(lab){lab.open=true;lab.scrollIntoView({block:'start',behavior:'instant'})}
