@@ -19,3 +19,68 @@ import{a as et}from"./chunks/chunk-35ABFQ5U.js";import"./chunks/chunk-NM6J3ND7.j
  document.body.prepend(topbar);
  const wheel=document.createElement("button");wheel.type="button";wheel.className="oth-wheel"+(ae?" partial":"");wheel.innerHTML='<img alt="" src="'+xe+'assets/mandala.svg">';wheel.setAttribute("aria-label","Pause mandala rotation");wheel.onclick=()=>{let paused=wheel.classList.toggle("paused");wheel.setAttribute("aria-label",paused?"Resume mandala rotation":"Pause mandala rotation")};if(ae){wheel.disabled=true;wheel.setAttribute("aria-hidden","true")}document.body.insertBefore(wheel,je);document.body.classList.add("oth-framed");
 }qt().then(async()=>{const ornament=document.querySelector(".oth-wheel:not(.partial)");if(ornament)document.querySelector(".house-find")?.append(ornament);if(ae!=="customize")try{let{startDesignRuntime:e}=await import("./chunks/runtime-VNDN3CR3.js");await e({root:je,base:xe,route:ae})}catch(e){console.warn("Appearance settings could not be loaded. The original design remains available.",e)}});
+
+// Use a single ink for section artwork, preserving white lettering and shading.
+if (ae !== "customize") setupLogoColor();
+
+function setupLogoColor() {
+  const key = "oth-logo-color";
+  const presets = {Turquoise:"#008c88", Blue:"#235bc1", Green:"#267342", Red:"#bf3039"};
+  let color = presets.Turquoise;
+  try {
+    const saved = localStorage.getItem(key);
+    if (/^#[0-9a-f]{6}$/i.test(saved)) color = saved.toLowerCase();
+  } catch {}
+
+  const layer = document.createElement("div");
+  layer.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="oth-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <style>
+    img[src*="assets/sections/"]{filter:url(#oth-ink) var(--logo-shadow,)}
+  </style>`;
+  document.body.append(layer);
+  const channels = layer.querySelectorAll("feComponentTransfer > *");
+  const bar = document.createElement("div");
+  bar.className = "logo-palette";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Logo color");
+  bar.innerHTML = `<span>Logo color</span>
+    ${Object.entries(presets).map(([name,hex]) =>
+      `<button type="button" aria-label="${name}" title="${name}" data-ink="${hex}" style="--ink-chip:${hex}"></button>`
+    ).join("")}
+    <label title="Custom color"><input type="color" aria-label="Custom logo color"></label>`;
+  const picker = bar.querySelector("input");
+  const buttons = bar.querySelectorAll("button");
+  function apply(hex) {
+    const rgb = hex.slice(1).match(/../g).map(pair => parseInt(pair,16)/255);
+    const pale = .213*rgb[0] + .715*rgb[1] + .072*rgb[2] > .69;
+    document.documentElement.style.setProperty("--logo-shadow", pale ? "drop-shadow(0 1px 1px #1119)" : " ");
+    bar.style.setProperty("--picked",hex);
+    document.documentElement.style.setProperty("--logo-color",hex);
+    channels.forEach((channel,i) => {
+      const c = rgb[i];
+      const contrast = pale ? 0 : 1;
+      channel.setAttribute("tableValues", [c,c,c+.28*(contrast-c),c+.6*(contrast-c),contrast].join(" "));
+    });
+    picker.value = hex;
+    buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.ink === hex));
+    bar.querySelector("label").classList.toggle("selected", !Object.values(presets).includes(hex));
+  }
+  function choose(hex) {
+    apply(hex);
+    try { localStorage.setItem(key,hex); } catch {}
+  }
+  buttons.forEach(button => button.onclick = () => choose(button.dataset.ink));
+  picker.oninput = () => choose(picker.value);
+  apply(color);
+  if (!ae) {
+    document.body.classList.add("has-logo-palette");
+    document.body.append(bar);
+  }
+}

@@ -156,3 +156,28 @@ html body.oth-framed #root :is(h1,h2,.serif){font-family:"LM Roman",Georgia,seri
 html body.oth-framed #root :is(.house-grid>a,.house-grid>a>span,.tool-card h3,.tool-heading h1,.app-card h3){font-family:"LM Sans",Arial,sans-serif!important;font-weight:400!important;font-size:1.4rem!important;line-height:1.14!important;letter-spacing:normal!important}
 html body.oth-framed #root .tool-heading h1{font-size:clamp(1.65rem,3vw,2.6rem)!important}
 html body.oth-framed #root .wordmark{font-family:"DM Sans",Arial,sans-serif!important}
+
+.has-logo-palette{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.logo-palette{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:40;
+  display:flex;align-items:center;padding:5px 8px 5px 16px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 4px 20px #161f2226;
+  font:600 14px system-ui,sans-serif;white-space:nowrap
+}
+.logo-palette span{margin-right:6px}
+.logo-palette :is(button,label){
+  position:relative;display:grid;place-items:center;width:clamp(36px,10vw,44px);height:44px;
+  margin:0;padding:0;background:none;border:0;border-radius:50%;cursor:pointer
+}
+.logo-palette :is(button,label)::before{
+  content:"";width:26px;height:26px;border-radius:50%;background:var(--ink-chip);
+  box-shadow:inset 0 0 0 1px #0002
+}
+.logo-palette label::before{background:conic-gradient(#d33851,#ffb642,#31a865,#009eac,#3962de,#ac4bcb,#d33851)}
+.logo-palette :is([aria-pressed=true],.selected)::before{outline:2px solid currentColor;outline-offset:3px}
+.logo-palette input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.logo-palette :is(button:focus-visible,label:focus-within){outline:2px dashed currentColor}
+@media print{.logo-palette{display:none}}
+.logo-palette label.selected::after{content:"";position:absolute;width:17px;height:17px;background:var(--picked);border:2px solid var(--paper);border-radius:50%;pointer-events:none}
+.oth-symbol :is(g,.brand-dot){fill:var(--logo-color,currentColor)!important}
+.oth-symbol{filter:var(--logo-shadow,none)}
