@@ -47,7 +47,7 @@ def file_info(pages, size):
     return ' · '.join(info)
 
 
-def shelf(site, teaching):
+def shelf(site, teaching, visibility=None):
     """Return all cards, unique PDF count and at most one featured card."""
     entries = [(None, pdf, url, *category_for(folder))
                for pdf, url, folder in pdf_uploads(site)]
@@ -64,19 +64,23 @@ def shelf(site, teaching):
     used = set()
     cards = {}
     home = ''
+    seen = set()
     for title, pdf, url, category, folder in entries:
         key = pdf_digest(pdf)
-        if key in cards:
+        if key in seen:
+            continue
+        seen.add(key)
+        details = describe(pdf, url, title)
+        if visibility and not visibility.list_item('Reading Room', key, details['title'], folder, url):
             continue
         preview = cache / (key[:20] + '.webp')
         used.add(preview)
         count = make_snippet(pdf, preview)
         thumbnail = preview.relative_to(site).as_posix() if preview.is_file() else None
-        details = describe(pdf, url, title)
         html = pdf_card(details, url, thumbnail, category=category, folder=folder, rank=ranks[pdf],
                         info=file_info(count, pdf.stat().st_size))
         cards[key] = (-ranks[pdf], details['title'].casefold(), url, html)
-        if pdf == featured:
+        if category == 'showcase' and not home:
             home = html
     # Retire only generated thumbnails whose source PDF is no longer listed.
     for old in cache.glob('*.webp'):

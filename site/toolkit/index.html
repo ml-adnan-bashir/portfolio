@@ -51,7 +51,12 @@ span{display:block;color:#394742}
 <noscript>Enable JavaScript to browse the directory.</noscript>
 </main>
 <script src="tools.js"></script>
+<script src="visibility.js"></script>
 <script>
+if(typeof hiddenTools !== 'undefined'){
+  const hidden=new Set(hiddenTools);
+  for(let i=tools.length-1;i>=0;i--)if(hidden.has(tools[i][1]))tools.splice(i,1);
+}
 const form=document.querySelector('form'), query=document.querySelector('#query'),
       category=document.querySelector('#category'), list=document.querySelector('ul');
 for(const group of [...new Set(tools.map(row=>row[3]))].sort()){

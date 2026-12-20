@@ -1,0 +1,1 @@
+Portfolio Manager writes one timestamped text file per approved change here. Files are applied in filename order. A v1 record uses a period followed by the concatenated ten-character IDs to hide, then a period and the IDs to show. Reversing a choice in the manager creates a new record. No source material is deleted. Direct links remain public.

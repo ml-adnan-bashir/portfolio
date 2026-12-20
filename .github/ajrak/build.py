@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
+from visibility import Visibility
 from handouts import CATEGORIES, shelf
 from pdf_cards import proper_names
 from research import research_papers
@@ -358,8 +359,8 @@ def app_collections(fragments, groups, card):
         )
 
 
-def add_study_shelf(site, teaching, fragments):
-    cards, count, featured = shelf(site, teaching)
+def add_study_shelf(site, teaching, fragments, visibility):
+    cards, count, featured = shelf(site, teaching, visibility)
     fragments['HANDOUT-TILE'] = tile('Reading Room', '#handouts', 'Cheat sheets, notes and books',
                                    'M3 5h6v22H3z M11 5h6v22h-6z M19 6l5-1 5 21-5 1z M3 10h6 M11 22h6 M21 11l4-1')
     fragments['HOME-HANDOUTS'] = (
@@ -419,7 +420,10 @@ def build(site):
     craft_url = quote(course['path']) if course else ''
     craft_tab = (f'<a class="cybercraft-tab" href="{craft_url}">{WORDMARK}</a>' if craft_url else '')
     shell = shell.replace('@@COURSE-TAB@@', craft_tab)
-    visible_entries = [e for e in visible_entries if e is not course]
+    visibility = Visibility(HERE.parent / 'rollouts')
+    visible_entries = [e for e in visible_entries if e is not course and
+                       visibility.list_item('Apps', e['path'], e['title'], e['course'].upper() or e['group'],
+                                            quote(e['path']), e['topics'] + ' ' + TITLES.get(e['path'], {}).get('alias',''))]
     ranks = upload_ranks(root, (site / e['path'] for e in visible_entries))
     for entry in visible_entries:
         entry['rank'] = ranks[site / entry['path']]
@@ -526,7 +530,8 @@ def build(site):
     if papers:
         shell = shell.replace('<div id="papers" class="research-pdfs">',
                               sort_control(publications=True) + '<div id="papers" class="research-pdfs">', 1)
-    add_study_shelf(site, teaching, fragments)
+    add_study_shelf(site, teaching, fragments, visibility)
+    visibility.write(site)
     fragments['THEME']=theme_css(theme)
     fragments['PAUSE']=str(bool(theme['mandala']['rotationPaused'])).lower()
     for k,v in fragments.items():shell=shell.replace('@@'+k+'@@',v)

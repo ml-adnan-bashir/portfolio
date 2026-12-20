@@ -125,6 +125,9 @@ jobs:
           # The default Pages build also reads master. Keep its thumbnails and header
           # in sync with the same index as the direct Pages artifact.
           published="$RUNNER_TEMP/portfolio-pages/site"
+          cp "$published/portfolio-resources.json" site/
+          cp "$published/toolkit/visibility.js" site/toolkit/
+          git add -- site/portfolio-resources.json site/toolkit/visibility.js
           cp "$published/index.html" "$published/portfolio-header.html" site/
           mkdir -p site/previews/handouts
           rsync -a --delete --include='*.webp' --exclude='*' "$published/previews/handouts/" site/previews/handouts/
