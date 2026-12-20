@@ -1,103 +1,121 @@
 {
   "lecture-apps/cs-260/CS260_Routing_Lab.html": {
     "id": "routing-algorithms",
-    "title": "IP Routing Algorithms Lab",
+    "title": "IP Routing Lab",
     "topics": "Dijkstra and Bellman–Ford",
     "course": "cs-260",
-    "heading": "Routing Lab"
+    "heading": "Routing Lab",
+    "alias": "IP Routing Algorithms Lab"
   },
   "lecture-apps/cs-260/CS260_Network_Plane_Explorer_Visualizer.html": {
     "id": "network-plane-explorer",
-    "title": "IP Data and Control Planes",
+    "title": "Network Planes",
     "topics": "OSPF, RIP, BGP and SDN",
-    "heading": "Network Plane Explorer"
+    "heading": "Network Plane Explorer",
+    "alias": "IP Data and Control Planes"
   },
   "lecture-apps/cs-260/CS260_Practice.html": {
     "id": "cs260-computer-networks-tutorial",
-    "title": "IP Routing and Data Link Practice",
-    "topics": "DNS, Ethernet, CRC and media access"
+    "title": "Networking Practice",
+    "topics": "DNS, Ethernet, CRC and media access",
+    "alias": "IP Routing and Data Link Practice"
   },
   "lecture-apps/cs-260/activity1.html": {
     "id": "packet-walkthrough",
-    "title": "TCP/IP Encapsulation Lab",
-    "topics": "DNS, HTTP and the five Internet layers"
+    "title": "Packet Encapsulation Lab",
+    "topics": "DNS, HTTP and the five Internet layers",
+    "alias": "TCP/IP Encapsulation Lab"
   },
   "lecture-apps/cs-260/activity2.html": {
     "id": "routing-policies",
-    "title": "IPv4 Subnet Routing and Packet Filtering",
+    "title": "Packet Filtering Lab",
     "topics": "ICMP, UDP and rule priority",
-    "heading": "Routing & policy lab"
+    "heading": "Routing & policy lab",
+    "alias": "IPv4 Subnet Routing and Packet Filtering"
   },
   "lecture-apps/cs-344/CS344_Week14.html": {
     "id": "cs344-week-14-from-one-dot-to-language",
-    "title": "Week 14 · From One Dot to Language",
-    "topics": "Interactive lecture · CNNs, RNNs, autoencoders and NLP"
+    "title": "Neural Network Fundamentals",
+    "topics": "Interactive lecture · CNNs, RNNs, autoencoders and NLP",
+    "alias": "Week 14 · From One Dot to Language"
   },
   "lecture-apps/cs-344/CS344_Last_Shuttle.html": {
     "id": "last-shuttle-text-autoencoder-cs344",
-    "title": "Week 14 · Last Shuttle",
-    "topics": "Text autoencoder game"
+    "title": "Text Autoencoder Game",
+    "topics": "Text autoencoder game",
+    "alias": "Week 14 · Last Shuttle"
   },
   "lecture-apps/cs-344/CS344_Robot_Lab.html": {
     "id": "cs344-how-a-robot-learns-to-turn",
-    "title": "Robot Steering with CNNs, RNNs and LSTMs",
+    "title": "Robot Steering Simulator",
     "topics": "Model training and prediction",
-    "course": "cs-344"
+    "course": "cs-344",
+    "alias": "Robot Steering with CNNs, RNNs and LSTMs"
   },
   "lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html": {
     "id": "neural-networks-tutorial",
-    "title": "Neural Networks and k-NN Tutorial",
-    "topics": "MLPs, CNNs, RNNs, LSTMs and autoencoders"
+    "title": "Neural Network Tutorial",
+    "topics": "MLPs, CNNs, RNNs, LSTMs and autoencoders",
+    "alias": "Neural Networks and k-NN Tutorial"
   },
   "lecture-apps/cs-344/activity1.html": {
     "id": "search-quiz",
-    "title": "A* Search and Heuristics Quiz",
+    "title": "A* Search Quiz",
     "topics": "Uniform-cost and greedy best-first search",
-    "heading": "Every choice has a cost."
+    "heading": "Every choice has a cost.",
+    "alias": "A* Search and Heuristics Quiz"
   },
   "lecture-apps/cs-344/CS344_Quiz.html": {
     "id": "sequence-models-quiz",
-    "title": "RNNs, Attention and Transformers Quiz",
+    "title": "Sequence Models Quiz",
     "topics": "Token embeddings and image captioning",
-    "heading": "The origin of spiders"
+    "heading": "The origin of spiders",
+    "alias": "RNNs, Attention and Transformers Quiz"
   },
   "lecture-apps/cy-752/activity1.html": {
     "id": "cloud-security-cases",
-    "title": "Cloud Security Controls Lab",
+    "title": "Cloud Controls Lab",
     "topics": "Shared responsibility, IAM and encryption",
-    "heading": "Make one cloud security decision at a time."
+    "heading": "Make one cloud security decision at a time.",
+    "alias": "Cloud Security Controls Lab"
   },
   "lecture-apps/cy-752/activity2.html": {
     "id": "cloud-security-quiz",
-    "title": "Cloud Threat Modeling and Incident Response Quiz",
+    "title": "Cloud Threat Quiz",
     "topics": "STRIDE, logging and recovery",
-    "heading": "Big cloud ideas.Little fast paws."
+    "heading": "Big cloud ideas.Little fast paws.",
+    "alias": "Cloud Threat Modeling and Incident Response Quiz"
   },
   "research-apps/olinear.html": {
     "id": "forecasting-lab",
-    "title": "OLinear Time-Series Forecasting",
-    "topics": "Orthogonal transforms and normalized mixing"
+    "title": "OLinear Forecasting",
+    "topics": "Orthogonal transforms and normalized mixing",
+    "alias": "OLinear Time-Series Forecasting"
   },
   "research-apps/segstream/index.html": {
     "id": "signal-segmentation",
-    "title": "Time-Series Change-Point Detection",
-    "topics": "28 boundary metrics and feature selection"
+    "title": "Change-Point Detector",
+    "topics": "28 boundary metrics and feature selection",
+    "alias": "Time-Series Change-Point Detection"
   },
   "apps/pcc26_11.html": {
     "id": "beacon-detection-workshop",
-    "title": "Random Forests for C2 Beacon Detection",
+    "title": "C2 Beacon Detection",
     "topics": "Pakistan Cybersecurity Challenge 2026",
-    "heading": "The Flagged & the Curious: Hunting Command-and-Control Beacons in the Random Forest"
+    "heading": "The Flagged & the Curious: Hunting Command-and-Control Beacons in the Random Forest",
+    "alias": "Random Forests for C2 Beacon Detection"
   },
   "apps/erm/index.html": {
     "id": "business-operations",
-    "title": "ERM · Enterprise Resource Management",
-    "topics": "HR, payroll, finance and approvals"
+    "title": "Resource Manager",
+    "topics": "HR, payroll, finance and approvals",
+    "alias": "ERM · Enterprise Resource Management"
   },
   "apps/CrowdLens.html": {
     "id": "crowd-evidence-review",
-    "title": "YOLOv8s Person Detection in Video",
-    "topics": "Review of precomputed detections"
+    "title": "Video Person Detection",
+    "topics": "Review of precomputed detections",
+    "alias": "YOLOv8s Person Detection in Video"
   },
   "apps/CloudLens.html": {
     "id": "footage-review",
@@ -106,110 +124,155 @@
   },
   "apps/net-simulator/index.html": {
     "id": "entrance-exam-simulator",
-    "title": "NUST Entry Test (NET) Simulator",
+    "title": "NET Exam Simulator",
     "topics": "Bashir Benchmark · Math, physics and English",
-    "heading": "NET Entrance Test Simulator"
+    "heading": "NET Entrance Test Simulator",
+    "alias": "NUST Entry Test (NET) Simulator"
   },
   "apps/cantt-events/index.html": {
     "id": "event-operations",
-    "title": "Event Hall Booking and Fleet Tracking",
-    "topics": "Reservations, vehicle status and reports"
+    "title": "Venue & Fleet",
+    "topics": "Hall bookings and vehicle tracking",
+    "alias": "Event Hall Booking and Fleet Tracking"
   },
   "apps/custom/phonecast.html": {
     "id": "gas-cylinder-orders",
-    "title": "11 kg LPG Cylinder Pricing and Orders",
-    "topics": "Minhaj Fon Gas · Order enquiries"
+    "title": "LPG Cylinder Orders",
+    "topics": "Minhaj Fon Gas · Order enquiries",
+    "alias": "11 kg LPG Cylinder Pricing and Orders"
   },
   "apps/custom/NCCPL-Report-App-mu2t1eal-iyyf.html": {
     "id": "nccpl-reports",
-    "title": "PSX Daily Market Report",
+    "title": "PSX Market Report",
     "topics": "NCCPL · KSE-100, share prices and market cap",
-    "heading": "NCCPL Reports"
+    "heading": "NCCPL Reports",
+    "alias": "PSX Daily Market Report"
   },
   "apps/tilt-scale/index.html": {
     "id": "phone-scale",
-    "title": "Phone Tilt and Mass Measurement",
-    "topics": "Gyroscope and beam balance calibration"
+    "title": "Phone Tilt Scale",
+    "topics": "Gyroscope and beam balance calibration",
+    "alias": "Phone Tilt and Mass Measurement"
   },
   "apps/raftar/index.html": {
     "id": "speed-test",
-    "title": "Internet Speed and Latency Test",
-    "topics": "Download and upload throughput"
+    "title": "Internet Speed Test",
+    "topics": "Download and upload throughput",
+    "alias": "Internet Speed and Latency Test"
   },
   "apps/zarb/index.html": {
     "id": "tempo-meter",
-    "title": "Tap Tempo and BPM Calculator",
-    "topics": "Average tempo and range"
+    "title": "Tap Tempo",
+    "topics": "Average tempo and range",
+    "alias": "Tap Tempo and BPM Calculator"
   },
   "apps/urdu-cloud/index.html": {
     "id": "urdu-word-cloud",
-    "title": "Urdu Word Cloud Generator",
-    "topics": "Urdu fonts and color palettes"
+    "title": "Urdu Word Clouds",
+    "topics": "Urdu fonts and color palettes",
+    "alias": "Urdu Word Cloud Generator"
   },
   "apps/project1.html": {
     "id": "workshop-materials",
-    "title": "Encrypted Workshop Materials",
+    "title": "Workshop Files",
     "topics": "AES-GCM password protection",
-    "heading": "Workshop room"
+    "heading": "Workshop room",
+    "alias": "Encrypted Workshop Materials"
   },
   "apps/NCSA/index.html": {
-    "title": "NCSA Website Prototypes",
-    "id": "repo-ncsa-index"
+    "title": "NCSA Website Gallery",
+    "id": "repo-ncsa-index",
+    "alias": "NCSA Website Prototypes"
   },
   "apps/snips/index.html": {
-    "title": "SNIPS by Shani",
-    "id": "repo-snips-index"
+    "title": "Snips Appointments",
+    "id": "repo-snips-index",
+    "alias": "SNIPS by Shani"
   },
   "apps/bashir-benchmark/index.html": {
-    "title": "Bashir Benchmark · NET",
-    "id": "repo-bashir-benchmark-index"
+    "title": "NET Benchmark",
+    "id": "repo-bashir-benchmark-index",
+    "alias": "Bashir Benchmark · NET"
   },
   "apps/bashir-benchmark/NET_Hardest_200_Verified_Test.html": {
-    "title": "NET · 200 Advanced MCQs",
-    "id": "repo-bashir-benchmark-net-hardest-200-verified-test"
+    "title": "Advanced NET Questions",
+    "id": "repo-bashir-benchmark-net-hardest-200-verified-test",
+    "alias": "NET · 200 Advanced MCQs"
   },
   "apps/fine_collection/index.html": {
-    "title": "Faculty Fine Management · Demo",
-    "id": "repo-fine-collection-index"
+    "title": "Faculty Fine Tracker",
+    "id": "repo-fine-collection-index",
+    "alias": "Faculty Fine Management · Demo"
   },
   "apps/blackbone/index.html": {
-    "title": "Black Bone · Exam Prep",
-    "id": "repo-blackbone-index"
+    "title": "Medical Exam Prep",
+    "id": "repo-blackbone-index",
+    "alias": "Black Bone · Exam Prep"
   },
   "apps/LAST/index.html": {
-    "title": "NUST NET · Full Practice Test",
-    "id": "repo-last-index"
+    "title": "NET Mock Exam",
+    "id": "repo-last-index",
+    "alias": "NUST NET · Full Practice Test"
   },
   "apps/non-necessarily/index.html": {
-    "title": "Khwa Makhwa · خواہ مخواہ",
-    "id": "repo-non-necessarily-index"
+    "title": "Khwa Makhwa Games",
+    "id": "repo-non-necessarily-index",
+    "alias": "Khwa Makhwa · خواہ مخواہ"
   },
   "apps/non-necessarily/crossword.html": {
-    "title": "Death by Chocolate · Crossword",
-    "id": "repo-non-necessarily-crossword"
+    "title": "Chocolate Crossword",
+    "id": "repo-non-necessarily-crossword",
+    "alias": "Death by Chocolate · Crossword"
   },
   "apps/non-necessarily/cloud.html": {
-    "title": "Death by Chocolate · Word Cloud",
-    "id": "repo-non-necessarily-cloud"
+    "title": "Chocolate Word Cloud",
+    "id": "repo-non-necessarily-cloud",
+    "alias": "Death by Chocolate · Word Cloud"
   },
   "apps/wg-edu/index.html": {
-    "title": "WG-Edu VPN · Desktop Download",
-    "id": "repo-wg-edu-index"
+    "title": "WG-Edu VPN",
+    "id": "repo-wg-edu-index",
+    "alias": "WG-Edu VPN · Desktop Download"
   },
   "apps/NCSA/ncsa.html": {
-    "title": "NCSA · Prototype 1",
-    "id": "repo-ncsa-ncsa"
+    "title": "NCSA Design 1",
+    "id": "repo-ncsa-ncsa",
+    "alias": "NCSA · Prototype 1"
   },
   "apps/NCSA/ncsa_2.html": {
-    "title": "NCSA · Prototype 2",
-    "id": "repo-ncsa-ncsa-2"
+    "title": "NCSA Design 2",
+    "id": "repo-ncsa-ncsa-2",
+    "alias": "NCSA · Prototype 2"
   },
   "apps/NCSA/ncsa_3.html": {
-    "title": "NCSA · Prototype 3",
-    "id": "repo-ncsa-ncsa-3"
+    "title": "NCSA Design 3",
+    "id": "repo-ncsa-ncsa-3",
+    "alias": "NCSA · Prototype 3"
   },
   "apps/NCSA/ncsa_4.html": {
-    "title": "NCSA · Prototype 4",
-    "id": "repo-ncsa-ncsa-4"
+    "title": "NCSA Design 4",
+    "id": "repo-ncsa-ncsa-4",
+    "alias": "NCSA · Prototype 4"
+  },
+  "lecture-apps/cy-752/Quiz-Three.html": {
+    "id": "quiz-three-cy-752",
+    "title": "Cloud Tools Quiz",
+    "alias": "Quiz Three · CY-752",
+    "course": "cy-752",
+    "topics": "Week 14 · Security software scenarios"
+  },
+  "lecture-apps/cy-752/CY752_Week14_Visual_Lab.html": {
+    "id": "cy752-cloud-security-in-practice",
+    "title": "Cloud Security Scenarios",
+    "alias": "CY752 · Cloud Security in Practice",
+    "course": "cy-752",
+    "topics": "Week 14 · Security tools and use cases"
+  },
+  "lecture-apps/cs-260/CS260_Week_14.html": {
+    "id": "cs260-week-14",
+    "title": "Packet Journey Simulator",
+    "alias": "CS260 Week 14",
+    "course": "cs-260",
+    "topics": "Wi-Fi, Ethernet and TCP"
   }
 }

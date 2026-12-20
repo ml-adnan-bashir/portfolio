@@ -52,7 +52,7 @@ CHECK = """
     const feature = document.querySelector('#home .course-feature');
     const oth = document.querySelector('header nav .on-house-tab');
     check(oth?.href.endsWith('/on-the-house/index.html') && oth.getBoundingClientRect().right <= innerWidth, 'On the House navigation');
-    check(oth.querySelector('img[alt="On the House"][src$="oth-nav.png"]') && !oth.textContent.trim(), 'Use logo-only On the House button');
+    check(oth.querySelector('img[alt="On the House"][src$="oth-symbol.svg"]') && !oth.textContent.trim(), 'Use logo-only On the House button');
     check(craft?.href.endsWith('/cybercraft/index.html') && craft.href === feature?.href, 'CyberCraft navigation');
     check(craft.querySelector('img[alt="CyberCraft"]') && craft.offsetWidth > 90, 'Missing CyberCraft wordmark');
     check(!all('#lecture-apps a,#apps a,#all-projects a').some(a => a.href.includes('cybercraft')), 'Duplicate course tile');
@@ -69,7 +69,7 @@ CHECK = """
     const sorts = all('.upload-sort');
     for (const sort of sorts) {
       const page = sort.closest('.page');
-      check(sort.value === 'newest', 'Unexpected default sort for ' + page.id);
+      check(sort.value === (['apps','research-apps','lecture-apps','misc-apps','all-projects'].includes(page.id) ? 'az' : 'newest'), 'Unexpected default sort for ' + page.id);
       for (const mode of ['newest', 'oldest', 'az', 'za', 'newest']) {
         sort.value = mode;
         sort.dispatchEvent(new Event('change'));

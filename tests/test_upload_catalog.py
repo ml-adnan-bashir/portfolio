@@ -87,8 +87,8 @@ class UploadCatalogTests(unittest.TestCase):
         self.assertIn('Bellman–Ford', apps[routing]['topics'])
         self.assertEqual(apps[robot]['course'], 'cs-344')
         titles = app_titles(apps.values())
-        self.assertEqual(titles[routing]['title'], 'CS-260 · IP Routing Algorithms Lab')
-        self.assertIn('CNNs', titles[robot]['title'])
+        self.assertEqual(titles[routing]['title'], 'CS-260 · IP Routing Lab')
+        self.assertIn('Robot Steering Simulator', titles[robot]['title'])
 
     def test_upload_with_generic_title(self):
         self.upload('site/lecture-apps/cs-260/activity99.html',

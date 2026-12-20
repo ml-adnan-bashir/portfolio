@@ -611,7 +611,7 @@ header .cybercraft-tab:focus-visible img{box-shadow:0 3px 0 var(--indigo)}
 header .craft-links{display:flex;align-items:center;gap:clamp(.6rem,1.4vw,1.4rem);flex:none}
 header .toolkit-tab{display:flex;align-items:center;width:clamp(11rem,15vw,13.5rem);min-height:42px;padding:0;border:0}
 header .toolkit-tab img{display:block;width:100%;height:auto}
-header .toolkit-tab:is(:hover,:focus-visible,[aria-current]) img{box-shadow:0 3px var(--indigo)}
+header .toolkit-tab:is(:hover,:focus-visible,[aria-current]){box-shadow:inset 0 -2px var(--indigo)}
 @media(max-width:1040px){header .craft-links{grid-column:2;grid-row:1;justify-self:end}}
 @media(max-width:720px){
  header.wrap .brand{grid-column:1/-1;grid-row:1;justify-self:center}
@@ -623,3 +623,11 @@ header .toolkit-tab:is(:hover,:focus-visible,[aria-current]) img{box-shadow:0 3p
  header.wrap{row-gap:0}
 }
 @media(max-width:565px){header .nav-pages .on-house-tab{grid-column:1/-1;justify-self:center}}
+
+header nav :is(.on-house-tab,.cybercraft-tab,.toolkit-tab),
+header nav :is(.on-house-tab,.cybercraft-tab,.toolkit-tab) img{background:transparent!important}
+header .craft-links{--mark:clamp(9.5rem,13vw,11.2rem)}
+header .craft-links .cybercraft-tab{width:var(--mark)}
+header .craft-links .toolkit-tab{width:calc(var(--mark) * 680 / 527)}
+@media(max-width:1040px){header .craft-links{--mark:clamp(8.4rem,23vw,10rem)}}
+@media(max-width:720px){header .craft-links{--mark:min(37vw,10rem)}}

@@ -277,7 +277,8 @@ def teaching_history():
     return ''.join(result)
 
 
-def sort_control(*, publications=False):
+def sort_control(*, publications=False, apps=False):
+    selected = ' selected' if apps else ''
     label = 'Sort papers by ' if publications else 'Sort by '
     newest = 'Latest publication' if publications else 'Newest first'
     oldest = 'Earliest publication' if publications else 'Oldest first'
@@ -285,12 +286,12 @@ def sort_control(*, publications=False):
             '<select class="upload-sort" autocomplete="off">'
             f'<option value="newest">{newest}</option>'
             f'<option value="oldest">{oldest}</option>'
-            '<option value="az">Title A–Z</option>'
+            f'<option value="az"{selected}>Title A–Z</option>'
             '<option value="za">Title Z–A</option></select></label>')
 
 
 def app_key(entry):
-    return (-entry['rank'], entry['title'].casefold(), entry['path'])
+    return (entry['title'].casefold(), entry['path'])
 
 
 def latest(apps):
@@ -330,7 +331,7 @@ def app_collections(fragments, groups, card):
     }
     tiles = []
     links = [(key, title) for key, title, _ in groups] + [('all-projects', 'All projects')]
-    for key, title, apps in sorted(groups, key=lambda g: (-latest(g[2]), g[1])):
+    for key, title, apps in sorted(groups, key=lambda g: g[1]):
         entry = tile(title, '#' + key, descriptions[key], artwork[key], rank=latest(apps),
                      oldest=min((e['rank'] for e in apps), default=0))
         number = f'{len(apps)} app' + ('s' if len(apps) != 1 else '')
@@ -340,7 +341,7 @@ def app_collections(fragments, groups, card):
     all_count = sum(len(apps) for _, _, apps in groups)
     fragments['APP-HUB'] = page(
         'apps', 'Portfolio', 'App Store', '',
-        sort_control() + '<div class="grid app-collections">' + ''.join(tiles) + '</div>'
+        sort_control(apps=True) + '<div class="grid app-collections">' + ''.join(tiles) + '</div>'
         f'<a class="browse-all" href="#all-projects">Browse all {all_count} apps <span aria-hidden="true">→</span></a>'
     )
     all_apps = sorted((app for _, _, apps in groups for app in apps), key=app_key)
@@ -352,7 +353,7 @@ def app_collections(fragments, groups, card):
         )
         fragments[current.upper()] = (
             f'<div class="collection-tools"><div class="collection-links" role="group" aria-label="App collections">{tabs}</div>'
-            + sort_control() + '</div>'
+            + sort_control(apps=True) + '</div>'
             + fragments[current.upper()]
         )
 
@@ -467,7 +468,8 @@ def build(site):
     def card(e):
         course = e['course'].upper() if COURSE.fullmatch(e['course']) else ''
         subtitle = ' · '.join(filter(None, [course, e['topics']]))
-        aliases = ' '.join([e['app_id'].replace('-', ' '), course.replace('-', '')]).strip()
+        aliases = ' '.join([e['app_id'].replace('-', ' '), course.replace('-', ''),
+                            TITLES.get(e['path'], {}).get('alias', '')]).strip()
         return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases,
                     rank=e['rank'])
     fragments = {'FEATURE-COURSE': featured_course(craft_url)}
@@ -482,7 +484,7 @@ def build(site):
             lines = file.read_text(errors='replace').strip().splitlines()
             if lines:
                 course_names[code] = lines[0]
-    ordered = sorted(courses, key=lambda c: (-latest(courses[c]), course_names[c].casefold()))
+    ordered = sorted(courses, key=lambda c: course_names[c].casefold())
     jumps = ''.join(f'<a href="#lecture-apps/{course_id(c)}">{escape(c.upper() if COURSE.fullmatch(c) else course_names[c])}</a>'
                     for c in ordered)
     blocks = ''.join(f'<div class="course-group"><h2 id="{course_id(c)}">{escape(course_names[c])}</h2>'
