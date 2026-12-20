@@ -31,6 +31,20 @@ strong:after{content:"";flex:none;width:12px;height:12px;background:linear-gradi
 span{display:block;color:#394742}
 @media(max-width:920px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){form{grid-template-columns:1fr auto;gap:.6rem}label:first-child{grid-column:1/-1}label{min-width:0}button{padding-inline:.75rem}select{padding-inline:.35rem}ul{display:block}.intro{gap:.6rem}.intro p{font-size:1.12rem}main{width:90%}}
+h2,summary{font:600 1.5rem/1.25 Georgia,serif;color:var(--green)}
+h2{margin:0 0 .5rem}
+#releases{padding:clamp(2rem,5vw,4rem) 0}
+#releases p{margin:0;color:#505d58}
+#releases article{padding:1.25rem 0;border-top:1px solid var(--line)}
+#releases h3{margin:.25rem 0;font:600 1.35rem Georgia,serif}
+#releases a{color:var(--green);text-underline-offset:4px}
+details{border-block:1px solid var(--green)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;padding:1.25rem 0;font-size:1.25rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--red);font:1.6rem system-ui}
+details[open] summary:after{content:"−"}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+details form{margin-top:0}
 </style>
 </head>
 <body>
@@ -38,17 +52,45 @@ span{display:block;color:#394742}
 <main>
 <div class="intro">
 <h1><img src="../ajrak/toolkit.svg?v=cc1" width="435" height="36" alt="CC Toolkit"></h1>
-<p>Cybersecurity tools and references</p>
+<p>Original tools by Adnan Bashir</p>
 </div>
-<form role="search">
-<label>Search tools<input type="search" placeholder="Try Windows, logs or encryption" id="query"></label>
+<section id="releases" aria-labelledby="release-heading">
+<h2 id="release-heading">CyberCraft releases</h2>
+<p id="pending">No tools have been released yet.</p>
+<script src="releases.js"></script>
+<script>
+for(const {name,version,description,url} of releases){
+  const article=document.createElement('article');
+  const heading=document.createElement('h3');
+  const link=document.createElement('a');
+  link.href=url;
+  link.textContent=name;
+  heading.append(link);
+  const info=document.createElement('p');
+  info.textContent=description;
+  if(version){
+    const label=document.createElement('small');
+    label.textContent='Version '+version;
+    article.append(label);
+  }
+  article.append(heading,info);
+  document.querySelector('#releases').append(article);
+  document.querySelector('#pending').hidden=true;
+}
+</script>
+</section>
+<details id="external">
+<summary>External tools and sources</summary>
+<form role="search" aria-label="External tools and sources">
+<label>Search external tools<input type="search" placeholder="Try Windows, logs or encryption" id="query"></label>
 <label>Category<select id="category"><option value="">All categories</option></select></label>
 <button type="reset">Reset</button>
 </form>
 <aside><output aria-live="polite"></output> <div>Links open external sites. Keep sensitive files and logs private.</div></aside>
-<ul aria-label="Tools in alphabetical order"></ul>
+<ul aria-label="External tools in alphabetical order"></ul>
 <p id="empty" hidden>No matches. Try another keyword or reset the filters.</p>
 <noscript>Enable JavaScript to browse the directory.</noscript>
+</details>
 </main>
 <script src="tools.js"></script>
 <script src="visibility.js"></script>
@@ -61,8 +103,14 @@ if(typeof toolLabels !== 'undefined'){
   for(const tool of tools)if(Object.hasOwn(toolLabels,tool[1]))tool[0]=toolLabels[tool[1]];
   tools.sort((a,b)=>a[0].localeCompare(b[0],'en'));
 }
-const form=document.querySelector('form'), query=document.querySelector('#query'),
-      category=document.querySelector('#category'), list=document.querySelector('ul');
+const directory=document.querySelector('#external');
+function openDirectory(){
+  if(location.hash==='#external')directory.open=true;
+}
+openDirectory();
+window.addEventListener('hashchange',openDirectory);
+const form=directory.querySelector('form'), query=document.querySelector('#query'),
+      category=document.querySelector('#category'), list=directory.querySelector('ul');
 for(const group of [...new Set(tools.map(row=>row[3]))].sort()){
   category.add(new Option(group,group));
 }
@@ -88,7 +136,7 @@ function filter(){
     li.hidden=(category.value && category.value!==group)||!words.every(w=>key.includes(w));
     if(!li.hidden)count++;
   }
-  document.querySelector('output').textContent=count+' of '+entries.length+' entries · A–Z';
+  directory.querySelector('output').textContent=count+' of '+entries.length+' entries · A–Z';
   document.querySelector('#empty').hidden=count!==0;
 }
 form.onsubmit=e=>e.preventDefault();
