@@ -43,11 +43,14 @@ def check(root):
         if not path.is_file() or path.is_symlink() or path.suffix.lower() not in {".html", ".htm"}:
             continue
         rel = path.relative_to(root).as_posix()
-        if rel in EXCLUDED or rel.startswith('site/on-the-house/'):
+        if rel in EXCLUDED:
             excluded += 1
             continue
         page = Page(ORIGIN + "/portfolio/" + rel)
-        page.feed(path.read_bytes().decode("latin-1"))
+        html = path.read_bytes().decode("latin-1")
+        if rel.startswith("site/on-the-house/") and "connect-src" in html and "https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site/collect" not in html:
+            missing.append(rel + " (collector blocked by CSP)")
+        page.feed(html)
         page.close()
         if page.redirect:
             redirects += 1

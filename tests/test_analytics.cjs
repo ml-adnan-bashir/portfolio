@@ -129,6 +129,15 @@ async function instance(href,section,options={}) {
   assert.deepEqual(app.calls.map(c=>c.source),['search','internal','internal','internal']);
   assert.equal(new Set(app.calls.map(c=>c.browser)).size,1);
   app.click('https://example.org/handout.pdf?private=1#private');
+  const house=await instance('https://ml-adnan-bashir.github.io/portfolio/site/on-the-house/index.html',null);
+  assert.equal(house.calls.length,1);
+  house.click('apps/image-room/');
+  assert.equal(house.calls.length,1);
+  const tool=await instance('https://ml-adnan-bashir.github.io/portfolio/site/on-the-house/apps/image-room/?q=private',null);
+  assert.equal(tool.calls.length,1);
+  assert.equal(tool.calls[0].target,'https://ml-adnan-bashir.github.io/portfolio/site/on-the-house/apps/image-room/');
+  tool.click('/portfolio/site/handouts/guide.pdf');
+  assert.equal(tool.calls[1].kind,'link');
   const outbound=app.calls.at(-1);
   assert.equal(outbound.kind,'link');
   assert.equal(outbound.target,'https://example.org/handout.pdf');

@@ -254,7 +254,7 @@
   if (status && !document.prerendering) refreshTotal();
   if (document.prerendering) document.addEventListener('prerenderingchange', opened, { once: true });
   else opened();
-  document.addEventListener('click', activated);
+  document.addEventListener('click', activated, true);
   document.addEventListener('auxclick', activated, true);
 })();
 
