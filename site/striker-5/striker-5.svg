@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Striker 5">
+<circle cx="32" cy="32" r="31" fill="#edc371"/>
+<circle cx="32" cy="32" r="27.5" fill="#041b15"/>
+<path d="M44 15H21L19 35H26C31 30 39 33 39 39C39 46 29 47 26 41L18 43C22 57 48 55 48 39C48 29 38 24 28 27L29 22H44Z" fill="#edc371"/>
+<path d="M10 28Q11 21 16 16" fill="none" stroke="#edc371" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

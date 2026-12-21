@@ -1,0 +1,48 @@
+for(let j=0;j<93;j++){
+ let s=document.createElement('i'),x=Math.random()*100,y=Math.random()*100
+ if(x>5&&x<50&&y>21&&y<81)continue
+ s.style.cssText='left:'+x+'%;top:'+y+'%;width:'+ (1+Math.random()*4)+'px;height:'+(2+Math.random()*10)+'px;transform:rotate('+Math.random()*180+'deg);opacity:'+(.2+Math.random()*.65)
+ sparks.append(s)
+}
+function tick(){
+ let n=Math.ceil((Date.parse('2027-01-01T00:00:00+05:00')-Date.now())/1000)
+ if(n<=0){until.textContent='HAPPY NEW YEAR';clock.textContent='2027';return}
+ clock.innerHTML=[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map((v,i)=>'<span>'+String(v).padStart(2,'0')+'<small>'+['DAYS','HOURS','MINS','SECS'][i]+'</small></span>').join('<b>:</b>')
+}
+tick();setInterval(tick,1000)
+const fresh=()=>({points:[0,0],wins:[0,0],active:0,run:0})
+let state=fresh(),historyList=[],names=['Player 1','Player 2']
+try{({state,historyList,names}=JSON.parse(localStorage.striker5))}catch{}
+function save(){try{localStorage.striker5=JSON.stringify({state,historyList,names})}catch{}}
+function backup(){historyList.push(structuredClone(state))}
+function change(kind,n){
+ backup()
+ if(kind==='pot'){state.points[state.active]+=n;state.run+=n}
+ else{state.active=1-state.active;state.run=0;if(kind==='foul')state.points[state.active]+=n}
+ draw()
+}
+function finish(){
+ let [a,b]=state.points
+ if(a===b)return alert('Scores are level. Play the deciding black before ending the frame.')
+ let winner=+(b>a)
+ if(!confirm('Award this frame to '+names[winner]+' and start the next one?'))return
+ backup();state.wins[winner]++;state.points=[0,0];state.run=0;state.active=(state.wins[0]+state.wins[1])%2;draw()
+}
+function resetMatch(){if(confirm('Clear points and frames for both players?')){backup();state=fresh();draw()}}
+function draw(){
+ players.replaceChildren()
+ names.forEach((name,i)=>{
+ let d=document.createElement('div')
+ d.className=state.active===i?'active':''
+ d.innerHTML='<input maxlength="22" aria-label="Player '+(i+1)+' name"><strong>'+state.points[i]+'</strong>Frames won · '+state.wins[i]
+ let input=d.firstChild;input.value=name;input.oninput=()=>{names[i]=input.value.trim()||'Player '+(i+1);save();statusText()}
+ players.append(d)
+ })
+ statusText();undo.disabled=!historyList.length;fouls.hidden=true;save()
+}
+function statusText(){turn.textContent=names[state.active]+' to play · Break '+state.run}
+;['#cf1525','#edbd1b','#178046','#93512c','#195dc3','#ee86a7','#111'].forEach((c,i)=>{
+ let b=document.createElement('button');b.textContent=i+1;b.style.backgroundColor=c;b.onclick=()=>change('pot',i+1);balls.append(b)
+ if(i>=3){let f=document.createElement('button');f.textContent='+'+(i+1);f.onclick=()=>change('foul',i+1);fouls.append(f)}
+})
+draw()
