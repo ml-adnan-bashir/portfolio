@@ -4,6 +4,8 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
+  /* Match the header and home page when a reading scale is applied. */
+  zoom: var(--portfolio-header-inverse-zoom, 1);
   grid-column: 1 / -1;
   flex: none;
   clear: both;

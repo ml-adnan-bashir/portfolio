@@ -320,7 +320,7 @@
   if (self !== top || document.getElementById('portfolio-credit')) return;
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = new URL('ajrak/footer.css', document.currentScript.src);
+  sheet.href = new URL('ajrak/footer.css?v=scale1', document.currentScript.src);
   document.head.append(sheet);
 
   const credit = document.createElement('div');
