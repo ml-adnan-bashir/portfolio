@@ -36,6 +36,8 @@ def grid(tiles):
 def tile(name, url, subtitle='', icon=GENERIC, keywords='', *, rank=None, oldest=None):
     art = '<svg class="tile-print" aria-hidden="true" viewBox="0 0 32 120" preserveAspectRatio="xMidYMid slice"><rect width="100%" height="100%" fill="url(#blockprint)"/></svg><svg class="surface-lines" aria-hidden="true" viewBox="0 0 180 110"><use href="#curve-2"/></svg>'
     glyph = '<svg class="app-icon" aria-hidden="true" viewBox="0 0 32 32"><path d="'+icon+'"/></svg>'
+    if url == 'striker-5/':
+        glyph = '<img class="app-icon" src="striker-5/striker-5.svg" alt="" width="46" height="46">'
     small = '<small>'+escape(subtitle)+'</small>' if subtitle else ''
     extra = f' data-keywords="{escape(keywords, quote=True)}"' if keywords else ''
     if rank is not None:
@@ -471,6 +473,14 @@ def build(site):
         app.write_bytes(AppCredits().format_html(raw))
     bygroup=defaultdict(list)
     for e in visible_entries:bygroup[e['group']].append(e)
+    # Link the standalone lounge without applying the portfolio band to its files.
+    lounge = 'striker-5/'
+    if (site / lounge / 'index.html').is_file() and not catalog_hidden('site/striker-5/index.html'):
+        bygroup['Apps'].append(dict(title='Striker 5 Snooker Lounge', path=lounge,
+                                    app_id='striker-5', course='', topics='Table bookings and scoreboard',
+                                    rank=latest(visible_entries) + 1))
+        bygroup['Apps'].sort(key=app_key)
+
     def card(e):
         course = e['course'].upper() if COURSE.fullmatch(e['course']) else ''
         subtitle = ' · '.join(filter(None, [course, e['topics']]))
