@@ -8,8 +8,10 @@ const format=options=>new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',.
 const date=format({day:'numeric',month:'short',year:'numeric'})
 const time=format({hour:'numeric',minute:'2-digit'})
 const label=t=>date(t)+' · '+time(t)
-const opening=()=>Date.parse(day.value+'T09:00:00+05:00')
-const firstDay=()=>['2027-01-01',iso(Date.now()-2*3600000)].sort().pop()
+const launch='2026-12-21'
+const quarters=()=>day.value===launch?16:68
+const opening=()=>Date.parse(day.value+(day.value===launch?'T22':'T09')+':00:00+05:00')
+const firstDay=()=>[launch,iso(Date.now()-2*3600000)].sort().pop()
 const wa=message=>'https://wa.me/923379070337?text='+encodeURIComponent(message)
 const plans=[
  {name:'1 game',slots:1,fee:150},
@@ -33,30 +35,19 @@ day.min=day.value=firstDay()
 function build(){
  buttons=[]
  schedule.replaceChildren()
- if(!day.value||!day.validity.valid){field('planDate').textContent='';return}
- const start=opening(), step=plan().slots
+ field('felt').hidden=!day.value||!day.validity.valid
+ if(field('felt').hidden){field('planDate').textContent='';field('guide').textContent='Choose a valid visit date.';return}
+ const start=opening(),step=plan().slots,count=quarters()
  schedule.dataset.step=step
- field('guide').textContent=(68/step)+' slots · '+(step*15)+' minutes each. Crossed-out slots have passed.' 
- field('planDate').textContent=date(start)+' · PKT'
- for(const periods of [[[0,12,'Morning'],[12,36,'Afternoon']],[[36,60,'Evening'],[60,68,'After midnight · '+date(start+60*quarter)]]]){
-  const column=document.createElement('div')
-  for(const [from,to,title] of periods){
-   const h=document.createElement('h4')
-   h.textContent=title
-   const grid=document.createElement('div')
-   grid.className='times'
-   for(let i=from;i<to;i+=step){
-    const b=document.createElement('button'),t=start+i*quarter
-    const end=t+step*quarter
-    b.type='button';b.dataset.index=i
-    b.textContent=step===1?time(t):time(t)+' – '+time(end)
-    b.setAttribute('aria-label',label(t)+' to '+(iso(t)===iso(end)?time(end):label(end)))
-    b.addEventListener('click',()=>{chosen=i;render()})
-    buttons.push(b);grid.append(b)
-   }
-   column.append(h,grid)
-  }
-  schedule.append(column)
+ field('guide').textContent=(count/step)+' slots · '+(step*15)+' minutes each. Times after midnight fall on '+date(start+count*quarter)+'.'
+ field('planDate').textContent=date(start)+' · '+time(start)+' – 2:00 AM PKT'
+ for(let i=0;i<count;i+=step){
+  const b=document.createElement('button'),t=start+i*quarter,end=t+step*quarter
+  b.type='button';b.dataset.index=i
+  b.textContent=step===1?time(t):time(t)+' – '+time(end)
+  b.setAttribute('aria-label',label(t)+' to '+(iso(t)===iso(end)?time(end):label(end)))
+  b.addEventListener('click',()=>{chosen=i;render()})
+  buttons.push(b);schedule.append(b)
  }
 }
 function details(){
@@ -85,7 +76,7 @@ function message(kind){
 }
 function render(){
  const now=Date.now(),start=opening(),slots=plan().slots
- const valid=i=>i>=0&&i+slots<=68&&start+i*quarter>now
+ const valid=i=>Number.isInteger(i)&&i>=0&&i%slots===0&&i+slots<=quarters()&&start+i*quarter>now
  if(!buttons.length||!valid(chosen))chosen=null
  buttons.forEach(b=>{
   const i=Number(b.dataset.index)

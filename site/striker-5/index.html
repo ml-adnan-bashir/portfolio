@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="striker-5.svg?v=2" type="image/svg+xml"><title>Striker 5 Snooker Lounge | Rawalpindi</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="board" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="16" rx="2"/><path d="M6 3v4m12-4v4m-6-2v16m-6-9 1-1v5m9-5h3l-2 5"/></symbol>
@@ -16,7 +16,7 @@
 <section id="opening"><div><div class="label">NEW YEAR’S SOFT OPENING</div><h2>1 January 2027</h2></div>
 <div><div class="label" id="until">COUNTDOWN TO 2027</div><div id="clock"></div></div></section>
 <section id="booking">
-<div class="label">DAILY · 9 AM – 2 AM · PAKISTAN TIME</div>
+<div class="label">SNOOKER · TABLES 1–6 · PAKISTAN TIME</div>
 <h2>Request a snooker table</h2>
 <p>Choose your date, table and session, then tap a time slot. <a class="jump" href="#payment">Already agreed a time? View payment QR</a>. The lounge confirms availability on WhatsApp.</p>
 <form id="requestForm">
@@ -27,7 +27,13 @@
 <fieldset><legend>Session</legend><div id="packages"></div></fieldset>
 <div class="planHead"><h3>Choose a time slot</h3><span id="planDate"></span></div>
 <p id="guide">Select your session to see matching times.</p>
-<div id="schedule"></div>
+<div id="felt">
+<div class="cue left" aria-hidden="true"></div><div class="cue right" aria-hidden="true"></div>
+<div class="rail">
+<div class="holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="kit" aria-hidden="true"><span class="chalk"></span><span class="rack"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span><span class="chalk"></span></div>
+<div id="schedule" role="group" aria-label="Session times in Pakistan" aria-describedby="guide"></div>
+</div></div>
 <div class="checkout">
 <div id="summary" aria-live="polite"></div>
 <button class="btn primary" type="submit" disabled>Request on WhatsApp</button>
@@ -51,14 +57,15 @@
 <div><div class="label">GROUND FLOOR &amp; FIRST FLOOR</div><h2 id="table-heading">Across two floors</h2><p>The larger table is excluded from reservations.</p></div>
 <ul><li><strong>6</strong>Snooker tables</li><li><strong>1</strong>Pool table</li><li><strong>1</strong>Small snooker table</li></ul>
 </section>
-<section id="location"><div><div class="label">RAWALPINDI</div><h2>Find Striker 5</h2><p>Daily · 9 AM – 2 AM</p><p><a href="tel:+923379070337">Call 0337 907 0337</a></p><p>Kiani Road &amp; Abid Majeed Road, Rawalpindi</p><a href="https://maps.app.goo.gl/US2ocToJzWqoPob3A" target="_blank" rel="noopener" class="btn map primary"><svg><use href="#pin"/></svg>Open in Google Maps</a></div>
-<div><h2>First frame of the year</h2><p>Bring a friend for our New Year’s Day soft opening. Pick who breaks first and keep score on your phone.</p><button onclick="score.showModal()"><svg><use href="#board"/></svg>Open scoreboard</button></div></section>
+<section id="location"><div><div class="label">RAWALPINDI</div><h2>Find Striker 5</h2><p>Use the entrance on the left at street level. Look for the Snooker Lounge sign above it.</p><p>Regular hours · 9 AM – 2 AM</p><p><a href="tel:+923379070337">Call 0337 907 0337</a></p><p>Kiani Road &amp; Abid Majeed Road, Rawalpindi</p><a href="https://maps.app.goo.gl/US2ocToJzWqoPob3A" target="_blank" rel="noopener" class="btn map primary"><svg><use href="#pin"/></svg>Open in Google Maps</a></div>
+<div class="venue"><figure><a href="entrance.webp" target="_blank" rel="noopener"><img src="entrance.webp" loading="lazy" width="470" height="500" alt="Ground-floor entrance on the left with motorcycles parked outside"></a><figcaption>Ground-floor entrance</figcaption></figure>
+<figure><a href="upstairs.webp" target="_blank" rel="noopener"><img src="upstairs.webp" loading="lazy" width="708" height="598" alt="Snooker Lounge sign beneath the green-lit first-floor windows"></a><figcaption>First-floor lounge</figcaption></figure></div></section>
 </main>
-<footer>© Striker 5 Snooker Lounge · Table photo by <a href="https://commons.wikimedia.org/wiki/File:Snooker_triangle_with_15_red_balls_(51221745512).jpg">Snooker Spot</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped and shown in monochrome</footer>
+<footer>© Striker 5 Snooker Lounge · Table photo by <a href="https://commons.wikimedia.org/wiki/File:Snooker_triangle_with_15_red_balls_(51221745512).jpg">Snooker Spot</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped and colour adjusted</footer>
 <dialog id="score"><button class="close" onclick="score.close()" aria-label="Close">×</button><div class="label">STRIKER 5</div><h2>Scoreboard</h2>
 <div id="players"></div><p id="turn" aria-live="polite"></p><div id="balls"></div>
 <div class="row"><button onclick="change('pass')">End turn</button><button onclick="fouls.hidden=!fouls.hidden">Foul</button><button id="undo" onclick="state=historyList.pop();draw()">Undo</button></div>
 <div id="fouls" hidden><p>Points to opponent</p></div>
 <div class="row"><button onclick="finish()">End frame</button><button onclick="resetMatch()">Reset match</button></div></dialog>
-<script src="booking.js?v=6"></script><script src="app.js?v=4"></script></html>
+<script src="booking.js?v=7"></script><script src="app.js?v=4"></script></html>
 <script defer data-standalone src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
