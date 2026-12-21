@@ -73,11 +73,12 @@ function showTickets(){
   ticket.className='ticket'
   title.textContent='Booked · Table '+r.board+' · '+r.ref
   const sessionInfo=plans[r.plan].name+' · '+(r.end-r.start)/60000+' min · '+r.players+(r.players===1?' player':' players')
-  line.textContent=display(r)+'\n'+sessionInfo+'\nRs '+r.fee+' · Pay at the lounge'
+  line.textContent=display(r)+'\n'+sessionInfo+'\nRs '+r.fee
   link.textContent='Message the lounge ↗'
   link.href=wa(['*Striker 5 Snooker Lounge*','Booking '+r.ref,'','*Table:* '+r.board,'*When:* '+display(r),'*Session:* '+sessionInfo,'*Total:* Rs '+r.fee].join('\n'))
   link.target='_blank';link.rel='noopener'
-  info.append(title,line);ticket.append(info,link);tickets.append(ticket)
+  const pay=document.createElement('a');pay.href='#payment';pay.textContent='View Easypaisa QR ↓'
+  info.append(title,line,pay);ticket.append(info,link);tickets.append(ticket)
  })
 }
 function render(){
