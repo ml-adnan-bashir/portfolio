@@ -17,7 +17,7 @@ const plans=[
  {name:'1 game',slots:1,fee:150},
  {name:'2 games',slots:2,fee:300},
  {name:'4 games',slots:4,fee:600},
- {name:'4-player game',slots:1,fee:400,group:true}
+ {name:'4-player game',slots:2,fee:400,group:true}
 ]
 let chosen=null,buttons=[],lastPlayers=party.value
 const plan=()=>plans[form.elements.session.value]
