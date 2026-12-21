@@ -119,13 +119,12 @@ dialog{background:#08241d;border:1px solid #edc37188;border-radius:18px;color:wh
 #gallery{padding:56px var(--pad);border-block:1px solid #edc37144;background:#072019}
 .gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}
 .gallery-heading a{color:#edc371;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.photos{display:grid;grid-template-columns:64fr 27fr;gap:22px}
+.photos{max-width:1271px;margin:auto}
 .photos figure{margin:0;min-width:0}
 .photos img{display:block;width:100%;height:auto;border-radius:12px;outline:1px solid #edc37155}
-.photos figcaption{margin-top:12px;color:#ebd4a5;font-size:16px}
 .photos a{display:block;cursor:zoom-in}
 @media(max-width:1060px){nav{gap:1.5vw}}
-@media(max-width:720px){.photos{grid-template-columns:1fr;gap:24px}#gallery{padding-block:36px}.photos figure:last-child{width:min(100%,360px);margin:auto}.photos figcaption{text-align:center}}
+@media(max-width:720px){#gallery{padding-block:36px}}
 #owners{display:flex;align-items:center;justify-content:center;gap:32px;padding:52px var(--pad);background:#09251e;border-top:1px solid #edc37155}
 #owners h2{margin:0;font:700 14px Arial}
 #owners h3{margin:10px 0;font:clamp(29px,3.3vw,54px)/1.1 bold}
