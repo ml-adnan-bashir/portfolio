@@ -18,6 +18,7 @@ from upload_order import upload_ranks
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent.parent / 'scripts'))
+from portfolio_assets import version_tracker
 from portfolio_layout import write_legacy_redirects, validate_release, catalog_hidden
 TITLES = json.loads((HERE / 'titles.json').read_text())
 ICONS = json.loads((HERE / 'icons.json').read_text())
@@ -569,6 +570,16 @@ def build(site):
     # from the public artifact; the owner's visual editor is hosted separately.
     for admin_page in site.glob('index-builder*.html'):
         admin_page.unlink()
+    # On the House is copied again after this step and versioned with its manifest.
+    version = version_tracker(site)
+    for page in site.rglob('*'):
+        if (page.suffix.lower() not in {'.htm', '.html'} or page.is_symlink()
+                or page.relative_to(site).parts[0] == 'on-the-house' or not page.is_file()):
+            continue
+        original = page.read_bytes()
+        updated = version(original)
+        if updated != original:
+            page.write_bytes(updated)
     write_legacy_redirects(site.parent)
     validate_release(site.parent, [e['path'] for e in visible_entries])
     print('Published catalog:',len(visible_entries),'unique visible apps in',len(courses),'lecture groups; retained',len(entries)-len(visible_entries),'unlisted compatibility routes')

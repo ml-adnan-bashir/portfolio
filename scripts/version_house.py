@@ -1,5 +1,7 @@
 from pathlib import Path
 import json, hashlib, re
+from portfolio_assets import version_tracker
+version = version_tracker(Path("site"))
 root=Path("site/on-the-house")
 manifest=root/"assets/export-manifest.json"
 data=json.loads(manifest.read_text())
@@ -22,7 +24,7 @@ for path in sorted(root.rglob("*")):
         content,n=re.subn(r'</body\s*>',script+'</body>',content,count=1,flags=re.I)
         if not n:
             content+=script
-    path.write_text(content)
+    path.write_bytes(version(content.encode()))
     item=entries.get(path.relative_to(root).as_posix())
     if item is not None:
         item.update(bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
