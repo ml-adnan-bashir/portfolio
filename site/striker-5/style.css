@@ -19,25 +19,43 @@ dialog{background:#181818;border:1px solid #ffffff88;border-radius:18px;color:wh
 @media(max-width:1050px){#tables{flex-direction:column;text-align:center}#tables li{flex:1;padding:0 3vw}#tables ul{width:min(100%,650px)}}
 @media(max-width:520px){#tables{padding-block:42px}#tables li{font-size:15px;padding:0 1.5vw}#tables strong{font-size:44px}}
 @media(max-width:680px){.logo img{width:36px;height:36px}}
-#booking{background:#0b0b0b;display:grid;grid-template-columns:1fr 1.1fr;gap:7vw;padding:72px var(--pad);border-bottom:1px solid #fff3}
-.details p,#summary,.help{color:#ccc;line-height:1.55}
-.details dl{margin:22px 0}
-.details dl div{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding:12px 0;gap:10px}
-dd{font-weight:700;margin:0}.number{font-weight:bold;font-size:18px}.receipt{text-decoration:underline;text-underline-offset:4px;font-size:15px}
-#requestForm{min-width:0;align-self:center;padding:clamp(18px,2.5vw,40px);border:1px solid #444;border-radius:18px;background:#161616;color-scheme:dark}
-fieldset{padding:0;border:none;margin:0;min-width:0}legend,.pair label{font-weight:600;font-size:15px}legend{padding:0;margin-bottom:12px}
-#choices{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-#choices label{position:relative;cursor:pointer}
-#choices input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
-#choices span{display:grid;place-items:center;height:46px;border:1px solid #555;border-radius:8px;font:bold 18px Arial}
-#choices input:checked+span{background:white;color:black}
-#choices input:focus-visible+span{outline:2px solid white;outline-offset:3px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.pair label{min-width:0}.pair select,.pair input{display:block;text-align:left;color:white;background:#090909;width:100%;min-width:0;border:1px solid #555;border-radius:8px;font:16px Arial;margin-top:9px;padding:0 10px;height:48px}
-#summary{margin:26px 0 20px;padding-top:16px;border-top:1px solid #414141;white-space:pre-line;font-variant-numeric:tabular-nums}
-#summary:first-line{font-weight:700;color:white}
-#requestForm button{width:100%}.help{font-size:14px;text-align:center;margin:12px auto 0}
 #balls button{text-shadow:none}
 @media(max-width:950px){#booking{grid-template-columns:1fr;gap:22px;padding-block:48px}.details p{max-width:640px}}
 @media(max-width:480px){.pair{gap:10px}.pair input,.pair select{padding:0 4px;font-size:16px}#choices{gap:5px}.actions .btn{font-size:14px;padding:12px 9px}.actions svg{width:17px}}
 @media(max-width:380px){.pair{grid-template-columns:1fr}.actions .btn{font-size:13px}.actions svg{display:none}}
+#booking{background:#0e0e0e;padding:56px var(--pad);border-bottom:1px solid #333;color-scheme:dark}
+#booking p{color:#ccc;line-height:1.5;margin:12px 0 22px}
+#booking h3{margin:0;font:29px bold}
+.setup,.pair,#schedule,.payment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.setup{margin:26px 0 22px}
+.pair{grid-template-columns:1.6fr 1fr;gap:16px}
+#booking fieldset{min-width:0;padding:0;margin:0;border:0}
+#booking legend,.pair label{min-width:0;font-weight:bold;font-size:15px;padding:0}
+.pair input,.pair select,#choices span,#packages span,#schedule button{border:1px solid #555;border-radius:8px;color:white;background:#191919}
+.pair input,.pair select{display:block;width:100%;height:46px;padding:0 10px;margin-top:10px;text-align:left;font:16px Arial}
+#choices,#packages,.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+#choices{grid-template-columns:repeat(6,minmax(0,1fr))}
+#choices label,#packages label{position:relative}
+#choices input,#packages input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer;margin:0}
+#choices span{display:grid;place-items:center;font-size:18px;font-weight:bold;height:46px}
+#packages span{display:flex;flex-direction:column;padding:14px 16px;gap:5px;font-size:15px}
+#packages b{font-size:17px}#packages em{color:inherit;font:26px bold}
+#booking input:checked+span,#schedule button[aria-pressed=true]{background:white;color:black;border-color:white}
+#booking input:focus-visible+span,#schedule button:focus-visible{outline:2px solid white;outline-offset:3px}
+.planHead,.checkout{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.planHead{margin-top:28px}#planDate{font-weight:bold}
+#booking #guide{font-size:15px;margin:6px 0 14px}
+#schedule{gap:26px}
+#schedule h4{margin:16px 0 9px;color:#ddd;font-size:15px}
+#schedule button{padding:0 2px;min-height:42px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;scroll-margin-bottom:160px}
+#schedule button:disabled{opacity:1;color:#929292;text-decoration:line-through;cursor:default;border-color:#333}
+#schedule button.covered{background:#555;color:white;text-decoration:none;border-color:#999}
+#schedule button:enabled:hover,#booking input:hover+span{border-color:white}
+.checkout{position:sticky;bottom:0;padding:18px 0;background:#0e0e0e;border-top:1px solid #444;margin-top:24px;z-index:1}
+#summary{white-space:pre-line;line-height:1.6;color:#ddd}#summary:first-line{font-weight:bold;color:white}
+.checkout button:disabled{cursor:default;background:#888;color:#000;opacity:1}
+.payment{border-top:1px solid #444;padding-top:24px;align-items:center}
+.number{font-weight:bold;font-size:18px}.receipt{text-decoration:underline;text-underline-offset:4px;font-size:15px}
+@media(max-width:950px){#schedule{grid-template-columns:1fr;gap:0}.setup{gap:16px}.times{gap:7px}#packages span{padding:12px 10px}#packages b{font-size:16px}.checkout button{padding:14px}}
+@media(max-width:720px){#booking{padding-block:38px}.setup,.payment{grid-template-columns:1fr;gap:16px}#packages{grid-template-columns:repeat(2,minmax(0,1fr))}.checkout,.planHead{align-items:stretch;flex-direction:column;gap:6px}.checkout{padding:10px 0 calc(10px + env(safe-area-inset-bottom))}#summary{font-size:14px;line-height:1.45}.times{gap:5px}#schedule button{font-size:14px;min-height:44px}.pair input{min-width:0}#planDate{font-size:15px}}
+@media(max-width:380px){#schedule button{font-size:13px}#packages b{font-size:15px}}

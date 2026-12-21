@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="striker-5.svg?v=2" type="image/svg+xml"><title>Striker 5 Snooker Lounge | Rawalpindi</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="board" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="16" rx="2"/><path d="M6 3v4m12-4v4m-6-2v16m-6-9 1-1v5m9-5h3l-2 5"/></symbol>
@@ -16,20 +16,26 @@
 <section id="opening"><div><div class="label">NEW YEAR’S SOFT OPENING</div><h2>1 January 2027</h2></div>
 <div><div class="label" id="until">COUNTDOWN TO 2027</div><div id="clock"></div></div></section>
 <section id="booking">
-<div class="details"><div class="label">SNOOKER · TABLES 1–6</div>
-<h2>Request a table</h2>
-<p>Open daily from 9 AM to 2 AM. Sessions start every 30 minutes. Only the six regular snooker tables can be reserved.</p>
-<dl><div><dt>One game</dt><dd>Rs 150</dd></div><div><dt>One game · 4 players</dt><dd>Rs 400 total</dd></div><div><dt>One hour</dt><dd>Rs 600</dd></div></dl>
-<p>Advance payment is required. Wait for the lounge to confirm availability and send its Easypaisa QR on WhatsApp. Check that the account name is Striker 5 before paying. Reply with your receipt. Your booking is confirmed when the lounge verifies payment and replies.</p>
-<a class="number" href="https://wa.me/923379070337" target="_blank" rel="noopener">WhatsApp · 0337 907 0337</a><p><a class="receipt" href="https://wa.me/923379070337?text=Hi%20Striker%205%2C%20I%20have%20paid%20for%20my%20table.%20Please%20verify%20the%20attached%20Easypaisa%20receipt." target="_blank" rel="noopener">Already paid? Attach your receipt in WhatsApp</a></p></div>
+<div class="label">DAILY · 9 AM – 2 AM · PAKISTAN TIME</div>
+<h2>Request a snooker table</h2>
+<p>Choose your date, table and session, then tap a start time. The lounge confirms availability on WhatsApp.</p>
 <form id="requestForm">
-<fieldset><legend>Preferred snooker table</legend><div id="choices"></div></fieldset>
-<div class="pair"><label>Visit date<input id="day" type="date" required></label><label>Start time (PKT)<select id="startTime" required></select></label></div>
-<div class="pair"><label>Session<select id="sessionType"><option value="hour">One hour</option><option value="game">One game</option></select></label><label>Players<select id="party"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<div class="setup">
+<div class="pair"><label>Visit date<input id="day" type="date" required></label><label>Players<select id="party"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<fieldset><legend>Regular snooker table</legend><div id="choices"></div></fieldset>
+</div>
+<fieldset><legend>Session</legend><div id="packages"></div></fieldset>
+<div class="planHead"><h3>Choose a start time</h3><span id="planDate"></span></div>
+<p id="guide">Each time marks 15 minutes. Shaded times show the rest of your session. Crossed-out times have passed or run beyond closing.</p>
+<div id="schedule"></div>
+<div class="checkout">
 <div id="summary" aria-live="polite"></div>
-<button class="btn primary" type="submit">Continue to WhatsApp</button>
-<p class="help">After midnight, “+1 day” means the next calendar day. Tap Send in WhatsApp to request your time. The lounge will confirm availability.</p>
-</form></section>
+<button class="btn primary" type="submit" disabled>Continue to WhatsApp</button>
+</div>
+</form>
+<div class="payment"><div><h3>Advance payment</h3><p>Tap Send in WhatsApp. Once the lounge confirms the time and sends its Easypaisa QR, check the account name is Striker 5. Send your receipt in the same chat and wait for confirmation.</p></div>
+<div><a class="number" href="https://wa.me/923379070337" target="_blank" rel="noopener">WhatsApp · 0337 907 0337</a><p><a class="receipt" href="https://wa.me/923379070337" target="_blank" rel="noopener">Already paid? Attach your receipt in WhatsApp</a></p></div></div>
+</section>
 <section id="tables" aria-labelledby="table-heading">
 <div><div class="label">GROUND FLOOR &amp; FIRST FLOOR</div><h2 id="table-heading">Across two floors</h2><p>The larger table is excluded from reservations.</p></div>
 <ul><li><strong>6</strong>Snooker tables</li><li><strong>1</strong>Pool table</li><li><strong>1</strong>Small snooker table</li></ul>
@@ -43,5 +49,5 @@
 <div class="row"><button onclick="change('pass')">End turn</button><button onclick="fouls.hidden=!fouls.hidden">Foul</button><button id="undo" onclick="state=historyList.pop();draw()">Undo</button></div>
 <div id="fouls" hidden><p>Points to opponent</p></div>
 <div class="row"><button onclick="finish()">End frame</button><button onclick="resetMatch()">Reset match</button></div></dialog>
-<script src="booking.js"></script><script src="app.js?v=2"></script></html>
+<script src="booking.js?v=3"></script><script src="app.js?v=2"></script></html>
 <script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
