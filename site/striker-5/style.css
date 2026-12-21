@@ -126,3 +126,18 @@ dialog{background:#08241d;border:1px solid #edc37188;border-radius:18px;color:wh
 .photos a{display:block;cursor:zoom-in}
 @media(max-width:1060px){nav{gap:1.5vw}}
 @media(max-width:720px){.photos{grid-template-columns:1fr;gap:24px}#gallery{padding-block:36px}.photos figure:last-child{width:min(100%,360px);margin:auto}.photos figcaption{text-align:center}}
+#owners{display:flex;align-items:center;justify-content:center;gap:32px;padding:52px var(--pad);background:#09251e;border-top:1px solid #edc37155}
+#owners h2{margin:0;font:700 14px Arial}
+#owners h3{margin:10px 0;font:clamp(29px,3.3vw,54px)/1.1 bold}
+#owners p{margin:0;color:#d4e7df}
+#owners strong{display:inline;color:var(--g);font:700 17px Arial}
+header nav{gap:clamp(12px,1.9vw,38px)}
+@media(max-width:1150px){header{padding-inline:3vw}header nav{gap:12px;font-size:14px}}
+@media(max-width:900px){
+ header{height:auto;display:grid;grid-template-columns:1fr auto;padding:12px 4vw 0}
+ header nav{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-evenly;flex-wrap:wrap;gap:0 12px;padding:6px 0}
+ header nav a,header nav a:first-child{padding:9px 0;border:none;color:white}
+ header nav a:hover{color:var(--g)}
+ .hero{padding-top:166px}
+}
+@media(max-width:560px){#owners{flex-direction:column;text-align:center;gap:16px;padding:34px 5vw}#owners img{width:72px;height:72px}.hero{padding-top:165px}.photo{top:435px}.hero:after{background:linear-gradient(#03150f 435px,transparent 560px,#03150f18 650px,#03150f)}}
