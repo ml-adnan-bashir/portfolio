@@ -41,8 +41,8 @@ function draw(){
  statusText();undo.disabled=!historyList.length;fouls.hidden=true;save()
 }
 function statusText(){turn.textContent=names[state.active]+' to play · Break '+state.run}
-;['#cf1525','#edbd1b','#178046','#93512c','#195dc3','#ee86a7','#111'].forEach((c,i)=>{
- let b=document.createElement('button');b.textContent=i+1;b.style.backgroundColor=c;b.onclick=()=>change('pot',i+1);balls.append(b)
+;[1,2,3,4,5,6,7].forEach((c,i)=>{
+ let b=document.createElement('button');b.textContent=i+1;b.style.backgroundColor=['#444','#ddd','#555','#333','#666','#aaa','#000'][i];b.style.color=[1,5].includes(i)?'black':'white';b.title=['Red','Yellow','Green','Brown','Blue','Pink','Black'][i]+' · '+(i+1);b.onclick=()=>change('pot',i+1);balls.append(b)
  if(i>=3){let f=document.createElement('button');f.textContent='+'+(i+1);f.onclick=()=>change('foul',i+1);fouls.append(f)}
 })
 draw()
