@@ -206,10 +206,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .cred
 .ticket b{display:block;font-size:19px;color:#edc371}
 .ticket a{text-decoration:underline;text-underline-offset:4px}
 #booking .ticket p{margin:0;white-space:pre-line}
-.facade{margin:0;position:relative;container-type:inline-size;border-radius:10px;overflow:hidden}
+.facade{margin:0;position:relative;container-type:inline-size}
 .facade img{display:block;width:100%;height:auto}
-.facade figcaption{position:absolute;right:3.5%;bottom:4%;transform:rotate(-5deg);text-align:center;color:#30261e;font:400 4.9cqw/1.3 script,cursive;white-space:nowrap}
-.facade figcaption span{font:400 .85em/1 Arial,sans-serif;color:#d3192b}
+.facade figcaption{position:absolute;right:3.5%;bottom:4%;transform:rotate(-5deg);text-align:center;color:#fff5dc;text-shadow:0 1px 4px #000;font:400 4.9cqw/1.3 script,cursive;white-space:nowrap}
+.facade figcaption span{font:400 .85em/1 Arial,sans-serif;color:#ff3648}
 
 .break-art{position:absolute;left:63%;top:54%;width:min(61%,68svh,770px);height:auto;transform:translate(-50%,-50%)}
 @media(max-width:900px) and (min-width:681px){.break-art{left:68%;width:58%}}
@@ -244,3 +244,34 @@ header nav a:first-child,header nav a:hover,.gallery-heading a{color:var(--g)}
 #replayBreak{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;background:transparent;border:0;padding:0;touch-action:manipulation}
 #replayBreak:focus-visible{outline:2px solid var(--g);outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){#replayBreak{display:none}}
+
+/* A feathered silhouette follows the roof and entrance, leaving room for the signature. */
+.facade img{
+ --fadeX:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+ --fadeY:linear-gradient(transparent,#000 4%,#000 96%,transparent);
+ --cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 864 1152'%3E%3Cdefs%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='21'/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill='white' filter='url(%23soft)' d='M52 112L147 103 186 35 648 32 706 94 786 78 813 234 785 470 698 502 596 503 591 619 679 635 728 707 659 799 617 904 494 954 459 1095 359 1110 227 1081 82 1092 52 1032 62 824 38 679 66 483 41 314Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--cut) center/100% 100% no-repeat,var(--fadeX),var(--fadeY);
+ -webkit-mask-composite:source-in;
+ mask:var(--cut) center/100% 100% no-repeat,var(--fadeX),var(--fadeY);
+ mask-composite:intersect;
+}
+#owners{gap:clamp(28px,6vw,104px)}
+#owners .qrbox{flex:none;width:min(28vw,294px);margin:0;text-align:center;scroll-margin-top:28px}
+#owners .qrbox img{width:100%;height:auto;margin:12px 0 0}
+#owners .qrtools{padding:10px 0 0;flex-wrap:wrap;gap:4px 12px}
+#owners .qrtools a{padding:6px 0}
+#owners h2{display:flex;align-items:center;gap:12px}
+#owners h2 img{width:44px;height:44px}
+#owners h3{font-size:clamp(36px,4.75vw,82px)}
+@media(max-width:720px){
+ #owners{flex-direction:row;padding-inline:4vw;gap:4vw}
+ #owners .qrbox{width:37vw}
+ #owners .label{font-size:11px;letter-spacing:.1em}
+ #owners h2{justify-content:center;gap:6px}
+ #owners h2 img{width:30px;height:30px}
+ #owners .owner-names{width:51vw;text-align:center}
+ #owners h3{font-size:7.3vw;margin-top:9px}
+ #owners p,#owners strong,#owners .qrtools{font-size:13px}
+ #owners svg{width:75%}
+ #owners .qrtools{gap:2px 8px}
+}
