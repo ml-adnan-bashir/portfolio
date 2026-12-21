@@ -73,6 +73,7 @@ function render(){
  const d=details()
  submit.disabled=chosen===null
  summary.textContent=d.info+'\n'+(!buttons.length?'Choose a valid visit date':!buttons.some(b=>!b.disabled)?'No starts left for this session. Choose another date or duration.':d.when)
+ document.querySelector('.contact').href=wa('Hi Striker 5, I would like to change or cancel my booking.'+(chosen===null?' I will send my original table, date and time.':' '+d.info+' · '+d.when+' (Pakistan time).')+' Please confirm the change.')
  document.querySelector('.receipt').href=wa('Hi Striker 5, please verify my attached Easypaisa receipt'+(chosen===null?'':' for '+d.info+' · '+d.when+' (Pakistan time)')+'.')
 }
 function refresh(){
