@@ -62,3 +62,18 @@ dialog{background:#08241d;border:1px solid #edc37188;border-radius:18px;color:wh
 @media(max-width:380px){#schedule button{font-size:13px}#packages b{font-size:15px}}
 
 #booking .contact{display:inline-block;color:var(--g);text-decoration:underline;text-underline-offset:4px;margin-bottom:20px}.checkout button:enabled{background:#a81729;border-color:#e84754;color:white}.checkout button:enabled:hover{background:#c22836}
+#schedule[data-step="2"] .times,#schedule[data-step="4"] .times{grid-template-columns:repeat(2,minmax(0,1fr))}
+#schedule[data-step="4"] button{min-height:50px}
+#booking .jump,.qrtools a,.qrtools button{color:var(--g);text-decoration:underline;text-underline-offset:4px}
+#booking .payment{padding:38px 0;gap:5vw}
+#payment h3{font-size:40px;margin:6px 0 12px}
+.payee{border-left:3px solid var(--g);padding:6px 16px;line-height:1.5;color:#c7ddd4}
+.payee b{display:block;color:#fff;font-size:21px}
+#payment #amount{color:var(--g);font-weight:bold}
+.qrbox{width:min(100%,440px);margin:auto}.qrbox img{display:block;width:100%;height:auto;border-radius:12px}
+.qrtools{display:flex;justify-content:space-evenly;align-items:center;gap:10px;padding:18px 0}
+.qrtools button{border:0;background:none;padding:0;font-weight:400}.qrtools button[hidden]{display:none}
+.proof{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid #36574d;padding-top:26px}
+.proof p{max-width:560px}.proof .receipt{text-decoration:none;white-space:nowrap}.proof .contact{display:block;text-align:center;margin:16px 0 0}
+@media(max-width:720px){.proof{display:block}.proof .receipt{white-space:normal}#booking .payment{padding:30px 0 4px}}
+@media(max-width:400px){#schedule[data-step="2"] button,#schedule[data-step="4"] button{font-size:12px}}

@@ -34,7 +34,9 @@ function build(){
  buttons=[]
  schedule.replaceChildren()
  if(!day.value||!day.validity.valid){field('planDate').textContent='';return}
- const start=opening()
+ const start=opening(), step=plan().slots
+ schedule.dataset.step=step
+ field('guide').textContent=(68/step)+' slots · '+(step*15)+' minutes each. Crossed-out slots have passed.' 
  field('planDate').textContent=date(start)+' · PKT'
  for(const periods of [[[0,12,'Morning'],[12,36,'Afternoon']],[[36,60,'Evening'],[60,68,'After midnight · '+date(start+60*quarter)]]]){
   const column=document.createElement('div')
@@ -43,9 +45,12 @@ function build(){
    h.textContent=title
    const grid=document.createElement('div')
    grid.className='times'
-   for(let i=from;i<to;i++){
+   for(let i=from;i<to;i+=step){
     const b=document.createElement('button'),t=start+i*quarter
-    b.type='button';b.textContent=time(t);b.setAttribute('aria-label',label(t))
+    const end=t+step*quarter
+    b.type='button';b.dataset.index=i
+    b.textContent=step===1?time(t):time(t)+' – '+time(end)
+    b.setAttribute('aria-label',label(t)+' to '+(iso(t)===iso(end)?time(end):label(end)))
     b.addEventListener('click',()=>{chosen=i;render()})
     buttons.push(b);grid.append(b)
    }
@@ -65,13 +70,15 @@ function render(){
  const now=Date.now(),start=opening(),slots=plan().slots
  const valid=i=>i>=0&&i+slots<=68&&start+i*quarter>now
  if(!buttons.length||!valid(chosen))chosen=null
- buttons.forEach((b,i)=>{
+ buttons.forEach(b=>{
+  const i=Number(b.dataset.index)
   b.disabled=!valid(i)
   b.setAttribute('aria-pressed',String(i===chosen))
-  b.classList.toggle('covered',chosen!==null&&i>chosen&&i<chosen+slots)
+
  })
  const d=details()
  submit.disabled=chosen===null
+ field('amount').textContent=chosen===null?'Enter the amount agreed with the lounge.':'Selected total · Rs '+plan().fee+' — '+d.when+'. Pay only after the lounge confirms this slot.'
  summary.textContent=d.info+'\n'+(!buttons.length?'Choose a valid visit date':!buttons.some(b=>!b.disabled)?'No starts left for this session. Choose another date or duration.':d.when)
  document.querySelector('.contact').href=wa('Hi Striker 5, I would like to change or cancel my booking.'+(chosen===null?' I will send my original table, date and time.':' '+d.info+' · '+d.when+' (Pakistan time).')+' Please confirm the change.')
  document.querySelector('.receipt').href=wa('Hi Striker 5, please verify my attached Easypaisa receipt'+(chosen===null?'':' for '+d.info+' · '+d.when+' (Pakistan time)')+'.')
@@ -88,6 +95,8 @@ form.addEventListener('change',e=>{
   if(plan().group){lastPlayers=party.value;party.value='4'}
   else if(party.disabled)party.value=lastPlayers
   party.disabled=!!plan().group
+  if(chosen!==null&&chosen%plan().slots!==0)chosen=null
+  build()
  }
  render()
 })
@@ -95,9 +104,18 @@ form.addEventListener('submit',e=>{
  e.preventDefault();refresh()
  if(chosen===null)return
  const d=details()
- const message=['Hi Striker 5, is this table available?',d.info,d.when+' (Pakistan time)','Please confirm the slot and send your Easypaisa QR for advance payment.'].join('\n')
+ const message=['Hi Striker 5, is this table available?',d.info,d.when+' (Pakistan time)','Please confirm the table and amount before I pay through Easypaisa.'].join('\n')
  window.open(wa(message),'_blank','noopener,noreferrer')
 })
 build();render();setInterval(refresh,30000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 })()
+
+const qrShare=document.getElementById('shareQR')
+if(navigator.share){
+ qrShare.hidden=false
+ qrShare.onclick=async()=>{
+  try{await navigator.share({title:'Striker 5 · Easypaisa QR',url:new URL('easypaisa.webp',location.href).href})}
+  catch(e){if(e.name!=='AbortError')qrShare.hidden=true}
+ }
+}

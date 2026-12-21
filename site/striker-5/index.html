@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="striker-5.svg?v=2" type="image/svg+xml"><title>Striker 5 Snooker Lounge | Rawalpindi</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="board" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="16" rx="2"/><path d="M6 3v4m12-4v4m-6-2v16m-6-9 1-1v5m9-5h3l-2 5"/></symbol>
 <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></symbol>
 </svg>
 <header><a class="logo" href="#home"><img src="striker-5.svg?v=2" width="46" height="46" alt=""><span>STRIKER <em>5</em><small>SNOOKER LOUNGE</small></span></a>
-<nav><a href="#home">Home</a><a href="#booking">Bookings</a><a href="#tables">Tables</a><a href="#location">Location</a></nav>
+<nav><a href="#home">Home</a><a href="#booking">Bookings</a><a href="#payment">Payment</a><a href="#tables">Tables</a><a href="#location">Location</a></nav>
 <button onclick="score.showModal()"><svg><use href="#board"/></svg>Scoreboard</button></header>
 <main id="home"><section class="hero"><div class="photo"></div><div id="sparks"></div>
 <div class="intro"><div class="script">Happy New Year! </div>
@@ -18,23 +18,34 @@
 <section id="booking">
 <div class="label">DAILY · 9 AM – 2 AM · PAKISTAN TIME</div>
 <h2>Request a snooker table</h2>
-<p>Choose your date, table and session, then tap a start time. The lounge confirms availability on WhatsApp.</p>
+<p>Choose your date, table and session, then tap a time slot. <a class="jump" href="#payment">Already agreed a time? View payment QR</a>. The lounge confirms availability on WhatsApp.</p>
 <form id="requestForm">
 <div class="setup">
 <div class="pair"><label>Visit date<input id="day" type="date" required></label><label>Players<select id="party"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
 <fieldset><legend>Regular snooker table</legend><div id="choices"></div></fieldset>
 </div>
 <fieldset><legend>Session</legend><div id="packages"></div></fieldset>
-<div class="planHead"><h3>Choose a start time</h3><span id="planDate"></span></div>
-<p id="guide">Each time marks 15 minutes. Shaded times show the rest of your session. Crossed-out times have passed or run beyond closing.</p>
+<div class="planHead"><h3>Choose a time slot</h3><span id="planDate"></span></div>
+<p id="guide">Select your session to see matching times.</p>
 <div id="schedule"></div>
 <div class="checkout">
 <div id="summary" aria-live="polite"></div>
 <button class="btn primary" type="submit" disabled>Request on WhatsApp</button>
 </div>
 </form>
-<div class="payment"><div><h3>Advance payment</h3><p>Tap Send in WhatsApp. Once the lounge confirms the time and sends its Easypaisa QR, check the account name is Striker 5. Send your receipt in the same chat and wait for confirmation.</p></div>
-<div><a class="number" href="https://wa.me/923379070337" target="_blank" rel="noopener">WhatsApp · 0337 907 0337</a><p><a class="receipt" href="https://wa.me/923379070337" target="_blank" rel="noopener">Already paid? Attach your receipt in WhatsApp</a></p><a class="contact" href="https://wa.me/923379070337" target="_blank" rel="noopener">Change or cancel a booking</a></div></div>
+<div class="payment" id="payment">
+<div><div class="label">ADVANCE PAYMENT</div><h3>Pay with Easypaisa</h3>
+<p>Request your slot first. Tap Send in WhatsApp from your own account and wait for the lounge to confirm availability and the amount.</p>
+<div class="payee">Recipient<b>Muhammad Wahab Sadiq</b>Account ending in 2420</div>
+<p id="amount">Enter the amount agreed with the lounge.</p>
+<p>Scan the QR in Easypaisa and check the recipient before you pay. If the name differs, stop and contact us.</p>
+<p>Using one phone? Save the QR and use the scanner’s gallery option if available. Otherwise open the QR on another screen or ask us for another payment method.</p>
+<a class="number" href="https://wa.me/923379070337" target="_blank" rel="noopener">WhatsApp · 0337 907 0337</a></div>
+<div class="qrbox"><a href="easypaisa.webp" target="_blank" rel="noopener"><img src="easypaisa.webp" width="1080" height="1120" alt="Open the original Easypaisa QR for Muhammad Wahab Sadiq, account ending in 2420"></a>
+<div class="qrtools"><a href="easypaisa.webp" target="_blank" rel="noopener">Open QR</a><a href="easypaisa.webp" download="Striker-5-Easypaisa.webp">Save QR</a><button type="button" id="shareQR" hidden>Share QR</button></div>
+</div></div>
+<div class="proof"><div><h3>Already paid?</h3><p>Attach your receipt in WhatsApp and tap Send. The lounge checks the payment and confirms your booking in the chat.</p></div>
+<div><a class="receipt btn primary" href="https://wa.me/923379070337" target="_blank" rel="noopener">Send receipt on WhatsApp</a><a class="contact" href="https://wa.me/923379070337" target="_blank" rel="noopener">Change or cancel a booking</a></div></div>
 </section>
 <section id="tables" aria-labelledby="table-heading">
 <div><div class="label">GROUND FLOOR &amp; FIRST FLOOR</div><h2 id="table-heading">Across two floors</h2><p>The larger table is excluded from reservations.</p></div>
@@ -49,5 +60,5 @@
 <div class="row"><button onclick="change('pass')">End turn</button><button onclick="fouls.hidden=!fouls.hidden">Foul</button><button id="undo" onclick="state=historyList.pop();draw()">Undo</button></div>
 <div id="fouls" hidden><p>Points to opponent</p></div>
 <div class="row"><button onclick="finish()">End frame</button><button onclick="resetMatch()">Reset match</button></div></dialog>
-<script src="booking.js?v=4"></script><script src="app.js?v=4"></script></html>
+<script src="booking.js?v=5"></script><script src="app.js?v=4"></script></html>
 <script defer data-standalone src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
