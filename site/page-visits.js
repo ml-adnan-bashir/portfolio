@@ -313,3 +313,52 @@
   }, true);
   document.querySelectorAll(logos).forEach(clearMatte);
 })();
+
+/* The same signature accompanies standalone apps and the main portfolio.
+   Embedded navigation and embedded copies of tools leave it to the host. */
+(() => {
+  if (self !== top || document.getElementById('portfolio-credit')) return;
+  const credit = document.createElement('div');
+  credit.id = 'portfolio-credit';
+  credit.dir = 'ltr';
+  credit.style.cssText = 'font:14px/1.5 var(--type-body,system-ui),sans-serif;text-transform:none;letter-spacing:normal';
+  credit.innerHTML = 'Designed with <span role="img" aria-label="love" style="color:#e32636!important;font:1.18em/1 Arial,sans-serif">♥</span> by <strong>Adnan Bashir</strong>';
+
+  // CyberCraft rebuilds its footer on each route, including the roadmap.
+  const course = location.pathname.includes('/lecture-apps/cybercraft/') && document.querySelector('main#app');
+  if (course) {
+    function updateFooter() {
+      const slot = course.querySelector('footer.subfoot > span:first-child, footer.introFoot > .sign');
+      const readerEnd = course.querySelector('.readerEnd');
+      if (readerEnd && !credit.isConnected) {
+        credit.style.cssText += ';padding:6px;text-align:center;font-size:12px';
+        readerEnd.after(credit);
+      }
+      if (slot && !slot.dataset.signed && /designed.*adnan bashir/i.test(slot.textContent)) {
+        slot.dataset.signed = 'true';
+        slot.innerHTML = credit.innerHTML;
+      }
+    }
+    new MutationObserver(updateFooter).observe(course, {childList:true, subtree:true});
+    updateFooter();
+    return;
+  }
+  const existing = [...document.querySelectorAll('.credit')].filter(el =>
+    /^designed.*adnan bashir$/i.test(el.textContent.trim()));
+  if (existing.length) {
+    for (const el of existing) el.innerHTML = credit.innerHTML;
+    return;
+  }
+  const home = document.querySelector('body > footer .colophon');
+  if (home) {
+    home.after(credit);
+    return;
+  }
+  credit.style.cssText += ';box-sizing:border-box;text-align:center;grid-column:1/-1;flex:none;padding:14px 8px;clear:both';
+  const body = getComputedStyle(document.body);
+  if ((body.display.includes('flex') && body.flexDirection.startsWith('row')) ||
+      ['hidden','clip'].includes(body.overflowY) || ['hidden','clip'].includes(getComputedStyle(document.documentElement).overflowY)) {
+    credit.style.cssText += ';position:fixed;bottom:0;right:0;z-index:90;pointer-events:none;background:#faf8f0;color:#183b39;padding:3px 8px;font-size:12px';
+  }
+  document.body.append(credit);
+})();
