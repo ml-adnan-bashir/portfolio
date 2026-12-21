@@ -1,9 +1,13 @@
-for(let j=0;j<93;j++){
+function scatterGold(){
+ sparks.replaceChildren()
+ for(let j=0;j<93;j++){
  let s=document.createElement('i'),x=Math.random()*100,y=Math.random()*100
  if(x>5&&x<50&&y>21&&y<81)continue
  s.style.cssText='left:'+x+'%;top:'+y+'%;width:'+ (1+Math.random()*4)+'px;height:'+(2+Math.random()*10)+'px;transform:rotate('+Math.random()*180+'deg);opacity:'+(.2+Math.random()*.65)
  sparks.append(s)
 }
+}
+scatterGold()
 function tick(){
  let n=Math.ceil((Date.parse('2027-01-01T00:00:00+05:00')-Date.now())/1000)
  if(n<=0){until.textContent='HAPPY NEW YEAR';clock.textContent='2027';return}
@@ -100,20 +104,33 @@ window.addEventListener('hashchange',syncBoard)
 syncBoard()
 
 ;(()=>{
- const buttons=document.querySelectorAll('.themes button')
- const themes=['turquoise','black','white']
- function selectTheme(name){
-   const tone=themes.includes(name)?name:'turquoise'
-   document.documentElement.dataset.tone=tone
-   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tone===tone)))
+ const scene=document.querySelector('#breakScene')
+ const replay=document.querySelector('#replayBreak')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let frame
+ function roll(){
+   cancelAnimationFrame(frame)
+   const doc=scene.contentDocument
+   const svg=doc?.documentElement
+   if(!svg?.pauseAnimations)return
+   if(reduce.matches){svg.pauseAnimations();return}
+   // Reset both the CSS rack sequence and the SVG's projected number.
+   for(const animation of doc.getAnimations()){animation.currentTime=0;animation.play()}
+   svg.pauseAnimations()
+   svg.setCurrentTime(0)
+   const start=performance.now()
+   function spin(now){
+     const elapsed=Math.max(0,(now-start)/1000)
+     const u=Math.min(1,elapsed/2.5)
+     // Integrate 1 + 1.8(1-u)^2 revolutions/sec; hand off at exactly 1 rev/sec.
+     svg.setCurrentTime(elapsed+1.5*(1-(1-u)**3))
+     if(u<1)frame=requestAnimationFrame(spin)
+     else svg.unpauseAnimations()
+   }
+   frame=requestAnimationFrame(spin)
  }
- let saved
- try{saved=localStorage.getItem('s5-color')}catch{}
- selectTheme(new URLSearchParams(location.search).get('theme')||saved)
- buttons.forEach(b=>b.addEventListener('click',()=>{
-   selectTheme(b.dataset.tone)
-   try{localStorage.setItem('s5-color',b.dataset.tone)}catch{}
-   const url=new URL(location.href)
-   if(url.searchParams.has('theme')){url.searchParams.delete('theme');history.replaceState(history.state,'',url)}
- }))
+ scene.addEventListener('load',roll)
+ if(scene.contentDocument?.documentElement?.localName==='svg')roll()
+ replay.addEventListener('click',()=>{scatterGold();roll()})
+ reduce.addEventListener('change',roll)
 })()
