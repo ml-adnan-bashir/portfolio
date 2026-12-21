@@ -38,7 +38,7 @@ dialog{background:#08241d;border:1px solid #edc37188;border-radius:18px;color:wh
 #choices{grid-template-columns:repeat(6,minmax(0,1fr))}
 #choices label,#packages label{position:relative}
 #choices input,#packages input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer;margin:0}
-#choices span{display:grid;grid-template:1fr / minmax(0,1fr);place-items:center;font-size:18px;font-weight:bold;height:46px}
+#choices span{display:grid;place-items:center;font-size:18px;font-weight:bold;height:46px}
 #packages span{display:flex;flex-direction:column;padding:14px 16px;gap:5px;font-size:15px}
 #packages b{font-size:17px}#packages em{color:inherit;font:26px bold}
 #booking input:checked+span,#schedule button[aria-pressed=true]{background:var(--g);color:#071a12;border-color:var(--g)}
