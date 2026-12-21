@@ -196,3 +196,10 @@ html:has(#score[open]){overflow:hidden}
 @keyframes fiveBallRoll{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:no-preference){.logo img,#scoreTitle img,#owners img{animation:fiveBallRoll 1s linear infinite}}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .credit{margin-left:auto}
+#schedule button.taken:disabled{background:#491e21;color:#ffc5bd;border-color:#9a534e;text-decoration:none;opacity:1;height:auto;padding:6px 2px;flex-direction:column;gap:4px}
+#schedule .taken::after{content:"Booked";font:700 12px Arial}
+#notice{color:var(--g);line-height:1.5}
+.ticket{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:20px;background:#0d382c;border:1px solid #c79c55;border-radius:14px;margin:14px 0 24px;line-height:1.65}
+.ticket b{display:block;font-size:19px;color:#edc371}
+.ticket a{text-decoration:underline;text-underline-offset:4px}
+#booking .ticket p{margin:0;white-space:pre-line}
