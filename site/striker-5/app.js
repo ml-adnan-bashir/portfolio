@@ -46,3 +46,10 @@ function statusText(){turn.textContent=names[state.active]+' to play · Break '+
  if(i>=3){let f=document.createElement('button');f.textContent='+'+(i+1);f.onclick=()=>change('foul',i+1);fouls.append(f)}
 })
 draw()
+
+const venueClips = document.querySelectorAll('.venue video')
+for (const clip of venueClips) {
+  clip.addEventListener('play', () => {
+    for (const other of venueClips) if (other !== clip) other.pause()
+  })
+}

@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="striker-5.svg?v=2" type="image/svg+xml"><title>Striker 5 Snooker Lounge | Rawalpindi</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="board" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="16" rx="2"/><path d="M6 3v4m12-4v4m-6-2v16m-6-9 1-1v5m9-5h3l-2 5"/></symbol>
 <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></symbol>
 </svg>
 <header><a class="logo" href="#home"><img src="striker-5.svg?v=2" width="46" height="46" alt=""><span>STRIKER <em>5</em><small>SNOOKER LOUNGE</small></span></a>
-<nav><a href="#home">Home</a><a href="#booking">Bookings</a><a href="#payment">Payment</a><a href="#tables">Tables</a><a href="#location">Location</a></nav>
+<nav><a href="#home">Home</a><a href="#booking">Bookings</a><a href="#payment">Payment</a><a href="#tables">Tables</a><a href="#gallery">Gallery</a><a href="#location">Location</a></nav>
 <button onclick="score.showModal()"><svg><use href="#board"/></svg>Scoreboard</button></header>
 <main id="home"><section class="hero"><div class="photo"></div><div id="sparks"></div>
 <div class="intro"><div class="script">Happy New Year! </div>
@@ -57,6 +57,14 @@
 <div><div class="label">GROUND FLOOR &amp; FIRST FLOOR</div><h2 id="table-heading">Across two floors</h2><p>The larger table is excluded from reservations.</p></div>
 <ul><li><strong>6</strong>Snooker tables</li><li><strong>1</strong>Pool table</li><li><strong>1</strong>Small snooker table</li></ul>
 </section>
+<section id="gallery" aria-labelledby="gallery-title">
+<div class="label">INSIDE STRIKER 5</div>
+<div class="gallery-heading"><h2 id="gallery-title">Gallery</h2><a class="jump" href="https://wa.me/923379070337" target="_blank" rel="noopener">WhatsApp bookings · 0337 907 0337</a></div>
+<div class="photos">
+<figure><a href="gallery-lounge.webp" target="_blank" rel="noopener"><img loading="lazy" src="gallery-lounge.webp" width="1280" height="960" alt="Players and spectators around the green snooker tables at Striker 5"></a><figcaption>Inside the lounge</figcaption></figure>
+<figure><a href="gallery-entrance.webp" target="_blank" rel="noopener"><img loading="lazy" src="gallery-entrance.webp" width="864" height="1536" alt="The Every Shot Counts mural at the lounge entrance"></a><figcaption>Ground-floor entrance</figcaption></figure>
+</div>
+</section>
 <section id="location" aria-labelledby="find-heading">
 <div class="venue-info">
 <div><div class="label">RAWALPINDI</div><h2 id="find-heading">Find Striker 5</h2>
@@ -66,11 +74,11 @@
 </div>
 <div class="venue">
 <figure>
-<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Location, a zoom from Earth into Rawalpindi" src="location.mp4#t=0.1"><a href="location.mp4">Watch the location video</a></video>
+<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Location, a zoom from Earth into Rawalpindi" src="location.mp4?v=tabla#t=0.1"><a href="location.mp4">Watch the location video</a></video>
 <figcaption><h3>Location</h3><span>00:10</span></figcaption>
 </figure>
 <figure>
-<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Aerial view of the streets around Striker 5" src="aerial.mp4#t=0.1"><a href="aerial.mp4">Watch the aerial view</a></video>
+<video controls playsinline preload="metadata" width="1280" height="720" aria-label="Aerial view of the streets around Striker 5" src="aerial.mp4?v=tabla#t=0.1"><a href="aerial.mp4">Watch the aerial view</a></video>
 <figcaption><h3>Aerial view</h3><span>00:20</span></figcaption>
 </figure>
 </div>
@@ -82,5 +90,5 @@
 <div class="row"><button onclick="change('pass')">End turn</button><button onclick="fouls.hidden=!fouls.hidden">Foul</button><button id="undo" onclick="state=historyList.pop();draw()">Undo</button></div>
 <div id="fouls" hidden><p>Points to opponent</p></div>
 <div class="row"><button onclick="finish()">End frame</button><button onclick="resetMatch()">Reset match</button></div></dialog>
-<script src="booking.js?v=8"></script><script src="app.js?v=4"></script></html>
+<script src="booking.js?v=8"></script><script src="app.js?v=5"></script></html>
 <script defer data-standalone src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
