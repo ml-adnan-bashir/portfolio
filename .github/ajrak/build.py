@@ -572,14 +572,14 @@ def build(site):
         admin_page.unlink()
     # On the House is copied again after this step and versioned with its manifest.
     version = version_tracker(site)
-    for page in site.rglob('*'):
-        if (page.suffix.lower() not in {'.htm', '.html'} or page.is_symlink()
-                or page.relative_to(site).parts[0] == 'on-the-house' or not page.is_file()):
+    for html_path in site.rglob('*'):
+        if (html_path.suffix.lower() not in {'.htm', '.html'} or html_path.is_symlink()
+                or html_path.relative_to(site).parts[0] == 'on-the-house' or not html_path.is_file()):
             continue
-        original = page.read_bytes()
+        original = html_path.read_bytes()
         updated = version(original)
         if updated != original:
-            page.write_bytes(updated)
+            html_path.write_bytes(updated)
     write_legacy_redirects(site.parent)
     validate_release(site.parent, [e['path'] for e in visible_entries])
     print('Published catalog:',len(visible_entries),'unique visible apps in',len(courses),'lecture groups; retained',len(entries)-len(visible_entries),'unlisted compatibility routes')
