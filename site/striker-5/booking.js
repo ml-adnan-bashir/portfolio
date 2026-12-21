@@ -66,6 +66,23 @@ function details(){
  const info=['Table '+form.elements.table.value,p.name+' ('+p.slots*15+' min)',players+(players==='1'?' player':' players'),'Rs '+p.fee+' total'].join(' · ')
  return {info,when}
 }
+function message(kind){
+ const p=plan(),t=opening()+chosen*quarter,end=t+p.slots*quarter
+ const titles={request:'Table request',receipt:'Easypaisa receipt',change:'Change or cancellation request'}
+ const endings={request:'Please check availability and the total before I pay.',receipt:'Please verify my Easypaisa payment against the attached receipt.',change:'I’d like to change or cancel this booking. Please let me know the next steps.'}
+ const parts=['*Striker 5 Snooker Lounge*',titles[kind],'']
+ if(chosen!==null){
+  parts.push('*Time:* '+time(t)+' – '+time(end)+' PKT',
+   '*Date:* '+date(t)+(iso(t)===iso(end)?'':' → '+date(end)),
+   '*Table:* Snooker '+form.elements.table.value,
+   '*Session:* '+p.name+' · '+p.slots*15+' minutes',
+   '*Players:* '+party.value,
+   '*Total:* Rs '+p.fee,'')
+ }
+ if(chosen===null)parts.push('I’ll send my original date, time and table in this chat.','')
+ parts.push(endings[kind])
+ return parts.join('\n')
+}
 function render(){
  const now=Date.now(),start=opening(),slots=plan().slots
  const valid=i=>i>=0&&i+slots<=68&&start+i*quarter>now
@@ -80,8 +97,9 @@ function render(){
  submit.disabled=chosen===null
  field('amount').textContent=chosen===null?'Enter the amount agreed with the lounge.':'Selected total · Rs '+plan().fee+' — '+d.when+'. Pay only after the lounge confirms this slot.'
  summary.textContent=d.info+'\n'+(!buttons.length?'Choose a valid visit date':!buttons.some(b=>!b.disabled)?'No starts left for this session. Choose another date or duration.':d.when)
- document.querySelector('.contact').href=wa('Hi Striker 5, I would like to change or cancel my booking.'+(chosen===null?' I will send my original table, date and time.':' '+d.info+' · '+d.when+' (Pakistan time).')+' Please confirm the change.')
- document.querySelector('.receipt').href=wa('Hi Striker 5, please verify my attached Easypaisa receipt'+(chosen===null?'':' for '+d.info+' · '+d.when+' (Pakistan time)')+'.')
+ document.querySelector('.contact').href=wa(message('change'))
+ document.querySelector('.receipt').href=wa(message('receipt'))
+ field('draftText').textContent=message('receipt').replaceAll('*','')
 }
 function refresh(){
  const min=firstDay()
@@ -103,9 +121,7 @@ form.addEventListener('change',e=>{
 form.addEventListener('submit',e=>{
  e.preventDefault();refresh()
  if(chosen===null)return
- const d=details()
- const message=['Hi Striker 5, is this table available?',d.info,d.when+' (Pakistan time)','Please confirm the table and amount before I pay through Easypaisa.'].join('\n')
- window.open(wa(message),'_blank','noopener,noreferrer')
+ window.open(wa(message('request')),'_blank','noopener,noreferrer')
 })
 build();render();setInterval(refresh,30000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
