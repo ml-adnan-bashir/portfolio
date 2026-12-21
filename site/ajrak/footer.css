@@ -1,0 +1,40 @@
+/* Keep the signature independent of each app's footer, span and grid rules. */
+#portfolio-credit {
+  all: initial;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  grid-column: 1 / -1;
+  flex: none;
+  clear: both;
+  padding-bottom: 14px;
+  background: #faf8f0;
+  color: #17211f;
+  font: 400 14px/21px system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  direction: ltr;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+#portfolio-credit::before {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-bottom: 14px;
+  background: url("home-band.svg") center / 54px 54px repeat-x;
+}
+#portfolio-credit > span, #portfolio-credit > strong {
+  all: unset !important;
+}
+#portfolio-credit > span {
+  color: #e32636 !important;
+  font: 1.18em/1 Arial, sans-serif !important;
+}
+#portfolio-credit > strong { font-weight: 700 !important; }
+#portfolio-credit > *::before, #portfolio-credit > *::after { content: none !important; }
+/* These apps already drew a stripe after their old signature. */
+footer.azureCredit::after, main#app :is(.introFoot,.subfoot) + .ajrak {
+  display: none !important;
+}
+@media print { #portfolio-credit { display: none; } }

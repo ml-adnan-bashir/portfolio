@@ -314,51 +314,46 @@
   document.querySelectorAll(logos).forEach(clearMatte);
 })();
 
-/* The same signature accompanies standalone apps and the main portfolio.
-   Embedded navigation and embedded copies of tools leave it to the host. */
+/* Each top-level app ends with one signature. The home and analytics
+   templates include the same markup directly, even before scripts load. */
 (() => {
   if (self !== top || document.getElementById('portfolio-credit')) return;
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = new URL('ajrak/footer.css', document.currentScript.src);
+  document.head.append(sheet);
+
   const credit = document.createElement('div');
   credit.id = 'portfolio-credit';
   credit.dir = 'ltr';
-  credit.style.cssText = 'font:14px/1.5 var(--type-body,system-ui),sans-serif;text-transform:none;letter-spacing:normal';
-  credit.innerHTML = 'Designed with <span role="img" aria-label="love" style="color:#e32636!important;font:1.18em/1 Arial,sans-serif">♥</span> by Adnan Bashir';
+  credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span> by <strong>ADNAN BASHIR</strong>';
 
-  // CyberCraft rebuilds its footer on each route, including the roadmap.
-  const course = location.pathname.includes('/lecture-apps/cybercraft/') && document.querySelector('main#app');
-  if (course) {
-    function updateFooter() {
-      const slot = course.querySelector('footer.subfoot > span:first-child, footer.introFoot > .sign');
-      const readerEnd = course.querySelector('.readerEnd');
-      if (readerEnd && !credit.isConnected) {
-        credit.style.cssText += ';padding:6px;text-align:center;font-size:12px';
-        readerEnd.after(credit);
-      }
-      if (slot && !slot.dataset.signed && /designed.*adnan bashir/i.test(slot.textContent)) {
-        slot.dataset.signed = 'true';
-        slot.innerHTML = credit.innerHTML;
+  // Leave logos, navigation and source credits in their original locations.
+  const legacy = '.credit, .azureCredit .azureWrap > span:first-child, footer.introFoot .sign, footer.subfoot > span:first-child';
+  function retireSignatures(root) {
+    for (const el of root.querySelectorAll(legacy)) {
+      if (/^designed.*adnan bashir[.]?$/i.test(el.textContent.trim())) {
+        el.style.setProperty('display', 'none', 'important');
       }
     }
-    new MutationObserver(updateFooter).observe(course, {childList:true, subtree:true});
-    updateFooter();
-    return;
   }
-  const existing = [...document.querySelectorAll('.credit')].filter(el =>
-    /^designed.*adnan bashir$/i.test(el.textContent.trim()));
-  if (existing.length) {
-    for (const el of existing) el.innerHTML = credit.innerHTML;
-    return;
+  retireSignatures(document);
+  // These two apps re-render their own footers during navigation.
+  for (const root of document.querySelectorAll('main#app, footer#foot')) {
+    new MutationObserver(() => retireSignatures(root))
+      .observe(root, {childList:true, subtree:true});
   }
-  const home = document.querySelector('body > footer .colophon');
-  if (home) {
-    home.after(credit);
-    return;
-  }
-  credit.style.cssText += ';box-sizing:border-box;text-align:center;grid-column:1/-1;flex:none;padding:14px 8px;clear:both';
+
+  // A fixed-height game or slide deck owns the whole body. Put its credit
+  // below the viewport so it never covers controls or takes a grid row.
+  const html = document.documentElement;
   const body = getComputedStyle(document.body);
-  if ((body.display.includes('flex') && body.flexDirection.startsWith('row')) ||
-      ['hidden','clip'].includes(body.overflowY) || ['hidden','clip'].includes(getComputedStyle(document.documentElement).overflowY)) {
-    credit.style.cssText += ';position:fixed;bottom:0;right:0;z-index:90;pointer-events:none;background:#faf8f0;color:#183b39;padding:3px 8px;font-size:12px';
+  const clipped = value => value === 'hidden' || value === 'clip';
+  if (clipped(body.overflowY) || clipped(getComputedStyle(html).overflowY) ||
+      (body.display.includes('flex') && body.flexDirection.startsWith('row'))) {
+    html.style.overflowY = 'auto';
+    html.append(credit);
+  } else {
+    document.body.append(credit);
   }
-  document.body.append(credit);
 })();
