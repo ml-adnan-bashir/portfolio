@@ -197,8 +197,7 @@ html:has(#score[open]){overflow:hidden}
 #owners img{width:114px;height:114px}
 @media(max-width:680px){.logo img{width:42px;height:42px}#owners img{width:84px;height:84px}}
 @media(max-width:355px){.logo{font-size:19px}#launchScore{padding-inline:6px}}
-@keyframes fiveBallRoll{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){.logo img,#scoreTitle img,#owners img{animation:fiveBallRoll 1s linear infinite}}
+
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .credit{margin-left:auto}
 #schedule button.taken:disabled{background:#491e21;color:#ffc5bd;border-color:#9a534e;text-decoration:none;opacity:1;height:auto;padding:6px 2px;flex-direction:column;gap:4px}
 #schedule .taken::after{content:"Booked";font:700 12px Arial}
@@ -216,3 +215,38 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .cred
 @media(max-width:900px) and (min-width:681px){.break-art{left:68%;width:58%}}
 @media(max-width:680px){.photo{background:radial-gradient(ellipse at center,#13894e,#074e32 65%,#03150f)}.break-art{left:50%;top:54%;width:min(85vw,330px);max-height:97%;object-fit:contain}}
 @media(max-width:560px){.break-art{width:min(88vw,286px)}}
+
+/* The lounge palette follows the visitor's local choice. */
+html{--base:#001518;--band:#03272a;--surface:#021e21;--lit:#075258;--middle:#003337;--header:#001316ee;--ink:#fffaf0;--muted:#c1d8d9;--button:#062b2e;--edge:#568286;--on-gold:#121b19;--g:#edc371;background:var(--base);color:var(--ink)}
+html[data-tone=black]{--base:#030303;--band:#121212;--surface:#0b0b0b;--lit:#373737;--middle:#171717;--header:#040404f2;--button:#1a1a1a;--edge:#777;--muted:#ddd}
+html[data-tone=white]{--base:#fff;--band:#f6f4ef;--surface:#fcfcfb;--lit:#ebe7dd;--middle:#f7f6f2;--header:#fffffff5;--ink:#171b1e;--muted:#444b50;--button:white;--edge:#958878;--g:#875414;--on-gold:white}
+header{background:var(--header)}
+header .logo,header .logo em,header nav a{color:var(--ink)}
+header nav a:first-child,header nav a:hover,.gallery-heading a{color:var(--g)}
+.hero{background:var(--base)}
+.photo{background:radial-gradient(ellipse at 63% 52%,var(--lit),var(--middle) 45%,var(--base) 76%)}
+.hero:after{background:linear-gradient(90deg,var(--base) 25%,transparent 65%)}
+#opening,#gallery,#owners{background:var(--band)}
+#tables{background:radial-gradient(ellipse at 30% 45%,var(--surface),var(--base) 76%)}
+#booking,.checkout{background:var(--surface)}
+.lounge-copy p,#clock small,#booking p,#summary,#summary:first-line,#owners p,footer,footer .credit{color:var(--muted)}
+#booking .pair input,#booking .pair select,#choices input:not(:checked)+span,#packages input:not(:checked)+span,header button,.btn:not(.primary){background:var(--button);color:var(--ink);border-color:var(--edge)}
+html[data-tone=white] #booking{color-scheme:light}
+#booking input:checked+span,.btn.primary{color:var(--on-gold)}
+#score{--g:#edc371;background:radial-gradient(ellipse at top,var(--lit),var(--base) 76%)}
+html[data-tone=white] #score{background:radial-gradient(ellipse at top,#08454a,#001518 76%)}
+.ticket{background:var(--button)}.ticket b{color:var(--g)}
+.themes{display:flex;gap:4px;margin-top:20px;align-items:center}
+.themes button{background:none;border:1px solid transparent;border-radius:22px;color:var(--muted);font:500 13px Arial;gap:7px;min-height:40px;padding:6px 10px}
+.themes button:before{content:"";width:15px;height:15px;border-radius:50%;background:#024a50;box-shadow:0 0 0 1px #999}
+.themes button[data-tone=black]:before{background:#000}
+.themes button[data-tone=white]:before{background:#fff}
+.themes button:hover,.themes button[aria-pressed=true]{border-color:var(--g);color:var(--ink)}
+@media(max-width:680px){
+ .themes{justify-content:center;gap:0;margin-top:12px}
+ .themes button{font-size:12px;padding:5px 7px;gap:5px}
+ .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0}
+ .hero:after{display:none}
+ .photo{position:relative;inset:auto;order:2;width:100%;height:min(86vw,345px);background:radial-gradient(ellipse,var(--lit),var(--base) 71%)}
+ .break-art{top:50%}
+}

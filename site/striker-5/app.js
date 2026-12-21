@@ -98,3 +98,22 @@ board.addEventListener('close',()=>{
 document.querySelector('#leaveScore').addEventListener('click',leaveBoard)
 window.addEventListener('hashchange',syncBoard)
 syncBoard()
+
+;(()=>{
+ const buttons=document.querySelectorAll('.themes button')
+ const themes=['turquoise','black','white']
+ function selectTheme(name){
+   const tone=themes.includes(name)?name:'turquoise'
+   document.documentElement.dataset.tone=tone
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tone===tone)))
+ }
+ let saved
+ try{saved=localStorage.getItem('s5-color')}catch{}
+ selectTheme(new URLSearchParams(location.search).get('theme')||saved)
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+   selectTheme(b.dataset.tone)
+   try{localStorage.setItem('s5-color',b.dataset.tone)}catch{}
+   const url=new URL(location.href)
+   if(url.searchParams.has('theme')){url.searchParams.delete('theme');history.replaceState(history.state,'',url)}
+ }))
+})()
