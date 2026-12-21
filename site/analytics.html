@@ -197,7 +197,7 @@ header .actions{justify-self:end;justify-content:flex-end}
 <p>Visits to individual pages include reloads and tracked navigation. The page table combines earlier and newer records wherever a page address is available. The original 1,704 visits have no page breakdown. Dashes indicate unavailable measurements.</p>
 <p>A visitor represents one recognized browser. A 30-minute pause starts a new session. Returning visitors had an active session in the range and at least one earlier session, including earlier in the same range. First-session-only visitors are the remaining recognized browsers. A session crossing midnight counts once within a multi-day selection.</p>
 <p>Browser keys expire after 180 days. Counts already measured are retained after expiry. Different devices and cleared storage may count separately. Browsers blocking storage or requesting privacy still contribute visits without a visitor ID. Daily visitor counts cannot be added to get a range total.</p>
-<p>Sources describe the origin of each page view. Direct includes unreported referrers. Screen widths are measured in CSS pixels. Original weekly counts use Monday boundaries in Berlin time and independent, rotating IDs.</p>
+<p>Traffic sources show how people reached a page. Direct also includes visits whose source was not shared. Device types are inferred from the recorded browser width: Mobile phone, Tablet, or PC / laptop. Resized browser windows and some tablets may be classified differently. Unknown means no usable device information was recorded. Original weekly counts use Monday boundaries in Berlin time and independent, rotating IDs.</p>
 </details>
 <details class="details" id="appearance"><summary>Appearance</summary><div class="controls"><label>Bar width<input type="range" data-option="pieSize" min="180" max="550" value="420"></label><label>Metric size<input type="range" data-option="digitSize" min="20" max="60" value="40"></label><label>Text size<input type="range" data-option="textSize" min="14" max="24" value="16"></label><label>Metal finish<select data-option="finish"><option value="brushed">Brushed brass</option><option value="lathe">Lathe rings</option><option value="matte">Matte crosshatch</option></select></label><label>Dashboard title<input data-option="heading" value="Portfolio analytics" maxlength="64"></label><label>Visitors label<input data-option="viewers" value="Unique visitors" maxlength="64"></label><label>Chart title<input data-option="pie" value="Visit share" maxlength="64"></label><label>Most viewed label<input data-option="most" value="Most viewed" maxlength="64"></label><label>Least viewed label<input data-option="least" value="Least viewed" maxlength="64"></label></div><small id="save-state" role="status"></small></details>
 </section></main></div>
@@ -250,7 +250,7 @@ function cluster(url){
   if(/\.pdf$/i.test(p))return 'Documents';
   return 'Portfolio';
 }
-const desc={total:'Includes tracked clicks',visitors:'Distinct browsers',returning:'Two or more sessions',clicks:'Files and outbound links'};
+const desc={total:'Includes tracked clicks',visitors:'Individual browsers counted once',returning:'Visitors who came back',clicks:'Files and external links'};
 function metricValue(k,s=data.current){return k==='total'?s.views+s.clicks:['visitors','returning'].includes(k)&&!s.identified?null:s[k]}
 function compare(k){
   const r=data.range,old=metricValue(k,data.previous),now=metricValue(k),since=['visitors','returning'].includes(k)?r.recognizedSince:r.since;
@@ -269,15 +269,35 @@ function bars(list,total,empty='No activity recorded in this range.'){
  return '<div class="bars">'+list.map((o,i)=>'<div title="'+esc(o.target||o.name)+'"><div class="rankname"><span>'+esc(o.name||nameOf(o.target))+'</span><b>'+fmt(o.n)+(o.kind==='page'?' <small class="vis">views · '+fmt(o.identified?o.visitors:null)+' unique</small>':' <small>· '+pct(o.n,total)+'</small>')+'</b></div><div class="track"><div class="fill" style="width:'+Math.max(.4,o.n*100/max)+'%;background-color:'+['#17695f','#317c72','#4a9485','#7fa697','#a5854c','#ae6959'][i%6]+'"></div></div></div>').join('')+'</div>'
 }
 const pane=(title,text,body,action='')=>'<section class="panel"><div class="row"><h2>'+esc(title)+'</h2>'+action+'</div>'+(text?'<p class="hint">'+esc(text)+'</p>':'')+body+'</section>';
+const trafficLabels=[['direct','Direct / source unknown'],['internal','Another portfolio page'],['search','Search engines'],['social','Social media'],['external','Other websites'],['unknown','Unknown']];
 function breakdown(field,items){
- return items.map(([code,name])=>({name,n:data.groups.filter(x=>x[field]===code).reduce((s,g)=>s+g.n,0)})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+ return items.map(([code,name])=>({name,n:(data.groups||[]).filter(x=>x[field]===code).reduce((s,g)=>s+g.n,0)})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+}
+// Historical data contains browser-width bands, not hardware identifiers.
+function deviceType(screen){
+ if(screen==='compact')return 'Mobile phone';
+ if(screen==='medium')return 'Tablet';
+ if(screen==='wide')return 'PC / laptop';
+ return 'Unknown';
+}
+function deviceBreakdown(groups){
+ const counts=new Map([['Mobile phone',0],['Tablet',0],['PC / laptop',0],['Unknown',0]]);
+ for(const g of groups||[]){
+  const label=deviceType(g.screen);
+  counts.set(label,counts.get(label)+(Number(g.n)||0));
+ }
+ return [...counts].map(([name,n])=>({name,n})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n);
+}
+function devicePanel(action=''){
+ const list=deviceBreakdown(data.groups),total=list.reduce((sum,o)=>sum+o.n,0);
+ return pane('Devices used','Visits by device type',bars(list,total,'No device information recorded in this period.'),action);
 }
 function overview(){
  const c=data.current,r=data.range;
  const top=stats(Object.keys(labels).filter(k=>!r.max||k!=='total').map(k=>[labels[k],fmt(metricValue(k)),compare(k),k]),true);
  const va=c.visitors,rt=c.returning;
- const audience=va?'<div class="donut" style="--pct:'+pct(rt,va)+'"><div><strong>'+pct(rt,va)+'</strong><small>Returning</small></div></div><div class="key" style="--color:var(--chart)">Returning<b>'+fmt(rt)+'</b></div><div class="key" style="--color:#c8d8cd">First session only<b>'+fmt(va-rt)+'</b></div>':'<p class="empty">No recognized browsers in this range. Anonymous visits still count.</p>';
- const audienceDetail=pane('Visitor mix','Distinct browsers in this period',audience,'<button class="under" data-go="audience">Details</button>');
+ const audience=va?'<div class="donut" style="--pct:'+pct(rt,va)+'"><div><strong>'+pct(rt,va)+'</strong><small>Returning</small></div></div><div class="key" style="--color:var(--chart)">Returning<b>'+fmt(rt)+'</b></div><div class="key" style="--color:#c8d8cd">Did not return<b>'+fmt(va-rt)+'</b></div>':'<p class="empty">No visitors could be recognized in this period. Their visits still count.</p>';
+ const audienceDetail=pane('New and returning visitors','Individual browsers in this period',audience,'<button class="under" data-go="audience">Details</button>');
  const cumulative=metric==='total'&&r.max;
  const graph='<section class="panel"><div class="row"><h2>'+esc(cumulative?'Total visits over time':labels[metric])+'</h2><span id="point" role="status"></span></div><p class="hint">'+(cumulative?'Running total':'Daily totals')+' · Pakistan time</p><div id="trend"></div><p class="hint" id="trendHint"></p></section>';
  const best=data.selected.filter(x=>x.kind==='page').slice(0,6);
@@ -285,7 +305,7 @@ function overview(){
  const ranked=Object.entries(groups).map(([name,n])=>({name,n})).sort((a,b)=>b.n-a.n);
  const jump='<button class="under" data-go="page">All pages</button>';
  const total=pane(options.pie||'Visit share','Visits by section',bars(ranked,c.views));
- $('view').innerHTML=top+'<div class="grid">'+graph+audienceDetail+'</div><div class="grid pair">'+pane(options.most||'Most viewed','Visits and unique visitors',bars(best,c.views),jump)+total+'</div>';
+ $('view').innerHTML=top+'<div class="grid">'+graph+audienceDetail+'</div><div class="grid pair">'+pane(options.most||'Most viewed','Visits and unique visitors',bars(best,c.views),jump)+total+'</div><div class="grid pair">'+devicePanel('<button class="under" data-go="audience">Audience details</button>')+pane('How visitors found the site','Where recorded visits came from',bars(breakdown('source',trafficLabels),(data.groups||[]).reduce((sum,g)=>sum+g.n,0)))+'</div>';
  const browserMetric=metric==='returning'||metric==='visitors',since=browserMetric?r.recognizedDate:r.sinceDate;
  const points=data.series.filter(a=>since&&a.date>=since).map(a=>({date:a.date,n:metric==='total'&&!r.max?a.views+a.clicks:a[metric]}));
  if(cumulative)points.unshift({date:null,n:data.opening});
@@ -344,9 +364,8 @@ function draw(points,cumulative){
 function audience(){
  const c=data.current,daysOfWeek=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],maximum=Math.max(1,...data.hours.map(x=>x.n));
  const measured=data.hours.reduce((s,o)=>s+o.n,0);
- const traffic=breakdown('source',[['direct','Direct or unreported'],['internal','Internal navigation'],['search','Search'],['social','Social'],['external','Other sites'],['unknown','Unknown']]);
- const screens=breakdown('screen',[['compact','Small · under 640 px'],['medium','Medium · 640–1,023 px'],['wide','Wide · 1,024 px and up'],['unknown','Unknown']]);
- const headline=stats([['Sessions',fmt(c.sessions||null),'Recognized browsers'],['Pages per session',fmt(c.sessions?c.identified/c.sessions:null),'Identified visits only'],['Single-page sessions',pct(c.singlePage,c.sessions),'One page view'],['Recognition rate',pct(c.identified,measured),fmt(c.identified)+' of '+fmt(measured)+' dated visits']]);
+ const traffic=breakdown('source',trafficLabels);
+ const headline=stats([['Browsing sessions',fmt(c.sessions||null),'Visits grouped into sessions'],['Pages per session',fmt(c.sessions?c.identified/c.sessions:null),'Average for recognized visitors'],['Single-page sessions',pct(c.singlePage,c.sessions),'Sessions with only one page viewed'],['Visits linked to a visitor',pct(c.identified,measured),fmt(c.identified)+' of '+fmt(measured)+' recorded visits']]);
  let map='<div class="scroll"><div class="heat"><span></span>';
  for(let h=0;h<24;h++)map+='<span>'+(h%3?'':String(h).padStart(2,'0'))+'</span>';
  daysOfWeek.forEach((day,i)=>{
@@ -358,7 +377,7 @@ function audience(){
  });
  const peak=[...data.hours].sort((a,b)=>b.n-a.n)[0];
  map+='</div></div><p id="heatLabel" class="muted">'+(peak?'Busiest hour · '+daysOfWeek[peak.weekday]+' '+String(peak.hour).padStart(2,'0')+':00 · '+fmt(peak.n)+' visits':'No dated traffic yet.')+'</p>';
- $('view').innerHTML=headline+'<div class="grid pair">'+pane('Traffic sources','Origin of dated visits, including internal navigation',bars(traffic,measured))+pane('Screen widths','Dated visits grouped by browser width',bars(screens,measured))+'</div>'+pane('When people visit','Visits by weekday and hour in Pakistan. Darker cells have more visits.',map)+pane('Daily audience','Each day counts distinct browsers independently.','<div class="scroll"><table class="data"><thead><tr><th>Day</th><th>Visits</th><th>Visitors</th><th>Returning</th><th>Clicks</th></tr></thead><tbody>'+[...data.series].reverse().filter(a=>data.range.sinceDate&&a.date>=data.range.sinceDate).map(a=>'<tr><td>'+date(a.date,true)+'</td><td>'+fmt(a.views+a.clicks)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.visitors)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.returning)+'</td><td>'+fmt(a.clicks)+'</td></tr>').join('')+'</tbody></table></div>','<button id="dailyCsv">Export CSV</button>');
+ $('view').innerHTML=headline+'<div class="grid pair">'+pane('How visitors found the site','Where recorded visits came from',bars(traffic,traffic.reduce((sum,o)=>sum+o.n,0)))+devicePanel()+'</div>'+pane('When people visit','Visits by weekday and hour in Pakistan. Darker cells have more visits.',map)+pane('Daily visits and visitors','A visitor is counted once per day.','<div class="scroll"><table class="data"><thead><tr><th>Day</th><th>Visits</th><th>Visitors</th><th>Returning</th><th>Clicks</th></tr></thead><tbody>'+[...data.series].reverse().filter(a=>data.range.sinceDate&&a.date>=data.range.sinceDate).map(a=>'<tr><td>'+date(a.date,true)+'</td><td>'+fmt(a.views+a.clicks)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.visitors)+'</td><td>'+fmt(!a.visitors&&a.views?null:a.returning)+'</td><td>'+fmt(a.clicks)+'</td></tr>').join('')+'</tbody></table></div>','<button id="dailyCsv">Export CSV</button>');
  if(data.range.max&&data.weeks.length){
   const list=data.weeks.map(x=>({name:'Week of '+date(x.monday,true),n:x.n}));
   const weekly=bars(list,list.reduce((s,w)=>s+w.n,0)).replace(/<small>· [^<]+<\/small>/g,'');
