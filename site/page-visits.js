@@ -322,7 +322,7 @@
   credit.id = 'portfolio-credit';
   credit.dir = 'ltr';
   credit.style.cssText = 'font:14px/1.5 var(--type-body,system-ui),sans-serif;text-transform:none;letter-spacing:normal';
-  credit.innerHTML = 'Designed with <span role="img" aria-label="love" style="color:#e32636!important;font:1.18em/1 Arial,sans-serif">♥</span> by <strong>Adnan Bashir</strong>';
+  credit.innerHTML = 'Designed with <span role="img" aria-label="love" style="color:#e32636!important;font:1.18em/1 Arial,sans-serif">♥</span> by Adnan Bashir';
 
   // CyberCraft rebuilds its footer on each route, including the roadmap.
   const course = location.pathname.includes('/lecture-apps/cybercraft/') && document.querySelector('main#app');
