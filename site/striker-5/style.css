@@ -141,3 +141,58 @@ header nav{gap:clamp(12px,1.9vw,38px)}
  .hero{padding-top:166px}
 }
 @media(max-width:560px){#owners{flex-direction:column;text-align:center;gap:16px;padding:34px 5vw}#owners img{width:72px;height:72px}.hero{padding-top:165px}.photo{top:435px}.hero:after{background:linear-gradient(#03150f 435px,transparent 560px,#03150f18 650px,#03150f)}}
+
+#owners h3{font:400 clamp(43px,5.3vw,86px)/1.28 script,cursive;color:var(--g);margin:14px 0 0;text-wrap:balance}
+#owners h3 span{white-space:nowrap}
+#owners p{margin-top:8px}
+.facade{width:min(44vw,535px);height:auto;flex:none}
+.lounge-copy{max-width:530px}
+.lounge-copy p{color:#c1d9cf;line-height:1.55;text-wrap:pretty}
+.lounge-copy a{display:inline-block;padding:10px 0;color:var(--g);font-weight:bold}
+#tables ul{margin:24px auto}
+#tables li{flex:1;padding:0 10px}
+#tables{background:radial-gradient(ellipse at 30% 45%,#10382d,#04140f 73%)}
+@media(max-width:1050px){.facade{width:min(94%,440px)}#tables{gap:15px}}
+@media(prefers-reduced-motion:no-preference){
+ .facade.waiting{opacity:0;transform:translateY(38px)}
+ .facade{transition:opacity .85s,transform .85s}
+}
+html:has(#score[open]){overflow:hidden}
+#score{position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;border:0;border-radius:0;background:radial-gradient(ellipse at top,#124838,#041c15 72%);overscroll-behavior:contain}
+.score-shell{min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.score-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edc37155;padding-bottom:12px}
+.score-head h2{display:flex;align-items:center;gap:10px;margin:0;font:clamp(25px,4vw,36px) bold}
+.match{margin:auto;width:min(100%,690px);padding:16px 0}
+#score button{touch-action:manipulation;min-height:44px;font-size:16px;padding:8px 10px}
+#players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:12px}
+#players>div{width:100%;background:#0003;border-radius:16px;color:#c2d7cd;font-size:14px;padding:clamp(10px,2.4vh,24px) 6px}
+#players input{font-weight:bold}
+#players strong{font:clamp(62px,min(23vw,13dvh),128px)/1.2 bold;color:white}
+#players .active{background:#ffffff0b;box-shadow:inset 0 0 0 1px var(--g)}
+#players .active strong,#turn{color:var(--g)}
+#turn{font-weight:bold;margin:16px auto clamp(18px,4vh,40px);overflow-wrap:anywhere}
+#score .row{margin-top:12px;flex-wrap:nowrap}
+#score .row button{flex:1;padding-inline:3px}
+#score .row:first-of-type button{color:white}
+#score .row button:first-child{background:var(--g);color:#08241d}
+#score #balls{margin:14px auto 22px;gap:clamp(8px,2vw,16px)}
+#score #balls button{width:clamp(48px,10vw,68px);height:auto;aspect-ratio:1;padding:0;font:bold 21px Arial;background-image:radial-gradient(circle at 32% 17%,#fff9,transparent 23%,#0001 58%,#0005)}
+#score #balls button:active{transform:scale(.92)}
+#fouls p{margin:10px 0 4px}
+#fouls button{min-width:50px}
+.credit{text-align:right;font-size:12px;color:#c7d6cf}
+.credit span{font-size:17px;color:#ff3745;vertical-align:-1px}
+@media(max-width:540px){#score #balls{max-width:300px;gap:10px 16px}#score #balls button{width:clamp(48px,min(14vw,7.2dvh),60px)}}
+@media(max-height:700px){#score #balls,#turn,#score .row{margin:8px auto}.match{padding:8px 0}#players>div{padding-block:6px}.score-head{padding-bottom:6px}}
+@media(orientation:landscape) and (max-height:560px){
+.match{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:16px;width:min(100%,890px)}
+#score #balls{gap:6px;max-width:235px}#score #balls button{width:44px}#score button{font-size:14px;min-height:38px}#players strong{font-size:60px}.controls .label{display:none}.score-shell{padding-block:5px}
+}
+#owners svg{width:205px;height:20px;stroke:var(--g);stroke-width:1}
+.logo img{width:54px;height:54px}
+#scoreTitle img{width:50px;height:50px}
+#owners img{width:114px;height:114px}
+@media(max-width:680px){.logo img{width:42px;height:42px}#owners img{width:84px;height:84px}}
+@media(max-width:355px){.logo{font-size:19px}#launchScore{padding-inline:6px}}
+@keyframes fiveBallRoll{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){.logo img,#scoreTitle img,#owners img{animation:fiveBallRoll 120s linear infinite}}

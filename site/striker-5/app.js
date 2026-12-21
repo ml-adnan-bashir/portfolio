@@ -53,3 +53,48 @@ for (const clip of venueClips) {
     for (const other of venueClips) if (other !== clip) other.pause()
   })
 }
+
+const facade = document.querySelector('.facade')
+if ('IntersectionObserver' in window) {
+  facade.classList.add('waiting')
+  const reveal = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return
+    facade.classList.remove('waiting')
+    reveal.disconnect()
+  }, {threshold:0.1})
+  reveal.observe(facade)
+}
+
+const board = document.querySelector('#score')
+const launcher = document.querySelector('#launchScore')
+function syncBoard(){
+  if(location.hash === '#scoreboard'){
+    if(!board.open){
+      venueClips.forEach(clip=>clip.pause())
+      board.showModal()
+    }
+  }else if(board.open) board.close()
+}
+launcher.addEventListener('click',()=>{
+  history.pushState({fromLounge:true},'', '#scoreboard')
+  syncBoard()
+  if(!document.fullscreenElement && document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})
+  }
+})
+function leaveBoard(){
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{})
+  if(history.state?.fromLounge) history.back()
+  else {
+    history.replaceState(null,'',location.pathname+location.search)
+    syncBoard()
+  }
+}
+board.addEventListener('cancel',e=>{e.preventDefault();leaveBoard()})
+board.addEventListener('close',()=>{
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{})
+  launcher.focus({preventScroll:true})
+})
+document.querySelector('#leaveScore').addEventListener('click',leaveBoard)
+window.addEventListener('hashchange',syncBoard)
+syncBoard()
