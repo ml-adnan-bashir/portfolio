@@ -195,3 +195,4 @@ html:has(#score[open]){overflow:hidden}
 @media(max-width:355px){.logo{font-size:19px}#launchScore{padding-inline:6px}}
 @keyframes fiveBallRoll{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:no-preference){.logo img,#scoreTitle img,#owners img{animation:fiveBallRoll 1s linear infinite}}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .credit{margin-left:auto}
