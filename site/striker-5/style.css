@@ -237,8 +237,6 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}footer .cred
 #booking .ticket p{margin:0;white-space:pre-line}
 .facade{margin:0;position:relative;container-type:inline-size}
 .facade img{display:block;width:100%;height:auto}
-.facade figcaption{position:absolute;right:3.5%;bottom:4%;transform:rotate(-5deg);text-align:center;color:#fff5dc;text-shadow:0 1px 4px #000;font:400 4.9cqw/1.3 script,cursive;white-space:nowrap}
-.facade figcaption span{font:400 .85em/1 Arial,sans-serif;color:#ff3648}
 
 .break-art{position:absolute;left:63%;top:54%;width:min(61%,68svh,770px);height:auto;transform:translate(-50%,-50%)}
 @media(max-width:900px) and (min-width:681px){.break-art{left:68%;width:58%}}
@@ -292,7 +290,6 @@ header nav a:first-child,header nav a:hover,.gallery-heading a{color:var(--g)}
  mask-image:var(--layers);
  mask-composite:intersect;
 }
-.facade figcaption{right:5%;bottom:4%;text-shadow:0 1px 4px #000,0 0 8px #000}
 #owners{gap:clamp(28px,6vw,104px)}
 #owners .qrbox{flex:none;width:min(28vw,294px);margin:0;text-align:center;scroll-margin-top:28px}
 #owners .qrbox img{width:100%;height:auto;margin:12px 0 0}
@@ -313,3 +310,5 @@ header nav a:first-child,header nav a:hover,.gallery-heading a{color:var(--g)}
  #owners svg{width:75%}
  #owners .qrtools{gap:2px 8px}
 }
+.facade figcaption.credit{position:absolute;left:98%;bottom:8%;width:max-content;white-space:nowrap;transform-origin:left bottom;transform:rotate(-90deg);font:400 clamp(9px,2.7cqw,11px)/1.4 Arial,sans-serif;color:var(--muted);text-shadow:0 1px 3px #000}
+.facade figcaption.credit span{font-size:1.2em;vertical-align:baseline}
