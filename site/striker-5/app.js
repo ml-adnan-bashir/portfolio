@@ -131,18 +131,29 @@ syncBoard()
  }
  scene.addEventListener('load',roll)
  if(scene.contentDocument?.documentElement?.localName==='svg')roll()
- // A quick triple tap swaps racks. Only replay once per tap sequence.
+ // Track the five's projected circle, including during the opening sequence.
  let taps=[]
- replay.addEventListener('click',()=>{
+ replay.addEventListener('click',event=>{
+   const doc=scene.contentDocument
+   const face=doc?.querySelector('#five circle[fill="url(#enamel)"]')?.getBoundingClientRect()
+   const box=scene.getBoundingClientRect()
+   const hit=event.detail>0 && face?.width>0 && Math.hypot(
+     event.clientX-box.left-face.left-face.width/2,
+     event.clientY-box.top-face.top-face.height/2
+   )<=face.width/2
+   if(!hit){
+     taps=[]
+     scatterGold()
+     roll()
+     return
+   }
    const now=performance.now()
-   taps=taps.filter(t=>now-t<850)
+   taps=taps.filter(t=>now-t<1000)
    taps.push(now)
    if(taps.length===3){
      taps=[]
-     scene.contentDocument?.documentElement?.classList.toggle('pool-mode')
-   }else if(taps.length>1)return
-   scatterGold()
-   roll()
+     doc.documentElement.classList.toggle('pool-mode')
+   }
  })
  reduce.addEventListener('change',roll)
 })()
