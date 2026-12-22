@@ -16,6 +16,15 @@
 }
 </style>
 <defs>
+<style>
+.pool-ball,.pool-mode .snooker-ball{display:none}
+.pool-mode .pool-ball{display:inline}
+</style>
+<radialGradient id="pool-light" cx=".36" cy=".25" r=".77">
+<stop stop-color="white" stop-opacity=".42"/><stop offset=".35" stop-color="white" stop-opacity="0"/>
+<stop offset=".54" stop-opacity=".03"/><stop offset=".91" stop-opacity=".64"/><stop offset="1" stop-opacity=".32"/>
+</radialGradient>
+<g id="pool-glaze"><circle r="40.8" fill="url(#pool-light)"/><ellipse cx="-12" cy="-25" rx="10" ry="4" fill="white" opacity=".86" transform="rotate(-24 -12 -25)"/><circle cx="17" cy="-23" r="2.7" fill="white" opacity=".62"/></g>
 <clipPath id="redFace"><circle r="40.5"/></clipPath>
 <g id="rubyPolish">
  <ellipse rx="11" ry="26" fill="#ff9390" opacity=".13"/>
@@ -53,51 +62,156 @@
 <g transform="translate(300 384)"><g class="red" style="--x:0px;--y:-114px;--t:1380ms"><ellipse cy="14" rx="56" ry="49" fill="url(#shade)"/></g></g>
 <g transform="translate(382 384)"><g class="red" style="--x:-82px;--y:-114px;--t:1440ms"><ellipse cy="14" rx="56" ry="49" fill="url(#shade)"/></g></g>
 <g transform="translate(464 384)"><g class="red" style="--x:-164px;--y:-114px;--t:1500ms"><ellipse cy="14" rx="56" ry="49" fill="url(#shade)"/></g></g>
-<g transform="translate(300 100)"><g class="red" style="--x:0px;--y:170px;--t:1100ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.000s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.000s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(259 171)"><g class="red" style="--x:41px;--y:99px;--t:1200ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.137s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.137s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(341 171)"><g class="red" style="--x:-41px;--y:99px;--t:1200ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.274s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.274s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(218 242)"><g class="red" style="--x:82px;--y:28px;--t:1300ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.411s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.411s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(300 242)"><g class="red" style="--x:0px;--y:28px;--t:1240ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.548s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.548s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(382 242)"><g class="red" style="--x:-82px;--y:28px;--t:1300ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.685s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.685s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(177 313)"><g class="red" style="--x:123px;--y:-43px;--t:1400ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.822s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.822s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(259 313)"><g class="red" style="--x:41px;--y:-43px;--t:1340ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.959s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.959s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(341 313)"><g class="red" style="--x:-41px;--y:-43px;--t:1340ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.096s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.096s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(423 313)"><g class="red" style="--x:-123px;--y:-43px;--t:1400ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.233s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.233s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(136 384)"><g class="red" style="--x:164px;--y:-114px;--t:1500ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.370s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.370s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(218 384)"><g class="red" style="--x:82px;--y:-114px;--t:1440ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.507s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.507s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(300 384)"><g class="red" style="--x:0px;--y:-114px;--t:1380ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.644s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.644s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(382 384)"><g class="red" style="--x:-82px;--y:-114px;--t:1440ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.781s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.781s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
-<g transform="translate(464 384)"><g class="red" style="--x:-164px;--y:-114px;--t:1500ms"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
-<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.918s" dur="1s" repeatCount="indefinite"/>
-<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.918s" dur="1s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g></g>
+<g transform="translate(300 100)"><g class="red" style="--x:0px;--y:170px;--t:1100ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(-5)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.000s" dur="1.14s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.000s" dur="1.14s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(-5)">
+<circle r="41" fill="#f9b905"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.000s" dur="0.570s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.000s" dur="0.570s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">1</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(259 171)"><g class="red" style="--x:41px;--y:99px;--t:1200ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(8)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.137s" dur="1.68s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.137s" dur="1.68s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(8)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#135dd8"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.173s" dur="0.840s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.173s" dur="0.840s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">10</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(341 171)"><g class="red" style="--x:-41px;--y:99px;--t:1200ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(21)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.274s" dur="1.28s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.274s" dur="1.28s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(21)">
+<circle r="41" fill="#e6242a"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.346s" dur="0.640s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.346s" dur="0.640s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">3</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(218 242)"><g class="red" style="--x:82px;--y:28px;--t:1300ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(3)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.411s" dur="1.51s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.411s" dur="1.51s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(3)">
+<circle r="41" fill="#009361"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.519s" dur="0.755s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.519s" dur="0.755s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">6</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(300 242)"><g class="red" style="--x:0px;--y:28px;--t:1240ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(16)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.548s" dur="1.02s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.548s" dur="1.02s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(16)">
+<circle r="41" fill="#15151c"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.692s" dur="0.510s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.692s" dur="0.510s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">8</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(382 242)"><g class="red" style="--x:-82px;--y:28px;--t:1300ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(-2)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.685s" dur="1.82s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.685s" dur="1.82s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(-2)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#009361"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.865s" dur="0.910s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.865s" dur="0.910s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">14</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(177 313)"><g class="red" style="--x:123px;--y:-43px;--t:1400ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(11)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.822s" dur="1.35s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.822s" dur="1.35s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(11)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#8433ad"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-1.038s" dur="0.675s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-1.038s" dur="0.675s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">12</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(259 313)"><g class="red" style="--x:41px;--y:-43px;--t:1340ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(24)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.959s" dur="0.93s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.959s" dur="0.93s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(24)">
+<circle r="41" fill="#ff6e0a"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.281s" dur="0.465s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.281s" dur="0.465s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">5</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(341 313)"><g class="red" style="--x:-41px;--y:-43px;--t:1340ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(6)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.096s" dur="1.63s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.096s" dur="1.63s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(6)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#931c38"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-1.384s" dur="0.815s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-1.384s" dur="0.815s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">15</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(423 313)"><g class="red" style="--x:-123px;--y:-43px;--t:1400ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(19)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.233s" dur="1.19s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.233s" dur="1.19s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(19)">
+<circle r="41" fill="#135dd8"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.367s" dur="0.595s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.367s" dur="0.595s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">2</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(136 384)"><g class="red" style="--x:164px;--y:-114px;--t:1500ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(1)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.370s" dur="1.73s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.370s" dur="1.73s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(1)">
+<circle r="41" fill="#931c38"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.000s" dur="0.865s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.000s" dur="0.865s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">7</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(218 384)"><g class="red" style="--x:82px;--y:-114px;--t:1440ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(14)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.507s" dur="1.08s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.507s" dur="1.08s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(14)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#e6242a"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.823s" dur="0.540s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.823s" dur="0.540s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">11</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(300 384)"><g class="red" style="--x:0px;--y:-114px;--t:1380ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(-4)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.644s" dur="1.46s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.644s" dur="1.46s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(-4)">
+<circle r="41" fill="#8433ad"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.616s" dur="0.730s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.616s" dur="0.730s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">4</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(382 384)"><g class="red" style="--x:-82px;--y:-114px;--t:1440ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(9)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.781s" dur="1.92s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.781s" dur="1.92s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(9)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#f9b905"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-0.329s" dur="0.960s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-0.329s" dur="0.960s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">9</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
+<g transform="translate(464 384)"><g class="red" style="--x:-164px;--y:-114px;--t:1500ms"><g class="snooker-ball"><use href="#ball"/><g class="rolling-polish" clip-path="url(#redFace)"><g transform="rotate(22)"><g>
+<animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0;40 0" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.918s" dur="1.25s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1;0 1" keyTimes="0;.0625;.125;.1875;.25;.3125;.375;.4375;.5;1" begin="-0.918s" dur="1.25s" repeatCount="indefinite"/><use href="#rubyPolish"/></g></g></g></g></g>
+<g class="pool-ball">
+<g clip-path="url(#redFace)"><g transform="rotate(22)">
+<circle r="41" fill="#fff8de"/><rect x="-41" y="-23" width="82" height="46" fill="#ff6e0a"/>
+<g><animateTransform attributeName="transform" type="translate" values="-40 0;-37 0;-28 0;-15 0;0 0;15 0;28 0;37 0;40 0" begin="-1.172s" dur="0.625s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="scale" values="0 1;.38 1;.71 1;.92 1;1 1;.92 1;.71 1;.38 1;0 1" begin="-1.172s" dur="0.625s" repeatCount="indefinite"/>
+<circle r="16" fill="#fffdf3"/><text text-anchor="middle" y="7" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#101016">13</text></g></g>
+</g></g><use href="#pool-glaze"/></g></g></g>
 </g><g id="five"><ellipse cx="300" cy="529" rx="63" ry="55" fill="url(#shade)"/><style>.still{display:none}@media(prefers-reduced-motion:reduce){.mark{display:none}.still{display:inline}}</style><g transform="translate(251 465) scale(.098)"><defs>
  <radialGradient id="enamel" cx=".35" cy=".23" r=".8"><stop stop-color="#59636c"/><stop offset=".26" stop-color="#20252c"/><stop offset=".62" stop-color="#090a0d"/><stop offset=".88" stop-color="#020306"/><stop offset="1" stop-color="#253236"/></radialGradient>
  <radialGradient id="ivory" cx=".4" cy=".3" r=".72"><stop stop-color="#fff"/><stop offset=".56" stop-color="#f2f1ee"/><stop offset=".86" stop-color="#aaaeb4"/><stop offset="1" stop-color="#4d575f"/></radialGradient>
