@@ -131,6 +131,18 @@ syncBoard()
  }
  scene.addEventListener('load',roll)
  if(scene.contentDocument?.documentElement?.localName==='svg')roll()
- replay.addEventListener('click',()=>{scatterGold();roll()})
+ // A quick triple tap swaps racks. Only replay once per tap sequence.
+ let taps=[]
+ replay.addEventListener('click',()=>{
+   const now=performance.now()
+   taps=taps.filter(t=>now-t<850)
+   taps.push(now)
+   if(taps.length===3){
+     taps=[]
+     scene.contentDocument?.documentElement?.classList.toggle('pool-mode')
+   }else if(taps.length>1)return
+   scatterGold()
+   roll()
+ })
  reduce.addEventListener('change',roll)
 })()
