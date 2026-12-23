@@ -370,7 +370,78 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-open{align-self:start;background:var(--red);color:var(--paper);font-weight:700;display:inline-flex;align-items:center;gap:25px;padding:12px 20px;border-radius:4px;transition:background .25s}
 .cc-open:hover{background:var(--ink);color:var(--paper)}
 .cc-banner h1{flex:1}
-.cc-board-page{padding-bottom:30px}
+.cc-board-page{padding-bottom:24px}
+.cc-course{display:grid;grid-template-columns:clamp(245px,26vw,360px) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start;padding:clamp(18px,2vw,32px) 0}
+.cc-side{position:sticky;top:18px;display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+.cc-side .cc-board{order:-1;width:100%;background:linear-gradient(135deg,#f6efdf,#fcf9f1);border:1px solid var(--line);border-radius:16px;padding:6px 4px 14px}
+.cc-side .cc-space[aria-current="page"] span{box-shadow:0 0 0 .64cqw #f6c56a,0 .6cqw 1.2cqw #27190d66}
+.cc-side .cc-dock-title{color:var(--tone);margin:0 5px;font-size:clamp(15px,1.32vw,19px);line-height:1.35}
+.cc-switch{display:flex;gap:8px;min-width:0}
+.cc-switch select,.cc-switch button{border:1px solid #cfc6ad;border-radius:8px;background:var(--paper);color:var(--ink);font:600 14px/1.4 var(--body);padding:10px;cursor:pointer}
+.cc-switch select{width:100%;min-width:0}
+#cc-toggle-map{display:none}
+.cc-materials a:hover{text-decoration:underline;text-underline-offset:3px}
+.cc-course .cc-chapter{min-width:0;overflow-wrap:anywhere}
+.cc-course .courseHead{padding:4px 14% 17px 0}
+.cc-course .courseHead h1{font-size:clamp(32px,3.3vw,52px);line-height:1.1;margin:6px 0 9px}
+.cc-course .courseHead .cc-topics{margin-top:12px}
+.cc-course .courseHead .corner{width:27%;right:-13%;top:-25%}
+.cc-course .parts{gap:clamp(12px,2.2vw,28px);margin:0 0 16px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.cc-course .parts a{background:none;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);padding:13px 0 10px;font-size:clamp(14px,1.23vw,18px)}
+.cc-course .parts a[aria-current]{color:var(--tone);border-color:var(--tone)}
+.cc-course .cc-progress{margin:8px 0 10px;color:var(--tone)}
+.cc-course .cc-lap-row .cc-lesson{font-size:clamp(15px,1.12vw,17px);padding:13px 3px;min-height:46px}
+.cc-course .cc-lesson b{color:var(--tone);white-space:nowrap;min-width:3em}
+.cc-course .cc-lap-row input{accent-color:var(--tone)}
+.cc-materials{display:flex;align-items:center;gap:clamp(9px,1.3vw,19px);padding-left:10px}
+.cc-materials a{color:var(--tone);font-size:14px;font-weight:700;white-space:nowrap;padding:6px 0}
+.cc-reading{border-bottom:1px solid var(--line)}
+.cc-reading summary{display:flex;align-items:center;gap:12px;justify-content:space-between;cursor:pointer;padding:13px 0}
+.cc-reading summary::-webkit-details-marker{display:none}
+.cc-reading summary:after{content:'+';font-size:24px;color:var(--tone)}
+.cc-reading[open] summary:after{content:'−'}
+.cc-reading summary h3{font-size:18px}
+.cc-reading article{padding:0;border:0}
+.cc-case{padding:14px 16px;border-left:3px solid var(--tone);background:var(--wash-zone);text-align:left}
+.cc-case strong{display:block;color:var(--tone);margin-bottom:4px}
+.cc-course .cc-wait{min-height:48vh;padding:25px 0}
+.cc-course .cc-wait h1{font-size:clamp(32px,3.6vw,56px)}
+.cc-course .nlJump select{width:100%;max-width:100%}
+.cc-course .nlUnit{margin-top:1em}
+.cc-course .nlUnit>h3{display:none}
+.cc-course .nlUnit[hidden]{display:none}
+.cc-course .cc-reading>summary{padding:10px 0}
+.cc-course .cc-reading>summary h3{font-size:17px;font-family:var(--body);line-height:1.35}
+.cc-course .cc-reading>summary small{display:inline;margin-right:12px}
+.cc-course .cc-reading>article{border:0;padding-top:2px}
+.cc-course .info{padding:12px 16px}
+.cc-course .cc-source{margin-top:18px}
+@media(min-width:741px) and (max-height:580px){.cc-side{position:static}}
+@media(max-width:1000px){
+ .cc-course .cc-lap-row{display:grid;grid-template-columns:minmax(0,1fr) 40px}
+ .cc-course .cc-lap-row .cc-lesson{padding:10px 0 3px;min-height:34px}
+ .cc-materials{grid-row:2;padding:0 0 5px 52px;gap:16px}
+ .cc-course .cc-lap-row label{grid-column:2;grid-row:1/3;width:40px}
+ .cc-course .moduleGrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:740px){
+ .cc-course{display:block;padding:12px 0}
+ .cc-side{position:static;margin-bottom:16px;gap:0}
+ .cc-side .cc-board{display:none;order:0;width:min(100%,320px);margin:10px auto 0}
+ .cc-side .cc-board.is-open{display:block}
+ #cc-toggle-map{display:flex;align-items:center;gap:6px;color:var(--tone)}
+ .cc-course .courseHead{padding:5px 0 12px}
+ .cc-course .courseHead h1{max-width:88%;font-size:clamp(28px,7vw,36px)}
+ .cc-course .courseHead .corner{width:28%;top:-16%;right:-15%}
+ .cc-course .courseHead p{font-size:15px}
+ .cc-course .parts{justify-content:space-between;gap:6px}
+ .cc-course .parts a{font-size:clamp(12px,3.4vw,15px)}
+ .cc-course .cc-count{font-size:12px}
+ .cc-course .cc-wait{min-height:0;padding:14px 0}
+ .cc-materials{padding-left:0;gap:18px}
+ .cc-course .cc-materials a{font-size:13px}
+}
+
 .cc-board-page .cc-banner{padding-bottom:24px}
 .cc-board-page h1{font-size:clamp(34px,3.72vw,54px)}
 .cc-board-search{position:relative;width:clamp(215px,19vw,288px);z-index:6}
@@ -383,8 +454,6 @@ html:has(#cc-promo[open]){overflow:hidden}
 #cc-hits :is(button,a,p){padding:11px 14px;display:flex;width:100%;text-align:left;gap:8px;line-height:1.3;font-size:15px;border-bottom:1px solid #d9ddcf}
 #cc-hits b{min-width:2.4em;color:var(--red)}
 #cc-hits :is(button,a):is(:hover,:focus-visible){background:#f6ebd5;outline-offset:-3px}
-#cc-board-detail h2{font-size:clamp(30px,2.85vw,44px);line-height:1.04;letter-spacing:-.04em;overflow-wrap:anywhere}
-#cc-board-detail p{color:var(--muted);font-size:clamp(15px,1.2vw,18px);line-height:1.5;text-wrap:pretty}
 .cc-progress,.cc-go{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .cc-progress{margin-top:6px;color:var(--teal);font-size:14px}
 .cc-progress span:first-child{text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.12em}
@@ -397,33 +466,20 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-go{margin-top:8px}
 .cc-go .cc-open{align-self:center}
 .cc-overall{font-size:14px;color:var(--muted)}
-#cc-board-detail{min-width:0}
-.cc-stop{
  display:flex;flex-direction:column;justify-content:center;gap:11px;
  min-height:80svh;padding:clamp(40px,6svh,85px) 0;border-bottom:1px solid var(--line)
 }
-.cc-stop:first-child{justify-content:flex-start;padding-top:8px;min-height:76svh}
-.cc-stop:last-child{border-bottom:none}
 /* The board's exact fill is repeated on the module marker and controls.
    Small lettering gets a darker shade of the same hue for contrast. */
-.cc-stop,.cc-chapter{--wash-zone:color-mix(in srgb,var(--zone) 9%,var(--paper));--line:color-mix(in srgb,var(--zone) 25%,var(--paper))}
-.cc-stop .cc-meta,.cc-stop .cc-lesson b,.cc-stop .cc-progress,.cc-stop h2 a,.cc-chapter :is(.courseHead h1,.eyebrow,.modid,.module nav a,.journey,.info summary){color:var(--tone)}
-.cc-stop .cc-meta b{display:inline-flex;padding:6px 12px;border-radius:4px;background:linear-gradient(var(--shade),var(--shade)),var(--zone);color:var(--on-zone)}
-.cc-stop .cc-meta span{border:0;padding:0}
-.cc-stop h2 a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:2px}
-.cc-stop .cc-open{background:linear-gradient(var(--shade),var(--shade)),var(--zone);color:var(--on-zone)}
-.cc-stop .cc-open:is(:hover,:focus-visible){background:var(--tone);color:white}
-.cc-stop .cc-lesson:is(:hover,:focus-visible),.cc-stop .cc-lap-row:has(input:checked),.cc-chapter .info{background:var(--wash-zone);color:var(--tone)}
-.cc-stop .cc-lap-row input{accent-color:var(--zone)}
+.cc-chapter{--wash-zone:color-mix(in srgb,var(--zone) 9%,var(--paper));--line:color-mix(in srgb,var(--zone) 25%,var(--paper))}
+.cc-chapter :is(.courseHead h1,.eyebrow,.modid,.module nav a,.journey,.info summary){color:var(--tone)}
+.cc-chapter .info{background:var(--wash-zone)}
 .cc-chapter .courseHead,.cc-chapter .module nav a{border-color:var(--zone)}
 .cc-chapter .module nav a:hover{color:var(--ink)}
 .reader .toolbar{background:var(--tone);box-shadow:inset 0 -4px var(--zone)}
 .reader .tabs a[aria-current]{border-color:#ffe4a8;z-index:1}
 .reader .reading b,.reader .steps a[aria-current]{color:var(--tone);border-color:var(--zone)}
 @media(max-width:1120px){
- .cc-stop{gap:9px}
- #cc-board-detail .cc-meta{font-size:11px;letter-spacing:.02em;gap:7px}
- #cc-board-detail .cc-meta span{padding-left:8px}
  .cc-go .cc-open{font-size:15px;padding:11px 13px}
  .cc-overall{font-size:13px}
 }
@@ -434,22 +490,16 @@ html:has(#cc-promo[open]){overflow:hidden}
  .cc-lap-row .cc-lesson{min-height:44px}
  .cc-lesson{gap:6px}
  .cc-lap-row label{width:36px}
- #cc-board-detail h2{font-size:29px}
 }
 @media (min-width:481px) and (max-width:740px) and (orientation:landscape){
- .cc-expand{font-size:12px;padding:4px;gap:3px}
  .cc-board-page .cc-banner{flex-wrap:wrap}
  .cc-board-search{width:min(43%,215px)}
- .cc-stop .cc-meta{flex-wrap:wrap}
 }
 @media(max-width:740px){
  .cc-board-page .cc-banner{display:flex;flex-wrap:wrap;gap:9px;padding:12px 0 6px}
  .cc-board-page .cc-banner h1{flex:auto;font-size:min(7.66vw,40px);width:100%}
  .cc-board-search{width:100%}
  #cc-hits{width:100%}
- #cc-board-detail{padding:0 4px}
- .cc-stop,.cc-stop:first-child{min-height:0;padding:26px 0 35px;gap:11px}
- #cc-board-detail p{font-size:16px}
  .cc-lap-row label{width:42px}
  .cc-go .cc-open{padding:12px 14px}
 }
@@ -734,8 +784,6 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cg li{margin:.85em 0}
 .cg li::marker{color:var(--tone);font-weight:bold}
 .cg code{background:var(--wash-zone);padding:.15em .25em}
-.cc-stop h3 a{color:var(--tone);font-size:clamp(18px,2vw,22px);text-decoration:underline;text-underline-offset:4px}
-.cc-stop .cc-lesson b{min-width:4.4em}
 .cc-chapter .modid{white-space:nowrap;width:auto;min-width:3em;font-size:15px}
 </style><style>
 .netLine,.netList a{display:block;background:#e6f2f0;color:#124d47;padding:.65em 1em;border-left:4px solid #187666;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
@@ -759,15 +807,9 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-digit i.bottom:before{margin-top:-.55em}
 .cc-digit:after{content:"";position:absolute;top:calc(50% - 1px);left:0;right:0;height:2px;background:var(--edge);box-shadow:0 1px #ffffff24;z-index:4}
 
-.cc-play{display:grid;grid-template-columns:27% minmax(0,1fr);align-items:start;column-gap:4%}
-.cc-road-open{scroll-padding-top:var(--cc-pinned,0px);overflow-anchor:none;overflow-x:clip}
-.cc-dock{position:sticky;top:max(8px,calc(50svh - min(13vw,214px) - 40px));align-self:start;z-index:3}
-.cc-overview .cc-dock{position:relative;top:auto}
+.cc-road-open{overflow-anchor:none;overflow-x:clip}
 .cc-board{position:relative;isolation:isolate;user-select:none;-webkit-user-select:none;container-type:inline-size}
-.cc-wide{width:370.37037%;display:grid;grid-template-columns:47% minmax(0,1fr);align-items:center;border:1px solid #dbd4bd;border-radius:19px;background:linear-gradient(112deg,#f6efdf 0,#fcf9f1 52%,#fdfbf5);}
-.cc-expand{display:flex;margin:10px auto 0;align-items:center;gap:7px;padding:5px 12px;font-weight:700;font-size:14px;color:var(--teal)}
-.cc-expand .ico{width:16px}
-.cc-overview .cc-expand,.cc-overview #cc-board-detail{visibility:hidden;pointer-events:none}
+.cc-wide{width:100%;display:grid;grid-template-columns:47% minmax(0,1fr);align-items:center;border:1px solid #dbd4bd;border-radius:19px;background:linear-gradient(112deg,#f6efdf 0,#fcf9f1 52%,#fdfbf5);}
 .cc-orbit{width:100%;min-width:0;position:relative}
 .cc-route{position:relative;aspect-ratio:1;container-type:inline-size;transform-origin:0 0;margin:auto}
 .cc-wide .cc-route{width:98%;max-width:720px}
@@ -832,9 +874,6 @@ html:has(#cc-promo[open]){overflow:hidden}
  .cc-board-search{width:200px}
 }
 @media(max-width:740px){
- .cc-play{--board-size:min(87vw,max(205px,31svh));display:block}
- .cc-dock{background:var(--paper);top:0;padding:5px 0;height:calc(var(--board-size) + 69px);border-bottom:1px solid var(--line)}
- .cc-board:not(.cc-wide){width:var(--board-size);margin:auto}
  .cc-board.cc-wide{width:100%;display:block}
  .cc-wide .cc-route{width:min(100%,460px)}
  .cc-board.cc-wide .cc-panel{padding:12px 14px 18px}
@@ -851,7 +890,6 @@ html:has(#cc-promo[open]){overflow:hidden}
  .cc-board-page .cc-banner .cc-tools{order:2}
  .cc-board-page .cc-board-search{order:3;width:100%}
  #cc-hits{width:100%}
- .cc-expand{margin-top:3px}
 }
 @media(max-width:380px){
  .cc-entry{font-size:12px;padding:2px 1px}
@@ -2033,7 +2071,8 @@ const trim='<div class="ajrak" aria-hidden="true"></div>';
 const displayId=m=>m.id.split('.').map(Number).join('.');
 const courseURL=i=>'#module/'+(i+1);
 const materialURL=(m,t,n=1)=>'#'+displayId(m)+'/'+t+(t==='cheat'?'':'/'+n);
-const courseName=i=>data[i*8].course;
+// Published lessons keep their original IDs. Planned courses use the public catalog.
+const courseName=i=>i<published?data[i*8].course:(boardLabels[i][2]||boardLabels[i][0]);
 const nameArt='<span class="cc-name-text">CyberCraft</span><img src="../../ajrak/cybercraft-logo.svg?v=ethno" width="527" height="36" alt="">';
 const brand='<a href="#home" class="brand">'+nameArt+'</a>';
 function heading(back='',right=''){
@@ -2276,7 +2315,7 @@ function promoArt(ctx){
     title(word,[338,517,726,942][i],507,'700 46px Plex,sans-serif',['#006d77','#994817','#714399','#982535'][i])
    });
    ctx.globalAlpha=ease((age-2.85)/.45);
-   title('4 MODULES AVAILABLE    /    20 PLANNED',640,583,'700 32px Plex,sans-serif','#94283a');
+   title('4 MODULES AVAILABLE    /    '+boardLabels.length+' TOTAL',640,583,'700 32px Plex,sans-serif','#94283a');
    ctx.restore()
   }
   // Diagonal wipes follow the angle of the cuts in the two Cs.
@@ -2297,7 +2336,7 @@ function playPromo(){
  dialog.id='cc-promo';
  dialog.setAttribute('aria-label','CyberCraft promo');
  dialog.innerHTML=`<button type="button" id="promo-close" aria-label="Close promo">${icon('M6 6L18 18M6 18L18 6')}</button>
-  <canvas role="img" aria-label="CyberCraft. Learn. We study how connected systems work. Build. We turn ideas into working software. Innovate. We test new ways to solve real problems. Secure. We protect people, data, and infrastructure. Forge your own path. Learn. Build. Innovate. Secure. The first four of twenty modules are available. Designed with love by ADNAN BASHIR."></canvas>
+  <canvas role="img" aria-label="CyberCraft. Learn. We study how connected systems work. Build. We turn ideas into working software. Innovate. We test new ways to solve real problems. Secure. We protect people, data, and infrastructure. Forge your own path. Learn. Build. Innovate. Secure. The first four of ${boardLabels.length} modules are available. Designed with love by ADNAN BASHIR."></canvas>
   <div class="promo-bar">
    <button type="button" id="promo-toggle" autofocus></button>
    <input type="range" id="promo-seek" min="0" max="${promoDuration}" step=".05" value="0" aria-label="Promo position in seconds">
@@ -2375,7 +2414,7 @@ function playPromo(){
 function home(){
  const orbit='<svg class="orbit" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="280"/><circle class="ticks" cx="300" cy="300" r="292"/>'+Array.from({length:20},(_,i)=>'<g transform="rotate('+i*18+' 300 300)"><circle cx="300" cy="20" r="'+(i%4?3:6)+'"/></g>').join('')+'</svg>';
  return '<div class="front">'+trim+'<div class="introTop">'+flower+'<span>National Cyber Security Academy</span><span class="barline"></span><span>Air University</span></div>'+
- '<div class="splash"><div class="intro"><div class="eyebrow">'+published+' of 20 modules available</div><h1 aria-label="CyberCraft">'+homeMark+'</h1>'+
+ '<div class="splash"><div class="intro"><div class="eyebrow">'+published+' of '+boardLabels.length+' modules available</div><h1 aria-label="CyberCraft">'+homeMark+'</h1>'+
  homeTagline()+
  '<div class="introGo"><a class="start" href="#roadmap">Explore CyberCraft '+arrow+'</a>'+promoButton+'</div></div>'+
  '<div class="heroart">'+orbit+ornament('heroWheel')+'</div></div>'+
@@ -2404,22 +2443,21 @@ const boardLabels=[
  ['Operating Systems','System calls, CPU scheduling, threads, locks, virtual memory, file systems and I/O.'],
  ['Network Security','Decide which traffic a firewall should allow between two networks.'],
  ['OS Security','Limit service permissions and check host logs for unexpected changes.'],
- ['Python Automation','Write Python scripts to filter logs and remove duplicate events.'],
- ['Cryptography','Use encryption to protect messages and signatures to verify senders.'],
- ['Identity & Access','Manage sign-ins and decide which records each user can access.'],
+ ['Python Automation','Write Python scripts to filter logs and remove duplicate events.','Programming and Automation for Cybersecurity'],
+ ['Cryptography','Use encryption to protect messages and signatures to verify senders.','Applied Cryptography'],
+ ['Identity & Access','Manage sign-ins and decide which records each user can access.','Identity and Access Management'],
  ['Database Security','Set database permissions and recover lost records from a backup.'],
- ['Secure Coding','Review code for unsafe queries, exposed secrets and missing checks.'],
- ['Web & API Security','Check how cookies, sessions and permissions protect an API request.'],
- ['Cloud Security','Isolate cloud workloads and test recovery after a service failure.'],
+ ['Application Security','Review code, web sessions and API permissions to protect application data.'],
+ ['Security Architecture','Design services that keep running when a critical dependency fails.','Enterprise Security Architecture'],
+ ['Cloud Security','Isolate cloud workloads and test recovery after a service failure.','Cloud and Infrastructure Security'],
  ['Information Assurance','Assess risks to information, review compliance and use audit evidence to check whether controls work.'],
  ['Penetration Testing','Plan an authorized penetration test, prioritize reported vulnerabilities and verify fixes.'],
- ['Incident Response','Correlate log entries, investigate an alert and contain the incident.'],
- ['Digital Forensics','Preserve digital evidence and reconstruct a timeline from file timestamps.'],
+ ['Forensics & Response','Triage a security alert, preserve evidence and reconstruct what happened before planning recovery.','Digital Forensics and Incident Response'],
+ ['Threat Intelligence','Compare sources and assess how credible a threat report is.','Cyber Threat Intelligence'],
  ['Malware Analysis','Use reverse engineering to compare a program’s structure with recorded behavior and explain what the evidence supports.'],
- ['IoT Security','Verify device identities and keep firmware updates secure and reliable.'],
- ['Threat Intelligence','Compare sources and assess how credible a threat report is.'],
- ['AI for Security','Train models to flag unusual events and measure false alarms.'],
- ['Security Architecture','Design services that keep running when a critical dependency fails.']
+ ['IoT Security','Verify device identities and keep firmware updates secure and reliable.','IoT and Embedded Systems Security'],
+ ['AI for Security','Train models to flag unusual events and measure false alarms.','Artificial Intelligence and Machine Learning for Cybersecurity'],
+ ['AI & Cyber Governance','Who can approve an AI system, what risks can they accept and when should they pause its use?']
 ];
 // Use the same equal-length segments for the full and docked Archimedean spiral.
 const spiral=(()=>{
@@ -2433,7 +2471,7 @@ const spiral=(()=>{
  };
  // Invert cumulative arc length so the inner stops have as much room as the outer ones.
  const F=r=>(r*Math.hypot(r,pitch)+pitch*pitch*Math.asinh(r/pitch))/(2*pitch);
- const span=(F(outer)-F(inner))/20;
+ const span=(F(outer)-F(inner))/boardLabels.length;
  function at(s){
   let lo=0,hi=sweep;
   for(let k=0;k<22;k++){
@@ -2444,9 +2482,9 @@ const spiral=(()=>{
  }
  const fmt=p=>p.map(v=>v.toFixed(2)).join(' ');
  function boundary(i){
-  const a=at(i+(i===0?.30:.013)),b=at(i+1-(i===19?.30:.013));
+  const a=at(i+(i===0?.30:.013)),b=at(i+1-(i===boardLabels.length-1?.30:.013));
   const edge=(t,u,side)=>Array.from({length:24},(_,k)=>fmt(point(t+(u-t)*k/23,side))).join(' L');
-  return 'M'+edge(a,b,56)+(i===19?' A56 56 0 0 1 ':' L')+edge(b,a,-56)+(i===0?' A56 56 0 0 1 '+fmt(point(a,56)):'')+'Z'
+  return 'M'+edge(a,b,56)+(i===boardLabels.length-1?' A56 56 0 0 1 ':' L')+edge(b,a,-56)+(i===0?' A56 56 0 0 1 '+fmt(point(a,56)):'')+'Z'
  }
  return boardLabels.map((_,i)=>{
   const t=at(i+.5),[x,y]=point(t);
@@ -2455,27 +2493,16 @@ const spiral=(()=>{
 })();
 // Keep searches for the former course names and common abbreviations working.
 const courseAliases={
- 12:['Risk & Compliance','Cybersecurity Governance, Risk and Compliance','GRC','IA'],
+ 9:['Secure Software Development','Web & API Security','Web and API Security','AppSec'],
+ 14:['DFIR','Security Monitoring and Incident Response','Forensics & Response','SIEM'],
+ 19:['AI Governance','Cyber Governance','AI and Cyber Governance','Artificial Intelligence Governance','Cybersecurity Governance'],
+ 12:['Risk & Compliance','Risk and Compliance','GRC','IA'],
  13:['Pen Testing','Pentesting','Pen Test','Pentest','Pen-testing','Pen-test','Vulnerability Assessment and Management','Vulnerability Management']
 };
-function pendingPage(n){
- return heading('<a href="#roadmap">'+sym('map')+' Roadmap</a>')+
- `<section class="content cc-wait" style="${zoneStyle(n-1)}"><div class="eyebrow">Module ${num(n)}</div>
- <h1>${esc(courseName(n-1))}</h1><p>Coming soon</p>
- <div class="cc-plan">${esc(boardLabels[n-1][1])}</div>
- ${topicList(n-1)}
- <a href="#roadmap">Back to roadmap</a></section>`+lower()
-}
-function boardPage(){
- const game=readGame();
+function spiralHTML(){
  const tiles=spiral.map(({d},i)=>`<path d="${d}" fill="${boardInks[Math.floor(i/4)]}" data-band="${i}"/>`).join('');
- const spaces=spiral.map(({x,y},i)=>`<button type="button" class="cc-space" data-space="${i+1}" ${i<published?'aria-controls="cc-module-'+(i+1)+'"':'title="Coming soon"'} style="left:${x}%;top:${y}%;${zoneStyle(i)}"><span>${i+1}</span></button>`).join('');
- const directory=boardLabels.map(([name],i)=>`<button type="button" class="cc-entry${i>=published?' pending':''}" style="${zoneStyle(i)}" data-entry="${i+1}" ${i<published?'aria-controls="cc-module-'+(i+1)+'"':'title="Coming soon"'}><b>${num(i+1)}</b><span>${esc(name)}</span>${i>=published?sym('lock')+'<span class="cc-voice"> · Coming soon</span>':''}</button>`).join('');
- return `<div class="cc-board-page">${mapHeading()}
-  <div class="cc-play cc-overview">
-   <div class="cc-dock">
-    <div class="cc-board cc-wide" id="cc-board" role="group" aria-label="CyberCraft roadmap">
-     <div class="cc-orbit">
+ const spaces=spiral.map(({x,y},i)=>`<button type="button" class="cc-space" data-space="${i+1}" title="${esc(courseName(i))}${i>=published?' · Coming soon':''}" style="left:${x}%;top:${y}%;${zoneStyle(i)}"><span>${i+1}</span></button>`).join('');
+ return `     <div class="cc-orbit">
       <div class="cc-route">
        <svg class="cc-spiral" viewBox="0 0 1000 1000" aria-hidden="true">
         <g stroke="#fff9e9" stroke-linejoin="round" stroke-width="3">${tiles}</g>
@@ -2485,6 +2512,35 @@ function boardPage(){
       </div>
       <div class="cc-dock-title"></div>
      </div>
+`
+}
+function courseFrame(i,content){
+ const choices=boardLabels.map(([name],j)=>`<option value="${courseURL(j)}">${num(j+1)} · ${esc(name)}</option>`).join('');
+ return heading('<a href="#roadmap">'+sym('map')+' Roadmap</a>')+
+ `<div class="content cc-course" style="${zoneStyle(i)}">
+   <aside class="cc-side" aria-label="Course navigation">
+    <div class="cc-switch">
+     <button type="button" id="cc-toggle-map" aria-controls="cc-board" aria-expanded="false">${sym('map')} Map</button>
+     <select id="cc-switch-course" aria-label="Switch course"><option value="" disabled selected>Switch course</option>${choices}</select>
+    </div>
+    <nav class="cc-board" id="cc-board" aria-label="CyberCraft roadmap">${spiralHTML()}</nav>
+    </aside>
+   <div class="cc-chapter" data-module="${i+1}">${content}</div>
+ </div>`+lower()
+}
+function pendingPage(n){
+ return courseFrame(n-1,`<section class="cc-wait"><div class="eyebrow">Module ${num(n)}</div>
+ <h1>${esc(courseName(n-1))}</h1><p>Coming soon</p>
+ <div class="cc-plan">${esc(boardLabels[n-1][1])}</div>
+ ${topicList(n-1)}
+ ${n===19?`<div class="cc-plan cc-case"><strong>Case study</strong> A university wants AI to flag unusual sign-ins. Decide who may approve the system, how students can appeal a false alert and what would trigger a review.</div>`:''}
+ <a href="#roadmap">Back to roadmap</a></section>`)
+}
+function boardPage(){
+ const directory=boardLabels.map(([name],i)=>`<button type="button" class="cc-entry${i>=published?' pending':''}" style="${zoneStyle(i)}" data-entry="${i+1}" ${i>=published?'title="Coming soon"':''}><b>${num(i+1)}</b><span>${esc(name)}</span>${i>=published?sym('lock')+'<span class="cc-voice"> · Coming soon</span>':''}</button>`).join('');
+ return `<div class="cc-board-page">${mapHeading()}
+  <div class="cc-board cc-wide" id="cc-board" role="group" aria-label="CyberCraft roadmap">
+     ${spiralHTML()}
      <div class="cc-panel">
       <div class="cc-panel-top">
        <span id="cc-progress-label"></span>
@@ -2497,10 +2553,6 @@ function boardPage(){
      </div>
      <span class="cc-voice" aria-live="polite" role="status" id="cc-announcement"></span>
     </div>
-    <button type="button" class="cc-expand">${sym('map')} Full roadmap</button>
-   </div>
-   <div id="cc-board-detail" inert>${outlines.slice(0,published).map((_,i)=>moduleDetail(i+1,game.done)).join('')}</div>
-  </div>
  </div>${mapFooter()}`
 }
 const boardKey='cybercraft.board.v1';
@@ -2509,15 +2561,15 @@ function readGame(){
  if(lastGame)return lastGame;
  let raw;
  try{raw=JSON.parse(localStorage.getItem(boardKey))}catch{}
- const position=raw?.scrollBoard===true&&Number.isInteger(raw.position)&&raw.position>=1&&raw.position<=20?raw.position:1;
- const done=new Set(data.map(m=>displayId(m)).filter(id=>Array.isArray(raw?.done)&&raw.done.includes(id)));
+ const position=raw?.scrollBoard===true&&Number.isInteger(raw.position)&&raw.position>=1&&raw.position<=published?raw.position:1;
+ const done=new Set(data.slice(0,published*8).map(m=>displayId(m)).filter(id=>Array.isArray(raw?.done)&&raw.done.includes(id)));
  return lastGame={position,done}
 }
 function saveGame(game){
  lastGame=game;
  try{localStorage.setItem(boardKey,JSON.stringify({scrollBoard:true,position:game.position,done:[...game.done]}))}catch{}
 }
-// Six topics per module, shared by the roadmap, module pages and search.
+// Topics shared by the roadmap, course pages and search.
 const moduleTopics=[
  ['OSI and TCP/IP','HTTP, DNS and TLS','TCP and UDP','IPv4/IPv6 and routing','Ethernet and Wi-Fi','SDN and performance'],
  ['CPU scheduling','Threads','Deadlocks','Virtual memory','File systems','Disk I/O'],
@@ -2527,68 +2579,64 @@ const moduleTopics=[
  ['Hashing','AES-GCM','Public key encryption','Digital signatures','Certificates','Key rotation'],
  ['Password hashing','Single sign-on','Role-based access','Session management','Account recovery','Access reviews'],
  ['SQL','Database privileges','Row-level access','Transactions','Data integrity','Backup and recovery'],
- ['Threat modeling','Input validation','Secrets management','Code review','Memory safety','CI/CD'],
- ['HTTP','Browser origins','Session cookies','CSRF protection','API permissions','Rate limiting'],
+ ['Secure coding','Threat modeling','Input validation','Code review','Secrets management','Web security','Session cookies','API permissions','Rate limiting'],
+ ['Service dependencies','Defense in depth','Zero trust','Business continuity','Multi-site recovery','Architecture reviews'],
  ['Shared responsibility','Cloud isolation','Workload identities','Infrastructure as code','Failover','Disaster recovery'],
- ['Confidentiality, integrity and availability','Security governance','Data privacy','Risk assessment','Risk treatment','Control effectiveness','Compliance','Audit evidence'],
+ ['Confidentiality, integrity and availability','Control objectives','Data privacy','Risk assessment','Risk treatment','Control effectiveness','Compliance','Audit evidence'],
  ['Authorization and scope','Rules of engagement','Vulnerability assessment','Evidence handling','Severity and impact','Reporting findings','Vulnerability management','Remediation and retesting'],
- ['SIEM','Log correlation','Alert triage','Incident containment','Service recovery','Incident reporting'],
- ['Chain of custody','Forensic imaging','File metadata','Memory evidence','Timeline analysis','Evidence reporting'],
+ ['Incident response','Alert triage','Log correlation','Digital forensics','Chain of custody','Forensic imaging','Timeline analysis','Containment','Service recovery'],
+ ['Source verification','Threat indicators','Behavior patterns','Timeline analysis','Confidence assessment','Intelligence briefings'],
  ['Reverse engineering','Binary formats','Static analysis','Assembly language','Control flow','Behavior analysis','Malware reporting'],
  ['Embedded controllers','Device identity','Secure boot','Firmware updates','Offline operation','Device monitoring'],
- ['Source verification','Threat indicators','Behavior patterns','Timeline analysis','Confidence assessment','Intelligence briefings'],
  ['Anomaly detection','Decision trees','Neural networks','Autoencoders','Precision and recall','Model drift'],
- ['Service dependencies','Defense in depth','Zero trust','Business continuity','Multi-site recovery','Architecture reviews']
+ ['Cybersecurity strategy','Risk ownership','Security policy','AI impact assessment','Data governance','Human oversight','Deployment approval','Monitoring and reporting']
 ];
 function topicList(i){
  const tags=moduleTopics[i].map(tag=>`<li>${esc(tag)}</li>`).join('');
  return `<ul class="cc-topics" aria-label="Module topics and applications">${tags}</ul>`
 }
-function moduleDetail(n,done){
- const i=n-1;
+function lapList(i){
+ const done=readGame().done;
  const laps=data.slice(i*8,i*8+8).map(m=>{
   const id=displayId(m),title=esc(m.title);
   return `<div class="cc-lap-row">
    <a class="cc-lesson" href="${materialURL(m,'slides')}" aria-label="Lap ${id} · ${title} · Slides"><b>Lap ${id.split(".")[1]}</b><span>${title}</span></a>
+   <div class="cc-materials">${['slides','notes','cheat'].map(t=>`<a href="${materialURL(m,t)}" aria-label="Lap ${id} · ${label[t]}">${label[t]}</a>`).join('')}</div>
    <label title="Lap ${id} complete"><input type="checkbox" value="${id}" aria-label="Lap ${id} complete"${done.has(id)?' checked':''}></label>
   </div>`
  }).join('');
- return `<section class="cc-stop" style="${zoneStyle(i)}" data-module="${n}" id="cc-module-${n}" aria-labelledby="cc-chosen-${n}">
- <div class="cc-meta"><b>Module ${n}</b><span>${esc(groups[Math.floor(i/4)])}</span></div>
- <h2 id="cc-chosen-${n}"><a href="${courseURL(i)}">${esc(courseName(i))}</a></h2>
- <div class="cc-partnav"><h3><a href="${courseURL(i)}">${part(i,1)} →</a></h3></div>
- ${topicList(i)}
- <div class="cc-progress"><span>Laps</span><span class="cc-count"></span></div>
- <nav class="cc-lap-list" aria-label="Module ${n} laps">${laps}</nav>
- ${labPreview(i)}<div class="cc-go"><a class="cc-open" href="${courseURL(i)}">Open module ${n}</a>
- <span class="cc-overall" title="Completed laps saved in this browser"></span></div>
- </section>`
+ return `<section class="cc-lessons"><div class="cc-progress"><span>8 laps</span><span class="cc-count" aria-live="polite"></span></div>
+ <nav class="cc-lap-list" aria-label="Module ${i+1} laps">${laps}</nav></section>`
 }
-function bindBoard(){
- const game=readGame(),board=by('cc-board'),spaces=all('.cc-space',board),detail=by('cc-board-detail');
- const sections=all('.cc-stop',detail),dock=board.parentElement;
+function bindBoard(course=0){
+ const game=readGame(),board=by('cc-board'),spaces=all('.cc-space',board);
  const entries=all('.cc-entry',board),bands=all('[data-band]',board),panel=board.querySelector('.cc-panel');
- const search=by('cc-find'),hits=by('cc-hits'),announce=by('cc-announcement'),root=document.documentElement;
+ const search=by('cc-find'),hits=by('cc-hits'),announce=by('cc-announcement');
  const controller=new AbortController(),signal=controller.signal;
- let active=0,pinned=0,frame=0;
+ const active=course||returnModule||game.position;
+ if(course){
+  game.position=course;saveGame(game);
+  by('cc-switch-course').onchange=e=>{const hash=e.target.value;e.target.selectedIndex=0;location.hash=hash};
+  const toggle=by('cc-toggle-map');
+  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(board.classList.toggle('is-open')));
+ }
  function progress(){
-  const total=data.slice(0,published*8).filter(m=>game.done.has(displayId(m))).length;
   spaces.forEach((b,i)=>{
-   if(i>=published){
-    b.setAttribute('aria-label','Module '+(i+1)+' · '+courseName(i)+' · Coming soon');
-    return
+   const count=i<published?data.slice(i*8,i*8+8).filter(m=>game.done.has(displayId(m))).length:0;
+   b.classList.toggle('cc-done',count===8);
+   b.setAttribute('aria-label','Module '+(i+1)+' · '+courseName(i)+(i>=published?' · Coming soon':count===8?', complete':''));
+   if(i+1===course&&by('app').querySelector('.cc-count')){
+    const total=data.slice(0,published*8).filter(m=>game.done.has(displayId(m))).length;
+    by('app').querySelector('.cc-count').textContent=count+' of 8 complete · '+total+' of '+(published*8)+' overall'
    }
-   const count=data.slice(i*8,i*8+8).filter(m=>game.done.has(displayId(m))).length;
-   sections[i].querySelector('.cc-count').textContent=count+' of 8 complete';
-   sections[i].querySelector('.cc-overall').textContent=total+' / '+(published*8)+' laps complete';
-   b.classList.toggle('cc-done',count===8);b.setAttribute('aria-label','Module '+(i+1)+' · '+courseName(i)+(count===8?', complete':''))
   })
  }
- detail.onchange=e=>{
+ const list=document.querySelector('.cc-lap-list');
+ if(list)list.onchange=e=>{
   const box=e.target;
   if(box.type!=='checkbox')return;
   if(box.checked)game.done.add(box.value);else game.done.delete(box.value);
-  progress();showModule(active,false);saveGame(game)
+  progress();saveGame(game)
  };
  let restoreTimer;
 
@@ -2630,21 +2678,25 @@ function bindBoard(){
   const prev=Number(count.dataset.value)-1;
   if(prev>=0){
    spaces[prev].classList.remove('cc-lit');
-   entries[prev].classList.remove('cc-lit');
+   entries[prev]?.classList.remove('cc-lit');
    bands[prev].classList.remove('cc-lit')
   }
   spaces[i].classList.add('cc-lit');
-  entries[i].classList.add('cc-lit');
+  entries[i]?.classList.add('cc-lit');
   bands[i].classList.add('cc-lit');
-  const title=boardLabels[i][0],lapCount=data.slice(i*8,i*8+8).filter(m=>game.done.has(displayId(m))).length;
+  const title=boardLabels[i][0],lapCount=n>published?0:data.slice(i*8,i*8+8).filter(m=>game.done.has(displayId(m))).length;
   const pending=n>published;
+  if(!panel){
+   board.querySelector('.cc-dock-title').textContent=num(n)+' · '+title;
+   flipCount(n,motion);return
+  }
   panel.classList.toggle('pending',pending);
-  by('cc-progress-label').textContent='Module '+num(n)+' / 20'+(pending?'':'  ·  '+lapCount+' of 8 laps complete');
+  by('cc-progress-label').textContent='Module '+num(n)+' / '+boardLabels.length+(pending?'':'  ·  '+lapCount+' of 8 laps complete');
   board.querySelector('.cc-dock-title').textContent=title;
   panel.style.cssText=zoneStyle(i);
   panel.querySelector('h2').textContent=title;
   panel.querySelector('p').textContent=pending?'Coming soon':moduleTopics[i].join(' · ');
-  all('.cc-meter i',panel).forEach((el,j)=>el.classList.toggle('filled',game.done.has(displayId(data[i*8+j]))));
+  all('.cc-meter i',panel).forEach((el,j)=>el.classList.toggle('filled',!pending&&game.done.has(displayId(data[i*8+j]))));
   const links=all('.cc-pathlinks a',panel);
   const urls=[courseURL(i),courseURL(i)+'/practice'];
   links.forEach((a,k)=>{if(pending)a.removeAttribute('href');else a.href=urls[k]});
@@ -2654,30 +2706,6 @@ function bindBoard(){
    copy.animate([{opacity:.38,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'})
   }
   flipCount(n,motion)
- }
- function activate(n,motion=true){
-  if(n===active){if(+count.dataset.value!==n)showModule(n,motion);return}
-  const before=active;
-  active=game.position=returnModule=n;
-  if(before){
-   spaces[before-1].removeAttribute('aria-current');
-   sections[before-1].classList.remove('is-current')
-  }
-  spaces[n-1].setAttribute('aria-current','step');sections[n-1].classList.add('is-current');
-  showModule(n,!!before&&motion);
-  announce.textContent='Module '+n+' of 20. '+courseName(n-1)+'.';
-  saveGame(game)
- }
- const play=dock.parentElement,expand=dock.querySelector('.cc-expand');
- let overview=true,threshold=0,flights=[],wideHeight=0;
- function measure(){
-  const y=scrollY+play.getBoundingClientRect().top;
-  if(overview)wideHeight=board.offsetHeight;
-  const mobile=matchMedia('(max-width:740px)').matches;
-  pinned=mobile?dock.offsetHeight:0;
-  threshold=Math.ceil(y+Math.max(56,wideHeight-innerHeight+90));
-  detail.style.paddingTop=Math.max(0,threshold+38-y)+'px';
-  root.style.setProperty('--cc-pinned',pinned+'px')
  }
  function dismiss(){
   clearTimeout(restoreTimer);
@@ -2689,13 +2717,13 @@ function bindBoard(){
  }
  for(const [i,button] of spaces.entries()){
   const entry=entries[i];
-  for(const el of [button,entry,bands[i]]){
+  for(const el of [button,entry,bands[i]].filter(Boolean)){
    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')previewStop(i+1)});
    el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))previewStop(i+1)});
-   el.onclick=e=>{
-    if(i>=published){location.hash=courseURL(i);return}
-    select(i+1);
-    if(e.detail===0)sections[i].querySelector('h2 a').focus({preventScroll:true})
+   el.onclick=()=>{
+    if(i+1===course&&location.hash===courseURL(i)){
+     window.scrollTo(0,0);board.classList.remove('is-open');by('cc-toggle-map').setAttribute('aria-expanded','false');
+    }else location.hash=courseURL(i)
    }
   }
  }
@@ -2703,66 +2731,12 @@ function bindBoard(){
  board.addEventListener('pointerenter',()=>clearTimeout(restoreTimer),{signal});
  board.addEventListener('focusout',e=>{if(!board.contains(e.relatedTarget)&&!board.matches(':hover'))dismiss()},{signal});
  board.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()},{signal});
- function showOverview(wide,motion=true,jump){
-  if(overview===wide){jump?.();return}
-  const route=board.querySelector('.cc-route');
-  const prev=route.getBoundingClientRect();
-  flights.forEach(a=>a.cancel());flights=[];
-  overview=wide;
-  board.classList.toggle('cc-wide',wide);
-  play.classList.toggle('cc-overview',wide);
-  detail.inert=wide;
-  jump?.();
-  if(!motion||media.matches||!route.animate)return;
-  const now=route.getBoundingClientRect();
-  const dx=prev.left-now.left,dy=prev.top-now.top;
-  if(now.width>0&&Math.abs(dy)<innerHeight){
-   flights.push(route.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+prev.width/now.width+')'},{transform:'none'}],{duration:455,easing:'cubic-bezier(.22,.7,.25,1)'}))
-  }
-  flights.push((wide?panel:detail).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'}))
- }
- function sync(){
-  frame=0;
-  if(!board.isConnected)return;
-  showOverview(scrollY<(overview?threshold:threshold-22));
-  if(overview){if(!active)activate(1,false);return}
-  const marker=pinned+(innerHeight-pinned)*.46;
-  const end=scrollY+innerHeight>=root.scrollHeight-2;
-  let current=1;
-  if(end)current=sections.length;
-  else{
-   for(let i=1;i<sections.length;i++){
-    if(sections[i].getBoundingClientRect().top>marker)break;
-    current=i+1
-   }
-  }
-  activate(current)
- }
- function schedule(){
-  if(media.matches)sync();
-  else if(!frame)frame=requestAnimationFrame(sync)
- }
- function select(n,restore=false){
-  hits.hidden=true;search.value='';
-  measure();
-  const rect=sections[n-1].getBoundingClientRect();
-  const gap=Math.max(0,(innerHeight-pinned-rect.height)/2);
-  const top=Math.max(threshold+1,scrollY+rect.top-pinned-gap);
-  const instant=overview||restore||media.matches||Math.abs(active-n)>2;
-  showOverview(false,!restore,()=>window.scrollTo({top,behavior:instant?'instant':'smooth'}));
-  if(instant)activate(n,!restore)
- }
- expand.onclick=()=>{
-  const space=spaces[active-1];
-  showOverview(true,true,()=>window.scrollTo({top:Math.max(0,window.scrollY+play.getBoundingClientRect().top-12),behavior:'instant'}));
-  measure();showModule(active,false);
-  space.focus({preventScroll:true})
- };
- // Native keyboard scrolling can center the last few stops past the fold.
- board.addEventListener('focusin',e=>{
-  if(overview&&e.target.matches('.cc-space:focus-visible')&&scrollY>threshold-25)
-   window.scrollTo({top:threshold-25,behavior:'instant'})
- },{signal});
+ progress();
+ spaces[active-1].setAttribute('aria-current',course?'page':'step');
+ showModule(active,false);
+ closeRoadmap=()=>{clearTimeout(restoreTimer);controller.abort();closeRoadmap=null};
+ if(course)return;
+ announce.textContent='Module '+active+' of '+boardLabels.length+'. '+courseName(active-1)+'.';
  const records=outlines.slice(0,published).map((o,i)=>({
   name:courseName(i),tags:[boardLabels[i][0],...moduleTopics[i],...(i===0?[...networkUnits.flat(2),...networkLabs.map(x=>[x.title,x.tools,...x.steps].join(' '))]:i===2?[...securityUnits.flat(2),...securityLabs.map(x=>[x.title,x.tools,...x.steps].join(' '))]:i<2?[...guides[i].flat(),...workshops[i].flat()].filter(x=>typeof x==='string'):activitiesByModule[i])].map(tag=>tag.toLowerCase()),laps:data.slice(i*8,i*8+8).map(m=>({id:displayId(m),title:m.title,text:m.unit?m.unit.flat().join(" ").toLowerCase():[m.title,m.topics,...m.concepts.map(c=>c[0]),lapOf(m).heading,...extrasOf(m).flatMap(c=>[c.topic,c.q,c.intro,c.result])].join(' ').toLowerCase()}))
  }));
@@ -2782,7 +2756,7 @@ function bindBoard(){
   }
   for(const [i,record] of records.entries()){
    if(number?String(i+1)===number:record.name.toLowerCase().includes(q)||record.tags.some(tag=>tag.includes(q))){
-    result.push(`<button type="button" data-jump="${i+1}"><b>${i+1}</b>${esc(record.name)}</button>`)
+    result.push(`<a href="${courseURL(i)}"><b>${i+1}</b>${esc(record.name)}</a>`)
    }else{
     for(const [k,lap] of record.laps.entries())if(number?lap.id===number:lap.text.includes(q)){
      result.push(`<a href="${materialURL(data[8*i+k],'slides')}"><b>Lap ${lap.id}</b>${esc(lap.title)}</a>`)
@@ -2797,7 +2771,6 @@ function bindBoard(){
   hits.innerHTML=result.join('')||'<p>No matching module or lap.</p>';hits.scrollTop=0;hits.hidden=false
  }
  search.oninput=find;search.onfocus=find;
- hits.onclick=e=>{const b=e.target.closest('button');if(b){const n=Number(b.dataset.jump);select(n);spaces[n-1].focus({preventScroll:true})}};
  const finder=search.closest('.cc-board-search');
  finder.onkeydown=e=>{
   if(e.key==='Escape'){search.focus();hits.hidden=true}
@@ -2808,18 +2781,6 @@ function bindBoard(){
  };
  function outside(e){if(!finder.contains(e.target))hits.hidden=true}
  document.addEventListener('pointerdown',outside,{signal});document.addEventListener('focusin',outside,{signal});
- progress();
- measure();
- if(returnModule)select(returnModule,true);
- else activate(1,false);
- const resize=new ResizeObserver(()=>{measure();schedule()});
- resize.observe(board);resize.observe(dock);resize.observe(detail);resize.observe(by('app'));
- window.addEventListener('scroll',schedule,{passive:true,signal});
- window.addEventListener('resize',()=>{measure();schedule()},{signal});
- closeRoadmap=()=>{
-  clearTimeout(restoreTimer);controller.abort();resize.disconnect();cancelAnimationFrame(frame);flights.forEach(a=>a.cancel());
-  root.style.removeProperty('--cc-pinned');closeRoadmap=null
- }
 }
 const guides=[null,[["Program launch","From a file to a process","An operating system manages CPU time, memory, files and devices. Its kernel is the privileged part that enforces access to these resources. A program is executable code stored on disk. When the shell launches it, the OS creates a process with an identifier, a virtual address space and references to resources. A loader maps code and libraries. An initial thread starts at the program entry point.","Open a text editor. Its process owns the address space. Threads inside it execute instructions. Two processes can map the same executable while keeping independent private data.","Executable → process → initial thread → ready queue",[0]],["Kernel and system calls","How a program requests a service","User-mode code has restricted privileges. A library call such as open can request a kernel service through a system call. The CPU enters kernel mode, the kernel checks permissions and arguments, then returns a handle or an error.","A mode switch can return to the same thread. A context switch saves one thread’s registers and restores another’s so a different thread can run.","Editor → open file → kernel permission check → handle or error",[]],["CPU scheduling","Ready, running and blocked","The scheduler selects a ready thread for a CPU. A running thread can be preempted, block while waiting for input, or finish. A blocked thread returns to the ready queue when the event completes.","Suppose A and B arrive at 0 ms and need 5 and 3 ms. First come, first served finishes A at 5 and B at 8. Round robin with a 2 ms quantum finishes B at 7 and A at 8, ignoring switching costs. Turnaround time is completion time minus arrival time. For this CPU-only example, subtract CPU time from turnaround to obtain waiting time.","0–2 A  |  2–4 B  |  4–6 A  |  6–7 B  |  7–8 A",[1]],["Concurrency","Shared data, locks and deadlock","Threads share process memory but have separate stacks and registers. If two threads read 7 before either writes, both can store 8. One increment is lost. A mutex protects the entire read, modify and write sequence.","Deadlock can occur when one thread holds the file lock and waits for the index lock while another holds the index lock and waits for the file lock. Acquiring both in a consistent order removes this circular wait.","Without a lock  7 → 8, 7 → 8     With a lock  7 → 8 → 9",[2,3]],["Virtual memory","Pages, frames and page faults","The CPU issues virtual addresses. The memory management unit uses page tables and cached translations to locate physical frames and check access rights. With 4 KiB pages, virtual address 8200 is in page 2 at offset 8, counting from zero.","A missing mapping can trigger a page fault. The kernel may supply a zero-filled page, retrieve data from storage or reject the access. Under memory pressure, repeated eviction of frequently used pages can slow a program substantially. The working set contains recently used pages. If frames are scarce, a replacement policy chooses a page to evict.","Virtual page 2 + offset 8 → frame 17 + offset 8 → physical address 69,640",[4,5]],["File system and I/O","What happens when you save","The file system maps a name to metadata and file data. A write may first enter a user-space buffer and then the OS page cache. The storage driver submits device requests. A thread waiting for completion can block while another thread runs.","A device can signal completion with an interrupt. The OS processes completion and wakes waiting threads. Flushing a language buffer hands data to the OS. A synchronization request such as fsync asks the OS to commit file changes to storage.","Editor → library buffer → page cache → driver → storage device",[6,7]],["Process exit","What remains after closing the editor","On normal exit the runtime can flush buffers and close files. The OS releases the process address space and its remaining handles. A saved file remains in the file system. Unsaved changes held only in private memory disappear.","A parent process can collect an exit status. A status of zero conventionally indicates success. The operating system may later reuse the same PID for a different process.","Running → exit → status collected → process resources reclaimed",[]]]],workshops=[null,[["Observe a process and its threads","On Windows open Notepad and find its PID in Task Manager → Details. On Linux open a text editor and use its PID from System Monitor. Replace 1234 with that PID.","PowerShell","Get-Process -Id 1234 | Select Id,ProcessName,CPU,WorkingSet64,@{n=\"Threads\";e={$_.Threads.Count}}","Linux","ps -p 1234 -o pid,comm,time,rss,nlwp\nps -T -p 1234","Compare measurements while idle and after opening a large text file. CPU time is cumulative. Windows WorkingSet64 is in bytes and Linux ps RSS is in KiB. Close the application and check whether the process exits."],["Simulate round robin","Save as schedule.py and run with Python 3. Both jobs arrive at time zero. Change the quantum from 2 to 5 and run again.","Python 3","from collections import deque\njobs = {\"A\": 5, \"B\": 3}\nqueue = deque(jobs.items())\ntime = 0\nquantum = 2\nwhile queue:\n    name, left = queue.popleft()\n    run = min(quantum, left)\n    print(time, time + run, name)\n    time += run\n    if left > run:\n        queue.append((name, left - run))\n    else:\n        print(name, \"waiting\", time - jobs[name])","Run","python schedule.py","For quantum 2, A waits 3 ms and B waits 4 ms. For quantum 5, A waits 0 ms and B waits 5 ms. Compare average waiting time and the time before B first runs."],["Reproduce a lost update","Save as counter.py. The barrier ensures both threads read the initial value before either writes. Compare this forced interleaving with the locked version.","Python 3","from threading import Thread, Barrier, Lock\ngate, lock = Barrier(2), Lock()\ndef update(safe):\n    global count\n    if safe:\n        with lock:\n            count += 1\n    else:\n        old = count\n        gate.wait()\n        count = old + 1\nfor safe in (False, True):\n    count = 0\n    workers = [Thread(target=update, args=(safe,)) for _ in range(2)]\n    for t in workers: t.start()\n    for t in workers: t.join()\n    print(safe, count)","Run","python counter.py","Expect False 1 followed by True 2. Mark the three operations protected by the lock. Explain why waiting at a two-thread barrier while holding the same mutex would prevent progress."],["Trace memory and a file write","Save as save_demo.py. Run in a terminal and use the PID to repeat the first experiment at each pause. The script creates a new temporary file and prints its location.","Python 3","import os, tempfile\nprint(\"PID\", os.getpid())\ninput(\"Measure memory, then press Enter \")\ndata = bytearray(b\"x\") * (16 * 1024 * 1024)\ninput(\"Measure again, then press Enter \")\nwith tempfile.NamedTemporaryFile(delete=False) as f:\n    print(f.name)\n    f.write(data)\n    f.flush()\n    os.fsync(f.fileno())\nprint(os.path.getsize(f.name))","Run","python save_demo.py","Check the file after exit. Its size should be 16,777,216 bytes. Compare that size with the change in resident memory and explain why these can differ. Remove only the temporary file printed by this run."]]];
 const networkUnits=[[["Foundations of Computer Networks","A computer network is a collection of interconnected devices that exchange data according to agreed rules called protocols. Networks support communication, resource sharing and access to distributed services."],["Network components","Hosts run applications. Links carry signals. Intermediate devices forward data between links.","A host can be a phone, server, laptop or embedded sensor. A network interface connects the host to a link. A switch connects devices on a local network, a wireless access point connects wireless stations to a distribution network, and a router connects IP networks. End systems run applications; intermediate systems forward traffic. An end system may be a client or server.","Host → access network → network core → destination network → host"],["Network scope","A network can span a personal workspace, a building, a campus or multiple regions.","A personal area network (PAN) connects nearby personal devices. A local area network (LAN) usually serves one site. A metropolitan area network (MAN) spans an urban area. A wide area network (WAN) interconnects distant sites. Administrative boundaries and purpose also affect these classifications.","PAN · LAN · MAN · WAN"],["Physical and logical topology","Physical topology describes connections between devices. Logical topology describes the paths available to data.","A star connects endpoints through a central device. A ring connects successive nodes in a loop. A mesh provides multiple paths. A physical mesh may operate as a logical tree when a bridging protocol disables redundant paths to prevent loops.","Star — central attachment   •   Mesh — alternative paths"],["Network architecture","Client–server and peer-to-peer architectures distribute responsibilities differently.","Clients consume services offered by servers. A server role may be distributed across many machines. Peers can both request and provide resources. Modern applications often combine centralized coordination with direct peer communication.","Client ↔ service cluster     •     Peer ↔ peer"],["The Internet","The Internet is a global interconnection of independently operated networks that exchange IP packets.","Access providers connect users to other networks. Transit providers carry traffic between networks. Peering allows networks to exchange traffic directly. The Web is one application system that uses this infrastructure alongside messaging, voice and other services.","Network edge ↔ access provider ↔ interconnected networks"]],[["Protocols and Layered Architecture","A protocol defines message structure, meaning, timing and the actions participants take. Layering divides communication into services with well-defined responsibilities."],["Protocols and services","A service describes what one layer provides. A protocol specifies how corresponding entities communicate.","A layer presents an interface to the layer above it. A transport service can offer ordered delivery while its protocol defines sequence numbers, acknowledgments and recovery procedures. A service interface can remain stable as the implementation changes.","Upper layer → service interface → lower layer"],["OSI reference model","The seven-layer Open Systems Interconnection model separates communication functions into conceptual layers.","Application supports network services. Presentation handles representation and encoding. Session coordinates dialogs. Transport supports end-to-end communication. Network handles logical addressing and forwarding. Data link handles local frames. Physical carries signals. The OSI model separates application, presentation and session functions; the Internet suite groups those functions in its application layer.","7 Application · 6 Presentation · 5 Session · 4 Transport · 3 Network · 2 Data link · 1 Physical"],["Internet protocol suite","The Internet model groups protocols into application, transport, Internet and link layers.","The five-layer teaching model splits the link layer into data link and physical layers. Functions assigned to presentation and session in OSI often appear in application libraries. The models describe related functions without a strict one-to-one mapping.","Application → Transport → Network → Data link → Physical"],["Encapsulation","Each layer accepts data from above and adds control information needed by its peer.","TCP adds a transport header to a portion of a byte stream. IP includes the segment in a packet. Ethernet adds a frame header and trailer. Signals encode the frame for transmission. At the destination each layer interprets its own fields and delivers the payload upward.","Frame [ Ethernet header | IP header | TCP header | Data | FCS ]"],["Layer boundaries","Different layers identify interfaces, hosts, transport endpoints and named resources.","A MAC address is used for local delivery. An IP address identifies a network-layer endpoint. A port distinguishes transport endpoints on a host. A domain name is an application-level identifier that can resolve to multiple addresses.","Name → IP address     •     Port → transport endpoint     •     MAC → local interface"]],[["Application Layer and Security","Application protocols define the meaning and format of messages exchanged by programs. Naming, web access, email and secure communication rely on different protocols."],["Application services","Applications use agreed message formats, operation names, status codes and data representations.","Request–response, publish–subscribe and continuous streaming are common interaction patterns. SMTP transfers email, IMAP provides mailbox access, and MQTT supports publish–subscribe messaging through a broker. These protocols use transport services to deliver their messages. Client-server systems centralize services; peer-to-peer systems distribute work among participants. FTP transfers files, SMTP submits and relays mail, and IMAP or POP3 accesses mailboxes. Streaming and CDNs deliver media and cached objects near users.","Application semantics → message format → transport service"],["Domain Name System","DNS is a hierarchical distributed database that associates names with records.","A recursive resolver can use cached information or query root, top-level domain and authoritative servers. A and AAAA records contain IPv4 and IPv6 addresses. MX records identify mail exchangers. Time to live controls how long cached data may be reused. Recursive resolvers query authoritative servers, usually using referrals from root and TLD servers. A, AAAA, CNAME and MX records identify addresses, aliases and mail exchangers. TTL controls caching.","Root → top-level domain → authoritative zone"],["HTTP fundamentals","Hypertext Transfer Protocol defines operations on resources and the responses returned by servers.","A request includes a method, a target and headers, with optional content. GET retrieves a representation. POST submits content for processing. Responses include status codes, headers and optional content. Cookies can carry identifiers that associate separate requests with a session. HTTP methods and status codes describe operations and results. Cookies carry state across requests; cache validation uses freshness and validators. Persistent connections reuse an existing transport connection.","2xx success   •   3xx redirection   •   4xx client error   •   5xx server error"],["Transport Layer Security","TLS authenticates endpoints and protects the confidentiality and integrity of application data.","A typical TLS handshake authenticates the server through a certificate, negotiates cryptographic parameters and establishes traffic keys. The client checks the certificate chain, validity interval and service identity. Authenticated encryption protects subsequent application records.","Handshake → shared traffic keys → authenticated encryption"],["HTTPS and protocol versions","HTTPS is HTTP communication over an authenticated secure connection.","HTTP/1.1 and HTTP/2 commonly use TLS over TCP. HTTP/2 multiplexes streams within a connection. HTTP/3 maps HTTP to QUIC streams. Encryption protects HTTP content while network observers can still see metadata such as IP addresses, timing and packet sizes.","HTTP/2 → TLS → TCP     •     HTTP/3 → QUIC with TLS 1.3 → UDP"]],[["Transport Layer","The transport layer delivers application data between endpoints. Its services can include multiplexing, ordered delivery, reliability, flow control and congestion control."],["Ports and sockets","A port is a transport-layer number. A socket is an operating-system interface to a communication endpoint.","An established TCP connection is identified by local and remote IP addresses and ports within the TCP protocol. A server can support many simultaneous clients on a single listening port because the remote endpoints differ.","Source IP and port ↔ destination IP and port"],["UDP datagrams","User Datagram Protocol preserves message boundaries and provides a small fixed header.","UDP carries source and destination ports, length and checksum fields. It does not establish a connection or retransmit missing datagrams. Applications can add timing, recovery and congestion control according to their needs. DNS and real-time media commonly use UDP.","UDP header, 8 bytes | Application datagram"],["TCP byte streams","Transmission Control Protocol provides reliable, ordered byte delivery with a connection setup phase.","The three-way handshake synchronizes initial sequence numbers. TCP numbers bytes, acknowledges received data and retransmits data inferred to be lost. A cumulative acknowledgment indicates the next byte expected in sequence. Application writes can be split or combined. Sequence numbers, acknowledgments, checksums and retransmission support reliability. Stop-and-wait sends one outstanding unit; pipelining allows multiple units. Go-Back-N retransmits from a missing unit while Selective Repeat retransmits missing units individually.","SYN → SYN-ACK → ACK     •     Sequencing, acknowledgment and retransmission"],["Flow and congestion control","Flow control protects receiver capacity. Congestion control limits the load offered to the network.","The advertised receive window reflects buffer availability. The congestion window adapts to network feedback such as loss or explicit congestion signals. The sender normally limits outstanding data according to the smaller of these windows. TCP establishes a connection with SYN, SYN-ACK and ACK. RTT estimates guide retransmission timeouts; receiver windows address flow control and congestion windows address network capacity.","Outstanding data ≤ minimum of receive window and congestion window"],["QUIC transport","QUIC provides secure multiplexed streams over UDP and integrates the TLS 1.3 handshake.","QUIC recovers lost data and controls congestion. Independent streams avoid blocking delivery on unrelated streams when a packet is lost. HTTP/3 uses QUIC. HTTP/1.1 and HTTP/2 typically use TCP, with TLS for secure connections.","HTTP/3 → QUIC → UDP → IP"]],[["IP Addressing and Routing","The network layer provides packet delivery across interconnected networks. IP uses hierarchical addresses and best-effort delivery, so packets may be delayed, reordered or lost."],["IPv4 and IPv6","IPv4 addresses contain 32 bits. IPv6 addresses contain 128 bits. A prefix length identifies the leading network bits.","IPv4 uses dotted decimal notation. IPv6 uses colon-separated hexadecimal groups. IPv6 allows a single double colon to compress a run of zero groups. Both protocols use prefixes to group destinations into routes.","IPv4 192.0.2.9/24     •     IPv6 2001:db8:1::9/64"],["Subnets and prefixes","Classless Inter-Domain Routing (CIDR) expresses the network prefix as a slash followed by a bit count.","An IPv4 /26 leaves six address bits and covers 64 addresses. In 192.0.2.64/26, .64 is the network address and .127 is the directed broadcast address. Ordinary host assignments span .65 through .126. Special prefix types use different rules. CIDR expresses prefix length instead of fixed address classes. IPv4 fragmentation is possible; IPv6 routers do not fragment packets. Path MTU discovery helps avoid oversized datagrams.","Address count = 2^(32 − prefix length) for IPv4"],["Address configuration","Hosts need local addressing information and routes. Name resolution normally requires a resolver configuration.","DHCP can supply IPv4 addresses, subnet masks, routers and DNS settings. IPv6 hosts can form addresses from router advertisements using SLAAC. Network address translation can map private IPv4 endpoints to a shared public address and distinct ports. DHCP leases an address, prefix, gateway and DNS information. NAT maintains address/port mappings between private hosts and public endpoints. ICMP reports errors and supports diagnostic echo messages.","Configuration → address and prefix → routes and resolver settings"],["Forwarding and routing","Forwarding selects an outgoing interface for a packet. Routing builds the information used for forwarding.","A router selects the longest matching prefix in its forwarding table. A /24 match takes priority over a matching /16. A default route matches when a more specific entry is unavailable. IPv4 TTL and IPv6 Hop Limit bound the lifetime of looping packets. A router uses longest-prefix matching; its switching fabric moves packets between interfaces and output queues may drop packets when full.","Destination → longest prefix match → next hop and interface"],["Routing algorithms and policy","Routing within one administrative domain commonly emphasizes path cost. Routing between domains also reflects policy.","OSPF distributes link-state information and uses Dijkstra’s shortest-path algorithm. RIP exchanges distance vectors based on Bellman–Ford. BGP distributes reachability and path attributes between autonomous systems. Local policy can prefer a longer AS path. Dijkstra computes shortest paths in link-state routing (OSPF). Bellman–Ford supports distance-vector routing (RIP). BGP exchanges reachability and policy between autonomous systems; convergence is the process of reaching consistent routes after changes.","OSPF — link state   •   RIP — distance vector   •   BGP — path vector"]],[["Data Link Layer and LANs","The data link layer organizes bits into frames and delivers them across a local link. Ethernet and Wi-Fi define different framing and medium access rules."],["Ethernet framing","Ethernet frames carry destination and source MAC addresses, a type or length field, a payload and a frame check sequence.","The EtherType identifies the encapsulated protocol in Ethernet II. The receiver recomputes a cyclic redundancy check to detect corruption. A failed check normally causes the frame to be discarded. End-to-end recovery depends on higher-layer protocols. CRC detects many transmission errors; it does not repair frames.","Destination MAC | Source MAC | Type | Payload | FCS"],["Switching and learning","A learning switch records the source MAC address and incoming port of frames it receives.","For a known destination, the switch selects the corresponding port in the same VLAN. Unknown unicast and broadcast frames are generally flooded to other eligible ports in that VLAN. Dynamic entries expire when they are no longer refreshed. A switch learns source MAC addresses, floods unknown destinations within the VLAN, and forwards known unicast frames. Spanning Tree prevents forwarding loops in redundant Ethernet networks.","Source MAC → learn ingress port     •     Destination MAC → select egress port"],["Wireless LANs","Wi-Fi uses a shared radio channel. Stations coordinate access to reduce collisions.","An infrastructure network uses access points to connect stations. Carrier sensing and random backoff reduce simultaneous transmissions. Link-layer acknowledgments support local retransmission of many unicast frames. Shared airtime limits per-station throughput. IEEE 802.11 uses CSMA/CA, acknowledgments and shared airtime. Ethernet historically used CSMA/CD on shared half-duplex links. Bluetooth uses short-range radio; cellular systems support handover and mobility.","Channel sensing → backoff → frame transmission → acknowledgment"],["Virtual LANs","A VLAN separates a switched network into logical broadcast domains.","An access port typically carries one VLAN. A trunk can carry multiple VLANs using IEEE 802.1Q tags. Traffic between VLANs requires a routing function. A VLAN separates forwarding domains but does not encrypt their traffic.","VLAN 10 ↔ Layer 3 forwarding ↔ VLAN 20"],["Neighbor resolution","The local link destination depends on the next hop selected by the IP routing table.","IPv4 Address Resolution Protocol (ARP) maps a local next-hop IP address to a link-layer address. IPv6 uses Neighbor Discovery. For a remote network, the local frame normally targets a router. Each router builds a new link-layer frame for the next link.","On-link → destination MAC     •     Off-link → next-hop router MAC"]],[["Physical Links and Data Transmission","The physical layer represents bits as signals and transmits them over a medium. Link capacity, propagation speed, interference and distance constrain communication."],["Signals and media","Copper carries electrical signals, optical fibre carries light and wireless systems use electromagnetic waves through space.","Signal attenuation increases with distance. Noise and interference can alter the received signal. Link design balances reach, error rate, energy and cost. Fibre supports long distances and resists electromagnetic interference. Attenuation weakens signals, distortion changes their shape, and noise adds unwanted energy. Fibre, copper and radio have different bandwidth and interference limits.","Bits → encoded symbols → physical medium → recovered symbols"],["Bit rate and symbol rate","Bit rate measures bits per second. Symbol rate measures transmitted symbols per second.","A modulation scheme with four distinct symbol values can represent two bits per symbol. A rate of one million symbols per second then represents two million raw bits per second before coding overhead. Channel bandwidth in hertz describes a frequency range. For an ideal noiseless channel, Nyquist gives 2B log₂(M) bit/s; Shannon gives B log₂(1+S/N) bit/s for a noisy channel. B is bandwidth in Hz and S/N is a linear ratio.","Raw bit rate = symbols per second × bits per symbol"],["Transmission modes","Simplex permits communication in one direction. Duplex links support both directions.","Half-duplex systems alternate between sending and receiving on a shared resource. Full-duplex Ethernet supports simultaneous transmission in both directions. Wi-Fi stations commonly contend for airtime on the same channel.","Simplex A → B     •     Half-duplex alternates     •     Full-duplex A ⇄ B"],["Resource sharing","Multiplexing carries several independent flows over a shared physical resource.","Time division assigns time slots. Frequency division separates frequency bands. Wavelength division uses distinct optical wavelengths. Statistical multiplexing allocates transmission opportunities to active packet flows according to demand.","Shared link capacity → multiple logical channels"],["Transmission and propagation","Transmission delay depends on packet length and link rate. Propagation delay depends on distance and signal speed.","Placing 12,000 bits on a 100 Mb/s link takes 120 microseconds. A signal travelling 200 km at 200 million metres per second adds 1 millisecond. The final bit arrives after both intervals, excluding processing and queueing.","Transmission = L / R     •     Propagation = distance / speed"]],[["Network Performance and Modern Architectures","Network performance depends on link capacity, traffic demand, path length and resource allocation. Modern networks use distributed services and programmable control to manage these factors."],["Packet and circuit switching","Circuit switching reserves resources for a session. Packet switching lets flows share transmission resources dynamically.","Packet switches buffer traffic when packets arrive faster than an outgoing link can transmit them. Buffers absorb temporary bursts. Sustained overload causes queue growth, delay and eventually loss when buffers fill. Reservation and traffic engineering can provide stronger service guarantees.","Incoming traffic → queue → outgoing link"],["Throughput and goodput","Throughput measures the rate of delivered data. Goodput counts useful application payload delivered per unit time.","On a path with 1 Gb/s, 100 Mb/s and 500 Mb/s links, the capacity of the slowest link bounds the rate of a single flow. Protocol overhead, concurrent traffic and retransmissions can further reduce application goodput.","Goodput = useful payload bits delivered / elapsed time"],["Latency, jitter and loss","Latency measures elapsed delivery time. Jitter describes variation in delay. Packet loss is the fraction of transmitted packets that fail to arrive.","Each hop introduces processing, queueing, transmission and propagation delay. Round-trip time measures travel to the peer and back. Voice and video depend on timely delivery. A playback buffer can smooth variation at the cost of additional delay.","Nodal delay = processing + queueing + transmission + propagation"],["Control and data planes","The data plane forwards packets. The control plane determines forwarding behavior.","Traditional routing distributes control decisions across routers. Software-defined networking can use a logically centralized controller to install forwarding rules. The controller can run across several physical machines for availability. The management plane supports configuration and monitoring. SDN decouples forwarding from control; match-action flow tables implement decisions. OpenFlow is one southbound interface between controllers and switches.","Control plane → forwarding rules → data plane"],["Cloud and edge networks","Virtual networks connect workloads independently of the physical layout. Edge services place processing or content near users.","An overlay encapsulates traffic across an underlying physical network. Virtual switches connect workloads. Load balancers distribute service traffic across instances. Content delivery networks cache objects at distributed sites to reduce repeated long-distance transfers. Segmentation, firewalls, VPNs and monitoring establish basic network protections. An integrated design includes addressing, routing, access policies, redundancy and verification for headquarters, branches and remote access.","User → edge location → regional service → data store"]]];
@@ -3058,8 +3019,8 @@ function networkLabHTML(i=0){
  const labs=i===2?securityLabs:networkLabs;
  const fmt=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>');
  const units=(i===2?securityUnits:networkUnits).map(u=>u[0][0]);
- return '<div class="nlCourse"><p>Each theory unit includes practical activities. Use your own computer, an authorized lab or the provided fictional examples. No programming is required.</p><label class="nlJump">Go to a unit<select><option value="">Choose a topic</option>'+units.map((title,j)=>'<option value="'+(j+1)+'">'+(j+1)+' · '+esc(title)+'</option>').join('')+'</select></label>'+
- units.map((title,j)=>'<section class="nlUnit" id="nl-unit-'+(j+1)+'" tabindex="-1"><h3><small>Unit '+(j+1)+'</small>'+esc(title)+'</h3>'+labs.map((lab,k)=>lab.unit!==j+1?'':'<details class="nlActivity" id="nl-lab-'+(k+1)+'"'+(k===0?' open':'')+'><summary><b>Lab '+String(k+1).padStart(2,'0')+'</b><strong>'+esc(lab.title)+'</strong><span>'+lab.minutes+' min</span></summary><div class="nlBody"><p><strong>Tools</strong> &nbsp; '+esc(lab.tools)+'</p><ol>'+lab.steps.map(t=>'<li>'+fmt(t)+'</li>').join('')+'</ol>'+nlWidget(lab.model)+'<p><strong>Expected result</strong> &nbsp; '+fmt(lab.expect)+'</p><p class="nlRecord"><strong>Lab record</strong> &nbsp; '+fmt(lab.record)+'</p></div></details>').join('')+'</section>').join('')+'</div>'
+ return '<div class="nlCourse"><p>Each theory unit includes practical activities. Use your own computer, an authorized lab or the provided fictional examples. No programming is required.</p><label class="nlJump">Unit<select>'+units.map((title,j)=>'<option value="'+(j+1)+'">'+(j+1)+' · '+esc(title)+'</option>').join('')+'</select></label>'+
+ units.map((title,j)=>'<section class="nlUnit" id="nl-unit-'+(j+1)+'" tabindex="-1"><h3><small>Unit '+(j+1)+'</small>'+esc(title)+'</h3>'+labs.map((lab,k)=>lab.unit!==j+1?'':'<details name="course-labs" class="nlActivity" id="nl-lab-'+(k+1)+'"><summary><b>Lab '+String(k+1).padStart(2,'0')+'</b><strong>'+esc(lab.title)+'</strong><span>'+lab.minutes+' min</span></summary><div class="nlBody"><p><strong>Tools</strong> &nbsp; '+esc(lab.tools)+'</p><ol>'+lab.steps.map(t=>'<li>'+fmt(t)+'</li>').join('')+'</ol>'+nlWidget(lab.model)+'<p><strong>Expected result</strong> &nbsp; '+fmt(lab.expect)+'</p><p class="nlRecord"><strong>Lab record</strong> &nbsp; '+fmt(lab.record)+'</p></div></details>').join('')+'</section>').join('')+'</div>'
 }
 document.addEventListener('change',event=>{
  const s=event.target;
@@ -3067,21 +3028,36 @@ document.addEventListener('change',event=>{
  const model=s.closest('[data-nl-model]');
  if(model)model.querySelector('.nlResult').innerHTML=nlResult(model.dataset.nlModel,Array.from(model.querySelectorAll('select'),x=>x.selectedIndex));
  else if(s.value){
-  const unit=document.getElementById('nl-unit-'+s.value);
-  unit.querySelector('details').open=true;
-  unit.focus({preventScroll:true});unit.scrollIntoView({block:'start'});s.selectedIndex=0
+  showUnit(s.value);
+  if(location.hash.includes('/lab/'))history.replaceState(null,'',location.hash.split('/lab/')[0]+'/practice')
  }
 });
 
 function sectionLayout(i,theory,lab){
- return '<nav class="parts"><a href="'+courseURL(i)+'">'+part(i,1)+'</a><a href="'+courseURL(i)+'/practice">'+part(i,2)+'</a></nav>'+
- '<section class="theory"><h2 class="part-title">'+part(i,1)+'</h2>'+theory+'</section>'+
- '<section class="cg" id="practice"><h2 class="part-title">'+part(i,2)+'</h2>'+lab+'</section>'
+ const route=location.hash,practice=/\/(practice|lab\/\d+)$/.test(route),guide=route.endsWith('/guide');
+ const tabs=[['','Theory'],['/guide','Study guide'],['/practice','Hands-on Lab']];
+ const nav=tabs.map(([suffix,title],k)=>`<a href="${courseURL(i)+suffix}" ${k===(practice?2:guide?1:0)?'aria-current="page"':''}>${title}</a>`).join('');
+ const contents=practice?`<section class="cg" id="practice">${lab}</section>`:guide?`<section class="cc-study">${theory}</section>`:lapList(i);
+ return `<nav class="parts" aria-label="Course sections">${nav}</nav>${contents}`
 }
-function labPreview(i){
- if(i===0||i===2){const us=i===0?networkUnits:securityUnits,ls=i===0?networkLabs:securityLabs;return '<div class="cg-mini"><h3><a href="'+courseURL(i)+'/practice">'+part(i,2)+' →</a></h3><p>'+ls.length+' beginner labs · 8 units · No Python required</p><ol>'+us.map((u,j)=>'<li>'+esc(u[0][0])+' · '+ls.map((l,k)=>l.unit===j+1?'<a href="'+courseURL(i)+'/lab/'+(k+1)+'">Lab '+(k+1)+'</a>':'').filter(Boolean).join(' / ')+'</li>').join('')+'</ol></div>';}
- const activities=i<2?workshops[i].map(x=>x[0]):[activitiesByModule[i][0]];
- return '<div class="cg-mini"><h3><a href="'+courseURL(i)+'/practice">'+part(i,2)+' →</a></h3><ol>'+activities.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'
+function bindCourseSections(){
+ // Keep the complete reading material accessible one topic at a time.
+ for(const article of all('.cc-study article, #practice > article')){
+  const title=article.querySelector('h3');
+  if(!title)continue;
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  details.className='cc-reading';details.name='course-reading';
+  article.replaceWith(details);summary.append(title);details.append(summary,article)
+ }
+ const chooser=document.querySelector('.nlJump select');
+ if(chooser){
+  const selected=by('nl-lab-'+Number(location.hash.split('/').at(-1)))?.closest('.nlUnit');
+  chooser.value=selected?selected.id.split('-').at(-1):'1';
+  showUnit(chooser.value)
+ }
+}
+function showUnit(value){
+ for(const unit of all('.nlUnit'))unit.hidden=unit.id!=='nl-unit-'+value
 }
 function labSheet(i){
  const [name,...steps]=activitiesByModule[i];
@@ -3112,10 +3088,10 @@ function courseHome(i){
  const mods=data.slice(i*8,i*8+8).map((m,k)=>'<section class="module" style="--d:'+k+'"><div class="modid">Lap '+(k+1)+'</div><div><h2>'+esc(m.title)+'</h2><p>'+esc(m.topics)+'</p>'+extendedTopics(m)+'<nav aria-label="Lap '+displayId(m)+'">'+
   ['slides','notes','cheat'].map((t,j)=>'<a href="'+materialURL(m,t)+'">'+sym(['monitor','book','file'][j])+label[t]+'</a>').join('')+'</nav></div></section>').join('');
  const sources=references[nn].map(([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>').join('');
- return heading('<a href="#roadmap">'+sym('map')+' Roadmap</a>')+'<div class="content cc-chapter" style="'+zoneStyle(i)+'"><section class="courseHead"><div class="eyebrow">Module '+(i+1)+' of 20 &nbsp; / &nbsp; 8 laps</div><h1>'+esc(courseName(i))+'</h1>'+(i<2?'':'<p>'+esc(o.goal)+'</p>')+topicList(i)+ornament('corner')+'</section>'+(i<3?guidedCourse(i):sectionLayout(i,'<div class="moduleGrid">'+mods+'</div>',labSheet(i)))+
+ return courseFrame(i,'<section class="courseHead"><div class="eyebrow">Module '+(i+1)+' of '+boardLabels.length+'</div><h1>'+esc(courseName(i))+'</h1>'+(i<2?'':'<p>'+esc(o.goal)+'</p>')+topicList(i)+ornament('corner')+'</section>'+(i<3?guidedCourse(i):sectionLayout(i,'<div class="moduleGrid">'+mods+'</div>',labSheet(i)))+
  (i===0||i===2?'':'<details class="info"><summary>Final challenge &nbsp; · &nbsp; '+esc(o.challenge[0])+'</summary><p>'+esc(o.challenge[1])+' '+esc(o.challenge[2])+'</p><ol>'+o.checks.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol></details>')+
  (i===0||i===2?'<p class="cc-source">Curriculum adapted from Adnan Bashir’s '+(i===0?'CS260 Computer Networks course description, course guide and weekly lectures.':'CY-223 Network Security course description, weekly lectures, final revision sheet and VPN materials.')+'</p>':'')+'<details class="info"><summary>Module references</summary><ol>'+sources+'</ol></details>'+
- '<nav class="journey">'+(i?'<a href="'+courseURL(i-1)+'">‹ &nbsp; Module '+i+'</a>':'<a href="#roadmap">‹ &nbsp; Roadmap</a>')+(i+1<published?'<a href="'+courseURL(i+1)+'">Module '+(i+2)+' &nbsp; ›</a>':'<a href="#roadmap">Return to roadmap &nbsp; ›</a>')+'</nav></div>'+lower()
+ '<nav class="journey">'+(i?'<a href="'+courseURL(i-1)+'">‹ &nbsp; Module '+i+'</a>':'<a href="#roadmap">‹ &nbsp; Roadmap</a>')+(i+1<published?'<a href="'+courseURL(i+1)+'">Module '+(i+2)+' &nbsp; ›</a>':'<a href="#roadmap">Return to roadmap &nbsp; ›</a>')+'</nav>')
 }
 const specs={slides:[1200,675],notes:[794,1123],cheat:[1120,791]};
 function view(m,t,n){return t==='slides'?slidePage(m,n):t==='notes'?notesDoc(m):cheatHTML(m)}
@@ -3182,6 +3158,8 @@ function bindReader(m){
 let wholeModule=false;
 function display(){
  finishIntro?.();closeRoadmap?.();stopPromo?.();
+ // Redirect the former last module to its new Security Architecture page.
+ if(/^#(?:(?:module|course)\/20(?:\/|$)|20\.\d+\/)/.test(location.hash))history.replaceState(history.state,'','#module/10');
  if(location.hash==='#track')history.replaceState(history.state,'','#roadmap');
  document.documentElement.classList.toggle('cc-road-open',location.hash==='#roadmap');
  if(by('zoom').open)by('zoom').close();inkWatcher?.disconnect();stage=null;
@@ -3191,14 +3169,14 @@ function display(){
  if(requested>published&&requested<=boardLabels.length){
   body.classList.remove('full','narrow','readingNow');
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
-  mode='';wholeModule=false;returnModule=0;
-  main.innerHTML=pendingPage(requested);
+  mode='';wholeModule=false;returnModule=requested;
+  main.innerHTML=pendingPage(requested);bindBoard(requested);
   document.title='CyberCraft | '+courseName(requested-1)+' · Coming soon';
   window.scrollTo(0,0);motionState();return
  }
 
  const labMatch=/^module\/(1|3)\/lab\/(\d{1,2})$/.exec(hash);
- const course=labMatch?['',labMatch[1]]:/^(?:course|module)\/(\d{1,2})$/.exec(hash.replace(/^(module\/\d{1,2})\/practice$/, '$1'));
+ const course=labMatch?['',labMatch[1]]:/^(?:course|module)\/(\d{1,2})$/.exec(hash.replace(/^(module\/\d{1,2})\/(?:practice|guide)$/, '$1'));
  let ptitle='Digital campus for cybersecurity';
  idx=match?data.findIndex(m=>displayId(m)===match[1].split('.').map(Number).join('.')):-1;
  mode=idx>=0?match[2]:'';
@@ -3207,7 +3185,7 @@ function display(){
   body.classList.remove('full','narrow');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   if(hash==='roadmap'){ptitle='Roadmap';main.innerHTML=boardPage()}
 
-  else if(course&&+course[1]>0&&+course[1]<=published){const i=+course[1]-1;ptitle=courseName(i);returnModule=i+1;main.innerHTML=courseHome(i)}
+  else if(course&&+course[1]>0&&+course[1]<=published){const i=+course[1]-1;ptitle=courseName(i);returnModule=i+1;main.innerHTML=courseHome(i);bindCourseSections()}
   else{returnModule=0;main.innerHTML=home();animateIntro();by('watch-promo').onclick=playPromo}
  }else{
   const old=mode==='handout';
@@ -3217,13 +3195,13 @@ function display(){
   const m=data[idx];returnModule=Math.floor(idx/8)+1;ptitle=displayId(m)+' '+m.title+' · '+label[mode];main.innerHTML=reader(m);
  }
  body.classList.toggle('readingNow',!!mode);
- window.scrollTo(0,0);motionState();if(course&&hash.endsWith("/practice"))by("practice")?.scrollIntoView();
+ window.scrollTo(0,0);motionState();
 
  if(labMatch){
   const lab=by('nl-lab-'+Number(labMatch[2]));
-  if(lab){lab.open=true;lab.scrollIntoView({block:'start',behavior:'instant'})}
+  if(lab){lab.open=true;lab.scrollIntoView({block:'nearest',behavior:'instant'})}
  }
- if(mode)bindReader(data[idx]);else if(hash==='roadmap')bindBoard();
+ if(mode)bindReader(data[idx]);else if(hash==='roadmap')bindBoard();else if(course&&main.querySelector('.cc-course'))bindBoard(+course[1]);
  document.title='CyberCraft | '+ptitle;
 }
 function fitLecture(root){
