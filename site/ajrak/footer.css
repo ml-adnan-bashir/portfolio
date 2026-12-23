@@ -12,7 +12,9 @@
   padding-bottom: 14px;
   background: #faf8f0;
   color: #17211f;
-  font: 400 14px/21px system-ui, sans-serif;
+  font: 300 14px/21px "Helvetica Neue", "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
   text-align: center;
   white-space: nowrap;
   direction: ltr;
@@ -31,9 +33,10 @@
 }
 #portfolio-credit > span {
   color: #e32636 !important;
-  font: 1.18em/1 Arial, sans-serif !important;
+  font: inherit !important;
+  font-size: 1.18em !important;
+  line-height: 1 !important;
 }
-#portfolio-credit > strong { font-weight: 700 !important; }
 #portfolio-credit > *::before, #portfolio-credit > *::after { content: none !important; }
 /* These apps already drew a stripe after their old signature. */
 footer.azureCredit::after, main#app :is(.introFoot,.subfoot) + .ajrak {

@@ -320,18 +320,20 @@
   if (self !== top || document.getElementById('portfolio-credit')) return;
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = new URL('ajrak/footer.css?v=scale1', document.currentScript.src);
+  sheet.href = new URL('ajrak/footer.css?v=signature3', document.currentScript.src);
   document.head.append(sheet);
 
   const credit = document.createElement('div');
   credit.id = 'portfolio-credit';
   credit.dir = 'ltr';
-  credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span> by <strong>ADNAN BASHIR</strong>';
+  credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span> by Adnan Bashir';
 
   // Leave logos, navigation and source credits in their original locations.
   const legacy = '.credit, .azureCredit .azureWrap > span:first-child, footer.introFoot .sign, footer.subfoot > span:first-child';
   function retireSignatures(root) {
     for (const el of root.querySelectorAll(legacy)) {
+      // A full-screen scoreboard has its own signature inside the dialog.
+      if (el.closest('dialog')) continue;
       if (/^designed.*adnan bashir[.]?$/i.test(el.textContent.trim())) {
         el.style.setProperty('display', 'none', 'important');
       }

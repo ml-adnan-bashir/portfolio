@@ -212,7 +212,7 @@ html:has(#score[open]){overflow:hidden}
 #score #balls button:active{transform:scale(.92)}
 #fouls p{margin:10px 0 4px}
 #fouls button{min-width:50px}
-.credit{text-align:right;font-size:12px;color:#c7d6cf}
+.credit{text-align:right;font:300 14px/21px "Helvetica Neue", "Segoe UI", Arial, sans-serif;letter-spacing:normal;text-transform:none;color:#c7d6cf}
 .credit span{font-size:17px;color:#ff3745;vertical-align:-1px}
 @media(max-width:540px){#score #balls{max-width:300px;gap:10px 16px}#score #balls button{width:clamp(48px,min(14vw,7.2dvh),60px)}}
 @media(max-height:700px){#score #balls,#turn,#score .row{margin:8px auto}.match{padding:8px 0}#players>div{padding-block:6px}.score-head{padding-bottom:6px}}

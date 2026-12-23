@@ -75,7 +75,7 @@ window.addEventListener('load', () => {
     check(/pause/i.test(label()), 'Promo did not resume');
     toggle.click();
     const seek = find('#promo-seek'), canvas = dialog.querySelector('canvas');
-    check(canvas.getAttribute('aria-label').endsWith('Designed with love by ADNAN BASHIR.'),
+    check(canvas.getAttribute('aria-label').endsWith('Designed with love by Adnan Bashir.'),
           'Missing accessible promo credit');
     seek.value = seek.max;
     seek.dispatchEvent(new Event('input'));
