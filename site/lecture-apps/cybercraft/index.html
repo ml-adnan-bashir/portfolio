@@ -2452,10 +2452,11 @@ const boardLabels=[
  ['Cloud Security','Isolate cloud workloads and test recovery after a service failure.','Cloud and Infrastructure Security'],
  ['Information Assurance','Assess risks to information, review compliance and use audit evidence to check whether controls work.'],
  ['Penetration Testing','Plan an authorized penetration test, prioritize reported vulnerabilities and verify fixes.'],
- ['Forensics & Response','Triage a security alert, preserve evidence and reconstruct what happened before planning recovery.','Digital Forensics and Incident Response'],
- ['Threat Intelligence','Compare sources and assess how credible a threat report is.','Cyber Threat Intelligence'],
+ ['Incident Response','Correlate log entries, investigate an alert and contain the incident.','Security Monitoring and Incident Response'],
+ ['Digital Forensics','Preserve digital evidence and reconstruct a timeline from file timestamps.'],
  ['Malware Analysis','Use reverse engineering to compare a program’s structure with recorded behavior and explain what the evidence supports.'],
  ['IoT Security','Verify device identities and keep firmware updates secure and reliable.','IoT and Embedded Systems Security'],
+ ['Threat Intelligence','Compare sources and assess how credible a threat report is.','Cyber Threat Intelligence'],
  ['AI for Security','Train models to flag unusual events and measure false alarms.','Artificial Intelligence and Machine Learning for Cybersecurity'],
  ['AI & Cyber Governance','Who can approve an AI system, what risks can they accept and when should they pause its use?']
 ];
@@ -2495,7 +2496,8 @@ const spiral=(()=>{
 const courseAliases={
  9:['Secure Software Development','Web & API Security','Web and API Security','AppSec'],
  14:['DFIR','Security Monitoring and Incident Response','Forensics & Response','SIEM'],
- 19:['AI Governance','Cyber Governance','AI and Cyber Governance','Artificial Intelligence Governance','Cybersecurity Governance'],
+ 15:['DFIR','Forensics & Response'],
+ 20:['AI Governance','Cyber Governance','AI and Cyber Governance','Artificial Intelligence Governance','Cybersecurity Governance'],
  12:['Risk & Compliance','Risk and Compliance','GRC','IA'],
  13:['Pen Testing','Pentesting','Pen Test','Pentest','Pen-testing','Pen-test','Vulnerability Assessment and Management','Vulnerability Management']
 };
@@ -2533,7 +2535,7 @@ function pendingPage(n){
  <h1>${esc(courseName(n-1))}</h1><p>Coming soon</p>
  <div class="cc-plan">${esc(boardLabels[n-1][1])}</div>
  ${topicList(n-1)}
- ${n===19?`<div class="cc-plan cc-case"><strong>Case study</strong> A university wants AI to flag unusual sign-ins. Decide who may approve the system, how students can appeal a false alert and what would trigger a review.</div>`:''}
+ ${n===20?`<div class="cc-plan cc-case"><strong>Case study</strong> A university wants AI to flag unusual sign-ins. Decide who may approve the system, how students can appeal a false alert and what would trigger a review.</div>`:''}
  <a href="#roadmap">Back to roadmap</a></section>`)
 }
 function boardPage(){
@@ -2584,10 +2586,11 @@ const moduleTopics=[
  ['Shared responsibility','Cloud isolation','Workload identities','Infrastructure as code','Failover','Disaster recovery'],
  ['Confidentiality, integrity and availability','Control objectives','Data privacy','Risk assessment','Risk treatment','Control effectiveness','Compliance','Audit evidence'],
  ['Authorization and scope','Rules of engagement','Vulnerability assessment','Evidence handling','Severity and impact','Reporting findings','Vulnerability management','Remediation and retesting'],
- ['Incident response','Alert triage','Log correlation','Digital forensics','Chain of custody','Forensic imaging','Timeline analysis','Containment','Service recovery'],
- ['Source verification','Threat indicators','Behavior patterns','Timeline analysis','Confidence assessment','Intelligence briefings'],
+ ['SIEM','Log correlation','Alert triage','Incident containment','Service recovery','Incident reporting'],
+ ['Chain of custody','Forensic imaging','File metadata','Memory evidence','Timeline analysis','Evidence reporting'],
  ['Reverse engineering','Binary formats','Static analysis','Assembly language','Control flow','Behavior analysis','Malware reporting'],
  ['Embedded controllers','Device identity','Secure boot','Firmware updates','Offline operation','Device monitoring'],
+ ['Source verification','Threat indicators','Behavior patterns','Timeline analysis','Confidence assessment','Intelligence briefings'],
  ['Anomaly detection','Decision trees','Neural networks','Autoencoders','Precision and recall','Model drift'],
  ['Cybersecurity strategy','Risk ownership','Security policy','AI impact assessment','Data governance','Human oversight','Deployment approval','Monitoring and reporting']
 ];
@@ -3158,8 +3161,6 @@ function bindReader(m){
 let wholeModule=false;
 function display(){
  finishIntro?.();closeRoadmap?.();stopPromo?.();
- // Redirect the former last module to its new Security Architecture page.
- if(/^#(?:(?:module|course)\/20(?:\/|$)|20\.\d+\/)/.test(location.hash))history.replaceState(history.state,'','#module/10');
  if(location.hash==='#track')history.replaceState(history.state,'','#roadmap');
  document.documentElement.classList.toggle('cc-road-open',location.hash==='#roadmap');
  if(by('zoom').open)by('zoom').close();inkWatcher?.disconnect();stage=null;

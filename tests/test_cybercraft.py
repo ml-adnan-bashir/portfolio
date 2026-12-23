@@ -131,7 +131,7 @@ window.addEventListener('load', () => {
     const width = find('.cc-board-page').getBoundingClientRect().width;
     check(find('#cc-board').getBoundingClientRect().width >= width * .95, 'Overview is too narrow');
     const ribbon = find('#cc-board .cc-spiral');
-    check(ribbon?.getBoundingClientRect().width && ribbon.querySelectorAll('path[data-band]').length === 19,
+    check(ribbon?.getBoundingClientRect().width && ribbon.querySelectorAll('path[data-band]').length === 20,
           'Expected one spiral section per module');
     // The winding pole is offset from the midpoint of the visible band.
     const bands = [...ribbon.querySelectorAll('path[data-band]')].map(e => e.getBoundingClientRect());
@@ -143,7 +143,7 @@ window.addEventListener('load', () => {
           'Split-flap digits should be centered on the visible track');
     const radii = [];
     let angle = 0, turns = 0;
-    for (let n = 1; n <= 19; n++) {
+    for (let n = 1; n <= 20; n++) {
       const r = space(n).getBoundingClientRect();
       const dx = r.x + r.width/2 - x, dy = r.y + r.height/2 - y;
       const next = Math.atan2(dy, dx);
@@ -160,7 +160,7 @@ window.addEventListener('load', () => {
           'Expected a spiral ending inside the first turn');
     const colors = ['#9f3746','#c2603c','#db9b37','#32837c','#174e48'];
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
-    for (let n = 1; n <= 19; n++) {
+    for (let n = 1; n <= 20; n++) {
       const name = find('.cc-entry[data-entry="' + n + '"] span');
       if(n>4){
         space(n).dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
@@ -187,7 +187,7 @@ window.addEventListener('load', () => {
     const selected = document.querySelectorAll('#cc-board button[aria-current="step"]');
     check(selected.length === 1 && selected[0] === space(n), 'Expected board space ' + n);
     check(!find('.cc-course,.cc-lap-list,.cc-stop,#cc-board-detail,#practice'), 'Course content on roadmap');
-    check(find('#cc-announcement').textContent.startsWith('Module ' + n + ' of 19.'), 'Wrong announcement');
+    check(find('#cc-announcement').textContent.startsWith('Module ' + n + ' of 20.'), 'Wrong announcement');
     const digits = [...document.querySelectorAll('#cc-place .cc-digit')];
     check(digits.map(el=>el.dataset.value).join('') === String(n).padStart(2, '0') &&
           digits.every(el=>el.querySelector('.top') && el.querySelector('.bottom')),
@@ -199,7 +199,7 @@ window.addEventListener('load', () => {
           find('.cc-chapter').dataset.module===String(n) && !find('.cc-directory,.cc-board-page'),
           'Expected just one course at ' + n);
     check(space(n)?.getAttribute('aria-current')==='page' &&
-          document.querySelectorAll('.cc-side .cc-space').length===19,'Missing course map '+n);
+          document.querySelectorAll('.cc-side .cc-space').length===20,'Missing course map '+n);
     if(innerWidth<=740) {
       check(!find('.cc-side #cc-board').offsetWidth,'Phone map must start closed');
       find('#cc-toggle-map').click();
@@ -219,18 +219,18 @@ window.addEventListener('load', () => {
     go(start.hash);
     check(/CyberCraft\s+roadmap/i.test(find('h1')?.innerText), 'Wrong roadmap heading');
     check(find('h1')?.getAttribute('aria-label') === 'CyberCraft Roadmap', 'Incorrect accessible title');
-    check(document.querySelectorAll('#cc-board button[data-space]').length === 19,
-          'Expected 19 board spaces');
+    check(document.querySelectorAll('#cc-board button[data-space]').length === 20,
+          'Expected 20 board spaces');
     check(!find('#cc-piece'), 'The current space should be highlighted without a pawn');
     check(!find('#cc-roll,#cc-reset,#cc-car,.cc-track,.cc-surface,a[href="#track"]'),
           'Unexpected roll, reset or racetrack control');
-    check(document.querySelectorAll('.cc-entry').length===19,'Expected 19 course names');
+    check(document.querySelectorAll('.cc-entry').length===20,'Expected 20 course names');
     position(1);
     overview();
     window.scrollTo(0,document.documentElement.scrollHeight);
     window.dispatchEvent(new Event('scroll'));
     check(find('.cc-directory').offsetWidth && !find('.cc-course'), 'Scrolling changed the view');
-    for (let n=1;n<=19;n++) {
+    for (let n=1;n<=20;n++) {
       const target=n%2?space(n):find('.cc-entry[data-entry="'+n+'"]');
       target.click();
       check(location.hash==='#module/'+n, 'Wrong course destination '+n);
@@ -238,16 +238,19 @@ window.addEventListener('load', () => {
       coursePage(n);
       if(n<=4)checkLaps(find('.cc-chapter'),n);
       else check(find('.cc-wait p').textContent==='Coming soon', 'Unexpected material '+n);
-      space(n===19?1:n+1).click();
-      check(location.hash==='#module/'+(n===19?1:n+1),'Broken sidebar navigation');
+      space(n===20?1:n+1).click();
+      check(location.hash==='#module/'+(n===20?1:n+1),'Broken sidebar navigation');
       go('#roadmap');
       position(n);
     }
+    for (const [n,title] of [[14,'Incident Response'],[15,'Digital Forensics'],[16,'Malware Analysis'],[18,'Threat Intelligence'],[19,'AI for Security'],[20,'AI & Cyber Governance']]) {
+      check(find('.cc-entry[data-entry="'+n+'"] span')?.textContent===title, 'Wrong course at '+n);
+    }
     go('#module/20');
-    check(location.hash==='#module/10' && find('.cc-wait h1').textContent.includes('Security Architecture'),'Old architecture link');
+    check(location.hash==='#module/20' && find('.cc-wait h1').textContent==='AI & Cyber Governance' && find('.cc-case'),'Governance page');
     go('#roadmap');
     const query = find('#cc-find');
-    for(const [q,n] of [['AI Governance',19],['Cyber Governance',19],['AI for Security',18],['Secure coding',9],['Web & API Security',9],['Digital Forensics',14],['Incident Response',14]]){
+    for(const [q,n] of [['AI Governance',20],['Cyber Governance',20],['AI for Security',19],['Threat Intelligence',18],['Security Architecture',10],['Secure coding',9],['Web & API Security',9],['Digital Forensics',15],['Incident Response',14]]){
       query.value=q;
       query.dispatchEvent(new Event('input'));
       check(find('#cc-hits a[href="#module/'+n+'"]'), 'Missing course for '+q);
@@ -256,9 +259,9 @@ window.addEventListener('load', () => {
     query.value = 'Python Automation';
     query.dispatchEvent(new Event('input', {bubbles:true}));
     check(find('#cc-hits a[href="#module/5"]')?.textContent.includes('Coming soon'), 'Missing availability in search');
-    query.value = '19.8';
+    query.value = '20.8';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    check(!find('#cc-hits a[href^="#19.8/"]') && find('#cc-hits').textContent.includes('Coming soon'), 'Unreleased lap in search');
+    check(!find('#cc-hits a[href^="#20.8/"]') && find('#cc-hits').textContent.includes('Coming soon'), 'Unreleased lap in search');
     layout();
     query.value = '';
     query.dispatchEvent(new Event('input', {bubbles:true}));
@@ -276,7 +279,7 @@ window.addEventListener('load', () => {
     check(find('.cc-lap-row input').checked, 'Progress lost on returning');
     find('.cc-lap-row input').click();
     for (const hash of ['#module/5','#course/07','#module/9/practice','#7.2/slides/1',
-                        '#12.6/handout/1','#05.01/notes/2','#19.8/cheat']){
+                        '#12.6/handout/1','#05.01/notes/2','#20.8/cheat']){
       go(hash);
       check(find('.cc-wait p')?.textContent==='Coming soon' && find('.cc-wait a[href="#roadmap"]') &&
             !find('.reader,.kit-module,.theory,#practice'), 'Unreleased material at '+hash);
