@@ -843,7 +843,7 @@ html:has(#cc-promo[open]){overflow:hidden}
  .cc-readout p{font-size:14px;min-height:4.25em}
  .cc-entry{font-size:13px;padding:4px;min-height:42px;gap:5px}
  .cc-entry b{font-size:12px}
- .cc-directory{gap:0 4px}
+ .cc-directory{gap:0 4px;grid-template-rows:repeat(10,auto)}
  .cc-options button{font-size:12px;padding:7px 10px}
  .cc-pathlinks{justify-content:space-between;gap:9px}
  .cc-pathlinks a,.cc-tools{font-size:13px;gap:4px}
@@ -2411,11 +2411,11 @@ const boardLabels=[
  ['Secure Coding','Review code for unsafe queries, exposed secrets and missing checks.'],
  ['Web & API Security','Check how cookies, sessions and permissions protect an API request.'],
  ['Cloud Security','Isolate cloud workloads and test recovery after a service failure.'],
- ['Information Assurance','Assess risks to information and use audit evidence to check whether controls work.'],
- ['Penetration Testing','Define the scope of an authorized test, report findings and verify fixes.'],
+ ['Information Assurance','Assess risks to information, review compliance and use audit evidence to check whether controls work.'],
+ ['Penetration Testing','Plan an authorized penetration test, prioritize reported vulnerabilities and verify fixes.'],
  ['Incident Response','Correlate log entries, investigate an alert and contain the incident.'],
  ['Digital Forensics','Preserve digital evidence and reconstruct a timeline from file timestamps.'],
- ['Malware Analysis','Compare program structure with observed behavior to explain suspicious activity.'],
+ ['Malware Analysis & Reverse Engineering','Use reverse engineering to compare a program’s structure with recorded behavior and explain what the evidence supports.'],
  ['IoT Security','Verify device identities and keep firmware updates secure and reliable.'],
  ['Threat Intelligence','Compare sources and assess how credible a threat report is.'],
  ['AI for Security','Train models to flag unusual events and measure false alarms.'],
@@ -2534,7 +2534,7 @@ const moduleTopics=[
  ['Authorization and scope','Rules of engagement','Vulnerability assessment','Evidence handling','Severity and impact','Reporting findings','Vulnerability management','Remediation and retesting'],
  ['SIEM','Log correlation','Alert triage','Incident containment','Service recovery','Incident reporting'],
  ['Chain of custody','Forensic imaging','File metadata','Memory evidence','Timeline analysis','Evidence reporting'],
- ['Binary formats','Static analysis','Assembly language','Control flow','Behavior analysis','Malware reporting'],
+ ['Reverse engineering','Binary formats','Static analysis','Assembly language','Control flow','Behavior analysis','Malware reporting'],
  ['Embedded controllers','Device identity','Secure boot','Firmware updates','Offline operation','Device monitoring'],
  ['Source verification','Threat indicators','Behavior patterns','Timeline analysis','Confidence assessment','Intelligence briefings'],
  ['Anomaly detection','Decision trees','Neural networks','Autoencoders','Precision and recall','Model drift'],
