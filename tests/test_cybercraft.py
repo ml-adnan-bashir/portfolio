@@ -126,7 +126,7 @@ window.addEventListener('load', () => {
     return labels;
   };
   const space = n => find('#cc-board button[data-space="' + n + '"]');
-  const roadmapTopics = new Map();
+  const roadmapDescriptions = new Map();
   const overview = () => {
     const width = find('.cc-board-page').getBoundingClientRect().width;
     check(find('#cc-board').getBoundingClientRect().width >= width * .95, 'Overview is too narrow');
@@ -162,10 +162,13 @@ window.addEventListener('load', () => {
     const zone = el => getComputedStyle(el).getPropertyValue('--zone').trim().toLowerCase();
     for (let n = 1; n <= 20; n++) {
       const name = find('.cc-entry[data-entry="' + n + '"] span');
+      space(n).dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
+      const summary=find('.cc-readout p').textContent;
+      check(summary.length>20 && summary.endsWith('.') && !summary.includes(' · '),'Missing course summary '+n);
+      roadmapDescriptions.set(n,summary);
       if(n>4){
-        space(n).dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));
         check(name?.offsetWidth && find('.cc-readout h2').textContent===name.textContent &&
-              find('.cc-readout p').textContent==='Coming soon' &&
+              find('#cc-progress-label').textContent.includes('Coming soon') &&
               space(n).getAttribute('aria-label').includes('Coming soon') &&
               !find('.cc-pathlinks a[href]') && !find('.cc-chapter'), 'Unreleased module preview '+n);
         continue;
@@ -174,11 +177,8 @@ window.addEventListener('load', () => {
       check(name?.getBoundingClientRect().width && name.textContent.trim() &&
             name.textContent.length <= 25 && space(n).getAttribute('aria-label').includes(full),
             'Missing short label or full module name ' + n);
-      space(n).dispatchEvent(new PointerEvent('pointerenter', {pointerType:'mouse'}));
       check(find('.cc-readout h2').textContent === name.textContent &&
-            find('.cc-readout p').textContent.includes(' · ') &&
             find('.cc-pathlinks a[href="#module/' + n + '/practice"]') && !find('a[href^="#toolkit"]'), 'Incorrect hover preview at ' + n);
-      roadmapTopics.set(n,find('.cc-readout p').textContent.split(' · '));
       check(zone(space(n)) === colors[Math.floor((n-1)/4)],
             'Incorrect board or module color ' + n);
     }
@@ -236,6 +236,8 @@ window.addEventListener('load', () => {
       check(location.hash==='#module/'+n, 'Wrong course destination '+n);
       go(location.hash);
       coursePage(n);
+      check(find('.cc-chapter .cc-plan')?.textContent===roadmapDescriptions.get(n),'Summary differs at '+n);
+      topicLabels(find(n<=4?'.courseHead':'.cc-wait'),n);
       if(n<=4)checkLaps(find('.cc-chapter'),n);
       else check(find('.cc-wait p').textContent==='Coming soon', 'Unexpected material '+n);
       space(n===20?1:n+1).click();
@@ -284,13 +286,11 @@ window.addEventListener('load', () => {
       check(find('.cc-wait p')?.textContent==='Coming soon' && find('.cc-wait a[href="#roadmap"]') &&
             !find('.reader,.kit-module,.theory,#practice'), 'Unreleased material at '+hash);
     }
-    for (const [n, labels] of roadmapTopics) {
+    for (let n=1;n<=4;n++) {
       go('#module/' + n);
-      const topics = topicLabels(find('.courseHead'), n);
       check(find('.cc-lap-list') && !find('#practice,.cc-study') &&
             find('.parts a[href="#module/' + n + '/practice"]') && !find('a[href^="#toolkit"]'),
             'Expected course navigation for module ' + n);
-      check(JSON.stringify(topics) === JSON.stringify(labels), 'Inconsistent topic list for module ' + n);
     }
     for (const hash of ['#toolkit', '#toolkit/1', '#toolkit/python', '#toolkit/12']) {
       go(hash);

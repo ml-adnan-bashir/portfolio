@@ -403,7 +403,8 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-reading summary h3{font-size:18px}
 .cc-reading article{padding:0;border:0}
 .cc-case{padding:14px 16px;border-left:3px solid var(--tone);background:var(--wash-zone);text-align:left}
-.cc-case strong{display:block;color:var(--tone);margin-bottom:4px}
+.cc-case summary{cursor:pointer;color:var(--tone);font-weight:700}
+.cc-case[open] summary{margin-bottom:6px}
 .cc-course .cc-wait{min-height:48vh;padding:25px 0}
 .cc-course .cc-wait h1{font-size:clamp(32px,3.6vw,56px)}
 .cc-course .nlJump select{width:100%;max-width:100%}
@@ -848,7 +849,7 @@ html:has(#cc-promo[open]){overflow:hidden}
 .cc-entry.pending:not(.cc-lit){color:#59645e}
 .cc-entry.pending svg{flex:none;width:.84em;height:.84em;opacity:.75;margin-left:auto}
 .cc-panel.pending :is(.cc-meter,.cc-pathlinks){visibility:hidden}
-.cc-panel.pending .cc-readout p{font-weight:600;color:var(--tone)}
+.cc-course .courseHead .cc-plan{color:var(--muted);line-height:1.45;text-wrap:pretty}
 .cc-wait{display:grid;place-content:center;min-height:65svh;text-align:center;gap:1rem}
 .cc-wait .cc-plan{max-width:56ch;margin:auto;line-height:1.5;text-wrap:balance}
 .cc-wait .cc-topics{justify-content:center;max-width:44rem;margin:0 auto}
@@ -2439,26 +2440,26 @@ function zoneStyle(i){
 // Only published modules can provide lessons, progress or reader routes.
 const published=4;
 const boardLabels=[
- ['Computer Networks','Network types, topologies, OSI and TCP/IP layers, switching, routing, transport, applications and performance.'],
- ['Operating Systems','System calls, CPU scheduling, threads, locks, virtual memory, file systems and I/O.'],
- ['Network Security','Decide which traffic a firewall should allow between two networks.'],
- ['OS Security','Limit service permissions and check host logs for unexpected changes.'],
- ['Python Automation','Write Python scripts to filter logs and remove duplicate events.','Programming and Automation for Cybersecurity'],
- ['Cryptography','Use encryption to protect messages and signatures to verify senders.','Applied Cryptography'],
- ['Identity & Access','Manage sign-ins and decide which records each user can access.','Identity and Access Management'],
- ['Database Security','Set database permissions and recover lost records from a backup.'],
- ['Application Security','Review code, web sessions and API permissions to protect application data.'],
- ['Security Architecture','Design services that keep running when a critical dependency fails.','Enterprise Security Architecture'],
- ['Cloud Security','Isolate cloud workloads and test recovery after a service failure.','Cloud and Infrastructure Security'],
- ['Information Assurance','Assess risks to information, review compliance and use audit evidence to check whether controls work.'],
- ['Penetration Testing','Plan an authorized penetration test, prioritize reported vulnerabilities and verify fixes.'],
- ['Incident Response','Correlate log entries, investigate an alert and contain the incident.','Security Monitoring and Incident Response'],
- ['Digital Forensics','Preserve digital evidence and reconstruct a timeline from file timestamps.'],
- ['Malware Analysis','Use reverse engineering to compare a program’s structure with recorded behavior and explain what the evidence supports.'],
- ['IoT Security','Verify device identities and keep firmware updates secure and reliable.','IoT and Embedded Systems Security'],
- ['Threat Intelligence','Compare sources and assess how credible a threat report is.','Cyber Threat Intelligence'],
- ['AI for Security','Train models to flag unusual events and measure false alarms.','Artificial Intelligence and Machine Learning for Cybersecurity'],
- ['AI & Cyber Governance','Who can approve an AI system, what risks can they accept and when should they pause its use?']
+ ['Computer Networks','Computer networks connect devices so they can share information and resources.'],
+ ['Operating Systems','Operating systems manage hardware and provide services for applications.'],
+ ['Network Security','Network security protects connected systems and the data they exchange.'],
+ ['OS Security','Operating system security protects devices, applications and user accounts.'],
+ ['Python Automation','Python helps automate routine tasks in cybersecurity.','Programming and Automation for Cybersecurity'],
+ ['Cryptography','Cryptography uses mathematics to protect information and verify its authenticity.','Applied Cryptography'],
+ ['Identity & Access','Identity and access management controls who can use digital resources.','Identity and Access Management'],
+ ['Database Security','Database security protects stored information from misuse, loss and damage.'],
+ ['Application Security','Application security protects software throughout its life cycle.'],
+ ['Security Architecture','Security architecture brings security into the design of systems and networks.','Enterprise Security Architecture'],
+ ['Cloud Security','Cloud security protects data, applications and services in the cloud.','Cloud and Infrastructure Security'],
+ ['Information Assurance','Information assurance keeps information confidential, accurate and available.'],
+ ['Penetration Testing','Penetration testing uses authorized simulations to assess security.'],
+ ['Incident Response','Incident response helps organizations manage and recover from security incidents.','Security Monitoring and Incident Response'],
+ ['Digital Forensics','Digital forensics examines digital evidence to understand what happened.'],
+ ['Malware Analysis','Malware analysis explores the behavior and impact of malicious software.'],
+ ['IoT Security','IoT security protects connected devices and the systems they interact with.','IoT and Embedded Systems Security'],
+ ['Threat Intelligence','Threat intelligence helps organizations understand and anticipate cyber threats.','Cyber Threat Intelligence'],
+ ['AI for Security','Artificial intelligence helps security teams detect and respond to threats.','Artificial Intelligence and Machine Learning for Cybersecurity'],
+ ['AI & Cyber Governance','Governance sets the rules and responsibilities for AI and cybersecurity.']
 ];
 // Use the same equal-length segments for the full and docked Archimedean spiral.
 const spiral=(()=>{
@@ -2535,7 +2536,7 @@ function pendingPage(n){
  <h1>${esc(courseName(n-1))}</h1><p>Coming soon</p>
  <div class="cc-plan">${esc(boardLabels[n-1][1])}</div>
  ${topicList(n-1)}
- ${n===20?`<div class="cc-plan cc-case"><strong>Case study</strong> A university wants AI to flag unusual sign-ins. Decide who may approve the system, how students can appeal a false alert and what would trigger a review.</div>`:''}
+ ${n===20?`<details class="cc-plan cc-case"><summary>Case study</summary>A university wants AI to flag unusual sign-ins. Decide who may approve the system, how students can appeal a false alert and what would trigger a review.</details>`:''}
  <a href="#roadmap">Back to roadmap</a></section>`)
 }
 function boardPage(){
@@ -2694,11 +2695,11 @@ function bindBoard(course=0){
    flipCount(n,motion);return
   }
   panel.classList.toggle('pending',pending);
-  by('cc-progress-label').textContent='Module '+num(n)+' / '+boardLabels.length+(pending?'':'  ·  '+lapCount+' of 8 laps complete');
+  by('cc-progress-label').textContent='Module '+num(n)+' / '+boardLabels.length+(pending?'  ·  Coming soon':'  ·  '+lapCount+' of 8 laps complete');
   board.querySelector('.cc-dock-title').textContent=title;
   panel.style.cssText=zoneStyle(i);
   panel.querySelector('h2').textContent=title;
-  panel.querySelector('p').textContent=pending?'Coming soon':moduleTopics[i].join(' · ');
+  panel.querySelector('p').textContent=boardLabels[i][1];
   all('.cc-meter i',panel).forEach((el,j)=>el.classList.toggle('filled',!pending&&game.done.has(displayId(data[i*8+j]))));
   const links=all('.cc-pathlinks a',panel);
   const urls=[courseURL(i),courseURL(i)+'/practice'];
@@ -3091,7 +3092,7 @@ function courseHome(i){
  const mods=data.slice(i*8,i*8+8).map((m,k)=>'<section class="module" style="--d:'+k+'"><div class="modid">Lap '+(k+1)+'</div><div><h2>'+esc(m.title)+'</h2><p>'+esc(m.topics)+'</p>'+extendedTopics(m)+'<nav aria-label="Lap '+displayId(m)+'">'+
   ['slides','notes','cheat'].map((t,j)=>'<a href="'+materialURL(m,t)+'">'+sym(['monitor','book','file'][j])+label[t]+'</a>').join('')+'</nav></div></section>').join('');
  const sources=references[nn].map(([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>').join('');
- return courseFrame(i,'<section class="courseHead"><div class="eyebrow">Module '+(i+1)+' of '+boardLabels.length+'</div><h1>'+esc(courseName(i))+'</h1>'+(i<2?'':'<p>'+esc(o.goal)+'</p>')+topicList(i)+ornament('corner')+'</section>'+(i<3?guidedCourse(i):sectionLayout(i,'<div class="moduleGrid">'+mods+'</div>',labSheet(i)))+
+ return courseFrame(i,'<section class="courseHead"><div class="eyebrow">Module '+(i+1)+' of '+boardLabels.length+'</div><h1>'+esc(courseName(i))+'</h1><p class="cc-plan">'+esc(boardLabels[i][1])+'</p>'+topicList(i)+ornament('corner')+'</section>'+(i<3?guidedCourse(i):sectionLayout(i,'<div class="moduleGrid">'+mods+'</div>',labSheet(i)))+
  (i===0||i===2?'':'<details class="info"><summary>Final challenge &nbsp; · &nbsp; '+esc(o.challenge[0])+'</summary><p>'+esc(o.challenge[1])+' '+esc(o.challenge[2])+'</p><ol>'+o.checks.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol></details>')+
  (i===0||i===2?'<p class="cc-source">Curriculum adapted from Adnan Bashir’s '+(i===0?'CS260 Computer Networks course description, course guide and weekly lectures.':'CY-223 Network Security course description, weekly lectures, final revision sheet and VPN materials.')+'</p>':'')+'<details class="info"><summary>Module references</summary><ol>'+sources+'</ol></details>'+
  '<nav class="journey">'+(i?'<a href="'+courseURL(i-1)+'">‹ &nbsp; Module '+i+'</a>':'<a href="#roadmap">‹ &nbsp; Roadmap</a>')+(i+1<published?'<a href="'+courseURL(i+1)+'">Module '+(i+2)+' &nbsp; ›</a>':'<a href="#roadmap">Return to roadmap &nbsp; ›</a>')+'</nav>')
