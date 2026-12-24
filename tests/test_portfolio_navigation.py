@@ -30,38 +30,58 @@ CHECK = """
     const brand = document.querySelector('header .brand');
     const signature = brand.querySelector('.signature');
     const size = element => parseFloat(getComputedStyle(element).fontSize);
-    const brandSize = size(signature);
+    check(size(document.body) === 18, 'Expected 18px body text');
+    const rects = tabs.map(a => a.getBoundingClientRect());
+    check(rects.every((r,i) => r.left === rects[0].left && r.right <= document.querySelector('main').getBoundingClientRect().left &&
+      (!i || r.top >= rects[i-1].bottom)), 'Navigation must form a single left column');
     check(signature.textContent === 'Adnan Bashir', 'Unexpected signature');
     check(brand.hash === '#home', 'Lost signature home link');
     for (const a of tabs) {
       const section = a.hash.slice(1);
       go(section);
       const heading = document.querySelector('.intro[data-section] h1');
-      check(size(heading) <= brandSize * 1.25, 'Oversize heading on ' + section);
+      check(heading.getBoundingClientRect().right <= innerWidth && size(heading) <= 3.7 * size(document.body) + .01,
+            'Oversize heading on ' + section);
+      check(a.getAttribute('aria-current') === 'page', 'Missing current section ' + section);
       check(all('.signature').length === 1, 'Repeated signature on ' + section);
       if (section === 'about') {
         check(brand.inert && !brand.textContent && heading.contains(signature),
               'Name should move into the About heading');
         check(!signature.getAnimations().length, 'Motion should be reduced');
+        for (const item of all('#about .aff-card')) {
+          const logo = item.querySelector('.aff-logo img')?.getBoundingClientRect();
+          const words = item.querySelector('.aff-words').getBoundingClientRect();
+          if (logo) check(logo.bottom <= words.top || logo.right <= words.left, 'Affiliation logo overlaps text');
+        }
         check(getComputedStyle(signature).fontFamily.includes('Alex Brush'), 'Signature font lost');
       } else check(!brand.inert && brand.contains(signature), 'Missing signature on ' + section);
     }
     go('home');
     check(brand.contains(signature) && !brand.inert, 'Signature did not return');
     const craft = document.querySelector('header nav .cybercraft-tab');
-    const feature = document.querySelector('#home .course-feature');
+    const feature = document.querySelector('#home #featured-campus');
     const oth = document.querySelector('header nav .on-house-tab');
     check(oth?.href.endsWith('/on-the-house/index.html') && oth.getBoundingClientRect().right <= innerWidth, 'On the House navigation');
-    check(oth.querySelector('img[alt="On the House"][src$="oth-symbol.svg"]') && !oth.textContent.trim(), 'Use logo-only On the House button');
+    check(oth.querySelector('img[alt="OTH"][src$="oth-symbol.svg"]') && oth.textContent.trim() === 'On the House', 'Label OTH after its symbol');
     check(craft?.href.endsWith('/cybercraft/index.html') && craft.href === feature?.href, 'CyberCraft navigation');
     check(craft.querySelector('img[alt="CyberCraft"]') && craft.offsetWidth > 90, 'Missing CyberCraft wordmark');
     check(!all('#lecture-apps a,#apps a,#all-projects a').some(a => a.href.includes('cybercraft')), 'Duplicate course tile');
     check(craft.getBoundingClientRect().right <= innerWidth, 'CyberCraft overflows the header');
     const toolkit = craft.nextElementSibling;
     check(toolkit?.getAttribute('href') === 'toolkit/index.html' &&
-          toolkit.querySelector('img[alt="CC Toolkit"][src^="ajrak/toolkit.svg"]') &&
+          toolkit.querySelector('img[alt="CyberCraft Toolkit"][src^="ajrak/toolkit.svg"]') &&
           toolkit.getBoundingClientRect().left >= craft.getBoundingClientRect().right &&
           toolkit.getBoundingClientRect().right <= innerWidth, 'CC Toolkit tab beside CyberCraft');
+    check(toolkit.nextElementSibling === oth, 'Expected On the House after Toolkit');
+    const daily = document.getElementById('daily');
+    const dailySource = all('#all-projects .grid a.tile').find(a => a.href === daily.href);
+    check(all('#home .tile').length === 3 && feature.nextElementSibling.href === oth.href &&
+          feature.nextElementSibling.nextElementSibling === daily, 'Wrong featured apps');
+    check(dailySource && dailySource.querySelector('strong').textContent === daily.querySelector('strong').textContent,
+          'Missing daily App Store selection');
+    const boxes = all('#home .featured .tile').map(a=>a.getBoundingClientRect());
+    check(innerWidth <= 1000 ? boxes[1].top >= boxes[0].bottom :
+          boxes.every(b => Math.abs(b.top-boxes[0].top)<1), 'Featured row does not fit');
     const signatureRect = brand.getBoundingClientRect();
     const craftRect = craft.getBoundingClientRect();
     check(signatureRect.right <= craftRect.left || signatureRect.bottom <= craftRect.top, 'Overlapping header brands');
@@ -90,8 +110,8 @@ CHECK = """
         }
       }
     }
-    check(all('footer a').map(a => a.hash).join('|') === '#home',
-          'Unexpected shared footer links');
+    check(!document.querySelector('footer .colophon') && document.querySelector('footer #portfolio-credit'),
+          'Keep the credit without a second homepage title');
     check(document.getElementById('visit-counter'), 'Lost visit counter');
     const checkCards = selector => {
       const cards = all(selector);

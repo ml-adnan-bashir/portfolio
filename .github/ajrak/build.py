@@ -304,21 +304,6 @@ def latest(apps):
 
 CYBERCRAFT = 'lecture-apps/cybercraft/index.html'
 WORDMARK = '<img class="craft-wordmark" src="ajrak/cybercraft-logo.svg?v=ethno" alt="CyberCraft" width="527" height="36">'
-CRAFT_SYMBOL = '<img class="craft-symbol" src="ajrak/cybercraft-symbol.svg?v=ethno" alt="" width="274" height="99">'
-
-
-def featured_course(url):
-    if not url:
-        return ''
-    return (
-        f'<a class="course-feature" href="{url}">'
-        '<svg class="feature-trim" aria-hidden="true" width="28" height="100%">'
-        '<rect width="100%" height="100%" fill="url(#blockprint)"/></svg>'
-        '<span class="course-caption"><span class="kicker">Featured</span>'
-        f'<strong>{CRAFT_SYMBOL}{WORDMARK}</strong>'
-        '<span class="craft-tagline">Forge your own path. <span class="craft-actions"><b class="craft-learn">Learn</b>, <b class="craft-build">build</b>, and <b class="craft-secure">secure</b>.</span></span></span>'
-        '<span class="feature-go">Explore CyberCraft <span aria-hidden="true">↗</span></span></a>'
-    )
 
 
 def app_collections(fragments, groups, card):
@@ -364,8 +349,6 @@ def app_collections(fragments, groups, card):
 
 def add_study_shelf(site, teaching, fragments, visibility):
     cards, count, featured = shelf(site, teaching, visibility)
-    fragments['HANDOUT-TILE'] = tile('Reading Room', '#handouts', 'Cheat sheets, notes and books',
-                                   'M3 5h6v22H3z M11 5h6v22h-6z M19 6l5-1 5 21-5 1z M3 10h6 M11 22h6 M21 11l4-1')
     fragments['HOME-HANDOUTS'] = (
         '<div class="shelf-showcase"><div class="shelf-heading"><h2>Reading Room</h2>'
         f'<a href="#handouts">Browse all ({count}) <span aria-hidden="true">→</span></a></div>'
@@ -400,13 +383,6 @@ def add_study_shelf(site, teaching, fragments, visibility):
 
 def build(site):
     shell=(HERE/'shell.tmpl').read_text()
-    search = '<div class="portfolio-search" role="search"><label for="portfolio-search">Search portfolio</label><div class="search-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="portfolio-search" type="search" autocomplete="off" placeholder="Search apps, research, courses, handouts, papers…"><button type="button" id="search-clear" hidden>Clear</button></div><p id="search-status" role="status" hidden></p><div id="search-results" hidden></div></div>'
-    # The search is injected after the Home introduction, so it remains part of Home.
-    shell = re.sub(r'(<section class="page[^"]*" id="home"[^>]*>.*?</div></div>)(?=<div class="grid")', lambda m: m[1]+'@@FEATURE-COURSE@@'+search, shell, count=1, flags=re.S)
-    if 'id="portfolio-search"' not in shell:
-        shell = shell.replace('@@HOME-EXTRA@@', '@@FEATURE-COURSE@@'+search+'@@HOME-EXTRA@@', 1)
-    paper_icon = '<svg class="app-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h12l6 6v20H7z M19 3v7h6 M11 15h10 M11 19h10 M11 23h7"/></svg>'
-    shell = shell.replace('<strong>Publications</strong>', paper_icon + '<strong>Publications</strong>')
     theme=json.loads((site/'ajrak/Ajrak-Theme.json').read_text())
     original=source_page(site,'index.html')
     parser=CustomLinks()
@@ -434,8 +410,9 @@ def build(site):
         entry['rank'] = ranks[site / entry['path']]
     visible_entries.sort(key=app_key)
 
-    # Derive the standalone header from the same template and theme as Home.
-    header = shell.split('</header>', 1)[0] + '</header>'
+    # Standalone tools use a compact horizontal iframe with no page sidebar.
+    compact = (HERE / 'app-header.tmpl').read_text().strip()
+    header = shell.split('<div class="portfolio-layout">', 1)[0] + compact.replace('@@COURSE-TAB@@', craft_tab)
     header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
     header = header.replace('</head>', '<base target="_top"><style>html,body{min-height:0;height:auto;overflow:hidden}</style></head>')
     header = re.sub(r'<a\b[^>]*\bclass="skip-link"[^>]*>.*?</a>', '', header)
@@ -489,7 +466,7 @@ def build(site):
                             TITLES.get(e['path'], {}).get('alias', '')]).strip()
         return tile(e['title'], quote(e['path']), subtitle, ICONS.get(e['app_id'], GENERIC), aliases,
                     rank=e['rank'])
-    fragments = {'FEATURE-COURSE': featured_course(craft_url)}
+    fragments = {'CRAFT-URL': craft_url or '#apps'}
     courses=defaultdict(list)
     for e in bygroup['Lecture Apps']:courses[e['course']].append(e)
     def course_id(code): return 'course-'+(slug(code) or hashlib.sha256(code.encode()).hexdigest()[:8])
@@ -514,7 +491,6 @@ def build(site):
         ('misc-apps', 'Miscellaneous Apps', bygroup['Apps'])
     ], card)
     fragments['PROJECT-PAGES']=''.join(page(e['key'],'App Store' if e['group'] == 'Apps' else e['group'],e['title'],e['description'],grid([tile('Open '+e['title'],quote(e['path']),icon=ICONS.get(e['app_id'],GENERIC)),tile('App Store' if e['group'] == 'Apps' else e['group'],'#'+('apps' if e['group']=='Almari' else slug(e['group'])),'Return to collection')])) for e in entries)
-    fragments['HOME-EXTRA']=grid(card(e) for e in visible_entries if e['path'] in parser.links) if parser.links else ''
     fragments['TEACHING'] = teaching_history()
     state=re.search(r'id="portfolio-builder-state">(.*?)</script>',original,re.S)
     documents = json.loads(state[1]).get('documents', []) if state else []

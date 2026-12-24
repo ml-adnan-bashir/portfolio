@@ -38,10 +38,15 @@ function moveSignature(from){
  signature.style.left=to.left+'px';
  signature.style.top=to.top+'px';
  signature.classList.add('in-transit');
- signatureMove=signature.animate([
-  {transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},
-  {transform:'none'}
- ],{duration:640,easing:'cubic-bezier(.4,0,.2,1)'});
+ // Sample a curved path from the current visible position, even on reversal.
+ const frames=Array.from({length:25},(_,i)=>{
+  const t=i/24;
+  const x=(from.left-to.left)*(1-t*t);
+  const y=(from.top-to.top)*(1-t)**3;
+  const scale=1+(from.width/to.width-1)*(1-t);
+  return {transform:`translate(${x}px,${y}px) scale(${scale})`};
+ });
+ signatureMove=signature.animate(frames,{duration:920,easing:'cubic-bezier(.32,.1,.22,1)'});
  signatureMove.onfinish=event=>{if(event.target===signatureMove)settleSignature()};
 }
 window.addEventListener('resize',settleSignature);
@@ -115,6 +120,8 @@ function route(){
  const was=hero.dataset.section;
  const nameSlot=current.id==='about'?aboutName:brand;
  const movingName=signature.parentElement!==nameSlot;
+ // The sidebar remains available even when the signature has scrolled offscreen.
+ if(movingName && !parts[1] && window.scrollY)window.scrollTo(0,0);
  const nameFrom=movingName&&was&&!motion.matches&&signature.animate?signature.getBoundingClientRect():null;
  if(movingName){
   settleSignature();
@@ -154,6 +161,65 @@ function route(){
   if(nameFrom)moveSignature(nameFrom);
  }
 }
+// Capture the published order before a visitor's sort preference is applied.
+(() => {
+  // A repeatable shuffle for each full pass through the App Store.
+  // Index by calendar day in Karachi, independent of the visitor's time zone.
+  function karachiDay(date) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone:'Asia/Karachi', year:'numeric', month:'numeric', day:'numeric'
+    }).formatToParts(date);
+    const field = part => Number(parts.find(x => x.type === part).value);
+    return Date.UTC(field('year'),field('month')-1,field('day'))/86400000;
+  }
+
+  function pickIndex(date, count) {
+    if (count < 2) return count - 1;
+    const day = karachiDay(date);
+    const cycle = Math.floor(day / count);
+    const position = day - cycle * count;
+    function deck(round) {
+      let seed = Math.imul(0x9e3779b1,round+17) >>> 0;
+      const order = Array.from({length:count},(_,n) => n);
+      for(let i=count-1;i>0;i--) {
+        seed = (Math.imul(1664525,seed)+1013904223)>>>0;
+        const j = Math.floor((i+1)*seed/4294967296);
+        [order[i],order[j]] = [order[j],order[i]];
+      }
+      return order;
+    }
+    if (count === 2) return position;
+    const order = deck(cycle);
+    if (order[0] === deck(cycle-1)[count-1]) [order[0],order[1]] = [order[1],order[0]];
+    return order[position];
+  }
+
+  const catalog = [...document.querySelectorAll('#all-projects .grid a.tile[href]')];
+  const featured = document.querySelector('#daily');
+  if (!featured || !catalog.length) return;
+  let chosen;
+  function refreshPick() {
+    const source = catalog[pickIndex(new Date(),catalog.length)];
+    if (!source || source===chosen) return;
+    chosen = source;
+    featured.href=source.href;
+    featured.querySelector('strong').textContent=source.querySelector('strong').textContent;
+    featured.querySelector('small').textContent=source.querySelector('small')?.textContent ||
+      (source.href.includes('/lecture-apps/')?'Lecture Apps':'Miscellaneous Apps');
+    const icon = source.querySelector('.app-icon');
+    if (icon) featured.querySelector('.app-icon').replaceWith(icon.cloneNode(true));
+  }
+  refreshPick();
+  function schedulePick() {
+    const now = new Date();
+    const next = (karachiDay(now)+1)*86400000 - 5*3600000;
+    setTimeout(()=>{refreshPick();schedulePick()}, Math.max(1000,next-now.getTime()+100));
+  }
+  schedulePick();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPick()});
+  window.addEventListener('pageshow',refreshPick);
+})();
+
 // Reorder the real cards so keyboard navigation follows the visible order.
 // Papers use their publication year. Apps and course PDFs use Git upload order.
 for(const select of document.querySelectorAll('.upload-sort')){
@@ -324,9 +390,10 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
 
 // Search the rendered public catalog and document links without sending queries to a server.
 (() => {
- const input=document.getElementById('portfolio-search');
+ const home=introductions.get(document.getElementById('home'));
+ const input=home.querySelector('#portfolio-search');
  if(!input)return;
- const results=document.getElementById('search-results'),status=document.getElementById('search-status'),clear=document.getElementById('search-clear');
+ const results=home.querySelector('#search-results'),status=home.querySelector('#search-status'),clear=home.querySelector('#search-clear');
  const searchable=new Map();
  const normal=value=>String(value||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\bweek(?=\d)/g,'week ').trim();
  const add=(title,href,category,keywords='')=>{
@@ -354,12 +421,12 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   for(const link of page.querySelectorAll('a[href]')){
    const href=link.getAttribute('href');
    if(!href||href==='#'||href.startsWith('javascript:')||link.hasAttribute('download'))continue;
-   if(page.id==='home'&&link.matches('.course-feature')){
+   if(page.id==='home'&&link.matches('#featured-campus')){
     add('CyberCraft',link.href,'Digital campus',link.textContent+' cyber craft networks software AI');
     continue;
    }
-   // The showcased PDF is indexed once in Reading Room.
-   if(page.id==='home'&&link.closest('.shelf-showcase'))continue;
+   // Both daily features are already indexed in their respective collections.
+   if(page.id==='home'&&link.closest('.shelf-showcase,#daily'))continue;
    if(href.startsWith('#')&&pages.some(p=>p.id===href.slice(1)))continue;
    const label=(link.querySelector('strong')?.textContent||link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim();
    if(!label||/^download(?: pdf)?\s*[↓↗]?$|^open resource$/i.test(label))continue;
