@@ -71,17 +71,18 @@ CHECK = """
     const feature = document.querySelector('#home #featured-campus');
     const oth = document.querySelector('header nav .on-house-tab');
     check(oth?.href.endsWith('/on-the-house/index.html') && oth.getBoundingClientRect().right <= innerWidth, 'On the House navigation');
-    check(oth.querySelector('img[alt="OTH"][src$="oth-symbol.svg"]') && oth.textContent.trim() === 'On the House', 'Label OTH after its symbol');
+    check(oth.querySelector('img[alt="On the House"][src$="oth-symbol.svg"]') && oth.getAttribute('aria-label') === 'On the House' && !oth.textContent.trim(), 'Expected compact, accessible On the House mark');
     check(craft?.href.endsWith('/cybercraft/index.html') && craft.href === feature?.href, 'CyberCraft navigation');
     check(craft.querySelector('img[alt="CyberCraft"]') && craft.offsetWidth > 90, 'Missing CyberCraft wordmark');
     check(!all('#lecture-apps a,#apps a,#all-projects a').some(a => a.href.includes('cybercraft')), 'Duplicate course tile');
     check(craft.getBoundingClientRect().right <= innerWidth, 'CyberCraft overflows the header');
     const toolkit = craft.nextElementSibling;
     check(toolkit?.getAttribute('href') === 'toolkit/index.html' &&
-          toolkit.querySelector('img[alt="CyberCraft Toolkit"][src^="ajrak/toolkit.svg"]') &&
+          toolkit.querySelector('img[alt="CC Toolkit"][src^="ajrak/toolkit.svg"]') &&
           toolkit.getBoundingClientRect().left >= craft.getBoundingClientRect().right &&
           toolkit.getBoundingClientRect().right <= innerWidth, 'CC Toolkit tab beside CyberCraft');
-    check(toolkit.nextElementSibling === oth, 'Expected On the House after Toolkit');
+    check(oth.nextElementSibling === craft && craft.nextElementSibling === toolkit &&
+          oth.getBoundingClientRect().right <= craft.getBoundingClientRect().left, 'Expected OTH, CyberCraft, CC Toolkit in that order');
     const daily = document.getElementById('daily');
     const dailySource = all('#all-projects .grid a.tile').find(a => a.href === daily.href);
     check(all('#home .tile').length === 3 && feature.nextElementSibling.href === oth.href &&
@@ -176,6 +177,16 @@ CHECK = """
               'Clipped app title on ' + label.textContent);
       }
     }
+    go('all-projects');
+    const artwork = all('#all-projects .grid .tile').filter(a => getComputedStyle(a).getPropertyValue('--app-icon-x').trim());
+    check(artwork.length > 0, 'No 3D app artwork');
+    for (const tile of artwork) {
+      const icon = getComputedStyle(tile, '::before');
+      check(icon.backgroundImage.includes('app-icons-3d.png') && parseFloat(icon.width) >= 56 &&
+            getComputedStyle(tile.querySelector('.app-icon')).display === 'none', 'Missing 3D icon for ' + tile.href);
+    }
+    const ball = artwork.find(a => a.getAttribute('href') === 'striker-5/index.html');
+    check(ball && getComputedStyle(ball, '::before').animationName === 'none', 'Ball must honor reduced motion');
     go('handouts');
     checkCards('#handouts .shelf-card');
     const cards = all('#handouts .shelf-card');
@@ -217,7 +228,9 @@ CHECK = """
 @unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
 class PortfolioNavigationTests(unittest.TestCase):
     def test_pages(self):
+        self.assertTrue((SITE / "ajrak/app-icons-3d.png").is_file(), "Missing 3D icon atlas")
         css = (SITE / "ajrak/portfolio.css").read_text()
+        self.assertIn("animation:striker-5-ball-roll 5s linear infinite", css)
         js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
