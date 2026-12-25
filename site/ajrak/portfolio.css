@@ -322,9 +322,9 @@ main.mandala-moving .intro .seal{overflow:visible;z-index:4}
 @media(prefers-reduced-motion:no-preference){
  /* Let the disc clear the incoming cards before they appear beneath it. */
  .mandala-moving .intro:not([data-section="home"]) ~ .page.active{
-  animation:mandala-reveal 260ms 120ms ease-out backwards
+  animation:mandala-reveal 150ms ease-out backwards
  }
- .mandala-moving .detail-toggle{animation:mandala-reveal 180ms 420ms ease-out backwards}
+ .mandala-moving .detail-toggle{animation:mandala-reveal 120ms 120ms ease-out backwards}
  @keyframes mandala-reveal{from{opacity:0}to{opacity:1}}
 }
 .intro[data-section] h1:not(.about-name){
@@ -591,11 +591,11 @@ header .craft-links .toolkit-tab{width:calc(var(--mark) * 435 / 527)}
 @font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url(../type/OpenSans-Bold.woff) format("woff")}
 html[data-ajrak]:has(.portfolio-layout){font-size:112.5%;--type-body:"Open Sans",Arial,sans-serif}
 .portfolio-layout{
- --rail:clamp(215px,19vw,290px);--inset:max(0px,(100vw - 1470px)/2);
- --col:clamp(16px,1.85vw,30px);--rule:#c7ccc2;--content:min(1050px,86%);
+ --rail:clamp(200px,16.5vw,230px);--inset:clamp(0px,(100vw - 1470px)/4,70px);
+ --col:clamp(10px,1.1vw,17px);--rule:#c7ccc2;--content:min(1050px,86%);
  --corner:clamp(94px,14vw,196px);
  display:grid;grid-template-columns:calc(var(--rail) + var(--inset)) minmax(0,1fr);
- grid-template-rows:auto 1fr;flex:1
+ grid-template-rows:minmax(114px,auto) 1fr;flex:1
 }
 .portfolio-layout header.wrap,.portfolio-layout header.wrap nav{display:contents}
 .portfolio-layout header.wrap :is(.brand,.nav-pages){
@@ -614,14 +614,14 @@ html[data-ajrak]:has(.portfolio-layout){font-size:112.5%;--type-body:"Open Sans"
  .brand[inert] .brand-seal{transition:opacity .25s .22s,transform .35s .22s}
 }
 .portfolio-layout header.wrap .nav-pages{
- display:block;grid-row:2;padding-block:clamp(30px,3.6vw,60px) 30px
+ display:block;grid-row:2;padding-block:30px
 }
 .rail-links{
- display:grid;grid-template-columns:minmax(0,1fr);gap:7px;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:5px;
  position:sticky;top:24px;max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin
 }
 .nav-pages .rail-links a{
- display:flex;align-items:center;gap:14px;min-height:3.15em;padding:.65em 12px;
+ display:flex;align-items:center;gap:9px;min-height:2.8em;padding:.5em 8px;
  font:400 1rem/1.35 var(--type-body);color:var(--soot);border:0;
  border-left:3px solid transparent;white-space:normal;text-align:left;
  overflow-wrap:anywhere;outline-offset:-2px
@@ -764,7 +764,7 @@ html[data-ajrak]:has(.portfolio-layout){font-size:112.5%;--type-body:"Open Sans"
  .portfolio-layout .rail-links a{transition:color .22s,background-color .28s,border-color .24s}
 }
 @media(min-width:721px) and (max-width:1050px){
- .portfolio-layout{--rail:clamp(122px,16vw,158px);--col:8px;--content:90%}
+ .portfolio-layout{--rail:clamp(116px,14.5vw,146px);--col:8px;--content:90%;grid-template-rows:minmax(92px,auto) 1fr}
  .portfolio-layout header.wrap .brand{min-height:92px;font-size:calc((var(--rail) - 14px)/5.9)}
  .portfolio-layout .nav-pages .rail-links a{flex-direction:column;justify-content:center;gap:5px;padding:10px 3px;text-align:center;font-size:15px}
  .portfolio-layout header.wrap .craft-links{display:flex;padding-inline:5%;gap:2vw}
