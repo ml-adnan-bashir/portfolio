@@ -182,11 +182,22 @@ CHECK = """
     check(artwork.length > 0, 'No 3D app artwork');
     for (const tile of artwork) {
       const icon = getComputedStyle(tile, '::before');
-      check(icon.backgroundImage.includes('app-icons-3d.png') && parseFloat(icon.width) >= 56 &&
+      const href = tile.getAttribute('href');
+      const expected = href === 'striker-5/index.html' ? 'five-3d.svg' :
+          ['apps/non-necessarily/crossword.html','apps/non-necessarily/cloud.html'].includes(href) ? 'word-puzzle-icons.png' : 'app-icons-3d.png';
+      check(icon.backgroundImage.includes(expected) && parseFloat(icon.width) >= 56 &&
             getComputedStyle(tile.querySelector('.app-icon')).display === 'none', 'Missing 3D icon for ' + tile.href);
+      check(icon.animationName === 'none', 'Icons must honor reduced motion');
     }
     const ball = artwork.find(a => a.getAttribute('href') === 'striker-5/index.html');
-    check(ball && getComputedStyle(ball, '::before').animationName === 'none', 'Ball must honor reduced motion');
+    check(ball && getComputedStyle(ball, '::before').backgroundImage.includes('five-3d.svg'), 'Use the original snooker ball');
+    for (const id of ['research-apps','lecture-apps','misc-apps']) {
+      go(id);
+      for (const tile of all('#' + id + ' .grid .tile')) {
+        const source = artwork.find(a=>a.href===tile.href);
+        if (source) check(getComputedStyle(tile, '::before').backgroundImage === getComputedStyle(source, '::before').backgroundImage, 'Artwork differs across collections');
+      }
+    }
     go('handouts');
     checkCards('#handouts .shelf-card');
     const cards = all('#handouts .shelf-card');
@@ -230,7 +241,9 @@ class PortfolioNavigationTests(unittest.TestCase):
     def test_pages(self):
         self.assertTrue((SITE / "ajrak/app-icons-3d.png").is_file(), "Missing 3D icon atlas")
         css = (SITE / "ajrak/portfolio.css").read_text()
-        self.assertIn("animation:striker-5-ball-roll 5s linear infinite", css)
+        self.assertTrue((SITE / "ajrak/word-puzzle-icons.png").is_file(), "Missing new puzzle icons")
+        self.assertIn("animation:app-icon-turntable 7s linear infinite", css)
+        self.assertIn("<animate ", (SITE / "striker-5/five-3d.svg").read_text())
         js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
