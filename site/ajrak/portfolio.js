@@ -421,7 +421,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
   let url;
   try{url=new URL(href,location.href)}catch{return}
   if(!['http:','https:'].includes(url.protocol)||url.origin!==location.origin||!url.pathname.includes('/portfolio/'))return;
-  if(!/\.pdf$/i.test(url.pathname)&&/(?:analytics|index-builder|portfolio-header|appearance)/i.test(url.pathname))return;
+  if(!/\.pdf$/i.test(url.pathname)&&/(?:analytics|private-planner|index-builder|portfolio-header|appearance)/i.test(url.pathname))return;
   const path=decodeSafe(url.pathname).replace(/\/lecture-apps\/[a-z]+-\d+\//i,'/lecture-apps/');
   const key=url.href,entry={title:title.trim(),href:key,category,hay:normal(title+' '+category+' '+keywords+' '+path)};
   const old=searchable.get(key);
