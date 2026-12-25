@@ -58,7 +58,7 @@ header h1{margin:0}
 <h1>Tasks</h1>
 <form id="unlock"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Unlock</button></form>
 <p id="error" role="alert"></p>
-<details><summary>Restore encrypted backup</summary><input id="restore" type="file" accept=".json,application/json" aria-label="Restore encrypted backup"></details>
+<button id="exportEncrypted" type="button">Export encrypted backup for migration</button><details><summary>Restore encrypted backup</summary><input id="restore" type="file" accept=".json,application/json" aria-label="Restore encrypted backup"></details>
 </section>
 <section id="planner" hidden>
 <header><h1>Tasks</h1><button type="button" id="lock">Lock</button></header>
@@ -71,6 +71,7 @@ header h1{margin:0}
 'use strict';
 const initial = {"v":1,"salt":"4zrKLtWJuciQ0Mb8uTQWQw==","iv":"ecjhzIeFk/Yo2yVh","data":"bWU/LyP/qBxIWG+B6AHIbLjHjHNoEkQBJ1NCCfQIywLKBqIFBnulV6CSgxHGy871m55E+1/wnbibYDbDegznKIltRfz3+ktBgbVkbiKbIVM+kqkWZR3nAVco9d7s3r5z38GioguD2O2M14It1Ng8bXYzw4FgUDLuQYXePVFc4cqA6kDpexDxyQzAX09FuqcCk8nn7F6BtXBBNrH+19wx0XjKoYkus8vLe9SQ9nuPjwcN2xjRY3Qhn+HOuxspvWzZEgpLSbVHz5afJeQDFUVgmsgZqGbBdm3tZ3YAYboqGpTbYRPdm+yCnsFkjwq3+Z4AmqyqVvQKSrZRrydUHTG/shB52+kHM4SArqPM+zOTMoPPXwFZD2oLDa/RciDi6iJ+AD11WpWTMp3lW6elFZoI7xtJcYU68xBu8VtGHuGSsaycxlD2ecrgdjg//itwTi5/1RLkC2mm05A="};
 const storageName='adnan-private-planner-v1';
+document.getElementById('exportEncrypted').onclick=()=>{try{const raw=localStorage.getItem(storageName)||JSON.stringify(initial);const value=JSON.parse(raw);if(!envelope(value))throw Error();const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='private-tasks-encrypted-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}catch{document.getElementById('error').textContent='Could not export encrypted backup.'}};
 const el=id=>document.getElementById(id);
 const enc=new TextEncoder(),dec=new TextDecoder();
 const b64=a=>btoa(Array.from(new Uint8Array(a),v=>String.fromCharCode(v)).join(''));
