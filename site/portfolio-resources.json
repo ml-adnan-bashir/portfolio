@@ -15,7 +15,7 @@
   "group": "Apps",
   "url": "apps/bashir-benchmark/NET_Hardest_200_Verified_Test.html",
   "tags": " NET · 200 Advanced MCQs",
-  "visible": true
+  "visible": false
  },
  {
   "id": "7bfbe3ddf3",
@@ -24,7 +24,7 @@
   "group": "Apps",
   "url": "apps/pcc26_11.html",
   "tags": "Pakistan Cybersecurity Challenge 2026 Random Forests for C2 Beacon Detection",
-  "visible": true
+  "visible": false
  },
  {
   "id": "0ce43e81fe",
@@ -123,7 +123,7 @@
   "group": "Apps",
   "url": "apps/non-necessarily/index.html",
   "tags": " Khwa Makhwa · خواہ مخواہ",
-  "visible": true
+  "visible": false
  },
  {
   "id": "bdead44746",
@@ -132,7 +132,7 @@
   "group": "Apps",
   "url": "apps/custom/phonecast.html",
   "tags": "Minhaj Fon Gas · Order enquiries 11 kg LPG Cylinder Pricing and Orders",
-  "visible": true
+  "visible": false
  },
  {
   "id": "70fc8ba05c",
@@ -177,7 +177,7 @@
   "group": "Apps",
   "url": "apps/LAST/index.html",
   "tags": " NUST NET · Full Practice Test",
-  "visible": true
+  "visible": false
  },
  {
   "id": "3a19a59480",
@@ -258,7 +258,7 @@
   "group": "Apps",
   "url": "apps/tilt-scale/index.html",
   "tags": "Gyroscope and beam balance calibration Phone Tilt and Mass Measurement",
-  "visible": true
+  "visible": false
  },
  {
   "id": "68dfcceff0",
@@ -267,7 +267,7 @@
   "group": "Apps",
   "url": "apps/custom/NCCPL-Report-App-mu2t1eal-iyyf.html",
   "tags": "NCCPL · KSE-100, share prices and market cap PSX Daily Market Report",
-  "visible": true
+  "visible": false
  },
  {
   "id": "23b7b8b62e",
@@ -276,7 +276,7 @@
   "group": "Apps",
   "url": "apps/erm/index.html",
   "tags": "HR, payroll, finance and approvals ERM · Enterprise Resource Management",
-  "visible": true
+  "visible": false
  },
  {
   "id": "9b2a25ca06",
@@ -303,7 +303,7 @@
   "group": "Apps",
   "url": "apps/snips/index.html",
   "tags": " SNIPS by Shani",
-  "visible": true
+  "visible": false
  },
  {
   "id": "be51a986af",
@@ -339,7 +339,7 @@
   "group": "Apps",
   "url": "apps/cantt-events/index.html",
   "tags": "Hall bookings and vehicle tracking Event Hall Booking and Fleet Tracking",
-  "visible": true
+  "visible": false
  },
  {
   "id": "f1d980ec6c",
@@ -348,12 +348,12 @@
   "group": "Apps",
   "url": "apps/CrowdLens.html",
   "tags": "Review of precomputed detections YOLOv8s Person Detection in Video",
-  "visible": true
+  "visible": false
  },
  {
   "id": "9992817bc2",
   "kind": "Apps",
-  "name": "WG-Edu VPN",
+  "name": "Build your VPN",
   "group": "Apps",
   "url": "apps/wg-edu/index.html",
   "tags": " WG-Edu VPN · Desktop Download",
@@ -366,7 +366,7 @@
   "group": "Apps",
   "url": "apps/project1.html",
   "tags": "AES-GCM password protection Encrypted Workshop Materials",
-  "visible": true
+  "visible": false
  },
  {
   "id": "002cbed625",
