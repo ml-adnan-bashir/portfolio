@@ -317,7 +317,13 @@
 /* Each top-level app ends with one signature. The home and analytics
    templates include the same markup directly, even before scripts load. */
 (() => {
-  if (self !== top || document.getElementById('portfolio-credit')) return;
+  if (self !== top) return;
+  const existing = document.getElementById('portfolio-credit');
+  if (existing) {
+    const heart = existing.querySelector('span');
+    if (heart && /^designed with .* by adnan bashir$/i.test(existing.textContent.trim())) existing.replaceChildren('Designed with ', heart, ' by Adnan Bashir');
+    return;
+  }
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
   sheet.href = new URL('ajrak/footer.css?v=signature3', document.currentScript.src);
@@ -326,7 +332,8 @@
   const credit = document.createElement('div');
   credit.id = 'portfolio-credit';
   credit.dir = 'ltr';
-  credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span> by Adnan Bashir';
+  credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span>';
+  credit.append(' by Adnan Bashir');
 
   // Leave logos, navigation and source credits in their original locations.
   const legacy = '.credit, .azureCredit .azureWrap > span:first-child, footer.introFoot .sign, footer.subfoot > span:first-child';

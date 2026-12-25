@@ -57,12 +57,22 @@ class AppCredits(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.edits = []
+        self.in_signature = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'div' and dict(attrs).get('id') == 'portfolio-credit':
+            self.in_signature = True
+
+    def handle_endtag(self, tag):
+        if self.in_signature and tag == 'div':
+            self.in_signature = False
 
     def handle_data(self, data):
         if self.lasttag in ('script', 'style', 'code', 'textarea', 'pre'):
             return
         for match in re.finditer(r'\b(?:adnan bashir|bashir benchmark)\b', data, re.I):
-            name = proper_names(match[0])
+            name = ('Adnan Bashir' if self.in_signature and match[0].lower() == 'adnan bashir'
+                    else proper_names(match[0]))
             if match[0] != name:
                 line, column = self.getpos()
                 self.edits.append((line - 1, column + match.start(), name.encode('ascii')))

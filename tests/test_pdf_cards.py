@@ -62,3 +62,8 @@ class PdfCardTests(unittest.TestCase):
         self.assertIn(b'<a href="Adnan Bashir.pdf">ADNAN BASHIR</a>', result)
         self.assertIn(b'const author = "Adnan Bashir";', result)
         self.assertIn(b'<p>Bashir Benchmark</p>', result)
+
+    def test_footer_preserves_name_case(self):
+        html = b'<div id="portfolio-credit">Designed with <span>heart</span> by ADNAN BASHIR</div><p>Adnan Bashir</p>'
+        result = AppCredits().format_html(html)
+        self.assertIn(b'by Adnan Bashir</div><p>ADNAN BASHIR</p>', result)
