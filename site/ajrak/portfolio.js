@@ -15,6 +15,24 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const brand=document.querySelector('header .brand');
 const signature=brand.querySelector('.signature');
 const aboutName=document.querySelector('#about .about-name');
+const menuButton=document.querySelector('.menu-toggle');
+const mobileNav=matchMedia('(max-width:720px)');
+function setPortfolioMenu(open){
+ menuButton.setAttribute('aria-expanded',String(open));
+}
+menuButton.addEventListener('click',()=>setPortfolioMenu(menuButton.getAttribute('aria-expanded')!=='true'));
+mobileNav.addEventListener('change',()=>setPortfolioMenu(false));
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && menuButton.getAttribute('aria-expanded')==='true'){
+  setPortfolioMenu(false);
+  menuButton.focus();
+ }
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.menu-toggle') && menuButton.getAttribute('aria-expanded')==='true'){
+  setPortfolioMenu(false);
+ }
+});
 let signatureMove=null;
 function settleSignature(){
  if(!signatureMove)return;
@@ -41,12 +59,13 @@ function moveSignature(from){
  // Sample a curved path from the current visible position, even on reversal.
  const frames=Array.from({length:25},(_,i)=>{
   const t=i/24;
-  const x=(from.left-to.left)*(1-t*t);
-  const y=(from.top-to.top)*(1-t)**3;
+  const x=(from.left-to.left)*(1-t);
+  const lift=Math.min(38,Math.abs(from.top-to.top)*.2);
+  const y=(from.top-to.top)*(1-t)-4*lift*t*(1-t);
   const scale=1+(from.width/to.width-1)*(1-t);
   return {transform:`translate(${x}px,${y}px) scale(${scale})`};
  });
- signatureMove=signature.animate(frames,{duration:920,easing:'cubic-bezier(.32,.1,.22,1)'});
+ signatureMove=signature.animate(frames,{duration:760,easing:'cubic-bezier(.36,0,.18,1)'});
  signatureMove.onfinish=event=>{if(event.target===signatureMove)settleSignature()};
 }
 window.addEventListener('resize',settleSignature);
@@ -108,6 +127,7 @@ for(const link of document.querySelectorAll('a[href^="#project-"]')){
  if(destination)link.href=destination;
 }
 function route(){
+ setPortfolioMenu(false);
  const parts=location.hash.slice(1).split('/');
  const legacyCourse=parts[0]==='cybercraft'||(parts[0]==='lecture-apps'&&parts[1]==='course-cybercraft');
  const destination=legacyCourse?document.querySelector('header .cybercraft-tab')?.href:projectDestinations.get(parts[0]);

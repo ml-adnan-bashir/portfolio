@@ -31,9 +31,18 @@ CHECK = """
     const signature = brand.querySelector('.signature');
     const size = element => parseFloat(getComputedStyle(element).fontSize);
     check(size(document.body) === 18, 'Expected 18px body text');
+    const menu = document.querySelector('.menu-toggle');
+    if(innerWidth<=720){
+      check(menu.offsetWidth && tabs.every(a=>!a.offsetWidth),'Mobile menu should start closed');
+      menu.click();
+      check(tabs.every(a=>a.offsetWidth && a.getBoundingClientRect().right<=innerWidth),'Missing mobile tab');
+      check(tabs[0].offsetTop===tabs[1].offsetTop && tabs[2].offsetTop>tabs[0].offsetTop,'Expected two menu columns');
+      menu.click();
+    }else{
     const rects = tabs.map(a => a.getBoundingClientRect());
     check(rects.every((r,i) => r.left === rects[0].left && r.right <= document.querySelector('main').getBoundingClientRect().left &&
       (!i || r.top >= rects[i-1].bottom)), 'Navigation must form a single left column');
+    }
     check(signature.textContent === 'Adnan Bashir', 'Unexpected signature');
     check(brand.hash === '#home', 'Lost signature home link');
     for (const a of tabs) {
@@ -80,7 +89,8 @@ CHECK = """
     check(dailySource && dailySource.querySelector('strong').textContent === daily.querySelector('strong').textContent,
           'Missing daily App Store selection');
     const boxes = all('#home .featured .tile').map(a=>a.getBoundingClientRect());
-    check(innerWidth <= 1000 ? boxes[1].top >= boxes[0].bottom :
+    check(innerWidth <= 720 ? boxes[1].top >= boxes[0].bottom :
+          innerWidth <= 1050 ? boxes[1].top === boxes[0].top && boxes[2].top >= boxes[0].bottom :
           boxes.every(b => Math.abs(b.top-boxes[0].top)<1), 'Featured row does not fit');
     const signatureRect = brand.getBoundingClientRect();
     const craftRect = craft.getBoundingClientRect();
@@ -198,7 +208,7 @@ CHECK = """
       type('');
       check(cards.every(c => visible(c) === (c.dataset.category === category)), 'Lost category');
     }
-    document.body.textContent = 'PASS ' + (innerWidth <= 600 ? 'phone' : 'desktop');
+    document.body.textContent = 'PASS ' + (innerWidth <= 720 ? 'phone' : innerWidth <= 1050 ? 'tablet' : 'desktop');
   } catch (error) { document.body.textContent = error.message; }
 })();
 """
@@ -216,7 +226,7 @@ class PortfolioNavigationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / "navigation.html"
             page.write_text(html + f"<script>{js}</script><script>{CHECK}</script>")
-            for width, layout in [(390, "phone"), (1364, "desktop")]:
+            for width, layout in [(390, "phone"), (820, "tablet"), (1364, "desktop")]:
                 with self.subTest(layout=layout):
                     result = subprocess.run([
                         CHROME, "--headless", "--disable-background-networking",
