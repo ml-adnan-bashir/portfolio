@@ -76,5 +76,6 @@ window.addEventListener('pagehide',()=>{key=null;salt=null;tasks=[];el('planner'
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 if(!window.crypto?.subtle){el('error').textContent='HTTPS and Web Crypto are required.';el('unlock').querySelector('button').disabled=true}
 </script>
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
 </body>
 </html>
