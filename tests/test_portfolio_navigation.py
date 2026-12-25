@@ -250,9 +250,9 @@ class PortfolioNavigationTests(unittest.TestCase):
         css = (SITE / "ajrak/portfolio.css").read_text()
         self.assertTrue((SITE / "ajrak/word-puzzle-icons.png").is_file(), "Missing new puzzle icons")
         self.assertTrue((SITE / "ajrak/collection-icons-3d.png").is_file(), "Missing App Store landing page artwork")
-        orb_js = (SITE / "ajrak/app-orbs.js").read_text()
-        self.assertIn("ray/sphere intersection", orb_js)
-        self.assertNotIn("animation:app-icon-turntable", css)
+        self.assertTrue((SITE / "ajrak/app-icons-shaped.webp").is_file(), "Missing shaped model animation")
+        self.assertIn('background-image:url("app-icons-shaped.webp")', css)
+        self.assertNotIn("has-live-orb", css)
         self.assertIn("<animate ", (SITE / "striker-5/five-3d.svg").read_text())
         js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
