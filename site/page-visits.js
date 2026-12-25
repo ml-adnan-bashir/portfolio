@@ -318,10 +318,19 @@
    templates include the same markup directly, even before scripts load. */
 (() => {
   if (self !== top) return;
+  function signFooter(credit,heart) {
+    const author = document.createElement('strong');
+    const given = document.createElement('bdi');
+    const family = document.createElement('bdi');
+    given.textContent = 'Adnan';
+    family.textContent = 'Bashir';
+    author.append(given, ' ', family);
+    credit.replaceChildren('Designed with ', heart, ' by ', author);
+  }
   const existing = document.getElementById('portfolio-credit');
   if (existing) {
     const heart = existing.querySelector('span');
-    if (heart && /^designed with .* by adnan bashir$/i.test(existing.textContent.trim())) existing.replaceChildren('Designed with ', heart, ' by Adnan Bashir');
+    if (heart && /^designed with .* by adnan bashir$/i.test(existing.textContent.trim())) signFooter(existing,heart);
     return;
   }
   const sheet = document.createElement('link');
@@ -333,7 +342,7 @@
   credit.id = 'portfolio-credit';
   credit.dir = 'ltr';
   credit.innerHTML = 'Designed with <span role="img" aria-label="love">♥</span>';
-  credit.append(' by Adnan Bashir');
+  signFooter(credit,credit.querySelector('span'));
 
   // Leave logos, navigation and source credits in their original locations.
   const legacy = '.credit, .azureCredit .azureWrap > span:first-child, footer.introFoot .sign, footer.subfoot > span:first-child';
