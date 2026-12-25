@@ -918,8 +918,7 @@ html[data-shared-chrome=rail] header.wrap .nav-pages{margin:0}
 [href="striker-5/index.html"],
 [href="apps/zarb/index.html"],
 [href="lecture-apps/cs-344/CS344_Last_Shuttle.html"],
-[href="apps/urdu-cloud/index.html"])::before{content:"";display:block;position:relative;flex:none;width:100px;height:100px;margin:0 0 12px;align-self:flex-start;background-image:url("app-icons-3d.png");background-size:600% 500%;background-position:var(--app-icon-x) var(--app-icon-y);background-repeat:no-repeat;z-index:1;pointer-events:none;transform-origin:center;animation:app-icon-turntable 7s linear infinite;animation-delay:var(--app-icon-delay,0s)}
-@keyframes app-icon-turntable{0%{transform:perspective(460px) rotateY(0deg)}25%{transform:perspective(460px) rotateY(90deg)}50%{transform:perspective(460px) rotateY(180deg)}75%{transform:perspective(460px) rotateY(270deg)}100%{transform:perspective(460px) rotateY(360deg)}}
+[href="apps/urdu-cloud/index.html"])::before{content:"";display:block;position:relative;flex:none;width:112px;height:112px;margin:0 0 12px;align-self:flex-start;background-image:url("app-icons-3d.png");background-size:600% 500%;background-position:var(--app-icon-x) var(--app-icon-y);background-repeat:no-repeat;z-index:1;pointer-events:none;transform-origin:center;animation:none}
 :is(#all-projects,#research-apps,#lecture-apps,#misc-apps,#apps,#home) .grid .tile[href="lecture-apps/cs-344/activity1.html"]{--app-icon-x:0%;--app-icon-y:0%;--app-icon-delay:-0.00s}
 :is(#all-projects,#research-apps,#lecture-apps,#misc-apps,#apps,#home) .grid .tile[href="apps/wg-edu/index.html"]{--app-icon-x:20%;--app-icon-y:0%;--app-icon-delay:-0.27s}
 :is(#all-projects,#research-apps,#lecture-apps,#misc-apps,#apps,#home) .grid .tile[href="research-apps/segstream/index.html"]{--app-icon-x:40%;--app-icon-y:0%;--app-icon-delay:-0.54s}
@@ -1127,3 +1126,36 @@ html[data-shared-chrome=rail] header.wrap .nav-pages{margin:0}
 [href="apps/zarb/index.html"],
 [href="lecture-apps/cs-344/CS344_Last_Shuttle.html"],
 [href="apps/urdu-cloud/index.html"])::before{animation:none}}
+
+/* App Store's three landing cards have dedicated realistic art as well. */
+#apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"]) .app-icon{display:none}
+#apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"])::before{
+ content:"";display:block;position:relative;flex:none;width:112px;height:112px;
+ margin:0 0 12px;align-self:flex-start;pointer-events:none;
+ background-image:url("collection-icons-3d.png");background-size:300% 100%;background-repeat:no-repeat
+}
+#apps .app-collections .tile[href="#lecture-apps"]::before{background-position:0% center}
+#apps .app-collections .tile[href="#misc-apps"]::before{background-position:50% center}
+#apps .app-collections .tile[href="#research-apps"]::before{background-position:100% center}
+/* Real rotating spherical render: static art remains as a resilient fallback.
+   A whole globe stays visible even as the emblems move out of view. */
+:is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps,#home) .grid .tile.has-live-orb::before{display:none!important}
+:is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps,#home) .grid .tile .app-orb{
+ display:block;position:relative;flex:none;width:112px;height:112px;
+ margin:0 0 12px;align-self:flex-start;pointer-events:none;z-index:1
+}
+@media(max-width:1050px){
+ #apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"]){grid-template-columns:72px minmax(0,1fr)}
+ #apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"])::before,
+ :is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps,#home) .grid .tile .app-orb{
+ width:72px;height:72px;grid-column:1;grid-row:1/4;margin:0;align-self:center}
+}
+@media (min-width:721px) and (max-width:1050px),(max-width:620px){
+ #apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"])::before,
+ :is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps,#home) .grid .tile .app-orb{align-self:flex-start;margin-bottom:12px}
+}
+@media(max-width:420px){
+ #apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"]){grid-template-columns:62px minmax(0,1fr)}
+ #apps .app-collections .tile:is([href="#lecture-apps"],[href="#misc-apps"],[href="#research-apps"])::before,
+ :is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps,#home) .grid .tile .app-orb{width:62px;height:62px}
+}

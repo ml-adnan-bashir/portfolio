@@ -177,6 +177,13 @@ CHECK = """
               'Clipped app title on ' + label.textContent);
       }
     }
+    go('apps');
+    const landing = all('#apps .app-collections .tile');
+    check(landing.length === 3, 'Missing App Store landing collections');
+    for(const tile of landing){
+      const icon=getComputedStyle(tile,'::before');
+      check(icon.backgroundImage.includes('collection-icons-3d.png') && getComputedStyle(tile.querySelector('.app-icon')).display === 'none','Missing collection artwork');
+    }
     go('all-projects');
     const artwork = all('#all-projects .grid .tile').filter(a => getComputedStyle(a).getPropertyValue('--app-icon-x').trim());
     check(artwork.length > 0, 'No 3D app artwork');
@@ -242,7 +249,10 @@ class PortfolioNavigationTests(unittest.TestCase):
         self.assertTrue((SITE / "ajrak/app-icons-3d.png").is_file(), "Missing 3D icon atlas")
         css = (SITE / "ajrak/portfolio.css").read_text()
         self.assertTrue((SITE / "ajrak/word-puzzle-icons.png").is_file(), "Missing new puzzle icons")
-        self.assertIn("animation:app-icon-turntable 7s linear infinite", css)
+        self.assertTrue((SITE / "ajrak/collection-icons-3d.png").is_file(), "Missing App Store landing page artwork")
+        orb_js = (SITE / "ajrak/app-orbs.js").read_text()
+        self.assertIn("ray/sphere intersection", orb_js)
+        self.assertNotIn("animation:app-icon-turntable", css)
         self.assertIn("<animate ", (SITE / "striker-5/five-3d.svg").read_text())
         js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
