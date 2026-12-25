@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p3522Pb5kwCw1slYYWbzqZRErYKFWDOfb/9DmWZQNms='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Private Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--card:#1b2030;--line:#353d53;--muted:#aeb9d1;--accent:#65d9c5;--text:#f2f5fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:clamp(20px,5vw,55px) 20px}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 16px}h2{font-size:24px;margin:0 0 12px}p{margin:8px 0 16px}.muted,small{color:var(--muted)}.eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.panel,.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}.login{max-width:470px;margin:8vh auto}
+input,button,textarea,select{font:inherit}input:not([type=checkbox]),textarea,select{color:var(--text);background:#111624;border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;min-width:0}
+button{cursor:pointer;color:var(--text);background:#252c40;border:1px solid var(--line);border-radius:9px;padding:8px 13px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#102520;border-color:var(--accent);font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+label{display:block;margin:10px 0 5px}.row,.toolbar,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between}.row>*{flex:1}.actions{margin-top:12px}.task{margin:10px 0}.taskhead{display:flex;align-items:flex-start;gap:12px}.taskhead input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:4px}.tasktitle{font-weight:650;overflow-wrap:anywhere}.done .tasktitle{text-decoration:line-through;color:var(--muted)}.task small{display:block;overflow-wrap:anywhere}.error{color:#ffb6b6;min-height:1.5em}.badge{color:var(--accent)}dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(460px,calc(100% - 30px));padding:22px}dialog::backdrop{background:#000a}[hidden]{display:none!important}.progress{height:8px;background:#30384e;border-radius:8px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--accent)}.foot{font-size:14px;margin-top:24px}
+</style>
+</head>
+<body><main>
+<section id="login" class="panel login">
+<div class="eyebrow">Adnan Bashir · Private workspace</div>
+<h1>Private Planner</h1>
+<p class="muted">Unlock your encrypted tasks.</p>
+<form id="unlock"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="primary" type="submit">Unlock</button></div></form>
+<p id="loginError" class="error" role="alert"></p>
+<label for="restore">Restore an encrypted backup</label><input id="restore" type="file" accept=".json,application/json">
+</section>
+<section id="planner" hidden>
+<div class="toolbar"><div><div class="eyebrow">Private workspace</div><h1>Private Planner</h1></div><button id="lock">Lock</button></div>
+<div class="panel"><div id="summary" class="badge"></div><div class="progress"><div id="progress"></div></div>
+<form id="add"><label for="newTask">New task</label><div class="row"><input id="newTask" maxlength="300" placeholder="What needs doing?" required><button class="primary" type="submit">Add task</button></div></form></div>
+<div class="toolbar"><h2>Tasks</h2><select id="filter" aria-label="Filter tasks" style="width:auto"><option value="all">All tasks</option><option value="open">Open</option><option value="done">Completed</option></select></div>
+<div id="tasks"></div>
+<div class="actions"><button id="backup">Export encrypted backup</button></div>
+<p id="status" class="muted" role="status"></p>
+<p class="foot muted">Changes are encrypted on this browser only. Export a backup to move them to another device. Calendar files can be imported into your calendar.</p>
+</section>
+<dialog id="reminder"><form id="remForm"><h2>Calendar reminder</h2><p id="remTitle" class="muted"></p>
+<label for="when">Event date and time (your device time zone)</label><input id="when" type="datetime-local" required>
+<label for="lead">Notify before event</label><select id="lead"><option value="0">At event time</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option></select>
+<div class="actions"><button class="primary" type="submit">Save &amp; download .ics</button><button type="button" id="google">Open Google Calendar</button><button type="button" id="cancel">Close</button></div>
+<p class="muted" style="font-size:14px">Import the .ics file to add its alert. For Google Calendar, set the notification in the event editor and save.</p></form></dialog>
+</main>
+<script>
+'use strict';
+const initial = {"v":1,"salt":"4zrKLtWJuciQ0Mb8uTQWQw==","iv":"ecjhzIeFk/Yo2yVh","data":"bWU/LyP/qBxIWG+B6AHIbLjHjHNoEkQBJ1NCCfQIywLKBqIFBnulV6CSgxHGy871m55E+1/wnbibYDbDegznKIltRfz3+ktBgbVkbiKbIVM+kqkWZR3nAVco9d7s3r5z38GioguD2O2M14It1Ng8bXYzw4FgUDLuQYXePVFc4cqA6kDpexDxyQzAX09FuqcCk8nn7F6BtXBBNrH+19wx0XjKoYkus8vLe9SQ9nuPjwcN2xjRY3Qhn+HOuxspvWzZEgpLSbVHz5afJeQDFUVgmsgZqGbBdm3tZ3YAYboqGpTbYRPdm+yCnsFkjwq3+Z4AmqyqVvQKSrZRrydUHTG/shB52+kHM4SArqPM+zOTMoPPXwFZD2oLDa/RciDi6iJ+AD11WpWTMp3lW6elFZoI7xtJcYU68xBu8VtGHuGSsaycxlD2ecrgdjg//itwTi5/1RLkC2mm05A="};
+const storageName='adnan-private-planner-v1';
+const el=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=a=>btoa(Array.from(new Uint8Array(a),v=>String.fromCharCode(v)).join(''));
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let key=null, salt=null, tasks=[], selected=null, imported=null, timer=null, busy=Promise.resolve();
+function valid(v){return Array.isArray(v)&&v.every(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&typeof t.done==='boolean'&&(!t.when||typeof t.when==='string'))}
+function envelope(v){return v&&v.v===1&&typeof v.salt==='string'&&typeof v.iv==='string'&&typeof v.data==='string'&&bytes(v.salt).length===16&&bytes(v.iv).length===12}
+async function derive(p,s){const raw=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function decrypt(v,k){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(v.iv)},k,bytes(v.data));const data=JSON.parse(dec.decode(plain));if(!valid(data))throw Error('Invalid tasks');return data}
+async function encrypt(k,s,data){const iv=crypto.getRandomValues(new Uint8Array(12));const result=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return {v:1,salt:b64(s),iv:b64(iv),data:b64(result)}}
+function save(){const k=key,s=salt,snapshot=JSON.stringify(tasks);busy=busy.catch(()=>{}).then(async()=>{if(!k)return;const v=await encrypt(k,s,JSON.parse(snapshot));localStorage.setItem(storageName,JSON.stringify(v))});busy.catch(()=>{el('status').textContent='Could not save locally. Export a backup before closing.'});return busy}
+function touch(){clearTimeout(timer);if(key)timer=setTimeout(()=>lock(),300000)}
+async function lock(){if(!key)return;await busy.catch(()=>{});key=null;salt=null;tasks=[];selected=null;imported=null;clearTimeout(timer);if(el('reminder').open)el('reminder').close();el('tasks').replaceChildren();el('newTask').value='';el('remTitle').textContent='';el('when').value='';el('planner').hidden=true;el('login').hidden=false;el('password').value='';el('restore').value='';el('loginError').textContent='';el('password').focus()}
+el('unlock').addEventListener('submit',async e=>{e.preventDefault();el('loginError').textContent='Unlocking…';const button=e.submitter;if(button)button.disabled=true;
+try{let v=imported||JSON.parse(localStorage.getItem(storageName)||'null')||initial;if(!envelope(v))throw Error();const s=bytes(v.salt);const k=await derive(el('password').value,s);const data=await decrypt(v,k);if(imported)localStorage.setItem(storageName,JSON.stringify(v));key=k;salt=s;tasks=data;imported=null;el('password').value='';el('loginError').textContent='';el('login').hidden=true;el('planner').hidden=false;render();touch()}
+catch(_){el('loginError').textContent='Could not unlock. Check the password or backup.'}finally{if(button)button.disabled=false}});
+el('restore').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f||f.size>5000000)throw Error();const v=JSON.parse(await f.text());if(!envelope(v))throw Error();imported=v;el('loginError').textContent='Enter the backup password to restore it. This replaces local tasks.'}catch(_){imported=null;el('loginError').textContent='Invalid backup file.'}});
+function makeButton(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b}
+function render(){const count=tasks.filter(t=>t.done).length;el('summary').textContent=count+' of '+tasks.length+' tasks completed';el('progress').style.width=(tasks.length?count/tasks.length*100:0)+'%';const box=el('tasks');box.replaceChildren();const filter=el('filter').value;
+for(const t of tasks){if(filter==='open'&&t.done||filter==='done'&&!t.done)continue;
+const card=document.createElement('article');card.className='task'+(t.done?' done':'');const head=document.createElement('div');head.className='taskhead';const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label','Complete '+t.title);check.onchange=()=>{t.done=check.checked;save();render()};
+const title=document.createElement('span');title.className='tasktitle';title.textContent=t.title;head.append(check,title);card.append(head);
+if(t.when){const s=document.createElement('small');s.textContent='Calendar event · '+new Date(t.when).toLocaleString();card.append(s)}
+const actions=document.createElement('div');actions.className='actions';
+actions.append(makeButton('Calendar reminder',()=>openReminder(t)),makeButton('Edit',()=>edit(t)),makeButton('Delete',()=>{if(confirm('Delete this task?')){tasks=tasks.filter(x=>x!==t);save();render()}}));card.append(actions);box.append(card)}
+if(!box.children.length){const p=document.createElement('p');p.className='muted';p.textContent='No tasks in this view.';box.append(p)}}
+function edit(t){const input=document.createElement('input');input.value=t.title;input.maxLength=300;const card=[...el('tasks').children].find(c=>c.querySelector('.tasktitle')?.textContent===t.title);if(!card)return;const title=card.querySelector('.tasktitle');title.replaceWith(input);input.focus();input.select();let ended=false;const finish=commit=>{if(ended)return;ended=true;if(commit&&input.value.trim()){t.title=input.value.trim();save()}render()};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();finish(true)}if(e.key==='Escape')finish(false)};input.onblur=()=>finish(true)}
+el('add').onsubmit=e=>{e.preventDefault();const title=el('newTask').value.trim();if(!title)return;tasks.push({id:crypto.randomUUID(),title,done:false});el('newTask').value='';el('filter').value='all';save();render()};
+el('filter').onchange=render;el('lock').onclick=lock;
+function localDate(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+function openReminder(t){selected=t;el('remTitle').textContent=t.title;const d=new Date(t.when||Date.now()+3600000);el('when').value=localDate(d);el('lead').value=String(t.lead??30);el('reminder').showModal()}
+function utc(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function escapeICS(s){return s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function fold(s){let out='',line='';for(const c of s){if(enc.encode(line+c).length>75){out+=line+'\r\n';line=' '}line+=c}return out+line}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function eventData(){if(!selected||!el('remForm').reportValidity())return null;const d=new Date(el('when').value);if(!Number.isFinite(d.getTime()))return null;return {d,end:new Date(d.getTime()+30*60000),lead:Number(el('lead').value)}}
+function record(v){selected.when=v.d.toISOString();selected.lead=v.lead;save();render()}
+el('remForm').onsubmit=e=>{e.preventDefault();const v=eventData();if(!v)return;const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Private Planner//EN','BEGIN:VEVENT','UID:'+selected.id+'@private-planner','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(v.d),'DTEND:'+utc(v.end),'SUMMARY:'+escapeICS(selected.title),'BEGIN:VALARM','TRIGGER:-PT'+v.lead+'M','ACTION:DISPLAY','DESCRIPTION:'+escapeICS(selected.title),'END:VALARM','END:VEVENT','END:VCALENDAR'];download('planner-reminder.ics',lines.map(fold).join('\r\n')+'\r\n','text/calendar;charset=utf-8');record(v);el('reminder').close();el('status').textContent='Calendar file downloaded. Import it to your calendar.'};
+el('google').onclick=()=>{const v=eventData();if(!v)return;const url=new URL('https://calendar.google.com/calendar/render');url.searchParams.set('action','TEMPLATE');url.searchParams.set('text',selected.title);url.searchParams.set('dates',utc(v.d)+'/'+utc(v.end));window.open(url.toString(),'_blank','noopener,noreferrer');record(v);el('reminder').close();el('status').textContent='Save the event and notification in Google Calendar.'};
+el('cancel').onclick=()=>el('reminder').close();
+el('backup').onclick=async()=>{try{await busy;const v=await encrypt(key,salt,tasks);download('private-planner-backup.json',JSON.stringify(v),'application/json')}catch(_){el('status').textContent='Backup failed.'}};
+for(const ev of ['pointerdown','keydown','input'])document.addEventListener(ev,touch,{passive:true});
+window.addEventListener('pagehide',()=>{key=null;tasks=[];salt=null;el('planner').hidden=true;el('login').hidden=false;el('tasks').replaceChildren()});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(!window.crypto?.subtle){el('loginError').textContent='This page requires HTTPS and a browser with Web Crypto.';el('unlock').querySelector('button').disabled=true}
+</script>
+</body></html>
