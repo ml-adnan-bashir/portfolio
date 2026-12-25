@@ -166,7 +166,7 @@ window.addEventListener('load', () => {
       const summary=find('.cc-readout p').textContent;
       check(summary.length>20 && summary.endsWith('.') && !summary.includes(' · '),'Missing course summary '+n);
       roadmapDescriptions.set(n,summary);
-      if(n>4){
+      if(n>5){
         check(name?.offsetWidth && find('.cc-readout h2').textContent===name.textContent &&
               find('#cc-progress-label').textContent.includes('Coming soon') &&
               space(n).getAttribute('aria-label').includes('Coming soon') &&
@@ -237,22 +237,22 @@ window.addEventListener('load', () => {
       go(location.hash);
       coursePage(n);
       check(find('.cc-chapter .cc-plan')?.textContent===roadmapDescriptions.get(n),'Summary differs at '+n);
-      topicLabels(find(n<=4?'.courseHead':'.cc-wait'),n);
-      if(n<=4)checkLaps(find('.cc-chapter'),n);
+      topicLabels(find(n<=5?'.courseHead':'.cc-wait'),n);
+      if(n<=5)checkLaps(find('.cc-chapter'),n);
       else check(find('.cc-wait p').textContent==='Coming soon', 'Unexpected material '+n);
       space(n===20?1:n+1).click();
       check(location.hash==='#module/'+(n===20?1:n+1),'Broken sidebar navigation');
       go('#roadmap');
       position(n);
     }
-    for (const [n,title] of [[14,'Incident Response'],[15,'Digital Forensics'],[16,'Malware Analysis'],[18,'Threat Intelligence'],[19,'AI for Security'],[20,'AI & Cyber Governance']]) {
+    for (const [n,title] of [[1,'CyberMath'],[2,'Computer Networks'],[15,'DFIR'],[16,'Malware Analysis'],[18,'Threat Intelligence'],[19,'AI for Security'],[20,'AI & Cyber Governance']]) {
       check(find('.cc-entry[data-entry="'+n+'"] span')?.textContent===title, 'Wrong course at '+n);
     }
     go('#module/20');
     check(location.hash==='#module/20' && find('.cc-wait h1').textContent==='AI & Cyber Governance' && find('.cc-case'),'Governance page');
     go('#roadmap');
     const query = find('#cc-find');
-    for(const [q,n] of [['AI Governance',20],['Cyber Governance',20],['AI for Security',19],['Threat Intelligence',18],['Security Architecture',10],['Secure coding',9],['Web & API Security',9],['Digital Forensics',15],['Incident Response',14]]){
+    for(const [q,n] of [['AI Governance',20],['Cyber Governance',20],['AI for Security',19],['Threat Intelligence',18],['Security Architecture',11],['Secure coding',10],['Web & API Security',10],['Digital Forensics',15],['Incident Response',15],['Convolution',1]]){
       query.value=q;
       query.dispatchEvent(new Event('input'));
       check(find('#cc-hits a[href="#module/'+n+'"]'), 'Missing course for '+q);
@@ -260,33 +260,33 @@ window.addEventListener('load', () => {
     check(query, 'Missing module and lap search');
     query.value = 'Python Automation';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    check(find('#cc-hits a[href="#module/5"]')?.textContent.includes('Coming soon'), 'Missing availability in search');
+    check(find('#cc-hits a[href="#module/6"]')?.textContent.includes('Coming soon'), 'Missing availability in search');
     query.value = '20.8';
     query.dispatchEvent(new Event('input', {bubbles:true}));
-    check(!find('#cc-hits a[href^="#20.8/"]') && find('#cc-hits').textContent.includes('Coming soon'), 'Unreleased lap in search');
+    check(!find('#cc-hits a[href^="#lap/20.8/"]') && find('#cc-hits').textContent.includes('Coming soon'), 'Unreleased lap in search');
     layout();
     query.value = '';
     query.dispatchEvent(new Event('input', {bubbles:true}));
     query.value='Reverse Engineering';
     query.dispatchEvent(new Event('input'));
     check(find('#cc-hits a[href="#module/16"]')?.textContent.includes('Malware Analysis'),'Missing topic search');
-    go('#module/4');
+    go('#module/5');
     const done=find('.cc-lap-row input');
     done.click();
-    go(find('a.cc-lesson[href^="#4.2/"]').hash);
-    check(find('.reading b')?.innerText.trim() === '4.2', 'Wrong course lap');
+    go(find('a.cc-lesson[href^="#lap/5.2/"]').hash);
+    check(find('.reading b')?.innerText.trim() === '5.2', 'Wrong course lap');
     go(find('.reader a[href="#roadmap"]').hash);
-    position(4);
-    go('#module/4');
+    position(5);
+    go('#module/5');
     check(find('.cc-lap-row input').checked, 'Progress lost on returning');
     find('.cc-lap-row input').click();
-    for (const hash of ['#module/5','#course/07','#module/9/practice','#7.2/slides/1',
-                        '#12.6/handout/1','#05.01/notes/2','#20.8/cheat']){
+    for (const hash of ['#module/6','#course/07','#module/9/practice','#7.2/slides/1',
+                        '#12.6/handout/1','#06.01/notes/2','#20.8/cheat']){
       go(hash);
       check(find('.cc-wait p')?.textContent==='Coming soon' && find('.cc-wait a[href="#roadmap"]') &&
             !find('.reader,.kit-module,.theory,#practice'), 'Unreleased material at '+hash);
     }
-    for (let n=1;n<=4;n++) {
+    for (let n=1;n<=5;n++) {
       go('#module/' + n);
       check(find('.cc-lap-list') && !find('#practice,.cc-study') &&
             find('.parts a[href="#module/' + n + '/practice"]') && !find('a[href^="#toolkit"]'),
@@ -296,38 +296,44 @@ window.addEventListener('load', () => {
       go(hash);
       check(find('.introGo') && !find('.kit-page, a[href^="#toolkit"]'), 'Retired toolkit route at ' + hash);
     }
-    for (const hash of ['#module/1', '#course/01']) {
+    go('#module/1/guide');
+  check(document.querySelectorAll('.cc-study article').length===8,'Missing CyberMath theory');
+  go('#module/1/practice');
+  check(document.querySelectorAll('form[data-cmath]').length===8,'Missing CyberMath labs');
+  go('#lap/1.8/slides/1');
+  check(find('.reading b')?.innerText.trim()==='1.8' && find('.reading').innerText.toLowerCase().includes('convolution'),'Missing convolution slides');
+  for (const hash of ['#module/2', '#course/02']) {
       go(hash);
-      checkLaps(find('.cc-chapter'),1);
-      go('#module/1/guide');
+      checkLaps(find('.cc-chapter'),2);
+      go('#module/2/guide');
       const entries = document.querySelectorAll('.cc-study article');
       check(entries.length === 8 && find('.cc-study summary small')?.textContent.trim() === 'Lap 1',
             'Incorrect module contents at ' + hash);
-      check(find('a[href="#roadmap"]') && find('.cc-study a[href="#1.1/slides/1"]'),
+      check(find('a[href="#roadmap"]') && find('.cc-study a[href="#lap/2.1/slides/1"]'),
             'Missing module navigation at ' + hash);
-      go('#module/1/practice');
+      go('#module/2/practice');
       check(document.querySelectorAll('.nlUnit:not([hidden])').length===1,'Expected one lab unit');
       check(document.querySelectorAll('#practice .nlActivity').length === 22 &&
             document.querySelectorAll('#practice .nlWidget').length === 9, 'Missing networking labs');
     }
-    go('#module/3/guide');
+    go('#module/4/guide');
     check(document.querySelectorAll('.cc-study article').length===8, 'Missing security theory');
-    go('#module/3/practice');
+    go('#module/4/practice');
     check(document.querySelectorAll('#practice .nlActivity').length===16,'Missing security labs');
-    go('#module/3/lab/2');
+    go('#module/4/lab/2');
     check(find('#nl-lab-2')?.open, 'Security deep link did not open');
-    go('#3.1/notes/1');
+    go('#lap/4.1/notes/1');
     find('#wholeNotes').click();
     check(document.querySelectorAll('.nLecture').length===8 &&
           document.querySelectorAll('.nLecture .netLine').length===40 &&
           find('.nLecture .nBrand').textContent.includes('Network Security'), 'Incomplete security notes');
-    go('#module/1/lab/2');
+    go('#module/2/lab/2');
     check(find('#nl-lab-2')?.open, 'Deep link to lab 2 did not open it');
     for (const [hash, id, heading] of [
-      ['#1.1/slides/1', '1.1', '.slideMeta'],
-      ['#3.2/notes/1', '3.2', '.nBrand'],
-      ['#4.8/cheat', '4.8', '.cc-tags'],
-      ['#01.01/slides/1', '1.1', '.slideMeta'],
+      ['#lap/2.1/slides/1', '2.1', '.slideMeta'],
+      ['#lap/4.2/notes/1', '4.2', '.nBrand'],
+      ['#lap/5.8/cheat', '5.8', '.cc-tags'],
+      ['#01.01/slides/1', '2.1', '.slideMeta'],
     ]) {
       go(hash);
       check(find('.reading b')?.innerText.trim() === id, 'Wrong reader ID for ' + hash);
@@ -337,22 +343,22 @@ window.addEventListener('load', () => {
             'Missing or padded lap title at ' + hash);
     }
     for (let n=1; n<=6; n++) {
-      go('#1.1/slides/' + n);
-      check(find('#page .pairLink')?.hash === '#1.1/notes/' + n, 'Missing network note link ' + n);
+      go('#lap/2.1/slides/' + n);
+      check(find('#page .pairLink')?.hash === '#lap/2.1/notes/' + n, 'Missing network note link ' + n);
       if (n===1) check(document.querySelectorAll('.netList a').length===5, 'Missing foundation topics');
       else check(find('.netLine')?.offsetWidth, 'Missing network diagram ' + n);
     }
-    go('#1.1/notes/6');
-    check(find('#paperNotes [data-sect="6"] a')?.hash === '#1.1/slides/6', 'Missing network slide');
+    go('#lap/2.1/notes/6');
+    check(find('#paperNotes [data-sect="6"] a')?.hash === '#lap/2.1/slides/6', 'Missing network slide');
     find('#wholeNotes').click();
     check(document.querySelectorAll('.nLecture').length===8 &&
           document.querySelectorAll('.nLecture .netLine').length===40, 'Incomplete network notes');
     for (const n of [1,2,3,4,5,6,7,8,9,10,11]) {
-      go('#2.1/slides/' + n);
+      go('#lap/3.1/slides/' + n);
       const page = find('#page .lesson');
       const title = page.querySelector('h1[aria-label]');
       check(title?.offsetWidth && page.querySelector('.lessonName path'), 'Missing lecture heading or wordmark ' + n);
-      const link = '#2.1/notes/' + n;
+      const link = '#lap/3.1/notes/' + n;
       check(page.querySelector('.pairLink').hash === link && find('.tabs a[href="' + link + '"]'),
             'Mismatched lecture notes ' + n);
       if(n===1) check(page.querySelectorAll('.lessonMap li').length===4,'Missing opening diagram');
@@ -361,14 +367,14 @@ window.addEventListener('load', () => {
       check(page.querySelector('.pageFoot').getBoundingClientRect().bottom<=rect.bottom+1 &&
             title.getBoundingClientRect().right<=rect.right+1, 'Clipped contents on slide '+n);
     }
-    go('#2.1/notes/11');
-    check(find('#paperNotes [data-sect="11"] a')?.hash==='#2.1/slides/11', 'Missing matching slide');
+    go('#lap/3.1/notes/11');
+    check(find('#paperNotes [data-sect="11"] a')?.hash==='#lap/3.1/slides/11', 'Missing matching slide');
     check(find('#paperNotes .guideQR img')?.src.startsWith('data:image/png;base64,'), 'Missing QR');
     check(find('.nLecture')?.innerText.length > 3500 && !find('.nLecture .writing'), 'Expected full teaching notes');
     find('#wholeNotes').click();
     check(document.querySelectorAll('.nLecture').length===8 && find('.nEnd'), 'Incomplete chapter');
-    go('#3.2/handout/2');
-    check(location.hash==='#3.2/notes/3','Legacy handout should open matching notes');
+    go('#lap/4.2/handout/2');
+    check(location.hash==='#lap/4.2/notes/3','Legacy handout should open matching notes');
     for (const module of [3,4,1]) {
       go('#module/' + module);
       go(find('a[href="#roadmap"]').hash);
