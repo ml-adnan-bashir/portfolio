@@ -65,7 +65,7 @@ function moveSignature(from){
   const scale=1+(from.width/to.width-1)*(1-t);
   return {transform:`translate(${x}px,${y}px) scale(${scale})`};
  });
- signatureMove=signature.animate(frames,{duration:760,easing:'cubic-bezier(.36,0,.18,1)'});
+ signatureMove=signature.animate(frames,{duration:440,easing:'cubic-bezier(.36,0,.18,1)'});
  signatureMove.onfinish=event=>{if(event.target===signatureMove)settleSignature()};
 }
 window.addEventListener('resize',settleSignature);
@@ -87,7 +87,7 @@ function moveMandala(from){
  travel=stage.animate([
   {transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width})`},
   {transform:'none'}
- ],{duration:640,easing:'cubic-bezier(.4,0,.2,1)'});
+ ],{duration:280,easing:'cubic-bezier(.4,0,.2,1)'});
  travel.onfinish=event=>{if(event.target===travel)stopTravel()};
 }
 const paused={home:false,corner:false};
