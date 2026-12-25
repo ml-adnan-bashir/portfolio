@@ -111,7 +111,7 @@ window.addEventListener('load', () => {
       check(lesson.offsetWidth && lesson.querySelector('b').textContent === 'Lap ' + (j+1) &&
             lesson.getAttribute('aria-label').startsWith('Lap ' + id + ' ·'),
             'Missing or padded number ' + id);
-      check(lesson.hash.startsWith('#' + id + '/'), 'Wrong destination for ' + id);
+      check(lesson.hash.startsWith('#lap/' + id + '/'), 'Wrong destination for ' + id);
     });
   };
   const topicLabels = (container, n) => {
