@@ -420,7 +420,7 @@ def build(site):
         entry['rank'] = ranks[site / entry['path']]
     visible_entries.sort(key=app_key)
 
-    # Standalone tools use a compact horizontal iframe with no page sidebar.
+    # Standalone tools share the portfolio's compact header and persistent left rail.
     compact = (HERE / 'app-header.tmpl').read_text().strip()
     header = shell.split('<div class="portfolio-layout">', 1)[0] + compact.replace('@@COURSE-TAB@@', craft_tab)
     header = header.replace('@@THEME@@', theme_css(theme)).replace('@@PAUSE@@', 'false')
@@ -435,7 +435,7 @@ def build(site):
     titles = app_titles(entries)
     data = json.dumps(titles, separators=(',', ':')).replace('<', r'\u003c')
     header += f'<script type="application/json" id="app-titles">{data}</script>'
-    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=course-nav-1"></script></body></html>')
+    (site / 'portfolio-header.html').write_text(header + '<script data-portfolio-type src="ajrak/header-size.js?v=shared-chrome2"></script></body></html>')
     for entry in entries:
         if entry['redirect'] or entry['path'] == 'apps/NCSA/ncsa_4.html':
             continue
@@ -450,13 +450,13 @@ def build(site):
         section = slug(entry['group'])
         if entry is course:
             section = 'cybercraft'
-        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=ethno#{section}"></iframe>'.encode()
+        frame = f'<iframe id="portfolio-header-frame" title="Portfolio navigation" src="/portfolio/site/portfolio-header.html?v=shared-chrome2#{section}"></iframe>'.encode()
         # Refresh previously instrumented apps as well as newly uploaded ones.
         raw = re.sub(br'<iframe\b[^>]*\bid="portfolio-header-frame"[^>]*>.*?</iframe>', b'', raw, flags=re.S | re.I)
         if b'data-portfolio-band' not in raw:
             raw = re.sub(br'<html\b', b'<html data-portfolio-band', raw, count=1, flags=re.I)
         raw = re.sub(br'<link[^>]*href="[^"]*home-band\.css[^"]*"[^>]*>', b'', raw)
-        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=home-size"></head>', raw, count=1, flags=re.I)
+        raw = re.sub(br'</head\s*>', b'<link rel="stylesheet" href="/portfolio/site/ajrak/home-band.css?v=shared-chrome2"></head>', raw, count=1, flags=re.I)
         raw = re.sub(br'(<body\b[^>]*>)', lambda m: m[0] + frame, raw, count=1, flags=re.I)
         app.write_bytes(AppCredits().format_html(raw))
     # Link the standalone lounge without applying the portfolio band to its files.
