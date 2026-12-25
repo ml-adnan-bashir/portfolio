@@ -91,4 +91,5 @@ window.addEventListener('pagehide',()=>{key=null;tasks=[];salt=null;el('planner'
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 if(!window.crypto?.subtle){el('loginError').textContent='This page requires HTTPS and a browser with Web Crypto.';el('unlock').querySelector('button').disabled=true}
 </script>
+<script defer src="https://ml-adnan-bashir.github.io/portfolio/site/page-visits.js"></script>
 </body></html>
