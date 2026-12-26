@@ -1166,3 +1166,8 @@ html[data-shared-chrome=rail] header.wrap .nav-pages{margin:0}
 [href="#misc-apps"],
 [href="#research-apps"])::before{width:62px;height:62px}
 }
+
+/* Remove only the top decorative border; footer artwork stays in place. */
+html[data-ajrak] body > .band.selvedge,
+html[data-shared-chrome] body > .band.selvedge {display:none!important}
+html[data-shared-chrome=rail] .nav-pages {padding-bottom:76px}
