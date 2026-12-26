@@ -182,19 +182,21 @@ CHECK = """
     check(landing.length === 3, 'Missing App Store landing collections');
     for(const tile of landing){
       const icon=getComputedStyle(tile,'::before');
-      check(icon.backgroundImage.includes('collection-icons-3d.png') && getComputedStyle(tile.querySelector('.app-icon')).display === 'none','Missing collection artwork');
+      check(icon.backgroundImage.includes('objects/still.webp') && tile.dataset.object && getComputedStyle(tile.querySelector('.app-icon')).display === 'none','Missing collection artwork');
     }
     go('all-projects');
-    const artwork = all('#all-projects .grid .tile').filter(a => getComputedStyle(a).getPropertyValue('--app-icon-x').trim());
-    check(artwork.length > 0, 'No 3D app artwork');
+    const artwork = all('#all-projects .grid .tile').filter(a => a.dataset.object);
+    check(artwork.length >= 29, 'App artwork missing');
+    check(new Set(artwork.map(a=>a.dataset.object)).size === artwork.length, 'Repeated object');
+    check(daily.dataset.object === dailySource.dataset.object, 'Wrong daily artwork');
     for (const tile of artwork) {
       const icon = getComputedStyle(tile, '::before');
       const href = tile.getAttribute('href');
       const expected = href === 'striker-5/index.html' ? 'five-3d.svg' :
-          ['apps/non-necessarily/crossword.html','apps/non-necessarily/cloud.html'].includes(href) ? 'word-puzzle-icons.png' : 'app-icons-3d.png';
+          'objects/still.webp';
       check(icon.backgroundImage.includes(expected) && parseFloat(icon.width) >= 56 &&
             getComputedStyle(tile.querySelector('.app-icon')).display === 'none', 'Missing 3D icon for ' + tile.href);
-      check(icon.animationName === 'none', 'Icons must honor reduced motion');
+      check(icon.animationName === 'none' && !tile.style.getPropertyValue('--turntable'), 'Icons must honor reduced motion');
     }
     const ball = artwork.find(a => a.getAttribute('href') === 'striker-5/index.html');
     check(ball && getComputedStyle(ball, '::before').backgroundImage.includes('five-3d.svg'), 'Use the original snooker ball');
@@ -202,7 +204,7 @@ CHECK = """
       go(id);
       for (const tile of all('#' + id + ' .grid .tile')) {
         const source = artwork.find(a=>a.href===tile.href);
-        if (source) check(getComputedStyle(tile, '::before').backgroundImage === getComputedStyle(source, '::before').backgroundImage, 'Artwork differs across collections');
+        if (source) check(tile.dataset.object === source.dataset.object && getComputedStyle(tile, '::before').backgroundPosition === getComputedStyle(source, '::before').backgroundPosition, 'Artwork differs across collections');
       }
     }
     go('handouts');
@@ -246,12 +248,16 @@ CHECK = """
 @unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
 class PortfolioNavigationTests(unittest.TestCase):
     def test_pages(self):
-        self.assertTrue((SITE / "ajrak/app-icons-3d.png").is_file(), "Missing 3D icon atlas")
         css = (SITE / "ajrak/portfolio.css").read_text()
-        self.assertTrue((SITE / "ajrak/word-puzzle-icons.png").is_file(), "Missing new puzzle icons")
-        self.assertTrue((SITE / "ajrak/collection-icons-3d.png").is_file(), "Missing App Store landing page artwork")
-        self.assertTrue((SITE / "ajrak/app-icons-shaped.webp").is_file(), "Missing shaped model animation")
-        self.assertIn('background-image:url("app-icons-shaped.webp")', css)
+        objects = SITE / "ajrak/objects"
+        self.assertTrue((objects / "still.webp").is_file())
+        self.assertIn('url("objects/still.webp")', css)
+        registry = (SITE / "ajrak/portfolio.js").read_text().split("const artwork = new Map([", 1)[1].split("].map(", 1)[0]
+        names = re.findall(r"\['[^']+', '([a-z]+)'\]", registry)
+        self.assertGreaterEqual(len(set(names)), 32)
+        for name in set(names) - {"striker"}:
+            with (objects / f"{name}.webp").open("rb") as model:
+                self.assertIn(b"ANIM", model.read(64), name)
         self.assertNotIn("has-live-orb", css)
         self.assertIn("<animate ", (SITE / "striker-5/five-3d.svg").read_text())
         js = (SITE / "ajrak/portfolio.js").read_text()

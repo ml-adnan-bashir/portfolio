@@ -181,6 +181,100 @@ function route(){
   if(nameFrom)moveSignature(nameFrom);
  }
 }
+// Atlas order is stable across the App Store, its collections and the daily feature.
+// Entries also identify the independent turntables in ajrak/objects.
+const decorateStoreTile = (() => {
+  const artwork = new Map([
+    ['lecture-apps/cs-344/activity1.html', 'search'],
+    ['apps/wg-edu/index.html', 'vpn'],
+    ['research-apps/segstream/index.html', 'signal'],
+    ['apps/non-necessarily/crossword.html', 'crossword'],
+    ['apps/non-necessarily/cloud.html', 'words'],
+    ['lecture-apps/cy-752/activity1.html', 'controls'],
+    ['lecture-apps/cy-752/CY752_Week14_Visual_Lab.html', 'shield'],
+    ['lecture-apps/cy-752/activity2.html', 'warning'],
+    ['lecture-apps/cy-752/Quiz-Three.html', 'tools'],
+    ['apps/raftar/index.html', 'gauge'],
+    ['lecture-apps/cs-260/CS260_Routing_Lab.html', 'router'],
+    ['apps/blackbone/index.html', 'medkit'],
+    ['apps/NCSA/ncsa_4.html', 'academy'],
+    ['apps/bashir-benchmark/index.html', 'trophy'],
+    ['apps/net-simulator/index.html', 'calculator'],
+    ['lecture-apps/cs-260/CS260_Network_Plane_Explorer_Visualizer.html', 'planes'],
+    ['lecture-apps/cs-260/CS260_Practice.html', 'ethernet'],
+    ['lecture-apps/cs-344/CS344_Week14.html', 'neurons'],
+    ['lecture-apps/cs-344/CS344_Neural_Networks_Tutorial.html', 'chip'],
+    ['research-apps/olinear.html', 'trend'],
+    ['lecture-apps/cs-260/activity1.html', 'parcel'],
+    ['lecture-apps/cs-260/activity2.html', 'filter'],
+    ['lecture-apps/cs-260/CS260_Week_14.html', 'globe'],
+    ['lecture-apps/cs-344/CS344_Robot_Lab.html', 'robot'],
+    ['lecture-apps/cs-344/CS344_Quiz.html', 'sequence'],
+    ['striker-5/index.html', 'striker'],
+    ['apps/zarb/index.html', 'metronome'],
+    ['lecture-apps/cs-344/CS344_Last_Shuttle.html', 'shuttle'],
+    ['apps/urdu-cloud/index.html', 'urdu'],
+    ['#lecture-apps', 'lecture'],
+    ['#misc-apps', 'misc'],
+    ['#research-apps', 'research'],
+  ].map(([href, name], slot) => [href, {name, slot}]));
+  const visible = new Set();
+  const pending = new WeakMap();
+
+  function sync(tile) {
+    const name = tile.dataset.object;
+    const animate = name && name !== 'striker' && visible.has(tile) &&
+        !motion.matches && !document.hidden;
+    if (!animate || pending.get(tile)?.name !== name) {
+      pending.delete(tile);
+      tile.style.removeProperty('--turntable');
+    }
+    if (!animate || pending.has(tile)) return;
+    // Keep the still visible while loading. A slow or missing WebP must not leave a gap.
+    const image = new Image();
+    const request = {name, image};
+    pending.set(tile, request);
+    image.onload = () => {
+      if (pending.get(tile) === request) {
+        tile.style.setProperty('--turntable', 'url("' + image.src + '") center / contain');
+      }
+    };
+    image.onerror = () => {
+      if (pending.get(tile) === request) pending.delete(tile);
+    };
+    image.src = 'ajrak/objects/' + name + '.webp';
+  }
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) visible.add(target);
+      else visible.delete(target);
+      sync(target);
+    }
+  });
+  const refresh = () => visible.forEach(sync);
+  motion.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
+
+  function decorate(tile) {
+    const spec = artwork.get(tile.getAttribute('href'));
+    if (spec) {
+      tile.dataset.object = spec.name;
+      const col = spec.slot % 6, row = Math.floor(spec.slot / 6);
+      tile.style.setProperty('--still-at', (col * 20) + '% ' + (row * 20) + '%');
+      if (observer) observer.observe(tile);
+    } else {
+      // New uploads retain their own SVG until a model is available.
+      delete tile.dataset.object;
+      tile.style.removeProperty('--still-at');
+      if (observer) observer.unobserve(tile);
+      visible.delete(tile);
+    }
+    sync(tile);
+  }
+  document.querySelectorAll(':is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps) .grid .tile').forEach(decorate);
+  return decorate;
+})();
+
 // Capture the published order before a visitor's sort preference is applied.
 (() => {
   // A repeatable shuffle for each full pass through the App Store.
@@ -222,7 +316,8 @@ function route(){
     const source = catalog[pickIndex(new Date(),catalog.length)];
     if (!source || source===chosen) return;
     chosen = source;
-    featured.href=source.href;
+    featured.setAttribute('href', source.getAttribute('href'));
+    decorateStoreTile(featured);
     featured.querySelector('strong').textContent=source.querySelector('strong').textContent;
     featured.querySelector('small').textContent=source.querySelector('small')?.textContent ||
       (source.href.includes('/lecture-apps/')?'Lecture Apps':'Miscellaneous Apps');
