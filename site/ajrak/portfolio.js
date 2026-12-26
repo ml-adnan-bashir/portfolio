@@ -181,9 +181,9 @@ function route(){
   if(nameFrom)moveSignature(nameFrom);
  }
 }
-// Atlas order is stable across the App Store, its collections and the daily feature.
-// Entries also identify the independent turntables in ajrak/objects.
-const decorateStoreTile = (() => {
+// One symbol for every occurrence of an app or collection. New uploads
+// keep the built-in artwork until they have a matching symbol.
+(() => {
   const artwork = new Map([
     ['lecture-apps/cs-344/activity1.html', 'search'],
     ['apps/wg-edu/index.html', 'vpn'],
@@ -217,62 +217,30 @@ const decorateStoreTile = (() => {
     ['#lecture-apps', 'lecture'],
     ['#misc-apps', 'misc'],
     ['#research-apps', 'research'],
-  ].map(([href, name], slot) => [href, {name, slot}]));
-  const visible = new Set();
-  const pending = new WeakMap();
-
-  function sync(tile) {
-    const name = tile.dataset.object;
-    const animate = name && name !== 'striker' && visible.has(tile) &&
-        !motion.matches && !document.hidden;
-    if (!animate || pending.get(tile)?.name !== name) {
-      pending.delete(tile);
-      tile.style.removeProperty('--turntable');
-    }
-    if (!animate || pending.has(tile)) return;
-    // Keep the still visible while loading. A slow or missing WebP must not leave a gap.
-    const image = new Image();
-    const request = {name, image};
-    pending.set(tile, request);
-    image.onload = () => {
-      if (pending.get(tile) === request) {
-        tile.style.setProperty('--turntable', 'url("' + image.src + '") center / contain');
-      }
-    };
-    image.onerror = () => {
-      if (pending.get(tile) === request) pending.delete(tile);
-    };
-    image.src = 'ajrak/objects/' + name + '.webp';
-  }
-  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) visible.add(target);
-      else visible.delete(target);
-      sync(target);
-    }
-  });
-  const refresh = () => visible.forEach(sync);
-  motion.addEventListener('change', refresh);
-  document.addEventListener('visibilitychange', refresh);
-
-  function decorate(tile) {
-    const spec = artwork.get(tile.getAttribute('href'));
-    if (spec) {
-      tile.dataset.object = spec.name;
-      const col = spec.slot % 6, row = Math.floor(spec.slot / 6);
-      tile.style.setProperty('--still-at', (col * 20) + '% ' + (row * 20) + '%');
-      if (observer) observer.observe(tile);
+  ]);
+  const ns = 'http://www.w3.org/2000/svg';
+  const tiles = ':is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps) .grid .tile';
+  for (const tile of document.querySelectorAll(tiles)) {
+    const name = artwork.get(tile.getAttribute('href'));
+    const fallback = tile.querySelector('.app-icon');
+    if (!name || !fallback) continue;
+    let icon;
+    if (name === 'striker') {
+      icon = new Image();
+      icon.alt = '';
+      icon.src = 'striker-5/five-3d.svg';
     } else {
-      // New uploads retain their own SVG until a model is available.
-      delete tile.dataset.object;
-      tile.style.removeProperty('--still-at');
-      if (observer) observer.unobserve(tile);
-      visible.delete(tile);
+      icon = document.createElementNS(ns, 'svg');
+      icon.setAttribute('viewBox', '0 0 64 64');
+      const use = document.createElementNS(ns, 'use');
+      use.setAttribute('href', 'ajrak/store-icons.svg?v=ink-1#' + name);
+      icon.append(use);
     }
-    sync(tile);
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('class', 'app-icon store-icon');
+    tile.dataset.object = name;
+    fallback.replaceWith(icon);
   }
-  document.querySelectorAll(':is(#apps,#all-projects,#research-apps,#lecture-apps,#misc-apps) .grid .tile').forEach(decorate);
-  return decorate;
 })();
 
 // Capture the published order before a visitor's sort preference is applied.
@@ -317,7 +285,8 @@ const decorateStoreTile = (() => {
     if (!source || source===chosen) return;
     chosen = source;
     featured.setAttribute('href', source.getAttribute('href'));
-    decorateStoreTile(featured);
+    if (source.dataset.object) featured.dataset.object = source.dataset.object;
+    else delete featured.dataset.object;
     featured.querySelector('strong').textContent=source.querySelector('strong').textContent;
     featured.querySelector('small').textContent=source.querySelector('small')?.textContent ||
       (source.href.includes('/lecture-apps/')?'Lecture Apps':'Miscellaneous Apps');

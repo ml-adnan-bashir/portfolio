@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SITE = Path(os.environ.get("PORTFOLIO_SITE", Path(__file__).resolve().parents[1] / "site"))
@@ -14,6 +15,28 @@ CHECK = """
 (() => {
   const all = selector => [...document.querySelectorAll(selector)];
   const check = (condition, reason) => { if (!condition) throw Error(reason) };
+  const checkIcon = tile => {
+    const name = tile.dataset.object;
+    const icons = tile.querySelectorAll(':scope > .app-icon');
+    const icon = icons[0];
+    check(name && icons.length === 1 && icon.classList.contains('store-icon'), 'Missing or repeated artwork for ' + tile.href);
+    check(icon.getAttribute('aria-hidden') === 'true', 'Decorative icon exposed on ' + tile.href);
+    const style = getComputedStyle(icon);
+    const rect = icon.getBoundingClientRect();
+    const box = tile.getBoundingClientRect();
+    check(style.visibility === 'visible' && Number(style.opacity) > 0 &&
+          rect.width >= 44 && rect.height >= 44 && rect.left >= box.left - 1 &&
+          rect.right <= box.right + 1 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1,
+          'Hidden or clipped icon for ' + tile.href);
+    check(!icon.getAnimations({subtree:true}).length, 'Icon should honor reduced motion for ' + tile.href);
+    if (name === 'striker') {
+      check(icon.matches('img[alt=""][src="striker-5/five-3d.svg"]'), 'Use the original snooker ball');
+    } else {
+      const ref = icon.querySelector('use')?.getAttribute('href') || '';
+      check(icon.matches('svg') && ref.split(/[?#]/)[0] === 'ajrak/store-icons.svg' &&
+            ref.endsWith('#' + name), 'Wrong SVG reference for ' + tile.href);
+    }
+  };
   const go = id => {
     location.hash = id;
     route();
@@ -89,6 +112,8 @@ CHECK = """
           feature.nextElementSibling.nextElementSibling === daily, 'Wrong featured apps');
     check(dailySource && dailySource.querySelector('strong').textContent === daily.querySelector('strong').textContent,
           'Missing daily App Store selection');
+    check(daily.dataset.object === dailySource.dataset.object, 'Wrong daily artwork');
+    if (dailySource.dataset.object) checkIcon(daily);
     const boxes = all('#home .featured .tile').map(a=>a.getBoundingClientRect());
     check(innerWidth <= 720 ? boxes[1].top >= boxes[0].bottom :
           innerWidth <= 1050 ? boxes[1].top === boxes[0].top && boxes[2].top >= boxes[0].bottom :
@@ -180,31 +205,23 @@ CHECK = """
     go('apps');
     const landing = all('#apps .app-collections .tile');
     check(landing.length === 3, 'Missing App Store landing collections');
-    for(const tile of landing){
-      const icon=getComputedStyle(tile,'::before');
-      check(icon.backgroundImage.includes('objects/still.webp') && tile.dataset.object && getComputedStyle(tile.querySelector('.app-icon')).display === 'none','Missing collection artwork');
-    }
+    landing.forEach(checkIcon);
     go('all-projects');
     const artwork = all('#all-projects .grid .tile').filter(a => a.dataset.object);
     check(artwork.length >= 29, 'App artwork missing');
-    check(new Set(artwork.map(a=>a.dataset.object)).size === artwork.length, 'Repeated object');
-    check(daily.dataset.object === dailySource.dataset.object, 'Wrong daily artwork');
-    for (const tile of artwork) {
-      const icon = getComputedStyle(tile, '::before');
-      const href = tile.getAttribute('href');
-      const expected = href === 'striker-5/index.html' ? 'five-3d.svg' :
-          'objects/still.webp';
-      check(icon.backgroundImage.includes(expected) && parseFloat(icon.width) >= 56 &&
-            getComputedStyle(tile.querySelector('.app-icon')).display === 'none', 'Missing 3D icon for ' + tile.href);
-      check(icon.animationName === 'none' && !tile.style.getPropertyValue('--turntable'), 'Icons must honor reduced motion');
-    }
+    const names = [...landing, ...artwork].map(tile => tile.dataset.object);
+    check(new Set(names).size === names.length, 'Repeated artwork');
+    artwork.forEach(checkIcon);
     const ball = artwork.find(a => a.getAttribute('href') === 'striker-5/index.html');
-    check(ball && getComputedStyle(ball, '::before').backgroundImage.includes('five-3d.svg'), 'Use the original snooker ball');
+    check(ball?.dataset.object === 'striker', 'Striker 5 artwork missing');
     for (const id of ['research-apps','lecture-apps','misc-apps']) {
       go(id);
       for (const tile of all('#' + id + ' .grid .tile')) {
         const source = artwork.find(a=>a.href===tile.href);
-        if (source) check(tile.dataset.object === source.dataset.object && getComputedStyle(tile, '::before').backgroundPosition === getComputedStyle(source, '::before').backgroundPosition, 'Artwork differs across collections');
+        if (source) {
+          check(tile.dataset.object === source.dataset.object, 'Artwork differs across collections');
+          checkIcon(tile);
+        }
       }
     }
     go('handouts');
@@ -245,21 +262,33 @@ CHECK = """
 """
 
 
-@unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
 class PortfolioNavigationTests(unittest.TestCase):
+    def test_store_icons(self):
+        js = (SITE / "ajrak/portfolio.js").read_text()
+        registry = re.search(r"const artwork\s*=\s*new Map\(\[(.*?)\]\)", js, re.S)
+        self.assertIsNotNone(registry, "Missing App Store artwork registry")
+        entries = re.findall(r"\[\s*'([^']+)'\s*,\s*'([^']+)'\s*\]", registry.group(1))
+        icons = dict(entries)
+        self.assertEqual(len(entries), len(icons), "Duplicate App Store URL")
+        self.assertEqual(len(entries), len(set(icons.values())), "Repeated icon")
+        self.assertGreaterEqual(len(icons), 32)
+        self.assertEqual(icons.get("striker-5/index.html"), "striker")
+        svg = "{http://www.w3.org/2000/svg}"
+        sprite = ET.parse(SITE / "ajrak/store-icons.svg").getroot()
+        self.assertEqual(sprite.tag, svg + "svg")
+        symbols = list(sprite.iter(svg + "symbol"))
+        self.assertCountEqual([node.get("id") for node in symbols], set(icons.values()) - {"striker"})
+        for node in symbols:
+            self.assertEqual(node.get("viewBox"), "0 0 64 64", node.get("id"))
+            self.assertGreater(len(node), 0, node.get("id"))
+        ball = (SITE / "striker-5/five-3d.svg").read_text()
+        self.assertIn("<animate ", ball)
+        self.assertIn("prefers-reduced-motion", ball)
+
+    @unittest.skipUnless(CHROME, "Chrome or Chromium is required for layout measurements")
     def test_pages(self):
         css = (SITE / "ajrak/portfolio.css").read_text()
-        objects = SITE / "ajrak/objects"
-        self.assertTrue((objects / "still.webp").is_file())
-        self.assertIn('url("objects/still.webp")', css)
-        registry = (SITE / "ajrak/portfolio.js").read_text().split("const artwork = new Map([", 1)[1].split("].map(", 1)[0]
-        names = re.findall(r"\['[^']+', '([a-z]+)'\]", registry)
-        self.assertGreaterEqual(len(set(names)), 32)
-        for name in set(names) - {"striker"}:
-            with (objects / f"{name}.webp").open("rb") as model:
-                self.assertIn(b"ANIM", model.read(64), name)
         self.assertNotIn("has-live-orb", css)
-        self.assertIn("<animate ", (SITE / "striker-5/five-3d.svg").read_text())
         js = (SITE / "ajrak/portfolio.js").read_text()
         html = (SITE / "index.html").read_text().split("<script data-portfolio-type")[0]
         html = html.replace("<head>", """<head><meta http-equiv="Content-Security-Policy"
